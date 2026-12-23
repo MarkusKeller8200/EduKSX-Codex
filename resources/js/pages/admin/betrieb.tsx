@@ -59,7 +59,7 @@ export default function Betrieb({
             <Link href="/admin">← Administration</Link>
             <Kopf
                 titel="Betrieb"
-                unter="Aufgaben, die von selbst laufen. Beide sind ab Werk ausgeschaltet."
+                unter="Aufgaben, die von selbst laufen. Mitteilungen und Löschfristen sind ab Werk ausgeschaltet."
             />
             <form
                 onSubmit={(e) => {
@@ -179,6 +179,15 @@ export default function Betrieb({
                             </tbody>
                         </table>
                     </div>
+                </section>
+                <section className="karte">
+                    <h2>Schnittstelle für KI-Assistenten</h2>
+                    <p className="small muted">
+                        Assistenten fragen damit Erlasse ab, mit denselben
+                        öffentlichen Daten wie die Schnittstelle. Schreiben ist
+                        nicht möglich, Fragen werden nicht gespeichert.
+                    </p>
+                    <div className="my-3">{schalter('mcp.aktiv')}</div>
                 </section>
                 {form.errors.werte ? (
                     <p className="fehlertext" role="alert">

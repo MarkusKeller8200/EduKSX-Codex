@@ -580,6 +580,24 @@
       }
     },
     {
+      "id": "packagist:laravel/mcp",
+      "group": "laufzeit",
+      "name": "laravel/mcp",
+      "use": "MCP-Server für KI-Assistenten (nur lesen)",
+      "license": "MIT",
+      "vermarkten": "ja",
+      "url": "https://github.com/laravel/mcp",
+      "check": {
+        "type": "packagist",
+        "package": "laravel/mcp"
+      },
+      "checked": {
+        "version": "1.4.0",
+        "license": "MIT",
+        "date": "2026-12-23"
+      }
+    },
+    {
       "id": "packagist:web-auth/webauthn-lib",
       "group": "laufzeit",
       "name": "web-auth/webauthn-lib",

@@ -154,6 +154,21 @@ export default function Entwickler({
                 </p>
             </section>
 
+            <section className="karte">
+                <h2>KI-Assistenten (MCP)</h2>
+                <p>
+                    Ein Assistent mit Unterstützung für das Model Context
+                    Protocol findet, zitiert und vergleicht Erlasse über{' '}
+                    <code>{adresse}/mcp</code>. Es braucht kein Konto, die
+                    Werkzeuge lesen nur öffentliche Daten.
+                </p>
+                <p className="small muted">
+                    Bitte keine Personendaten eingeben und jede Antwort am
+                    verlinkten Original prüfen. Massgebend sind die amtlichen
+                    Fassungen.
+                </p>
+            </section>
+
             <section>
                 <h2>Datenmodell</h2>
                 <p>

@@ -40,6 +40,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Administration › Betrieb zeigt, wer was erhielte.
 - **Löschfristen (#39):** Täglicher Lauf für gesperrte Konten, Angaben aus «Angaben prüfen», alte Lieferungen und den
   Verlauf, mit einstellbaren Fristen. Ab Werk ausgeschaltet und mit Probelauf. Neuer Dienst «zeitplan» in Docker Compose.
+- **MCP-Server (#40):** KI-Assistenten finden, zitieren und vergleichen Erlasse über `/mcp`, mit sieben lesenden
+  Werkzeugen `codex_…` und denselben öffentlichen Daten wie die API. Abschaltbar unter Administration › Betrieb.
 - **Mustersystematik (#36):** Vorschlag für Nummer und Name von 40 Dokumenten einer Schulgemeinde. Jede Gemeinde ordnet
   ihre Erlasse zu oder sagt, dass sie ein Dokument nicht hat; Vorschläge aus den Titeln helfen dabei. Öffentliche
   Gegenüberstellung unter `/muster`, Pflege wie bei den anderen gemeinsamen Inhalten.
