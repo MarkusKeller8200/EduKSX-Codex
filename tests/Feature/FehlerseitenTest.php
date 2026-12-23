@@ -3,17 +3,14 @@
 namespace Tests\Feature;
 
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Session\TokenMismatchException;
 use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia;
 use RuntimeException;
-use Tests\TestCase;
+use Tests\BestandTestCase;
 
-final class FehlerseitenTest extends TestCase
+final class FehlerseitenTest extends BestandTestCase
 {
-    use RefreshDatabase;
-
     public function test_unbekannte_adresse_zeigt_die_eigene_seite(): void
     {
         $this->get('/gibt-es-nicht')->assertNotFound()
