@@ -31,6 +31,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Start unter Windows (#60):** `codex.cmd` baut Codex aus dem Quellcode und startet es im lokalen Docker, mit einem Aufruf
+  oder Doppelklick. Bestehende Daten und das Passwort der Datenbank bleiben erhalten.
 - **Fragen mit KI (#54):** Fragen zum Schulrecht in eigenen Worten stellen. Codex sucht die Textstellen, ein KI-Modell
   formuliert die Antwort; gezeigt wird nur, was ein geprüftes wörtliches Zitat hat. Jede Person verwendet den eigenen
   Schlüssel bei Infomaniak, Mistral, Anthropic oder OpenAI. Fragen werden nicht gespeichert; abschaltbar unter

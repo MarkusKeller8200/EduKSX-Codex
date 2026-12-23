@@ -1,6 +1,6 @@
 # Übergabe an einen neuen Chat – EduKSX-Codex
 
-Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung liegt im Pull Request #33 (Entwurf).
+Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung ist mit #33 auf `main`.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen.
 
@@ -10,25 +10,27 @@ Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung 
 
 **Stand Code und CI**
 
-- Branch `claude/project-thread-74qie5`, Pull Request #33. `main` enthält die Umsetzung noch nicht.
-- Der Workflow `ci` startet erst nach dem Merge: `shivammathur/setup-php` ist in den Actions-Einstellungen noch nicht
-  erlaubt. Die Freigabe steht in `.github/blueprint.toml`; «Einstellungen anwenden» setzt sie, sobald sie auf `main` ist.
-  Bis dahin lokal prüfen: `composer ci:check` (rund 215 Tests).
+- Die Umsetzung ist seit dem 23.12.2026 mit Pull Request #33 auf `main`.
+- «Einstellungen anwenden» scheitert mit `Bad credentials`: Das Secret `BLUEPRINT_ADMIN_TOKEN` ist ungültig oder abgelaufen
+  und muss erneuert werden. Bis dahin ist `shivammathur/setup-php` nicht erlaubt und `ci` startet nicht
+  (`startup_failure`). Lokal prüfen: `composer ci:check` (rund 215 Tests).
+- Lokaler Betrieb unter Windows: `codex.cmd` (#60), siehe README. Immer nur aus einem Verzeichnis starten.
 - `VERSION` steht auf 0.1.0, ein Release gibt es noch nicht. Nur auf ausdrückliche Freigabe.
 
 **Offene Issues und ihr Status**
 
 | Issue | Meilenstein | Status | Inhalt |
 | --- | --- | --- | --- |
-| #19 bis #21 | 0.1.0 | `_2 in Arbeit` | Grundgerüst, Datenmodell, Bestand |
-| #22 bis #27 | 0.2.0 | `_2 in Arbeit` | öffentliche Ansichten |
-| #28, #29 | 0.3.0 | `_2 in Arbeit` | API, Einbindung |
-| #30 bis #32 | 0.4.0 | `_2 in Arbeit` | Anmeldung, Redaktion, Angaben prüfen |
-| #34 bis #44 | 0.5.0 | `_2 in Arbeit` | Eingangskorb, Text aus PDF, Muster, Mitteilungen, Passkeys, Löschfristen, MCP, Nachführung, Vorschläge, Zuordnung, Meine Daten |
-| #49 bis #55 | 0.5.0 | `_2 in Arbeit` | Suche, Stand je Prüfauftrag, ganze Sammlung auslesen, überwachter Ordner, Fehlerseiten, Fragen mit KI, Befunde aus dem echten Lauf |
+| #19 bis #21 | 0.1.0 | `_3 Beta-Test` | Grundgerüst, Datenmodell, Bestand |
+| #22 bis #27 | 0.2.0 | `_3 Beta-Test` | öffentliche Ansichten |
+| #28, #29 | 0.3.0 | `_3 Beta-Test` | API, Einbindung |
+| #30 bis #32 | 0.4.0 | `_3 Beta-Test` | Anmeldung, Redaktion, Angaben prüfen |
+| #34 bis #44 | 0.5.0 | `_3 Beta-Test` | Eingangskorb, Text aus PDF, Muster, Mitteilungen, Passkeys, Löschfristen, MCP, Nachführung, Vorschläge, Zuordnung, Meine Daten |
+| #49 bis #55 | 0.5.0 | `_3 Beta-Test` | Suche, Stand je Prüfauftrag, ganze Sammlung auslesen, überwachter Ordner, Fehlerseiten, Fragen mit KI, Befunde aus dem echten Lauf |
+| #60 | 0.5.0 | `_2 in Arbeit` | Start unter Windows mit einem Aufruf |
 | #45 bis #48 | 0.5.0 | `triage` | E-Mail und OneDrive, Ereignisse, Muster für politische Gemeinden, schreibende API |
 
-Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgehakter Testliste.
+Schliessen erst mit abgehakter Testliste.
 
 **Zu entscheiden durch Projektverantwortliche:r**
 
@@ -43,7 +45,7 @@ Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgeha
 | Meldung von CodeQL (Stufe mittel, #4) | als Fehlalarm beurteilt, nicht geschlossen | Offen |
 
 
-- Pull Requests #15 und #18 (Blueprint 0.11.1 und 0.15.0) sind durch Blueprint 0.16.0 in #33 überholt und können zu.
+- Pull Requests #15 und #18 (Blueprint 0.11.1 und 0.15.0) sind durch Blueprint 0.16.0 auf `main` überholt und können zu.
 - `.github/blueprint/__pycache__` ist eingecheckt, obwohl es nur erzeugte Dateien enthält; ebenfalls erst nach Rückfrage löschen.
 - `renovate.json` und der Abschnitt `[renovate]` werden nicht mehr gebraucht; gelöscht wird nur nach Rückfrage.
 
