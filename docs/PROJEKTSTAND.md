@@ -8,8 +8,8 @@
 | Bereich | Stand | Meilenstein | Issues |
 | --- | --- | --- | --- |
 | Grundgerüst, Datenmodell, Bestand | bereit zum Test | 0.1.0 | #19, #20, #21 |
-| Öffentliche Ansichten, Karte, Einbettung, Nachbau | bereit zum Test | 0.2.0 | #22 bis #27 |
-| API, Austausch, Entwicklerseiten | bereit zum Test | 0.3.0 | #28, #29 |
+| Öffentliche Ansichten, Karte, Nachbau | bereit zum Test | 0.2.0 | #22 bis #27 |
+| API, Austausch, Einbindung, Entwicklerseiten | bereit zum Test | 0.3.0 | #28, #29 |
 | Anmeldung, Administration, Redaktion, Angaben prüfen | bereit zum Test | 0.4.0 | #30, #31, #32 |
 
 Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature/ParitaetTest.php`.

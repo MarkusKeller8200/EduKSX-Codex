@@ -22,7 +22,7 @@ Stand: **2026-12-23 (19:00)** – noch kein Release; die ganze Umsetzung liegt i
 | --- | --- | --- | --- |
 | #19 bis #21 | 0.1.0 | `_2 in Arbeit` | Grundgerüst, Datenmodell, Bestand |
 | #22 bis #27 | 0.2.0 | `_2 in Arbeit` | öffentliche Ansichten |
-| #28, #29 | 0.3.0 | `_2 in Arbeit` | API, Entwicklerseiten |
+| #28, #29 | 0.3.0 | `_2 in Arbeit` | API, Einbindung |
 | #30 bis #32 | 0.4.0 | `_2 in Arbeit` | Anmeldung, Redaktion, Angaben prüfen |
 
 Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgehakter Testliste.
