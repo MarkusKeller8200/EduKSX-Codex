@@ -30,6 +30,8 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 | Ereignisse an andere Module (#46) | Offen, zuerst in `eduksx/core` |
 | Mustersystematik für politische Gemeinden (#47) | Offen, fachlicher Vorschlag fehlt |
 | Schreibende API für einzelne Datensätze (#48) | Offen, Bedarf zu klären |
+| Kampagne «Angaben prüfen» für eine Auswahl von Schulträgern, z. B. die 25 Kreissekundarschulen (#70) | Offen, wartet auf Freigabe |
+| Funktionsadressen von fünf Kreissekundarschulen prüfen (#71) | Offen, wartet auf Freigabe |
 | Texterkennung für gescannte PDF | Offen, Scans werden erkannt und gemeldet |
 | Anbindung an EduKSX-Ident, Entra ID und Google (CX2) | Offen |
 | Hosting, Registry für das Image, Sicherung und Wiederherstellung | Offen |
