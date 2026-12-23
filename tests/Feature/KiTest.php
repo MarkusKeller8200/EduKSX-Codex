@@ -71,6 +71,21 @@ final class KiTest extends BestandTestCase
         Http::assertNothingSent();
     }
 
+    public function test_abgelehnter_schluessel_bleibt_nicht_im_klartext_in_der_sitzung(): void
+    {
+        Http::fake(['*' => Http::response('nein', 401)]);
+        $this->from('/ki')->post('/ki/schluessel', ['anbieter' => 'openai', 'schluessel' => self::KEY])->assertRedirect('/ki')->assertSessionHasErrors('schluessel');
+        $this->assertStringNotContainsString(self::KEY, serialize(session()->all()));
+    }
+
+    public function test_unerwartete_antwort_ohne_inhalt_im_protokoll(): void
+    {
+        $log = Log::spy();
+        Http::fake(['*' => fn () => throw new \UnexpectedValueException('Frage und '.self::KEY)]);
+        $this->postJson('/ki/schluessel', ['anbieter' => 'openai', 'schluessel' => self::KEY])->assertStatus(422)->assertDontSee(self::KEY);
+        $log->shouldHaveReceived('error')->withArgs(fn (string $message, array $context): bool => ! str_contains($message.json_encode($context), self::KEY))->once();
+    }
+
     /** @return list<array{int, string}> */
     public static function failures(): array
     {
@@ -93,7 +108,7 @@ final class KiTest extends BestandTestCase
         $this->fakeProvider(function (array $data): array {
             $source = collect($data['textstellen'])->first(fn (array $p): bool => str_contains((string) $p['stelle'], '28'));
             $this->assertNotNull($source);
-            $quote = mb_substr((string) preg_replace('/\s+/', ' ', $source['text']), 30, 80);
+            $quote = implode(' ', array_slice(preg_split('/\s+/', $source['text']) ?: [], 5, 10));
 
             return ['belegt' => true, 'offen' => 'Ob Ihre Gemeinde mehr vorsieht.', 'abschnitte' => [
                 ['text' => 'Belegt <b>fett</b>.', 'quellen' => [['nr' => $source['nr'], 'zitat' => "«{$quote}»"]]],
@@ -116,11 +131,11 @@ final class KiTest extends BestandTestCase
 
     public function test_nicht_belegte_antwort_wird_nicht_gezeigt(): void
     {
-        $this->fakeProvider(fn (array $data): array => ['belegt' => false, 'offen' => '', 'abschnitte' => [['text' => 'Ich vermute …', 'quellen' => []]]]);
+        $this->fakeProvider(fn (array $data): array => ['belegt' => false, 'offen' => 'Zehn Jokertage sind es sicher.', 'abschnitte' => [['text' => 'Ich vermute …', 'quellen' => []]]]);
         $this->store();
         $answer = array_last($this->ask('Wann haben Kinder Anspruch auf Dispensation?'))['antwort'];
         $this->assertFalse($answer['belegt']);
-        $this->assertSame([], $answer['abschnitte']);
+        $this->assertSame([[], ''], [$answer['abschnitte'], $answer['offen']]);
     }
 
     public function test_personenangaben_gehen_nicht_an_den_anbieter(): void
@@ -174,10 +189,16 @@ final class KiTest extends BestandTestCase
 
     public function test_abschaltbar(): void
     {
+        $this->fakeProvider();
+        $this->actingAs(User::factory()->create());
+        $this->store();
         app(Settings::class)->set(['ki.aktiv' => false]);
+        $this->get('/konto')->assertDontSee(self::KEY)->assertInertia(fn (AssertableInertia $page) => $page->where('ki.ende', 'wxyz'));
         $this->get('/ki')->assertNotFound();
         $this->postJson('/ki/fragen', ['frage' => 'Wann haben Kinder Anspruch?'])->assertNotFound();
         $this->get('/')->assertInertia(fn (AssertableInertia $page) => $page->where('ki', false));
+        $this->delete('/ki/schluessel')->assertRedirect();   // den eigenen Schlüssel entfernen geht trotzdem
+        $this->assertSame(0, DB::table('ai_accesses')->count());
     }
 
     public function test_belege_beachten_die_gewaehlte_organisation(): void
@@ -188,16 +209,37 @@ final class KiTest extends BestandTestCase
         $this->assertSame([], Belege::collect(['LS 412.100 § 9999', 'Unsinn'], ['Zyxwvut'], null, $today));
     }
 
-    public function test_zitat_mit_absatznummer_und_anderen_zeichen_gilt(): void
+    public function test_zitat_muss_aus_ganzen_woertern_der_stelle_bestehen(): void
     {
-        $passages = [['nr' => 1, 'erlass' => 'E', 'herausgeber' => 'H', 'fassung' => null, 'stelle' => '§ 1.', 'text' => "¹ Die Eltern sorgen\nfür «regelmässigen» Schulbesuch.", 'url' => null]];
-        $check = fn (string $quote): bool => Auskunft::checked(['belegt' => true, 'abschnitte' => [['text' => 'T', 'quellen' => [['nr' => 1, 'zitat' => $quote]]]]], $passages)['belegt'];
-        $this->assertTrue($check('Die Eltern sorgen für "regelmässigen" Schulbesuch'));
-        $this->assertTrue($check('für «regelmässigen» Schulbesuch. «'));
-        $this->assertTrue($check('Eltern sorgen für „regelmä'));   // Umlaut am Rand bleibt ganz
-        $this->assertFalse($check('Die Eltern'));
-        $this->assertFalse($check('Die Eltern sorgen nicht für regelmässigen Schulbesuch'));
-        $this->assertFalse(Auskunft::checked(['belegt' => true, 'abschnitte' => 'x'], $passages)['belegt']);
+        $text = "¹ Die Eltern sorgen\nfür «regelmässigen» Schulbesuch. Es ist unzulässig, den Unterricht zu stören. ".str_repeat('Lange Sätze zählen auch. ', 20);
+        $check = fn (string $quote, string $answer = 'T'): ?string => Auskunft::checked(['belegt' => true, 'abschnitte' => [['text' => $answer, 'quellen' => [['nr' => 1, 'zitat' => $quote]]]]],
+            [['nr' => 1, 'erlass' => 'E', 'herausgeber' => 'H', 'fassung' => null, 'stelle' => '§ 1.', 'text' => $text, 'url' => null]])['abschnitte'][0]['quellen'][0]['zitat'] ?? null;
+        // gezeigt wird der Wortlaut der Stelle, nicht der des Modells
+        $this->assertSame('Die Eltern sorgen für «regelmässigen» Schulbesuch', $check('die Eltern sorgen für "regelmässigen" Schulbesuch'));
+        $this->assertSame('sorgen für «regelmässigen» Schulbesuch.', $check('«sorgen für regelmässigen Schulbesuch.»'));
+        $this->assertNotNull($check(str_repeat('Lange Sätze zählen auch. ', 15)));
+        foreach (['Die Eltern', 'Die Eltern sorgen nicht für regelmässigen Schulbesuch', 'zulässig, den Unterricht zu stören', 'Eltern sorgen für regelmäss', '.*.*.*.*.*.*.*.*.*.*.*', ''] as $quote) {
+            $this->assertNull($check($quote), $quote);
+        }
+        $this->assertNull($check('Die Eltern sorgen für regelmässigen Schulbesuch', 'Mehr unter https://boese.example/'));
+        $this->assertFalse(Auskunft::checked(['belegt' => true, 'abschnitte' => 'x'], [])['belegt']);
+    }
+
+    public function test_antworten_mit_personenangaben_gehen_nicht_nochmals_mit(): void
+    {
+        $this->fakeProvider();
+        $this->store();
+        $this->postJson('/ki/fragen', ['frage' => 'Und wie lange gilt das?', 'verlauf' => [['frage' => 'Wer bewilligt Jokertage?', 'antwort' => 'Fragen Sie Frau Muster.']]])->assertOk()->streamedContent();
+        Http::assertNotSent(fn (Request $r): bool => str_contains($r->body(), 'Frau Muster'));
+    }
+
+    public function test_begrenzung_je_sitzung(): void
+    {
+        $this->actingAs(User::factory()->create());
+        for ($i = 0; $i < 6; $i++) {
+            $this->postJson('/ki/fragen', ['frage' => 'zu kurz'])->assertStatus(422);
+        }
+        $this->postJson('/ki/fragen', ['frage' => 'zu kurz'])->assertStatus(429);
     }
 
     public function test_anthropic_ueber_das_sdk(): void

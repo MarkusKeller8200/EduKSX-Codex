@@ -1,5 +1,5 @@
 import { Link, router, useForm } from '@inertiajs/react';
-import { type FormEvent, useRef, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Kopf } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
 import OrgWahl from '@/components/org-wahl';
@@ -273,6 +273,16 @@ function Gespraech() {
     const [schritt, setSchritt] = useState<string | null>(null);
     const [fehler, setFehler] = useState<string>();
     const abbruch = useRef<AbortController>(null);
+    const antworten = useRef<HTMLDivElement>(null);
+    const anzahl = verlauf.length;
+    // Neue Antwort: Der Fokus geht auf ihre Überschrift, von dort liest auch ein Screenreader weiter
+    useEffect(() => {
+        if (anzahl > 0) {
+            antworten.current
+                ?.querySelector<HTMLElement>('section:last-of-type h2')
+                ?.focus();
+        }
+    }, [anzahl]);
 
     const fragen = async (e: FormEvent) => {
         e.preventDefault();
@@ -313,7 +323,7 @@ function Gespraech() {
     };
     return (
         <>
-            <div aria-live="polite" className="grid gap-4 empty:hidden">
+            <div ref={antworten} className="grid gap-4 empty:hidden">
                 {verlauf.map((v, i) => (
                     <Beantwortet key={i} {...v} />
                 ))}
@@ -383,7 +393,7 @@ function Gespraech() {
 function Beantwortet({ frage, antwort }: Eintrag) {
     return (
         <section className="karte">
-            <h2>{frage}</h2>
+            <h2 tabIndex={-1}>{frage}</h2>
             <p className="small muted">
                 Von einer KI formuliert, Zitate von Codex geprüft
             </p>
@@ -408,7 +418,7 @@ function Beantwortet({ frage, antwort }: Eintrag) {
                 </p>
             )}
             {antwort.offen ? (
-                <p className="mt-3">Offen bleibt: {antwort.offen}</p>
+                <p className="mt-3">Laut KI offen: {antwort.offen}</p>
             ) : null}
             {antwort.belegt && antwort.verworfen ? (
                 <p className="small muted mt-3">

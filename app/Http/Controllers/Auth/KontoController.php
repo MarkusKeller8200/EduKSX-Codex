@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Ki\Zugang;
 use App\Konten\Einladung;
 use App\Konten\MeineDaten;
 use App\Konten\ZweiterFaktor;
@@ -30,6 +31,7 @@ final class KontoController extends Controller
         $user = self::user($request);
 
         return Inertia::render('konto/konto', [
+            'ki' => Zugang::of($request)?->shown(),
             'konto' => ['name' => $user->name, 'email' => $user->email, 'rolle' => User::ROLES[$user->role], 'zweiFaktor' => $user->hasTwoFactor()],
             'passkeys' => $user->hasTwoFactor() ? Passkeys::forOwner($user->id) : null,
             'sammlungen' => $user->publishers()->orderBy('name')->pluck('name')->all(),

@@ -41,6 +41,8 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(fn (Request $request): bool => $request->is('api/*') || $request->expectsJson());
+        // Laravel merkt sich Eingaben für das Formular in der Sitzung; der KI-Schlüssel gehört dort nicht im Klartext hin
+        $exceptions->dontFlash(['schluessel']);
         Problem::register($exceptions);
         $exceptions->respond(fn (Response $response, Throwable $e, Request $request): Response => Fehlerseite::render($response, $request));
     })->create();

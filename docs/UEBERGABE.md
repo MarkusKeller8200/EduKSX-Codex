@@ -57,7 +57,8 @@ Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgeha
   PDF von Gemeinden gelesen; die Verbesserungen daraus (#55) sind nur mit nachgestellten Dateien geprüft, weil diese Dienste
   in der Entwicklungsumgebung gesperrt sind. Der Text von ZH-Lex kommt aus dem PDF und bleibt darum ein Vorschlag.
 - «Fragen (KI)»: Code in `app/Ki`, Anbieter in `config/ki.php`. Das Modell bekommt keine Werkzeuge; was kein wörtliches Zitat
-  aus einer gefundenen Stelle hat, wird verworfen (`Auskunft::checked`). Mit echten Anbietern noch nie geprüft.
+  aus ganzen Wörtern einer gefundenen Stelle hat, wird verworfen (`Auskunft::checked`). Restrisiko: Ob die Folgerung zum
+  Zitat passt, prüft Codex nicht; ein präparierter Erlass könnte die Formulierung beeinflussen, aber nichts auslösen. Mit echten Anbietern noch nie geprüft.
 - Die Suche braucht für hohes Tempo die Erweiterung `pg_trgm`; darf der Datenbankbenutzer sie nicht anlegen, läuft sie
   langsamer, aber richtig.
 - Mit `eduksx.mail.environment` läuft der Versand nur über `MAIL_*`; die Tabelle der Mailverbindungen gibt es nicht.
@@ -83,6 +84,9 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
   (CDX-F-28); beides ergänzt (#49, #50). Dazu der überwachte Ordner (#52) und das Auslesen einer ganzen Sammlung (#51).
 - Auftrag vom 23.12., 21:00: KI-Anbindung über die API eines Anbieters, jede Person mit eigenem Schlüssel; umgesetzt als
   «Fragen (KI)» (#54). Danach Befunde aus dem ersten Lauf gegen die echten Dienste behoben (#55).
+- Prüfung der KI-Anbindung wie von aussen: Ein abgelehnter Schlüssel blieb kurz im Klartext in der Sitzung, ungeprüfter Text
+  kam über «offen» auf die Seite, Zitate durften mitten im Wort beginnen («zulässig» aus «unzulässig»), ein Abbruch löste
+  noch einen Aufruf aus, bei ausgeschalteter Funktion liess sich der Schlüssel nicht entfernen. Alles behoben und getestet.
 - Letzte Prüfrunde vom 23.12.: Redaktion mit jeder Rolle im Browser durchgespielt, Update vom ersten Docker-Stand mit eigenen
   Daten ohne Verlust geprüft, Grenzen für PDF und ZIP, eigene Fehlerseiten (#53). In #45 bis #48 steht, welche Angaben fehlen.
 - Durchsicht aller Seiten mit axe (WCAG 2.1 AA), hell und dunkel, PC und Handy: Tabellen mit der Tastatur erreichbar,

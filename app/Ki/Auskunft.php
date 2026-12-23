@@ -80,31 +80,42 @@ final class Auskunft
         foreach ($parts as $part) {
             $text = is_array($part) && is_string($part['text'] ?? null) ? trim(mb_substr($part['text'], 0, 3000)) : '';
             $sources = [];
-            foreach (is_array($part) && is_array($part['quellen'] ?? null) ? $part['quellen'] : [] as $source) {
+            foreach (is_array($part) && is_array($part['quellen'] ?? null) ? array_slice($part['quellen'], 0, 6) : [] as $source) {
                 $number = is_array($source) ? ($source['nr'] ?? null) : null;
-                $quote = is_array($source) && is_string($source['zitat'] ?? null) ? mb_trim($source['zitat'], " \n\t«»\"“”„") : '';
                 $passage = is_int($number) ? ($byNumber[$number] ?? null) : null;
-                if ($passage !== null && self::contains($passage['text'], $quote)) {
-                    $sources[] = ['erlass' => $passage['erlass'], 'herausgeber' => $passage['herausgeber'], 'fassung' => $passage['fassung'], 'stelle' => $passage['stelle'], 'url' => $passage['url'], 'zitat' => mb_substr($quote, 0, 500)];
+                $quote = $passage !== null && is_string($source['zitat'] ?? null) ? self::quoted($passage['text'], $source['zitat']) : null;
+                if ($passage !== null && $quote !== null) {
+                    $sources[] = ['erlass' => $passage['erlass'], 'herausgeber' => $passage['herausgeber'], 'fassung' => $passage['fassung'], 'stelle' => $passage['stelle'], 'url' => $passage['url'], 'zitat' => $quote];
                 }
             }
-            if ($text !== '' && $sources !== []) {
+            // Links gehören nicht in eine Antwort; sie kämen am ehesten aus eingeschleustem Text
+            if ($text !== '' && $sources !== [] && preg_match('~https?://|\bwww\.~i', $text) !== 1) {
                 $out[] = ['text' => $text, 'quellen' => $sources];
             } else {
                 $dropped++;
             }
         }
 
-        return ['belegt' => $out !== [], 'abschnitte' => $out, 'offen' => is_string($answer['offen'] ?? null) ? trim(mb_substr($answer['offen'], 0, 600)) : '', 'verworfen' => $dropped];
+        // «offen» ist nicht belegt; ohne belegte Antwort käme sie sonst auf diesem Weg ungeprüft auf die Seite
+        $open = $out !== [] && is_string($answer['offen'] ?? null) ? trim($answer['offen']) : '';
+
+        return ['belegt' => $out !== [], 'abschnitte' => $out, 'offen' => mb_strlen($open) <= 300 && preg_match('~https?://|\bwww\.~i', $open) !== 1 ? $open : '', 'verworfen' => $dropped];
     }
 
-    /** Wörtlich enthalten, ohne Rücksicht auf Leerraum, Absatznummern und Form der Anführungszeichen */
-    private static function contains(string $text, string $quote): bool
+    /**
+     * Das Zitat, wie es in der Stelle steht: ganze Wörter in gleicher Folge, ohne Rücksicht auf Leerraum, Absatznummern und
+     * Form der Anführungszeichen. «zulässig ist …» belegt also nichts, wenn dort «unzulässig ist …» steht.
+     */
+    private static function quoted(string $text, string $quote): ?string
     {
-        $plain = fn (string $s): string => mb_strtolower((string) preg_replace(['/[\s⁰¹²³⁴⁵⁶⁷⁸⁹\x{AD}]+/u', '/[«»"“”„‹›\'’‘]/u', '/[–—]/u'], ['', '', '-'], $s));
-        $quote = $plain($quote);
+        $gap = '[\s⁰¹²³⁴⁵⁶⁷⁸⁹\x{AD}«»"“”„‹›\'’‘]*';
+        $quote = mb_trim(mb_substr((string) preg_replace("/{$gap}/u", '', $quote), 0, 401));
+        if (mb_strlen($quote) < 18 || mb_strlen($quote) > 400) {
+            return null;
+        }
+        $letters = array_map(fn (string $c): string => in_array($c, ['-', '–', '—'], true) ? '[-–—]' : preg_quote($c, '/'), mb_str_split($quote));
 
-        return mb_strlen($quote) >= 12 && str_contains($plain($text), $quote);
+        return preg_match('/(?<![\p{L}\p{N}])'.implode($gap, $letters).'(?![\p{L}\p{N}])/ui', $text, $m) === 1 ? trim((string) preg_replace('/\s+/u', ' ', $m[0])) : null;
     }
 
     /** @param  array<string, mixed>  $data */

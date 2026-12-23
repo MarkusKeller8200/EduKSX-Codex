@@ -14,6 +14,7 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Psr\Http\Client\ClientInterface;
+use Throwable;
 
 /** Aufruf des gewählten Anbieters mit dem Schlüssel der Person. Prompt, Antwort und Schlüssel werden nie protokolliert (KW11 h). */
 final class Anbieter
@@ -108,6 +109,13 @@ final class Anbieter
             $status = $e->response->status();
         } catch (APIStatusException $e) {
             $status = (int) $e->status;
+        } catch (KiFehler $e) {
+            throw $e;
+        } catch (Throwable $e) {
+            // Meldung nicht protokollieren: Sie kann Teile von Frage oder Antwort enthalten
+            Log::error('KI-Anbieter: unerwartete Antwort', ['anbieter' => $access->provider, 'art' => $e::class]);
+
+            throw new KiFehler('Der Anbieter hat unerwartet geantwortet. Bitte nochmals versuchen.');
         }
         Log::warning('KI-Anbieter: Aufruf fehlgeschlagen', ['anbieter' => $access->provider, 'status' => $status]);
 
@@ -140,7 +148,7 @@ final class Anbieter
         assert($transport instanceof ClientInterface);
 
         // Adresse fest, damit Umgebungsvariablen des Servers nichts umleiten
-        return new Client(apiKey: $access->key, baseUrl: 'https://api.anthropic.com', openTelemetry: false, requestOptions: ['transporter' => $transport, 'maxRetries' => 1]);
+        return new Client(apiKey: $access->key, baseUrl: 'https://api.anthropic.com', openTelemetry: false, requestOptions: ['transporter' => $transport, 'maxRetries' => 0]);
     }
 
     /** @return array<string, mixed> */

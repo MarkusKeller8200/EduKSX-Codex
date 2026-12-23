@@ -57,13 +57,15 @@ class AppServiceProvider extends ServiceProvider
             ->line('Haben Sie das nicht verlangt, ist nichts zu tun.')->salutation('EduKSX-Codex'));
 
         $ip = fn (Request $request): string => hash('xxh128', (string) config('app.key').$request->ip());
+        $person = fn (Request $request): string => hash('xxh128', (string) config('app.key').($request->user()?->getAuthIdentifier() ?? $request->session()->getId()));
         RateLimiter::for('anmeldung', fn (Request $request) => Limit::perMinute(10)->by('anmeldung:'.$ip($request)));
         RateLimiter::for('pin', fn (Request $request) => Limit::perMinute(10)->by('pin:'.$ip($request)));
         RateLimiter::for('csp-bericht', fn (Request $request) => Limit::perMinute(30)->by('csp:'.$ip($request)));
         RateLimiter::for('mcp', fn (Request $request) => Limit::perMinute(60)->by('mcp:'.$ip($request)));
         RateLimiter::for('suche', fn (Request $request) => Limit::perMinute(60)->by('suche:'.$ip($request)));
-        RateLimiter::for('ki', fn (Request $request) => [Limit::perMinute(6)->by('ki:'.$ip($request)), Limit::perDay(200)->by('ki-tag:'.$ip($request))]);
-        RateLimiter::for('ki-schluessel', fn (Request $request) => [Limit::perMinute(6)->by('ki-schluessel:'.$ip($request)), Limit::perDay(40)->by('ki-schluessel-tag:'.$ip($request))]);
+        // Eine Schule teilt sich oft eine Adresse: je Konto oder Sitzung eng, je Adresse weiter
+        RateLimiter::for('ki', fn (Request $request) => [Limit::perMinute(6)->by('ki:'.$person($request)), Limit::perMinute(40)->by('ki-ip:'.$ip($request)), Limit::perDay(1000)->by('ki-tag:'.$ip($request))]);
+        RateLimiter::for('ki-schluessel', fn (Request $request) => [Limit::perMinute(8)->by('ki-schluessel:'.$person($request)), Limit::perMinute(30)->by('ki-schluessel-ip:'.$ip($request)), Limit::perDay(300)->by('ki-schluessel-tag:'.$ip($request))]);
         RateLimiter::for('pdf', fn (Request $request) => Limit::perMinute(60)->by('pdf:'.$ip($request)));
     }
 }

@@ -91,7 +91,8 @@ neuen Fassungen. Übertragen werden nur Fundstellen von Bundes- und Kantonsrecht
   öffentliche Textstellen. E-Mail, Telefon, AHV-Nummer und Namen mit Anrede, Titel oder Funktion weist Codex zurück;
   Textstellen mit solchen Angaben gehen nicht mit. Namen ohne Anrede erkennt die Prüfung nicht.
 - Prompt, Antwort und Schlüssel werden weder gespeichert noch protokolliert; im Protokoll stehen Anbieter und Statuscode.
-- Der Schlüssel liegt verschlüsselt (`APP_KEY`) im Konto oder in der Sitzung. Abschalten: Administration › Betrieb.
+- Der Schlüssel liegt verschlüsselt (`APP_KEY`) im Konto oder in der Sitzung und lässt sich auch bei
+  ausgeschalteter Funktion entfernen (Konto). Abschalten: Administration › Betrieb.
 - **OFFEN:** Ob eine Stelle Anbieter in den USA zulässt, entscheidet sie selbst; die Auswahl liesse sich in `config/ki.php`
   einschränken.
 

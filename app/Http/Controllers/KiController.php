@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Response;
@@ -30,7 +31,7 @@ final class KiController extends Controller implements HasMiddleware
             abort_unless(app(Settings::class)->enabled('ki.aktiv'), 404);
 
             return $next($request);
-        })];
+        })->except('destroy')];   // den eigenen Schlüssel entfernen geht immer
     }
 
     public function show(Request $request): Response
@@ -87,7 +88,7 @@ final class KiController extends Controller implements HasMiddleware
             'verlauf' => ['array', 'max:3'], 'verlauf.*.frage' => ['required', 'string', 'max:1000'], 'verlauf.*.antwort' => ['required', 'string', 'max:4000'],
         ], ['frage.min' => 'Bitte eine ganze Frage stellen.']);
         $access = Zugang::of($request) ?? throw ValidationException::withMessages(['frage' => 'Bitte zuerst den eigenen Schlüssel hinterlegen.']);
-        $before = array_map(fn (array $v): array => ['frage' => $v['frage'], 'antwort' => $v['antwort']], array_values($data['verlauf'] ?? []));
+        $before = array_map(fn (array $v): array => ['frage' => $v['frage'], 'antwort' => Personenangaben::in($v['antwort']) ? 'weggelassen' : $v['antwort']], array_values($data['verlauf'] ?? []));
         if (Personenangaben::in(implode("\n", [$data['frage'], ...array_column($before, 'frage')]))) {
             throw ValidationException::withMessages(['frage' => 'Die Frage enthält vermutlich Angaben zu einer Person (Name, E-Mail, Telefon oder AHV-Nummer). Bitte ohne diese Angaben stellen.']);
         }
@@ -99,11 +100,15 @@ final class KiController extends Controller implements HasMiddleware
             try {
                 foreach ($assistant->answer($access, $data['frage'], $before, $publisher) as $step) {
                     self::line($step);
+                    if (connection_aborted() === 1) {
+                        break;   // abgebrochen: keinen weiteren Aufruf auf Kosten der Person
+                    }
                 }
             } catch (KiFehler $e) {
                 self::line(['fehler' => $e->getMessage()]);
             } catch (Throwable $e) {
-                report($e);
+                // ohne Meldung: Ein Fehler der Datenbank enthielte die Suchwörter der Frage
+                Log::error('Fragen (KI): Fehler', ['art' => $e::class, 'stelle' => basename($e->getFile()).':'.$e->getLine()]);
                 self::line(['fehler' => 'Die Frage liess sich nicht beantworten. Bitte nochmals versuchen.']);
             } finally {
                 $slot();
