@@ -4,6 +4,7 @@ namespace App\Konten;
 
 use App\Models\User;
 use EduKSX\Core\Auth\LocalLogin;
+use EduKSX\Core\Auth\Passkeys;
 use EduKSX\Core\Auth\RecoveryCodes;
 use EduKSX\Core\Auth\Totp;
 
@@ -60,8 +61,10 @@ final class ZweiterFaktor
         return $plain;
     }
 
+    /** Zurücksetzen durch die Administration, z. B. nach Geräteverlust: auch die Passkeys gelten nicht mehr. */
     public function reset(User $user): void
     {
+        Passkeys::forgetAccount($user->id);
         $user->forceFill(['two_factor_secret' => null, 'two_factor_recovery_codes' => null, 'two_factor_confirmed_at' => null, 'two_factor_last_step' => null])->save();
         LocalLogin::log('mfa.reset', details: ['account' => $user->id]);
     }

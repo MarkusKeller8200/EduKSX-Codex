@@ -1,5 +1,6 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import { Feld } from '@/components/formular';
+import { MitPasskeyAnmelden } from '@/components/passkeys';
 
 export default function Anmelden({
     passwortVergessen,
@@ -70,6 +71,7 @@ export default function Anmelden({
                     </p>
                 )}
             </form>
+            <MitPasskeyAnmelden />
         </div>
     );
 }

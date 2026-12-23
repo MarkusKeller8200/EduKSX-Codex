@@ -8,6 +8,7 @@ use App\Konten\ZweiterFaktor;
 use App\Models\User;
 use EduKSX\Core\Auth\LocalLogin;
 use EduKSX\Core\Auth\LoginThrottle;
+use EduKSX\Core\Auth\Passkeys;
 use EduKSX\Core\Auth\PasswordRules;
 use EduKSX\Core\Auth\StepUp;
 use EduKSX\Core\Auth\Totp;
@@ -28,6 +29,7 @@ final class KontoController extends Controller
 
         return Inertia::render('konto/konto', [
             'konto' => ['name' => $user->name, 'email' => $user->email, 'rolle' => User::ROLES[$user->role], 'zweiFaktor' => $user->hasTwoFactor()],
+            'passkeys' => $user->hasTwoFactor() ? Passkeys::forOwner($user->id) : null,
             'sammlungen' => $user->publishers()->orderBy('name')->pluck('name')->all(),
         ]);
     }

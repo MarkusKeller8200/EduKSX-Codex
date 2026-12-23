@@ -43,6 +43,7 @@ Erzeugt aus `docs/third-party.json` mit `python3 .github/blueprint/third_party.p
 | [laravel/framework](https://laravel.com)                                                                   | Anwendungs-Framework                                                   | MIT          | ✅ frei    |
 | [laravel/tinker](https://github.com/laravel/tinker)                                                        | Konsole für Wartung                                                    | MIT          | ✅ frei    |
 | [openspout/openspout](https://github.com/openspout/openspout)                                              | Excel-Dateien für Austausch und Import                                 | MIT          | ✅ frei    |
+| [web-auth/webauthn-lib](https://github.com/web-auth/webauthn-lib)                                          | Prüft Passkeys bei der Anmeldung (WebAuthn)                            | MIT          | ✅ frei    |
 
 ### Bau, Tests und Entwicklung (nicht ausgeliefert)
 

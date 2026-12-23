@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\KontenController;
 use App\Http\Controllers\AngabenController;
 use App\Http\Controllers\Auth\AnmeldungController;
 use App\Http\Controllers\Auth\KontoController;
+use App\Http\Controllers\Auth\PasskeyController;
 use App\Http\Controllers\Auth\PasswortController;
 use App\Http\Controllers\CspReportController;
 use App\Http\Controllers\DatenController;
@@ -90,6 +91,10 @@ Route::middleware(['guest', 'throttle:anmeldung'])->group(function (): void {
         Route::get('/anmelden/code', 'code')->name('anmelden.code')->withoutMiddleware('throttle:anmeldung');
         Route::post('/anmelden/code', 'verify')->name('anmelden.pruefen');
     });
+    Route::controller(PasskeyController::class)->group(function (): void {
+        Route::post('/anmelden/passkey/optionen', 'loginOptions')->block()->name('anmelden.passkey.optionen');
+        Route::post('/anmelden/passkey', 'login')->block()->name('anmelden.passkey');
+    });
     Route::controller(PasswortController::class)->group(function (): void {
         Route::get('/passwort-vergessen', 'request')->name('passwort.vergessen');
         Route::post('/passwort-vergessen', 'send')->name('passwort.senden');
@@ -109,6 +114,12 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/zwei-faktor', 'secondFactor')->name('konto.zwei-faktor');
         Route::post('/zwei-faktor', 'confirmSecondFactor')->name('konto.zwei-faktor.bestaetigen');
         Route::post('/zwei-faktor/codes', 'renewCodes')->name('konto.zwei-faktor.codes');
+    });
+    Route::controller(PasskeyController::class)->prefix('konto/passkeys')->middleware('eduksx.step-up')->group(function (): void {
+        Route::get('/bestaetigen', 'confirmed')->name('konto.passkeys.bestaetigen');
+        Route::post('/optionen', 'options')->block()->name('konto.passkeys.optionen');
+        Route::post('/', 'store')->block()->name('konto.passkeys.anlegen');
+        Route::delete('/{id}', 'destroy')->whereUuid('id')->name('konto.passkeys.entfernen');
     });
 });
 

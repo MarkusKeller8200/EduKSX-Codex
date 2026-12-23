@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Konten\Sitzung;
 use App\Konten\ZweiterFaktor;
 use App\Models\User;
 use EduKSX\Core\Auth\LocalLogin;
@@ -97,10 +98,7 @@ final class AnmeldungController extends Controller
 
     private function signIn(Request $request, User $user, RedirectResponse $response): RedirectResponse
     {
-        $request->session()->forget('anmeldung');
-        Auth::login($user);
-        $request->session()->regenerate();
-        $user->forceFill(['last_login_at' => now()])->save();
+        Sitzung::start($request, $user);
         LocalLogin::log('login.succeeded', details: ['account' => $user->id]);
 
         return $response;

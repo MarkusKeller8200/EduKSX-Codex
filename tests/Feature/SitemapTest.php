@@ -13,7 +13,7 @@ final class SitemapTest extends TestCase
     {
         $without = [
             'sitemap', // die Seite selbst
-            'anmelden/code', 'konto/zwei-faktor', 'passwort-vergessen', // Schritte der Anmeldung
+            'anmelden/code', 'konto/zwei-faktor', 'konto/passkeys/bestaetigen', 'passwort-vergessen', // Schritte der Anmeldung
             'redaktion/inhalte/{liste}',
         ];
         $source = (string) file_get_contents(resource_path('js/pages/info/sitemap.tsx'));

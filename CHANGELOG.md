@@ -29,6 +29,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - **Schnittstelle (#28, #29):** öffentliche API `/api/v1` mit OpenAPI-Beschreibung, Lieferungen über Dienstkonten als
   Entwurf, Austausch als JSON, CSV und Excel.
 - **Anmeldung und Administration (#30):** Konten mit zweitem Faktor, Dienstkonten und Sicherheitsprotokoll.
+- **Passkeys (#38):** Anmelden ohne Passwort mit Fingerabdruck, Gesicht oder PIN des Geräts; einrichten und entfernen im
+  eigenen Konto. Die Authenticator-App bleibt als zweiter Weg Pflicht.
 - **Redaktion (#31):** Import und Freigabe, Pflege der gemeinsamen Inhalte, eigene Sammlung mit Entwurf, Publikation
   und Aufhebung, eigenes CSS mit Prüfung.
 - **Angaben prüfen (#32):** Kampagnen mit einmaligem PIN per E-Mail oder Brief, Korrekturen mit Entscheid.

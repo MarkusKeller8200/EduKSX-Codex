@@ -580,6 +580,24 @@
       }
     },
     {
+      "id": "packagist:web-auth/webauthn-lib",
+      "group": "laufzeit",
+      "name": "web-auth/webauthn-lib",
+      "use": "Prüft Passkeys bei der Anmeldung (WebAuthn)",
+      "license": "MIT",
+      "vermarkten": "ja",
+      "url": "https://github.com/web-auth/webauthn-lib",
+      "check": {
+        "type": "packagist",
+        "package": "web-auth/webauthn-lib"
+      },
+      "checked": {
+        "version": "5.3.19",
+        "license": "MIT",
+        "date": "2026-12-23"
+      }
+    },
+    {
       "id": "packagist:fakerphp/faker",
       "group": "entwicklung",
       "name": "fakerphp/faker",

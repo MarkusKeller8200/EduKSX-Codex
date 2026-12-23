@@ -2,12 +2,16 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import { Badge, Fakten, Kopf } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
 import NeuesPasswort from '@/components/neues-passwort';
+import { type Passkey, PasskeyVerwaltung } from '@/components/passkeys';
 
 export default function Konto({
     konto,
+    passkeys,
     sammlungen,
 }: {
     konto: { name: string; email: string; rolle: string; zweiFaktor: boolean };
+    /** null: zuerst den zweiten Faktor einrichten */
+    passkeys: Passkey[] | null;
     sammlungen: string[];
 }) {
     const name = useForm({ name: konto.name });
@@ -71,6 +75,7 @@ export default function Konto({
                     ]}
                 />
             </section>
+            {passkeys ? <PasskeyVerwaltung passkeys={passkeys} /> : null}
             <section className="karte">
                 <h2>Name</h2>
                 <form
