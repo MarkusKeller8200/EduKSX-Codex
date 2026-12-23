@@ -204,8 +204,8 @@ final class Freigabe
             $kept[] = $id = $old->id ?? (string) Str::uuid7();
             DB::table('hierarchy_edges')->upsert([
                 'id' => $id, 'norm_hierarchy_id' => $hierarchy, 'from_node_id' => $from, 'to_node_id' => $to, 'relation' => $edge['relation'],
-                'relation_type' => $edge['relation_type'] ?? 'reference', 'status' => $old->status ?? 'manual', 'position' => $position, 'extra' => $old->extra ?? '{}',
-            ], ['id'], ['relation', 'relation_type', 'position']);
+                'relation_type' => $edge['relation_type'] ?? 'reference', 'status' => $old === null || $old->status === 'rejected' ? 'manual' : $old->status, 'position' => $position, 'extra' => $old->extra ?? '{}',
+            ], ['id'], ['relation', 'relation_type', 'status', 'position']);
             DB::table('hierarchy_edge_evidences')->where('hierarchy_edge_id', $id)->delete();
             foreach ($edge['evidences'] ?? [] as $n => $evidence) {
                 DB::table('hierarchy_edge_evidences')->insert([
@@ -214,7 +214,7 @@ final class Freigabe
                 ]);
             }
         }
-        DB::table('hierarchy_edges')->where('norm_hierarchy_id', $hierarchy)->whereNotIn('id', $kept)->delete();
+        DB::table('hierarchy_edges')->where('norm_hierarchy_id', $hierarchy)->whereNotIn('id', $kept)->where('status', '<>', 'rejected')->delete();
     }
 
     /** @param  array<string, mixed>  $t */

@@ -6,6 +6,7 @@ use App\Models\Inhaltsaenderung;
 use App\Models\Inhaltsimport;
 use App\Models\User;
 use App\Pflege\Paket;
+use App\Support\Bereiche;
 use Illuminate\Http\UploadedFile;
 use Inertia\Testing\AssertableInertia;
 use Tests\BestandTestCase;
@@ -70,5 +71,32 @@ final class RedaktionTest extends BestandTestCase
     {
         $item = Inhaltsaenderung::query()->where('publication_status', 'draft')->firstOrFail();
         $this->post("/redaktion/importe/{$item->content_import_id}/entscheid", ['entscheid' => 'veroeffentlichen', 'eintraege' => [$item->id]])->assertSessionHasNoErrors();
+    }
+
+    public function test_vorschlaege_der_normenhierarchie_uebernehmen_und_ablehnen(): void
+    {
+        $shown = fn (string $id): array => collect(Bereiche::get('hierarchien'))->firstWhere('id', $id) ?? [];
+        $pair = fn (array $s): string => "{$s['von']}>{$s['nach']}";
+        $topic = collect(Bereiche::get('hierarchien'))->firstOrFail(fn (array $h): bool => count($h['vorschlaege']) >= 2);
+        [$no, $yes] = $topic['vorschlaege'];
+        $url = "/redaktion/hierarchien/{$topic['id']}/vorschlaege";
+
+        $this->post($url, ['entscheid' => 'ablehnen', 'paare' => ['gibt>esnicht']])->assertSessionHasErrors('paare');
+        $this->post($url, ['entscheid' => 'ablehnen', 'paare' => [$pair($no)]])->assertSessionHasNoErrors();
+        $this->assertNotContains($pair($no), array_map($pair, $shown($topic['id'])['vorschlaege']));
+        $this->assertCount(count($topic['kanten']), $shown($topic['id'])['kanten']);
+        $this->get("/hierarchie/{$topic['id']}")->assertInertia(fn (AssertableInertia $p) => $p->where('abgelehnt', [['von' => $no['von'], 'nach' => $no['nach']]]));
+
+        $this->post($url, ['entscheid' => 'uebernehmen', 'paare' => [$pair($yes)]])->assertRedirect();
+        $this->assertCount(count($topic['kanten']), $shown($topic['id'])['kanten']);   // erst mit der Freigabe
+        $item = Inhaltsaenderung::query()->where('publication_status', 'draft')->sole();
+        $this->post("/redaktion/importe/{$item->content_import_id}/entscheid", ['entscheid' => 'veroeffentlichen', 'eintraege' => [$item->id]])->assertSessionHasNoErrors();
+        $this->assertContains($pair($yes), array_map($pair, $shown($topic['id'])['kanten']));
+        // Abgelehntes übersteht die Freigabe und lässt sich zurückholen
+        $this->assertNotContains($pair($no), array_map($pair, $shown($topic['id'])['vorschlaege']));
+        $this->post($url, ['entscheid' => 'zurueckholen', 'paare' => [$pair($no)]])->assertSessionHasNoErrors();
+        $this->assertContains($pair($no), array_map($pair, $shown($topic['id'])['vorschlaege']));
+
+        $this->actingAs(User::factory()->withTwoFactor()->create())->post($url, ['entscheid' => 'ablehnen', 'paare' => [$pair($no)]])->assertForbidden();
     }
 }

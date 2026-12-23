@@ -24,6 +24,7 @@ use App\Http\Controllers\Redaktion\NachfuehrungController;
 use App\Http\Controllers\Redaktion\SammlungController;
 use App\Http\Controllers\Redaktion\StartController;
 use App\Http\Controllers\Redaktion\TextController;
+use App\Http\Controllers\Redaktion\VorschlagController;
 use App\Http\Controllers\SeitenController;
 use App\Http\Controllers\VorschauController;
 use App\Http\Middleware\EnsureAccountActive;
@@ -204,6 +205,7 @@ Route::prefix('redaktion')->middleware(['auth', 'zweiter-faktor', 'can:content.e
         Route::delete('/{id}', 'destroy')->name('eingang.verwerfen');
         Route::get('/{id}/pdf', 'pdf')->name('eingang.pdf');
     });
+    Route::post('/hierarchien/{thema}/vorschlaege', VorschlagController::class)->middleware('can:shared_content.edit')->name('hierarchien.vorschlaege');
     Route::controller(NachfuehrungController::class)->prefix('nachfuehrung')->middleware('can:shared_content.edit')->whereUuid('id')->group(function (): void {
         Route::get('/', 'index')->name('nachfuehrung');
         Route::get('/{id}', 'show')->name('nachfuehrung.fassung');

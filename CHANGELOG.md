@@ -44,6 +44,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   (`php artisan codex:nachfuehren`, abschaltbar unter Administration › Betrieb) und legt sie als Entwurf ab. Unter
   Redaktion › Bundes- und Kantonsrecht stehen die Änderungen gegenüber der geltenden Fassung; mit der Freigabe werden
   Fassungskette, Unterschiede und Prüfaufträge der Gemeinden nachgeführt.
+- **Vorschläge der Normenhierarchien (#42):** Aus den Texten erkannte Verbindungen lassen sich auf der Seite des Themas
+  als Entwurf übernehmen, ablehnen und zurückholen.
 - **Mitteilungen bei Rechtsänderungen (#37):** Je Adresse eine gesammelte E-Mail an Werktagen, jede Änderung nur einmal.
   Ohne eigene Einstellung geht sie an die Funktionsadresse der Verwaltung. Ab Werk ausgeschaltet; die Vorschau unter
   Administration › Betrieb zeigt, wer was erhielte.

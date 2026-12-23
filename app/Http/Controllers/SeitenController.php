@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Fachlogik\Pruefstand;
+use App\Models\Normenhierarchie;
 use App\Support\Bereiche;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Response;
 
 /** Ansichten der Rechtssammlung. Jede nennt die Bereiche, die sie braucht; die Daten lädt der Browser über /daten. */
@@ -36,7 +38,10 @@ class SeitenController extends Controller
         abort_if($thema !== null && ! in_array($thema, $topics, true), 404);
         self::publisher($org);
 
-        return $this->page('hierarchie', ['hierarchien', 'texte'], ['thema' => $thema ?? $topics[0] ?? '', 'org' => $org]);
+        return $this->page('hierarchie', ['hierarchien', 'texte'], [
+            'thema' => $thema ??= $topics[0] ?? '', 'org' => $org,
+            'abgelehnt' => Gate::allows('shared_content.edit') ? Normenhierarchie::query()->where('hierarchy_key', $thema)->first()?->rejected() ?? [] : [],
+        ]);
     }
 
     public function texte(): Response

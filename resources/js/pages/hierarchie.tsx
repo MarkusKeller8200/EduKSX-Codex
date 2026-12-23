@@ -1,4 +1,4 @@
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { Badge, Kopf } from '@/components/bausteine';
 import HierarchieDetail from '@/components/hierarchie-detail';
@@ -10,7 +10,8 @@ import { letzteFassung, link } from '@/lib/hilfen';
 import type { Hierarchie } from '@/types/bestand';
 import Tabellenrahmen from '@/components/tabellenrahmen';
 
-type Eigenschaften = { thema: string; org: string | null };
+type Paar = { von: string; nach: string };
+type Eigenschaften = { thema: string; org: string | null; abgelehnt: Paar[] };
 
 /** Normenhierarchie eines Themas, wahlweise mit den Dokumenten einer Organisation. */
 export default function HierarchieSeite(props: Eigenschaften) {
@@ -18,7 +19,7 @@ export default function HierarchieSeite(props: Eigenschaften) {
     return <Thema key={`${props.thema}|${props.org}`} {...props} />;
 }
 
-function Thema({ thema, org: id }: Eigenschaften) {
+function Thema({ thema, org: id, abgelehnt }: Eigenschaften) {
     const [gewaehlt, setGewaehlt] = useState<string | null>(null);
     const [mitVorschlaegen, setMitVorschlaegen] = useState(false);
     const H = D.hierarchien.find((x) => x.id === thema);
@@ -74,6 +75,7 @@ function Thema({ thema, org: id }: Eigenschaften) {
             </div>
             <Abgleich
                 H={H}
+                abgelehnt={abgelehnt}
                 mitVorschlaegen={mitVorschlaegen}
                 onVorschlaege={setMitVorschlaegen}
             />
@@ -118,10 +120,12 @@ function Themenwahl({ H, org }: { H: Hierarchie; org: string | null }) {
 
 function Abgleich({
     H,
+    abgelehnt,
     mitVorschlaegen,
     onVorschlaege,
 }: {
     H: Hierarchie;
+    abgelehnt: Paar[];
     mitVorschlaegen: boolean;
     onVorschlaege: (an: boolean) => void;
 }) {
@@ -129,6 +133,23 @@ function Abgleich({
         H.kanten.filter((k) => k.status === status).length;
     const titel = (id: string) => H.knoten.find((k) => k.id === id)?.titel;
     const V = H.vorschlaege;
+    const redigieren = usePage().props.auth.can.editShared;
+    const [wahl, setWahl] = useState<string[]>([]);
+    const [laeuft, setLaeuft] = useState(false);
+    const paar = (v: Paar) => `${v.von}>${v.nach}`;
+    const entscheiden = (entscheid: string, paare: string[]) =>
+        router.post(
+            `/redaktion/hierarchien/${H.id}/vorschlaege`,
+            { entscheid, paare },
+            {
+                preserveScroll: true,
+                onStart: () => setLaeuft(true),
+                onFinish: () => {
+                    setLaeuft(false);
+                    setWahl([]);
+                },
+            },
+        );
     return (
         <section className="karte">
             <h2>Abgleich mit der maschinellen Auswertung</h2>
@@ -176,6 +197,7 @@ function Abgleich({
                         </caption>
                         <Tabellenkopf
                             spalten={[
+                                ...(redigieren ? ['Wahl'] : []),
                                 'Von',
                                 'Nach',
                                 'Art',
@@ -186,6 +208,26 @@ function Abgleich({
                         <tbody>
                             {V.map((v, i) => (
                                 <tr key={i}>
+                                    {redigieren ? (
+                                        <td>
+                                            <input
+                                                type="checkbox"
+                                                aria-label={`${titel(v.von)} mit ${titel(v.nach)} verbinden`}
+                                                checked={wahl.includes(paar(v))}
+                                                onChange={(e) =>
+                                                    setWahl(
+                                                        e.target.checked
+                                                            ? [...wahl, paar(v)]
+                                                            : wahl.filter(
+                                                                  (w) =>
+                                                                      w !==
+                                                                      paar(v),
+                                                              ),
+                                                    )
+                                                }
+                                            />
+                                        </td>
+                                    ) : null}
                                     <td>{titel(v.von)}</td>
                                     <td>{titel(v.nach)}</td>
                                     <td>{v.art}</td>
@@ -198,6 +240,48 @@ function Abgleich({
                         </tbody>
                     </table>
                 </Tabellenrahmen>
+            ) : null}
+            {V.length && redigieren ? (
+                <p className="my-3 flex flex-wrap gap-2">
+                    <button
+                        type="button"
+                        className="btn"
+                        disabled={laeuft || !wahl.length}
+                        onClick={() => entscheiden('uebernehmen', wahl)}
+                    >
+                        {`Gewählte als Entwurf übernehmen (${wahl.length})`}
+                    </button>
+                    <button
+                        type="button"
+                        className="btn"
+                        disabled={laeuft || !wahl.length}
+                        onClick={() => entscheiden('ablehnen', wahl)}
+                    >
+                        Gewählte ablehnen
+                    </button>
+                </p>
+            ) : null}
+            {abgelehnt.length ? (
+                <details className="my-3">
+                    <summary>{`${abgelehnt.length} abgelehnt`}</summary>
+                    <ul>
+                        {abgelehnt.map((v) => (
+                            <li key={paar(v)}>
+                                {`${titel(v.von)} mit ${titel(v.nach)} `}
+                                <button
+                                    type="button"
+                                    className="btn klein"
+                                    disabled={laeuft}
+                                    onClick={() =>
+                                        entscheiden('zurueckholen', [paar(v)])
+                                    }
+                                >
+                                    Zurückholen
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                </details>
             ) : null}
             {H.fehlende_erlasse.length ? (
                 <Tabellenrahmen>

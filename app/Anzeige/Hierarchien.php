@@ -21,7 +21,9 @@ final class Hierarchien
         $texts = new Texte;
         $nodes = DB::table('hierarchy_nodes')->leftJoin('legal_acts', 'legal_acts.id', '=', 'legal_act_id')->orderBy('hierarchy_nodes.position')
             ->get(['hierarchy_nodes.*', 'legal_acts.act_key'])->groupBy('norm_hierarchy_id');
-        $edges = DB::table('hierarchy_edges')->where('status', '<>', 'rejected')->orderBy('position')->get()->groupBy('norm_hierarchy_id');
+        [$rejected, $edges] = DB::table('hierarchy_edges')->orderBy('position')->get()->partition(fn (stdClass $e): bool => $e->status === 'rejected');
+        $edges = $edges->groupBy('norm_hierarchy_id');
+        $rejected = $rejected->mapWithKeys(fn (stdClass $e): array => ["{$e->from_node_id}>{$e->to_node_id}" => true]);
         $evidences = DB::table('hierarchy_edge_evidences')->orderBy('position')->get()->groupBy('hierarchy_edge_id');
         $links = DB::table('hierarchy_node_links')->orderBy('position')->get()->groupBy('hierarchy_node_id');
         $counts = DB::table('act_versions')->whereNotNull('paragraph_count')->where('status', '<>', 'draft')->groupBy('legal_act_id')->selectRaw('legal_act_id, count(*) as anzahl')->pluck('anzahl', 'legal_act_id');
@@ -29,7 +31,7 @@ final class Hierarchien
         $names = DB::table('legal_acts')->whereNotNull('citation')->pluck('title', 'citation')->union(Verzeichnis::reference('erlasstitel'));
         $topics = Bereiche::get('querbezuege');
 
-        return array_values(self::published()->map(function (stdClass $h) use ($nodes, $edges, $evidences, $links, $counts, $references, $names, $topics, $texts): array {
+        return array_values(self::published()->map(function (stdClass $h) use ($nodes, $edges, $rejected, $evidences, $links, $counts, $references, $names, $topics, $texts): array {
             $own = Zeilen::of($nodes, $h->id);
             $shownNodes = $own->map(function (stdClass $node) use ($links, $counts, $topics): array {
                 $list = Zeilen::of($links, $node->id)->map(fn (stdClass $l): array => Felder::toDisplay('hierarchy_node_links', $l))->values()->all();
@@ -52,7 +54,7 @@ final class Hierarchien
                 ...Felder::toDisplay('norm_hierarchies', $h),
                 'fassung' => $h->current_version_number,
                 'knoten' => $shownNodes,
-                ...self::comparison($own, array_values($shownEdges), $references, $names, $texts),
+                ...self::comparison($own, array_values($shownEdges), $rejected, $references, $names, $texts),
             ];
         })->all());
     }
@@ -134,11 +136,12 @@ final class Hierarchien
      *
      * @param  Collection<int, stdClass>  $nodes
      * @param  list<array<string, mixed>>  $edges
+     * @param  Collection<string, bool>  $rejected  abgelehnte Vorschläge «ID von>ID nach»
      * @param  Collection<array-key, Collection<array-key, mixed>>  $references
      * @param  Collection<array-key, mixed>  $names
      * @return array{kanten: list<array<string, mixed>>, vorschlaege: list<array<string, mixed>>, fehlende_erlasse: list<array<string, mixed>>}
      */
-    private static function comparison(Collection $nodes, array $edges, Collection $references, Collection $names, Texte $texts): array
+    private static function comparison(Collection $nodes, array $edges, Collection $rejected, Collection $references, Collection $names, Texte $texts): array
     {
         $byCitation = $nodes->groupBy('citation');
         $index = [];
@@ -167,7 +170,7 @@ final class Hierarchien
                     $edge = $index["{$node->node_key}>{$other->node_key}"] ?? null;
                     if ($edge !== null) {
                         $edges[$edge]['maschinell'] = ['art' => $basis['art'], 'stelle' => $basis['stelle'], 'verweise' => $count];
-                    } elseif (! isset($index["{$other->node_key}>{$node->node_key}"]) && (isset($bases[$target]) || $count >= 2)) {
+                    } elseif (! isset($rejected["{$node->id}>{$other->id}"]) && ! isset($index["{$other->node_key}>{$node->node_key}"]) && (isset($bases[$target]) || $count >= 2)) {
                         $suggestions[] = ['von' => $node->node_key, 'nach' => $other->node_key, 'art' => $basis['art'], 'stelle' => $basis['stelle'], 'verweise' => $count, 'text' => $basis['text']];
                     }
                 }
