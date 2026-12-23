@@ -38,6 +38,14 @@ return [
             'report' => false,
         ],
 
+        // Von den Gemeinden hochgeladene PDF (App\Sammlung\Ablage); nie direkt über das Web erreichbar
+        'erlasse' => [
+            'driver' => 'local',
+            'root' => env('CODEX_ABLAGE', storage_path('app/private/erlasse')),
+            'throw' => true,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

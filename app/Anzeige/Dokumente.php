@@ -3,6 +3,7 @@
 namespace App\Anzeige;
 
 use App\Bestand\Felder;
+use App\Sammlung\Erlasse;
 use App\Support\Zeilen;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -16,9 +17,9 @@ final class Dokumente
     {
         $publishers = DB::table('publishers')->where('level', 'municipal')->whereNull('deleted_at')->orderBy('position')->orderBy('name')->get();
         $sections = DB::table('sections')->orderBy('position')->get()->groupBy('publisher_id');
-        $acts = DB::table('legal_acts')->whereIn('publisher_id', $publishers->pluck('id'))->whereNull('deleted_at')->orderBy('position')->orderBy('title')->get()->groupBy('section_id');
+        $acts = Erlasse::published(DB::table('legal_acts'), current: true)->whereIn('publisher_id', $publishers->pluck('id'))->whereNull('deleted_at')->orderBy('position')->orderBy('title')->get()->groupBy('section_id');
         $versions = DB::table('act_versions')->join('legal_acts', 'legal_acts.id', '=', 'legal_act_id')->whereIn('publisher_id', $publishers->pluck('id'))
-            ->where('act_versions.status', '<>', 'draft')->orderByDesc('act_versions.valid_from')->orderBy('act_versions.position')->get(['act_versions.*'])->groupBy('legal_act_id');
+            ->where('act_versions.status', '<>', 'draft')->orderByRaw("act_versions.status = 'current' desc, act_versions.valid_from desc nulls last")->orderBy('act_versions.position')->get(['act_versions.*'])->groupBy('legal_act_id');
         $analyses = DB::table('collection_analyses')->orderBy('analysis_number')->get()->groupBy('publisher_id');
         $checks = DB::table('guideline_checks')->join('guideline_rules', 'guideline_rules.id', '=', 'guideline_rule_id')
             ->orderBy('guideline_rules.position')->get(['collection_analysis_id', 'clause', 'title', 'status', 'guideline_checks.text'])->groupBy('collection_analysis_id');

@@ -96,6 +96,8 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'search_path' => env('DB_SCHEMA', 'codex'), // Schema je Modul (DB-Standard E2),
+            // Laravel schreibt Zeiten in der Zeitzone der Anwendung ohne Angabe der Zone; die Verbindung muss sie gleich lesen
+            'timezone' => env('APP_TIMEZONE', 'Europe/Zurich'),
             'sslmode' => env('DB_SSLMODE', 'prefer'),
         ],
 

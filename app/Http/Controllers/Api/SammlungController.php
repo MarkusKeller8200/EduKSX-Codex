@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Sammlung\Erlasse;
 use App\Schnittstelle\Einbettung;
 use App\Schnittstelle\Ressourcen;
 use App\Support\Bereiche;
@@ -49,7 +50,7 @@ final class SammlungController
         abort_unless(Str::isUuid($id) && Ressourcen::query('publishers')->where('id', $id)->exists(), 404);
         $publisher = (string) DB::table('publishers')->where('id', $id)->value('name');
         $versions = Ressourcen::versions(ErlassController::date($request, 'valid_on') ?? now()->toDateString());
-        $acts = DB::table('legal_acts')->where('publisher_id', $id)->whereNull('deleted_at')->orderBy('position')->orderBy('title')->get();
+        $acts = Erlasse::published(DB::table('legal_acts'), current: true)->where('publisher_id', $id)->whereNull('deleted_at')->orderBy('position')->orderBy('title')->get();
         $versions = $versions->whereIn('legal_act_id', $acts->pluck('id'))->get(['legal_act_id', 'label', 'file_url', 'source_url'])->groupBy('legal_act_id');
         $hits = $acts->groupBy('section_id')->map(fn (Collection $list): array => array_values($list->map(function (stdClass $a) use ($versions, $publisher): array {
             $version = Zeilen::of($versions, $a->id)->first();

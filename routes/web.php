@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdministrationController;
 use App\Http\Controllers\Admin\DienstkontenController;
 use App\Http\Controllers\Admin\KontenController;
+use App\Http\Controllers\AngabenController;
 use App\Http\Controllers\Auth\AnmeldungController;
 use App\Http\Controllers\Auth\KontoController;
 use App\Http\Controllers\Auth\PasswortController;
@@ -12,6 +13,11 @@ use App\Http\Controllers\EinbettungController;
 use App\Http\Controllers\InfoController;
 use App\Http\Controllers\NachbauController;
 use App\Http\Controllers\PruefstandController;
+use App\Http\Controllers\Redaktion\ImportController;
+use App\Http\Controllers\Redaktion\InhalteController;
+use App\Http\Controllers\Redaktion\KampagnenController;
+use App\Http\Controllers\Redaktion\SammlungController;
+use App\Http\Controllers\Redaktion\StartController;
 use App\Http\Controllers\SeitenController;
 use App\Http\Controllers\VorschauController;
 use App\Http\Middleware\EnsureAccountActive;
@@ -135,6 +141,64 @@ Route::controller(EinbettungController::class)->prefix('embed')->withoutMiddlewa
     Route::get('/v1/codex.js', 'component')->name('einbettung.baustein');
     Route::get('/v1/rahmen.js', 'frameScript')->name('einbettung.rahmen');
     Route::get('/{org}', 'show')->name('einbettung');
+});
+
+// Angaben prüfen mit einmaligem PIN (CDX-F-40)
+Route::controller(AngabenController::class)->prefix('angaben-pruefen')->group(function (): void {
+    Route::get('/', 'show')->name('angaben');
+    Route::post('/pin', 'redeem')->middleware('throttle:pin')->name('angaben.pin');
+    Route::post('/', 'submit')->middleware('throttle:pin')->name('angaben.einreichen');
+    Route::delete('/', 'leave')->name('angaben.verlassen');
+});
+
+// Redaktion: eigene Sammlung (Recht je Organisation im Controller), gemeinsame Inhalte nur ohne Zuteilung
+Route::prefix('redaktion')->middleware(['auth', 'zweiter-faktor', 'can:content.edit'])->name('redaktion.')->group(function (): void {
+    Route::get('/', StartController::class)->name('start');
+    Route::controller(SammlungController::class)->group(function (): void {
+        Route::post('/sammlungen', 'create')->name('sammlung.anlegen');
+        Route::prefix('sammlungen/{org}')->whereUuid(['id', 'version'])->group(function (): void {
+            Route::get('/', 'show')->name('sammlung');
+            Route::put('/css', 'css')->name('css');
+            Route::post('/rubriken', 'storeSection')->name('rubrik.anlegen');
+            Route::put('/rubriken/{id}', 'updateSection')->name('rubrik.speichern');
+            Route::put('/rubriken/{id}/reihenfolge', 'moveSection')->name('rubrik.verschieben');
+            Route::delete('/rubriken/{id}', 'destroySection')->name('rubrik.loeschen');
+            Route::post('/erlasse', 'storeAct')->name('erlass.anlegen');
+            Route::put('/erlasse/{id}', 'updateAct')->name('erlass.speichern');
+            Route::delete('/erlasse/{id}', 'destroyAct')->name('erlass.loeschen');
+            Route::put('/erlasse/{id}/aufheben', 'repeal')->name('erlass.aufheben');
+            Route::post('/erlasse/{id}/fassungen', 'storeVersion')->name('fassung.anlegen');
+            Route::put('/erlasse/{id}/fassungen/{version}/publizieren', 'publish')->name('fassung.publizieren');
+            Route::delete('/erlasse/{id}/fassungen/{version}', 'destroyVersion')->name('fassung.loeschen');
+        });
+    });
+    Route::middleware('can:content.edit-shared')->group(function (): void {
+        Route::controller(ImportController::class)->prefix('importe')->whereUuid('id')->group(function (): void {
+            Route::get('/', 'index')->name('importe');
+            Route::post('/', 'store')->name('importe.pruefen');
+            Route::get('/{id}', 'show')->name('import');
+            Route::post('/{id}/uebernehmen', 'apply')->name('import.uebernehmen');
+            Route::post('/{id}/entscheid', 'decide')->name('import.entscheiden');
+        });
+        Route::controller(InhalteController::class)->prefix('inhalte/{liste}')->group(function (): void {
+            Route::get('/', 'index')->name('inhalte');
+            Route::get('/eintrag', 'edit')->name('inhalt');
+            Route::post('/eintrag', 'save')->name('inhalt.speichern');
+            Route::delete('/eintrag', 'destroy')->name('inhalt.loeschen');
+        });
+        Route::controller(KampagnenController::class)->prefix('angaben')->whereUuid(['campaign', 'invitation', 'correction'])->group(function (): void {
+            Route::get('/', 'index')->name('angaben');
+            Route::post('/', 'store')->name('angaben.anlegen');
+            Route::put('/korrekturen/{correction}', 'decide')->name('angaben.entscheiden');
+            Route::get('/{campaign}/versandliste.csv', 'export')->name('angaben.versandliste');
+            Route::middleware('eduksx.step-up')->group(function (): void {
+                Route::post('/{campaign}/versand', 'send')->name('angaben.versenden');
+                Route::post('/{campaign}/briefe', 'letters')->name('angaben.briefe');
+                Route::post('/{campaign}/einladungen/{invitation}/pin', 'renew')->name('angaben.pin-neu');
+                Route::put('/{campaign}/abschluss', 'close')->name('angaben.abschliessen');
+            });
+        });
+    });
 });
 
 // Kleine Angaben der Redaktion direkt in den Ansichten; der Controller prüft das Recht je Organisation

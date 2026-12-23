@@ -1,0 +1,89 @@
+import { Link } from '@inertiajs/react';
+import { useState } from 'react';
+import { RedaktionSeite } from '@/components/redaktion';
+
+export default function Inhalte({
+    liste,
+    name,
+    teile,
+    eintraege,
+}: {
+    liste: string;
+    name: string;
+    teile: Record<string, string>;
+    eintraege: { key: string; titel: string; zusatz: string }[];
+}) {
+    const [suche, setSuche] = useState('');
+    const gesucht = suche.toLocaleLowerCase('de');
+    const treffer = eintraege.filter((e) =>
+        `${e.key} ${e.titel} ${e.zusatz}`
+            .toLocaleLowerCase('de')
+            .includes(gesucht),
+    );
+    return (
+        <RedaktionSeite
+            titel={name}
+            unter={`${eintraege.length} Einträge`}
+            aktionen={
+                <Link
+                    className="btn primaer"
+                    href={`/redaktion/inhalte/${liste}/eintrag`}
+                >
+                    Neuer Eintrag
+                </Link>
+            }
+        >
+            <nav aria-label="Gemeinsame Inhalte" className="mb-4">
+                {Object.entries(teile).map(([l, t]) => (
+                    <Link
+                        key={l}
+                        className={`btn klein mr-2 mb-2 ${l === liste ? 'primaer' : ''}`}
+                        aria-current={l === liste ? 'page' : undefined}
+                        href={`/redaktion/inhalte/${l}`}
+                    >
+                        {t}
+                    </Link>
+                ))}
+            </nav>
+            <label className="feld grid gap-1">
+                Suchen
+                <input
+                    type="search"
+                    value={suche}
+                    onChange={(e) => setSuche(e.target.value)}
+                />
+            </label>
+            <div className="tabelle-wrap mt-4">
+                <table className="kompakt">
+                    <thead>
+                        <tr>
+                            <th>Eintrag</th>
+                            <th>Einordnung</th>
+                            <th>Schlüssel</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {treffer.map((e) => (
+                            <tr key={e.key}>
+                                <td>
+                                    <Link
+                                        href={`/redaktion/inhalte/${liste}/eintrag?schluessel=${encodeURIComponent(e.key)}`}
+                                    >
+                                        {e.titel}
+                                    </Link>
+                                </td>
+                                <td>{e.zusatz}</td>
+                                <td>
+                                    <code>{e.key}</code>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            {treffer.length ? null : (
+                <p className="muted">Kein Eintrag gefunden.</p>
+            )}
+        </RedaktionSeite>
+    );
+}

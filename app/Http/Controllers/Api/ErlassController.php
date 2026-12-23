@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Fachlogik\Textstelle;
 use App\Fachlogik\Textvergleich;
+use App\Sammlung\Erlasse;
 use App\Schnittstelle\Beschreibung;
 use App\Schnittstelle\Ressourcen;
 use EduKSX\Core\Http\ETag;
@@ -72,7 +73,7 @@ final class ErlassController
         $publisher = $request->query('publisher_id');
         $valid = self::date($request, 'valid_on') ?? now()->toDateString();
         $versions = Ressourcen::versions($valid)->select('*')->distinct('legal_act_id')->reorder('legal_act_id')->orderByRaw('valid_from desc nulls last')->orderBy('position');
-        $rows = DB::table('legal_acts as a')->join('publishers as p', 'p.id', '=', 'a.publisher_id')->leftJoinSub($this->first($versions), 'v', 'v.legal_act_id', '=', 'a.id')
+        $rows = Erlasse::published(DB::table('legal_acts as a'), table: 'a')->join('publishers as p', 'p.id', '=', 'a.publisher_id')->leftJoinSub($this->first($versions), 'v', 'v.legal_act_id', '=', 'a.id')
             ->whereNull('a.deleted_at')->whereNull('p.deleted_at');
         foreach ($words as $word) {
             $like = '%'.addcslashes($word, '%_\\').'%';

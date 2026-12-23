@@ -52,6 +52,10 @@ COMMENT ON COLUMN content_import_items.decided_by_id IS 'Entschieden von – Red
 ALTER TABLE publishers ADD COLUMN embed_css text;
 COMMENT ON COLUMN publishers.embed_css IS 'Eigenes CSS – nur für die Einbettung auf der Website der Gemeinde (CX4), beim Speichern geprüft';
 
+-- Der PIN beginnt mit einer Kennung, über die der Hash gefunden wird; geheim ist nur der Rest (CDX-F-40)
+ALTER TABLE data_review_invitations ADD COLUMN pin_prefix text UNIQUE;
+COMMENT ON COLUMN data_review_invitations.pin_prefix IS 'PIN (Kennung) – erste vier Zeichen, zum Auffinden der Einladung; leer = noch kein PIN ausgestellt';
+
 -- Jeder Fremdschlüssel mit Index (DB-Standard E5)
 CREATE INDEX legal_act_topics_topic_id_idx ON legal_act_topics (topic_id);
 CREATE INDEX matrix_cell_acts_legal_act_id_idx ON matrix_cell_acts (legal_act_id);

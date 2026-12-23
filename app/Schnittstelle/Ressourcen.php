@@ -5,6 +5,7 @@ namespace App\Schnittstelle;
 use App\Bestand\Felder;
 use App\Fachlogik\Titelsuche;
 use App\Pflege\Paket;
+use App\Sammlung\Erlasse;
 use App\Support\Zeilen;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
@@ -37,7 +38,7 @@ final class Ressourcen
         match ($resource) {
             'norm-hierarchies', 'mandatory-documents', 'parent-guide-topics', 'legal-bases' => $query->where('content_status', 'published')->whereNull('deleted_at'),
             'publishers', 'school-sites' => $query->whereNull('deleted_at'),
-            'legal-acts' => $query->whereNull('legal_acts.deleted_at')->whereIn('publisher_id', DB::table('publishers')->whereNull('deleted_at')->select('id')),
+            'legal-acts' => Erlasse::published($query)->whereNull('legal_acts.deleted_at')->whereIn('publisher_id', DB::table('publishers')->whereNull('deleted_at')->select('id')),
             'sections', 'collection-analyses' => $query->whereIn('publisher_id', DB::table('publishers')->whereNull('deleted_at')->select('id')),
             default => null,
         };
@@ -80,7 +81,7 @@ final class Ressourcen
     private static function publishers(Collection $rows): array
     {
         $ids = $rows->pluck('id');
-        $acts = DB::table('legal_acts')->whereIn('publisher_id', $ids)->whereNull('deleted_at')->groupBy('publisher_id')->selectRaw('publisher_id, count(*) as anzahl')->pluck('anzahl', 'publisher_id');
+        $acts = Erlasse::published(DB::table('legal_acts'))->whereIn('publisher_id', $ids)->whereNull('deleted_at')->groupBy('publisher_id')->selectRaw('publisher_id, count(*) as anzahl')->pluck('anzahl', 'publisher_id');
         $sections = DB::table('sections')->whereIn('publisher_id', $ids)->groupBy('publisher_id')->selectRaw('publisher_id, count(*) as anzahl')->pluck('anzahl', 'publisher_id');
         $analyses = DB::table('collection_analyses')->whereIn('publisher_id', $ids)->orderBy('analysis_number')->pluck('findings', 'publisher_id');
 
@@ -135,7 +136,7 @@ final class Ressourcen
     private static function topics(Collection $rows): array
     {
         $entries = Paket::entries('parent_guide_topics');
-        $titles = DB::table('legal_acts')->join('publishers', 'publishers.id', '=', 'publisher_id')->where('publishers.level', 'municipal')->whereNull('publishers.deleted_at')->whereNull('legal_acts.deleted_at')
+        $titles = Erlasse::published(DB::table('legal_acts'), current: true)->join('publishers', 'publishers.id', '=', 'publisher_id')->where('publishers.level', 'municipal')->whereNull('publishers.deleted_at')->whereNull('legal_acts.deleted_at')
             ->orderBy('legal_acts.id')->pluck('legal_acts.title', 'legal_acts.id')->map(Titelsuche::normalize(...))->reject(Titelsuche::isDecision(...));
 
         return $rows->mapWithKeys(fn (stdClass $r): array => [$r->id => [
