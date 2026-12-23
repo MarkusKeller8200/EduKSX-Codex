@@ -19,13 +19,35 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 **Status: OFFEN**
 
+Stand der Umsetzung (2026-12-23), Einzelheiten im [Verzeichnis der Bearbeitungen](DATENSCHUTZ-VERZEICHNIS.md):
+Konten der Redaktion mit Passkeys (nur öffentlicher Schlüssel und Name des Geräts), Empfänger der Mitteilungen, Einladungen und Korrekturen zu Angaben der Behörden. Die Rechtssammlung
+selbst ist öffentlich. Alles liegt in PostgreSQL und im Dateispeicher der Instanz; E-Mail geht über den Dienst in `MAIL_*`.
+
 - Welche Personendaten werden erhoben, von wem, zu welchem Zweck?
 - Wo werden sie gespeichert (Server, Region, Anbieter) und wohin fliessen sie (Schnittstellen, Exporte, E-Mail)?
 - Skizze oder Tabelle: Quelle → Verarbeitung → Ablage → Empfänger.
 
 ## 2. Aufbewahrung und Löschung
 
-**Status: OFFEN**
+**Status: OFFEN** (umgesetzt und ausgeschaltet; die Fristen sind ein Vorschlag und fachlich zu bestätigen)
+
+Der tägliche Lauf `codex:loeschfristen` löscht erst, wenn die Administration ihn unter «Betrieb» einschaltet. Bis dahin
+zeigt er nur, was er löschen würde. Die Fristen mit * sind dort einstellbar.
+
+| Daten | Frist (Vorschlag) | Was geschieht | Status |
+| --- | --- | --- | --- |
+| Gesperrte Konten | 12 Monate nach der Sperre * | Konto, Passkeys, Sitzungen und Zuteilungen gelöscht; im Verlauf «gelöschtes Konto» | Offen |
+| Einladungen zu Konten, Links für Passwörter | 30 Tage, 1 Tag | gelöscht | Offen |
+| Korrekturen aus «Angaben prüfen» | 12 Monate nach dem Ende der Kampagne * | entschiedene gelöscht, unerledigte bleiben | Offen |
+| Adressen in Einladungen «Angaben prüfen» | 12 Monate nach dem Ende der Kampagne * | Adresse entfernt, Status bleibt für die Auswertung | Offen |
+| Inhalt alter Lieferungen | 24 Monate * | Inhalt entfernt, Protokoll und Herkunft bleiben (CDX-F-24) | Offen |
+| Erledigtes im Eingangskorb | 30 Tage | Eintrag gelöscht; Erlass, Fassung und Datei bleiben | Offen |
+| Verlauf zu Konten, Korrekturen, Empfängern | 12 Monate * | gelöscht | Offen |
+| Verlauf der Inhalte | 12 Monate * | Name entfernt, die Änderung selbst bleibt nachvollziehbar | Offen |
+| Verlauf der Dienstkonten | 12 Monate * | gelöscht | Offen |
+| Sicherheitsprotokoll, Mail-Protokoll | nach Vorgabe von `eduksx/core` | räumt der Core selbst auf, unabhängig vom Schalter | Erledigt |
+
+Ein PIN verfällt mit dem Ende der Kampagne. Alle Läufe brauchen den Dienst «zeitplan» (`docker/compose.yaml`).
 
 - Aufbewahrungsfrist je Datenart (gesetzliche Grundlage bzw. Archivpflicht).
 - Wer löscht wann und wie (automatisch, von Hand)? Wie werden Löschungen nachgewiesen?
@@ -35,6 +57,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 **Status: OFFEN**
 
+Stand der Umsetzung: Rollen `reader`, `editor`, `admin` nach [ROLLEN-RECHTE.md](ROLLEN-RECHTE.md), Zuteilung je
+Herausgeber, zweiter Faktor für Redaktion und Administration, frische Bestätigung für heikle Schritte, Sperre nach
+Fehlversuchen, Sicherheitsprotokoll. Notfallzugriff und regelmässige Kontrolle der Konten sind offen.
+
 - Rollen und Rechte: wer sieht und ändert welche Daten?
 - Anmeldung, Mehrfaktor, Protokollierung der Zugriffe.
 - Administratorzugänge und Notfallzugriff.
@@ -43,14 +69,38 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 **Status: OFFEN**
 
+Stand der Umsetzung: Karten laden Kacheln direkt von `wmts.geo.admin.ch` (swisstopo erhält die IP-Adresse der
+Besucher:innen). Die PDF-Vorschau ruft die Website der Gemeinde vom Server ab, ohne Angaben zur Person. «Original und
+Nachbau» zeigt die Website der Gemeinde im Rahmen. Schriften liegen auf der eigenen Instanz. Über den MCP-Server (`/mcp`, abschaltbar) fragen KI-Assistenten der Nutzer:innen öffentliche Daten ab;
+für deren Anbieter ist die Person verantwortlich, die den Assistenten verwendet. Eingaben werden nicht protokolliert. Hosting und E-Mail-Dienst sind noch zu bestimmen.
+
 - Welche externen Dienste (Hosting, E-Mail, Analyse, Bibliotheken mit Netzwerkzugriff) erhalten Daten?
 - KI-Dienste: Werden Personendaten an KI-Dienste übermittelt? Wenn ja, mit welcher Rechtsgrundlage und welchem Vertrag
   (Auftragsbearbeitung, Datenstandort, keine Nutzung zum Training)?
 - Verträge und Auftragsbearbeitungen sind festgehalten (Ablageort).
 
+Abrufe durch den Server (#41): Die Nachführung fragt `fedlex.data.admin.ch`, `www.zh.ch` und `www.notes.zh.ch` nach
+neuen Fassungen. Übertragen werden nur Fundstellen von Bundes- und Kantonsrecht, keine Personendaten. (Status: Im Test)
+
+«Fragen (KI)» (#54): Die Anwendung ruft einen KI-Dienst nur auf, wenn eine Person ihren eigenen Schlüssel hinterlegt hat.
+(Status: Im Test)
+
+- Anbieter zur Auswahl: Infomaniak (Schweiz), Mistral (EU), Anthropic und OpenAI (USA). Der Vertrag besteht zwischen der
+  Person oder ihrer Stelle und dem Anbieter; die Angaben zu Ort und Aufbewahrung stammen von den Anbietern.
+- Übertragen werden Frage, höchstens drei vorangehende Fragen mit Antworten, Name der gewählten Organisation und
+  öffentliche Textstellen. E-Mail, Telefon, AHV-Nummer und Namen mit Anrede, Titel oder Funktion weist Codex zurück;
+  Textstellen mit solchen Angaben gehen nicht mit. Namen ohne Anrede erkennt die Prüfung nicht.
+- Prompt, Antwort und Schlüssel werden weder gespeichert noch protokolliert; im Protokoll stehen Anbieter und Statuscode.
+- Der Schlüssel liegt verschlüsselt (`APP_KEY`) im Konto oder in der Sitzung und lässt sich auch bei
+  ausgeschalteter Funktion entfernen (Konto). Abschalten: Administration › Betrieb.
+- **OFFEN:** Ob eine Stelle Anbieter in den USA zulässt, entscheidet sie selbst; die Auswahl liesse sich in `config/ki.php`
+  einschränken.
+
 ## 5. Backups und Wiederherstellung
 
 **Status: OFFEN**
+
+Stand der Umsetzung: keine. Zu sichern sind die Datenbank und das Volume `codex-storage` (PDF und `APP_KEY`).
 
 - Was wird wie oft gesichert, wo liegen die Sicherungen, wie lange werden sie aufbewahrt?
 - Sind Sicherungen verschlüsselt? Wann wurde die Wiederherstellung zuletzt getestet?
@@ -58,6 +108,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 ## 6. Rechte der betroffenen Personen
 
 **Status: OFFEN**
+
+Stand der Umsetzung: Hinweise unter `/datenschutz`. Auskunft: «Meine Daten» im eigenen Konto und für die Administration
+(#44, Status: Im Test). Löschung: Konto sperren, danach nach Frist (#39, ausgeschaltet) oder von Hand.
 
 - Auskunft, Berichtigung, Löschung: Ablauf und zuständige Stelle.
 - Information der betroffenen Personen (Datenschutzerklärung bzw. Hinweis in der Anwendung).

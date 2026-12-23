@@ -1,0 +1,83 @@
+# EduKSX-Codex mit PostgreSQL, aus dem Quellcode gebaut.
+#
+#   CODEX_DB_PASSWORD=… docker compose -f docker/compose.yaml up -d --build
+#
+# Die Anwendung lauscht nur auf 127.0.0.1:${CODEX_PORT:-8080}; davor gehört ein Proxy mit HTTPS.
+name: codex
+
+services:
+    app:
+        build:
+            context: ..
+        image: ${CODEX_IMAGE:-eduksx-codex:lokal}
+        restart: unless-stopped
+        depends_on:
+            db:
+                condition: service_healthy
+        env_file:
+            - path: ../.env.docker
+              required: false
+        environment:
+            APP_URL: ${CODEX_URL:-http://localhost:${CODEX_PORT:-8080}}
+            DB_HOST: db
+            DB_DATABASE: codex
+            DB_USERNAME: codex
+            DB_PASSWORD: ${CODEX_DB_PASSWORD:?CODEX_DB_PASSWORD fehlt}
+        ports:
+            - '127.0.0.1:${CODEX_PORT:-8080}:80'
+        volumes:
+            - codex-storage:/var/www/html/storage
+
+    # Geplante Aufgaben: Mitteilungen, Löschfristen, Aufräumen der Protokolle
+    zeitplan:
+        image: ${CODEX_IMAGE:-eduksx-codex:lokal}
+        restart: unless-stopped
+        depends_on:
+            app:
+                condition: service_healthy
+        env_file:
+            - path: ../.env.docker
+              required: false
+        environment:
+            APP_URL: ${CODEX_URL:-http://localhost:${CODEX_PORT:-8080}}
+            DB_HOST: db
+            DB_DATABASE: codex
+            DB_USERNAME: codex
+            DB_PASSWORD: ${CODEX_DB_PASSWORD:?CODEX_DB_PASSWORD fehlt}
+            CODEX_EINGANG_PFAD: /var/lib/codex/eingang
+        command:
+            [
+                'runuser',
+                '-u',
+                'www-data',
+                '--',
+                'php',
+                'artisan',
+                'schedule:work',
+            ]
+        volumes:
+            - codex-storage:/var/www/html/storage
+            # Überwachter Ordner, z. B. CODEX_EINGANG=C:/Users/…/OneDrive/Codex; ein Unterordner je Sammlung
+            - ${CODEX_EINGANG:-codex-eingang}:/var/lib/codex/eingang
+        healthcheck:
+            disable: true
+
+    db:
+        image: postgres:18
+        restart: unless-stopped
+        environment:
+            POSTGRES_USER: codex
+            POSTGRES_PASSWORD: ${CODEX_DB_PASSWORD:?CODEX_DB_PASSWORD fehlt}
+            POSTGRES_DB: codex
+        volumes:
+            - codex-datenbank:/var/lib/postgresql
+        healthcheck:
+            test: ['CMD-SHELL', 'pg_isready -U codex']
+            interval: 5s
+            timeout: 5s
+            retries: 20
+
+volumes:
+    codex-storage:
+    codex-datenbank:
+    codex-eingang:

@@ -1,0 +1,140 @@
+name: ci
+
+# Prüfung jedes Pull Requests und jedes Stands auf main. Die Pflichtprüfung heisst «ci»; sie hat darum bewusst kein
+# paths-ignore (AGENTS.md): Ein übersprungener Lauf würde den Pull Request blockieren.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: codex
+          POSTGRES_PASSWORD: codex
+          POSTGRES_DB: codex
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U codex" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - name: Quellcode
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # Tags für Version und Release-Prüfung
+
+      - name: PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_pgsql, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Zwischenspeicher Composer und npm
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cache/composer
+            ~/.npm
+          key: deps-${{ runner.os }}-${{ hashFiles('composer.lock', 'package-lock.json') }}
+          restore-keys: |
+            deps-${{ runner.os }}-
+
+      - name: Text aus PDF
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+
+      - name: Datenbank für die Tests
+        env:
+          PGPASSWORD: codex
+        run: psql -h 127.0.0.1 -U codex -d codex -c 'create database codex_test'
+
+      - name: Anwendung einrichten
+        run: composer setup
+
+      - name: Bekannte Lücken in Abhängigkeiten
+        # scheitert ab Stufe «hoch»
+        run: |
+          composer audit --no-dev --ignore-severity=low --ignore-severity=medium --abandoned=report
+          npm audit --omit=dev --audit-level=high
+
+      - name: Eingecheckte Geheimnisse
+        # Gitleaks über die neuen Commits; Ausnahmen begründet in .gitleaks.toml
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          curl -sSfL -o /tmp/gitleaks.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/gitleaks_8.30.0_linux_x64.tar.gz
+          echo '79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e  /tmp/gitleaks.tgz' | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          if [ -n "$BASE" ] && git cat-file -e "$BASE" 2> /dev/null; then
+            range="$BASE..$HEAD_SHA"
+          else
+            range="--max-count=1 $HEAD_SHA"
+          fi
+          echo "Bereich: $range"
+          /tmp/gitleaks git --no-banner --redact --config .gitleaks.toml --log-opts="$range" .
+
+      - name: Version und CHANGELOG
+        run: python3 .github/blueprint/release.py check
+
+      - name: OpenAPI nach Regelsatz eduksx
+        run: npx --yes @stoplight/spectral-cli@6.17.1 lint openapi/codex-v1.json --ruleset .spectral.yaml --fail-severity=warn
+
+      - name: OpenAPI ohne brechende Änderungen gegenüber dem letzten Release
+        run: |
+          base="$(git tag --list 'v*' --sort=-v:refname | grep -v -- '-' | head -n 1)"
+          if [ -z "$base" ] || ! git cat-file -e "$base:openapi/codex-v1.json" 2> /dev/null; then
+            echo "Kein Release mit OpenAPI, der Vergleich entfällt."; exit 0
+          fi
+          mkdir -p /tmp/oas && git show "$base:openapi/codex-v1.json" > /tmp/oas/basis.json
+          cp openapi/codex-v1.json /tmp/oas/
+          docker run --rm -v /tmp/oas:/oas tufin/oasdiff@sha256:5c8c74b169cae3af1de9f2293baed9158cec0a8440b4de87782ed2f4131db623 \
+            breaking /oas/basis.json /oas/codex-v1.json --fail-on ERR
+
+      - name: Stil, Typen und Tests
+        run: |
+          set -o pipefail
+          composer ci:check 2>&1 | tee /tmp/ci-output.txt
+
+      - name: Fehler anzeigen
+        if: failure()
+        run: .github/scripts/report-failure.sh /tmp/ci-output.txt 'CI-Prüfung fehlgeschlagen'
+
+  core-version:
+    # Hinweis, keine Sperre: gesperrte Version von eduksx/core mit dem neuesten Core-Tag vergleichen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Quellcode
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Core-Version vergleichen
+        run: |
+          gesperrt=$(jq -r '.packages[] | select(.name == "eduksx/core") | .version | ltrimstr("v")' composer.lock)
+          neueste=$(git ls-remote --tags --refs https://github.com/MarkusKeller8200/EduKSX-Core 'v*' | sed 's#.*refs/tags/v##' | sort -V | tail -1 || true)
+          echo "eduksx/core gesperrt: ${gesperrt:-unbekannt}, neueste: ${neueste:-unbekannt}"
+          if [ -n "$neueste" ] && [ "$gesperrt" != "$neueste" ]; then
+            echo "::notice title=Core-Version::eduksx/core $gesperrt ist gesperrt, neuester Tag ist $neueste."
+          fi

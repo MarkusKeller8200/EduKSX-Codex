@@ -1,31 +1,69 @@
 # Übergabe an einen neuen Chat – EduKSX-Codex
 
-Stand: **JJJJ-MM-TT (hh:mm)** – ein Satz zum Stand (letztes Release, laufender Meilenstein, was im Beta-Test ist).
+Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung liegt im Pull Request #33 (Entwurf).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen.
 
-## Start nächster Chat (Übergabe JJJJ-MM-TT, hh:mm)
+## Start nächster Chat (Übergabe 2026-12-23, spät abends)
 
 **Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → passende KONZEPT-*.md.
 
 **Stand Code und CI**
 
-- `main` = `abc1234` (kurz, was der letzte Commit war). Arbeitsbaum sauber? CI auf `main` grün?
-- Letztes Release **v0.1.0** (Datum). Release in Arbeit? Nächstes nur auf ausdrückliche Freigabe.
-- Prüfen: `composer ci:check` (Anzahl Tests, Dauer); weitere Prüfungen mit Befehl.
+- Branch `claude/project-thread-74qie5`, Pull Request #33. `main` enthält die Umsetzung noch nicht.
+- Der Workflow `ci` startet erst nach dem Merge: `shivammathur/setup-php` ist in den Actions-Einstellungen noch nicht
+  erlaubt. Die Freigabe steht in `.github/blueprint.toml`; «Einstellungen anwenden» setzt sie, sobald sie auf `main` ist.
+  Bis dahin lokal prüfen: `composer ci:check` (rund 215 Tests).
+- `VERSION` steht auf 0.1.0, ein Release gibt es noch nicht. Nur auf ausdrückliche Freigabe.
 
 **Offene Issues und ihr Status**
 
-| Issue | Meilenstein   | Status         | Inhalt / Testliste                                               |
-| ----- | ------------- | -------------- | ---------------------------------------------------------------- |
-| #1    | 0.2.0 – Thema | `_3 Beta-Test` | was zu testen ist                                                |
-| #2    | Funktionen    | `_1 bereit`    | **nicht umgesetzt** – erst auf Wort von Projektverantwortliche:r |
+| Issue | Meilenstein | Status | Inhalt |
+| --- | --- | --- | --- |
+| #19 bis #21 | 0.1.0 | `_2 in Arbeit` | Grundgerüst, Datenmodell, Bestand |
+| #22 bis #27 | 0.2.0 | `_2 in Arbeit` | öffentliche Ansichten |
+| #28, #29 | 0.3.0 | `_2 in Arbeit` | API, Einbindung |
+| #30 bis #32 | 0.4.0 | `_2 in Arbeit` | Anmeldung, Redaktion, Angaben prüfen |
+| #34 bis #44 | 0.5.0 | `_2 in Arbeit` | Eingangskorb, Text aus PDF, Muster, Mitteilungen, Passkeys, Löschfristen, MCP, Nachführung, Vorschläge, Zuordnung, Meine Daten |
+| #49 bis #55 | 0.5.0 | `_2 in Arbeit` | Suche, Stand je Prüfauftrag, ganze Sammlung auslesen, überwachter Ordner, Fehlerseiten, Fragen mit KI, Befunde aus dem echten Lauf |
+| #45 bis #48 | 0.5.0 | `triage` | E-Mail und OneDrive, Ereignisse, Muster für politische Gemeinden, schreibende API |
 
-Schliessen erst nach «getestet ok» bzw. abgehakter Testliste.
+Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgehakter Testliste.
+
+**Zu entscheiden durch Projektverantwortliche:r**
+
+| Punkt | Vorschlag, so umgesetzt | Status |
+| --- | --- | --- |
+| Löschfristen (`docs/DATENSCHUTZ.md` §2) | 12 und 24 Monate, ausgeschaltet | Offen |
+| Mitteilungen einschalten | erst nach Prüfung der Adressen in der Vorschau, ausgeschaltet | Offen |
+| Maschinelle Vorschläge der Normenhierarchie öffentlich zeigen | wie im Prototyp sichtbar und als Vorschlag gekennzeichnet; CDX-P-06 verlangt sie erst nach der Bestätigung | Offen |
+| Nutzungsbedingungen von Fedlex und ZH-Lex (CDX-P-01) | vor dem ersten Lauf prüfen, sonst Nachführung ausschalten | Offen |
+| Fragen mit KI (#54): Anbieter in den USA zulassen? | Infomaniak (Schweiz) steht zuoberst, Mistral, Anthropic und OpenAI sind wählbar; einschränken in `config/ki.php` | Offen |
+| Fragen mit KI (#54) im Konzept der Architektur nachtragen | eigener Schlüssel je Person statt eines Zugangs der Plattform | Offen |
+| Meldung von CodeQL (Stufe mittel, #4) | als Fehlalarm beurteilt, nicht geschlossen | Offen |
+
+
+- Pull Requests #15 und #18 (Blueprint 0.11.1 und 0.15.0) sind durch Blueprint 0.16.0 in #33 überholt und können zu.
+- `.github/blueprint/__pycache__` ist eingecheckt, obwohl es nur erzeugte Dateien enthält; ebenfalls erst nach Rückfrage löschen.
+- `renovate.json` und der Abschnitt `[renovate]` werden nicht mehr gebraucht; gelöscht wird nur nach Rückfrage.
 
 **Hinweise für die Arbeit**
 
-- Werkzeuge, Testdaten, Stolpersteine (z. B. Cache, Zugänge, was nur von Hand geht).
+- Erstes Konto: `php artisan codex:konto {email} {name} --rolle=admin`; Konten ohne Zuteilung pflegen alle Sammlungen.
+- Tests brauchen die Datenbank `codex_test`; die Tests laden den Bestand einmal je Lauf.
+- `extra` (jsonb) überschreibt Spalten in der Anzeige. Wird eine Spalte bearbeitet, den Schlüssel aus `extra` entfernen.
+- Adressen hochgeladener PDF sind vollständig gespeichert. Ein Wechsel von `APP_URL` verlangt eine Anpassung der Daten.
+- `codex:nachfuehren --trocken` zuerst laufen lassen. Echte Läufe vom 23.12. haben Fedlex, ZH-Lex,
+  swisstopo und acht PDF von Gemeinden gelesen: Die Nachführung stimmt, in vier Zürcher Erlassen werden alle Paragrafen
+  erkannt (459). Nicht sauber gelesen werden zweispaltige Begriffslisten (VSG), Tabellen, einzelne
+  Verweiszahlen und das PDF des Anstaltsvertrags KZU in Höri, dem Ziffern fehlen (#55).
+  Der Text von ZH-Lex kommt aus dem PDF und bleibt darum ein Vorschlag.
+- «Fragen (KI)»: Code in `app/Ki`, Anbieter in `config/ki.php`. Das Modell bekommt keine Werkzeuge; was kein wörtliches Zitat
+  aus ganzen Wörtern einer gefundenen Stelle hat, wird verworfen (`Auskunft::checked`). Restrisiko: Ob die Folgerung zum
+  Zitat passt, prüft Codex nicht; ein präparierter Erlass könnte die Formulierung beeinflussen, aber nichts auslösen. Mit echten Anbietern noch nie geprüft.
+- Die Suche braucht für hohes Tempo die Erweiterung `pg_trgm`; darf der Datenbankbenutzer sie nicht anlegen, läuft sie
+  langsamer, aber richtig.
+- Mit `eduksx.mail.environment` läuft der Versand nur über `MAIL_*`; die Tabelle der Mailverbindungen gibt es nicht.
 
 **Arbeitsregeln** (siehe AGENTS.md)
 
@@ -39,11 +77,49 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste.
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
-### Sitzung JJJJ-MM-TT (hh:mm–) – Thema
+### Sitzung 2026-12-23, Abend – Aufnahme, Muster und Betrieb
 
-- …
+- Auftrag: bis 24.12., 04:00 selbständig weiterarbeiten und alles selbst entscheiden. Umgesetzt: #34 bis #44.
+- Zweite Durchsicht des Codes: Dateien mit mehrdeutigem Namen warten im Eingangskorb, statt das Hochladen abzubrechen (#34);
+  künftige Nachträge des Kantons werden erst ab ihrem Publikationsdatum vorgeschlagen (#41).
+- Abgleich mit dem Pflichtenheft: Es fehlten die Suche auf der Oberfläche (CDX-F-07) und die fünf Zustände je Prüfauftrag
+  (CDX-F-28); beides ergänzt (#49, #50). Dazu der überwachte Ordner (#52) und das Auslesen einer ganzen Sammlung (#51).
+- Auftrag vom 23.12., 21:00: KI-Anbindung über die API eines Anbieters, jede Person mit eigenem Schlüssel; umgesetzt als
+  «Fragen (KI)» (#54). Danach Befunde aus dem ersten Lauf gegen die echten Dienste behoben (#55).
+- Prüfung der KI-Anbindung wie von aussen: Ein abgelehnter Schlüssel blieb kurz im Klartext in der Sitzung, ungeprüfter Text
+  kam über «offen» auf die Seite, Zitate durften mitten im Wort beginnen («zulässig» aus «unzulässig»), ein Abbruch löste
+  noch einen Aufruf aus, bei ausgeschalteter Funktion liess sich der Schlüssel nicht entfernen. Alles behoben und getestet.
+- Letzte Prüfrunde vom 23.12.: Redaktion mit jeder Rolle im Browser durchgespielt, Update vom ersten Docker-Stand mit eigenen
+  Daten ohne Verlust geprüft, Grenzen für PDF und ZIP, eigene Fehlerseiten (#53). In #45 bis #48 steht, welche Angaben fehlen.
+- Durchsicht aller Seiten mit axe (WCAG 2.1 AA), hell und dunkel, PC und Handy: Tabellen mit der Tastatur erreichbar,
+  Farben im dunklen Modus, kein seitliches Überlaufen, Dialoge wieder in der Mitte.
+- Suche mit 11 000 Fassungen gemessen und beschleunigt; Lieferung mit 10 000 Einträgen in 13 s geprüft (CDX-NF-08).
+
+### Sitzung 2026-12-23 – Umsetzung nach Prototyp
+
+- Meilensteine 0.1.0 bis 0.4.0 umgesetzt (#19 bis #32), Blueprint 0.16.0 übernommen, Image und Compose vorbereitet.
+- Vor dem Release offen: Beta-Test durch Projektverantwortliche:r, Datenschutzpunkte in [DATENSCHUTZ.md](DATENSCHUTZ.md).
 
 ## Entscheide
 
 Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
 gehören zusätzlich in AGENTS.md.
+
+- **2026-12-23, Auftrag Projektverantwortliche:r:** Codex vollständig nach dem Prototyp umsetzen, Aufbau wie Glossary.
+- **2026-12-23, Auftrag Projektverantwortliche:r:** KI nur mit dem eigenen Schlüssel der Nutzer:innen, kein Schlüssel der Plattform.
+- **2026-12-23, ohne Rückfrage entschieden (Auftrag vom 23.12., 19:06), noch zu bestätigen:**
+  - Passkeys ergänzen die Authenticator-App, sie ersetzen sie nicht; höchstens zehn je Konto.
+  - Aus PDF gelesener Text wird erst nach einer Freigabe öffentlich und bleibt gekennzeichnet.
+  - Der Eingangskorb legt Dokumente als Entwurf ab; sofort publiziert wird nur, wenn die Sammlung es so einstellt.
+  - Die Mustersystematik gilt nur für Schulgemeinden und heisst «Vorschlag, zu prüfen».
+  - Mitteilungen und Löschfristen sind ausgeschaltet, bis Adressen und Fristen bestätigt sind.
+  - Die Nachführung ist eingeschaltet, legt aber nur Entwürfe an; der MCP-Server ist eingeschaltet, liest nur Öffentliches.
+  - Übernommene Vorschläge der Normenhierarchie laufen über Entwurf und Freigabe, Ablehnen wirkt sofort und ist umkehrbar.
+  - Der überwachte Ordner ergänzt die Wege aus CX16: Codex sieht nur den Ordner, braucht keine Zugangsdaten und löscht nichts.
+  - Die schreibende API (#48) bleibt zurückgestellt: kein Abnehmer, mehr Angriffsfläche. Die Muster für politische Gemeinden
+    (#47) brauchen einen fachlichen Vorschlag, die Ereignisse (#46) zuerst eine Erweiterung in `eduksx/core`.
+  - «Fragen (KI)» geht auch ohne Konto; der Schlüssel gilt dann nur für die Sitzung. Codex speichert keine Fragen.
+  - Eine Zuordnung von Hand in Matrix und Pflichtkatalog geht dem Suchmuster vor.
+- **2026-12-23, bei der Umsetzung gewählt, noch zu bestätigen:** PostgreSQL in allen Umgebungen (kein SQLite);
+  Lieferungen über die API werden immer Entwürfe; PIN aus 4 Zeichen Kennung und 8 geheimen Zeichen, Sperre nach fünf
+  Fehlversuchen, Adresse und PIN nie in derselben Nachricht.

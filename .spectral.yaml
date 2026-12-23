@@ -1,0 +1,3 @@
+# Regelsatz der Plattform aus eduksx/core
+extends:
+    - ./vendor/eduksx/core/resources/spectral/eduksx.yaml

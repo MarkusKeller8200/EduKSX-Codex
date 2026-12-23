@@ -8,6 +8,18 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Nachführung nach dem ersten echten Lauf verbessert (#55):** Die heute gültige Fassung wird auch erkannt, wenn schon eine
+  künftige bekannt ist; eine Fassung gilt am Stichtag von selbst als ersetzt. Randtitel der Zürcher Gesetzessammlung
+  werden Titel der Paragrafen, Inhaltsverzeichnisse in PDF hinterlassen keine leeren Artikel.
+- **Bedienung und Sicherheit nachgebessert (#22, #30):** Breite Tabellen sind mit der Tastatur erreichbar, Fehlerfarben im
+  dunklen Modus gut lesbar, keine Seite läuft auf dem Handy über den Rand. «Passwort vergessen» verrät auch über die
+  Antwortzeit nicht, ob es ein Konto gibt; die PDF-Vorschau prüft auch IPv6-Adressen und Weiterleitungen.
+- **Grenzen für grosse Dateien (#34, #35, #52):** Sehr grosse oder präparierte PDF und ZIP werden nach festen Grenzen
+  abgebrochen statt den Server auszulasten; eine Datei, an der die Verarbeitung scheitert, hält den überwachten Ordner nicht auf.
+- **Suche schneller bei vielen Fassungen (#28):** Index für Wortteile und Lesen in der Reihenfolge der Ausgabe; mit 11 000
+  Fassungen 0,1 bis 0,3 s statt rund 2 s, bei langen Wörtern ohne Treffer bis 1,7 s.
+- **Blueprint 0.16.0 übernommen:** Skripte und Workflows aktualisiert, tägliche Prüfung der Abhängigkeiten, Skill
+  `github-ablauf`, Dependabot für Composer, npm und Docker.
 - **Blueprint 0.11.0 übernommen (#11):** Skripte und Workflow auf den finalen Stand gebracht (u. a. Prüfsummen der
   Blueprint-Dateien in `.github/blueprint/DATEIEN`, Schema-Prüfung der Konfiguration, Updates nur aus Releases);
   Renovate für das interne Paket `eduksx/core` (`renovate.json`); `docs/GITHUB-ABLAUF.md` nach Vorlage nachgeführt.
@@ -19,5 +31,58 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Fragen mit KI (#54):** Fragen zum Schulrecht in eigenen Worten stellen. Codex sucht die Textstellen, ein KI-Modell
+  formuliert die Antwort; gezeigt wird nur, was ein geprüftes wörtliches Zitat hat. Jede Person verwendet den eigenen
+  Schlüssel bei Infomaniak, Mistral, Anthropic oder OpenAI. Fragen werden nicht gespeichert; abschaltbar unter
+  Administration › Betrieb.
+- **Eigene Fehlerseiten (#53):** «Kein Zugriff», «Seite nicht gefunden» und Serverfehler auf Deutsch, mit Links und
+  Fehlernummer; läuft ein Formular ab, bleiben die Eingaben stehen.
+- **Suche (#49):** eigene Seite für die Suche in Titeln und Texten, mit Filter nach Ebene, Organisation, Thema und Stichtag.
+  Eine Fundstelle wie «LS 412.100 § 28» führt direkt zur Bestimmung.
+- **Stand je Prüfauftrag (#50):** offen, keine Anpassung nötig, Anpassung nötig, angepasst oder nicht relevant, dazu eine
+  Bemerkung; sichtbar nur für die Redaktion.
+- **Überwachter Ordner (#52):** Dokumente aus einem Ordner je Sammlung kommen von selbst in den Eingangskorb, auch wenn der
+  Ordner mit OneDrive oder Dropbox abgeglichen ist.
+- **Texte einer ganzen Sammlung (#51):** `codex:texte` liest für die Ersterfassung alle PDF einer Sammlung, als Entwurf.
+- **Grundgerüst und Bestand (#19, #20, #21):** Laravel 13 mit PHP 8.5, Inertia, React und PostgreSQL; Datenmodell im
+  Schema `codex` und Übernahme des Bestands aus dem Prototyp mit `php artisan codex:bestand`.
+- **Öffentliche Ansichten (#22 bis #27):** alle Ansichten des Prototyps, darunter Übersicht, Rechtssammlungen,
+  Rechtsgrundlagen, Normenhierarchien, Textfassungen, Rechtsänderungen, Elternwegweiser, Praxisthemen, Karten,
+  Struktur-Matrix, Pflichtkatalog, Leitfaden sowie Einbettung und Nachbau.
+- **Schnittstelle (#28, #29):** öffentliche API `/api/v1` mit OpenAPI-Beschreibung, Lieferungen über Dienstkonten als
+  Entwurf, Austausch als JSON, CSV und Excel.
+- **Anmeldung und Administration (#30):** Konten mit zweitem Faktor, Dienstkonten und Sicherheitsprotokoll.
+- **Passkeys (#38):** Anmelden ohne Passwort mit Fingerabdruck, Gesicht oder PIN des Geräts; einrichten und entfernen im
+  eigenen Konto. Die Authenticator-App bleibt als zweiter Weg Pflicht.
+- **Text aus PDF (#35):** Codex liest den Text eines Erlasses mit Gliederung, Absätzen und Fussnoten aus dem PDF. Er wird
+  neben dem PDF geprüft und erst nach der Freigabe öffentlich, mit Hinweis auf die massgebende Originalfassung. Neue Seite
+  je kommunalem Dokument mit Fassungen und Unterschied zur Fassung davor.
+- **Eingangskorb je Sammlung (#34):** PDF, dazu Markdown gleichen Namens, oder ZIP ablegen. Codex erkennt Nummer, Titel, Daten, erlassendes Organ und passende Rubrik, verwirft Doppelte und ordnet genau Benanntes direkt ein, als Entwurf oder auf Wunsch sofort publiziert. Alles andere wartet mit Vorschlag auf Bestätigung; Entwürfe lassen sich gesammelt publizieren und Einordnungen zurücknehmen.
+- **Bundes- und Kantonsrecht nachführen (#41):** Codex sucht wöchentlich bei Fedlex und ZH-Lex nach neuen Fassungen
+  (`php artisan codex:nachfuehren`, abschaltbar unter Administration › Betrieb) und legt sie als Entwurf ab. Unter
+  Redaktion › Bundes- und Kantonsrecht stehen die Änderungen gegenüber der geltenden Fassung; mit der Freigabe werden
+  Fassungskette, Unterschiede und Prüfaufträge der Gemeinden nachgeführt.
+- **Vorschläge der Normenhierarchien (#42):** Aus den Texten erkannte Verbindungen lassen sich auf der Seite des Themas
+  als Entwurf übernehmen, ablehnen und zurückholen.
+- **Zuordnung von Hand (#43):** Wer eine Sammlung pflegt, ordnet Dokumente in der Struktur-Matrix und im Pflichtkatalog
+  selbst zu, wenn das Suchmuster sie nicht erkennt.
+- **Link auf einzelne Bestimmungen (#23):** Jeder Paragraf und Artikel hat eine eigene Adresse (`…#par-28`, `…#art-12a`);
+  Suche, Fundstellen und MCP-Server verweisen direkt darauf.
+- **Mitteilungen bei Rechtsänderungen (#37):** Je Adresse eine gesammelte E-Mail an Werktagen, jede Änderung nur einmal.
+  Ohne eigene Einstellung geht sie an die Funktionsadresse der Verwaltung. Ab Werk ausgeschaltet; die Vorschau unter
+  Administration › Betrieb zeigt, wer was erhielte. Empfänger auch über die API (`…/notification-recipients`).
+- **Meine Daten (#44):** Jedes Konto lädt alles, was Codex zu ihm gespeichert hat, als Datei herunter; die Administration
+  kann dasselbe für eine schriftliche Anfrage tun. Jeder Abruf steht im Sicherheitsprotokoll.
+- **Löschfristen (#39):** Täglicher Lauf für gesperrte Konten, Angaben aus «Angaben prüfen», alte Lieferungen und den
+  Verlauf, mit einstellbaren Fristen. Ab Werk ausgeschaltet und mit Probelauf. Neuer Dienst «zeitplan» in Docker Compose.
+- **MCP-Server (#40):** KI-Assistenten finden, zitieren und vergleichen Erlasse über `/mcp`, mit sieben lesenden
+  Werkzeugen `codex_…` und denselben öffentlichen Daten wie die API. Abschaltbar unter Administration › Betrieb.
+- **Mustersystematik (#36):** Vorschlag für Nummer und Name von 40 Dokumenten einer Schulgemeinde. Jede Gemeinde ordnet
+  ihre Erlasse zu oder sagt, dass sie ein Dokument nicht hat; Vorschläge aus den Titeln helfen dabei. Öffentliche
+  Gegenüberstellung unter `/muster`, Pflege wie bei den anderen gemeinsamen Inhalten.
+- **Redaktion (#31):** Import und Freigabe, Pflege der gemeinsamen Inhalte, eigene Sammlung mit Entwurf, Publikation
+  und Aufhebung, eigenes CSS mit Prüfung.
+- **Angaben prüfen (#32):** Kampagnen mit einmaligem PIN per E-Mail oder Brief, Korrekturen mit Entscheid.
+- **Betrieb (#19):** `Dockerfile` und `docker/compose.yaml` mit PostgreSQL, Workflows `ci` und `image`.
 - **Konzept Codex (#4):** `docs/KONZEPT-CODEX.md` mit CX1–CX16 (Öffentlichkeit, Anmeldung, Einbindung bei Gemeinden,
   eigenes CSS, Mustersystematik, Aufnahme und Pflege der Dokumente), aus EduKSX-Architektur hierher verschoben.

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+    <head>
+        <meta charset="utf-8" />
+        <title>SR 999.1</title>
+    </head>
+    <body>
+        <div id="lawcontent">
+            <div id="preface">
+                <p class="srnummer">999.1</p>
+                <h1 class="erlasstitel">
+                    Bundesgesetz<br />
+                    über die Beispiele
+                </h1>
+                <h2 class="erlasskurztitel">(Beispielgesetz, BspG)</h2>
+                <p>vom 1. Januar 2020 (Stand am 1. November 2026)</p>
+            </div>
+            <div id="preamble">
+                <p>
+                    Die Bundesversammlung,<br />gestützt auf Artikel 95 der
+                    Bundesverfassung<sup
+                        ><a href="#fn-d1" id="fnbck-d1">1</a></sup
+                    >,
+                </p>
+                <p>beschliesst:</p>
+                <div class="footnotes">
+                    <p id="fn-d1">
+                        <sup><a href="#fnbck-d1">1</a></sup> SR <b>101</b>
+                    </p>
+                </div>
+            </div>
+            <main id="maintext">
+                <section id="chap_1">
+                    <h1 class="heading">
+                        <a href="#chap_1">1. Kapitel: Allgemeines</a>
+                    </h1>
+                    <div class="collapseable">
+                        <article id="art_1">
+                            <h6 class="heading">
+                                <a href="#art_1"><b>Art. 1</b> Zweck</a>
+                            </h6>
+                            <div class="collapseable">
+                                <p class="absatz">
+                                    Dieses Gesetz regelt Beispiele .
+                                </p>
+                            </div>
+                        </article>
+                        <article id="art_2">
+                            <h6 class="heading">
+                                <a href="#art_2"
+                                    ><b>Art. 2</b
+                                    ><sup
+                                        ><a href="#fn-d2" id="fnbck-d2"
+                                            >2</a
+                                        ></sup
+                                    >
+                                    Geltung</a
+                                >
+                            </h6>
+                            <div class="collapseable">
+                                <p class="absatz"><sup>1</sup> Es gilt für:</p>
+                                <dl>
+                                    <dt>a.</dt>
+                                    <dd>Schulen;</dd>
+                                    <dt>b.</dt>
+                                    <dd>
+                                        Gemeinden mit <i>eigener</i> Schule:
+                                        <dl>
+                                            <dt>1.</dt>
+                                            <dd>gross,</dd>
+                                            <dt>2.</dt>
+                                            <dd>klein.</dd>
+                                        </dl>
+                                    </dd>
+                                </dl>
+                                <p class="absatz">
+                                    <sup>2</sup>Flächen in m<sup>2</sup>
+                                    zählen<sup><a href="#fn-d3">3</a></sup
+                                    >.
+                                </p>
+                                <p class="absatz">
+                                    <sup>1bis</sup> Eingefügter Absatz.
+                                </p>
+                                <div class="footnotes">
+                                    <p id="fn-d2">
+                                        <sup><a href="#fnbck-d2">2</a></sup>
+                                        Fassung gemäss Ziff. I des BG vom 2.
+                                        Febr. 2024, in Kraft seit 1. Nov. 2026
+                                        (AS <b>2026</b> 1).
+                                    </p>
+                                    <p id="fn-d3">
+                                        <sup><a href="#fnbck-d3">3</a></sup>
+                                        Eingefügt durch Ziff. I.
+                                    </p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+                <section id="chap_2">
+                    <h1 class="heading">
+                        <a href="#chap_2">2. Kapitel: Tabellen</a>
+                    </h1>
+                    <h2 class="heading"><a>1. Abschnitt</a></h2>
+                    <div class="collapseable">
+                        <article id="art_3">
+                            <h6 class="heading">
+                                <a><b>Art. 3</b></a>
+                            </h6>
+                            <div class="collapseable">
+                                <table>
+                                    <tr>
+                                        <th>Stufe</th>
+                                        <th>Anzahl</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Primar</td>
+                                        <td>25&nbsp;Kinder</td>
+                                    </tr>
+                                </table>
+                                <div class="absatz">
+                                    Vor der Liste
+                                    <dl>
+                                        <dt>–</dt>
+                                        <dd>Punkt</dd>
+                                    </dl>
+                                    danach
+                                </div>
+                                <div class="man-template-tab">
+                                    <p>In einem Kasten</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </body>
+</html>
