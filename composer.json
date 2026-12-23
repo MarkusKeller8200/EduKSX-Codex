@@ -1,0 +1,109 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "markussxch/eduksx-codex",
+    "license": "AGPL-3.0-or-later",
+    "type": "project",
+    "description": "EduKSX-Codex – systematische Rechtssammlung für Schulgemeinden und Gemeinden",
+    "keywords": [
+        "laravel",
+        "inertia",
+        "react",
+        "rechtssammlung",
+        "eduksx"
+    ],
+    "require": {
+        "php": "^8.5",
+        "eduksx/core": "^0.12.0-beta.11",
+        "inertiajs/inertia-laravel": "^3.0",
+        "laravel/framework": "^13.46",
+        "laravel/tinker": "^3.0"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.24",
+        "larastan/larastan": "^3.9",
+        "laravel/pail": "^1.2.5",
+        "laravel/pao": "^1.0.6",
+        "laravel/pint": "^1.27",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.9.3",
+        "phpunit/phpunit": "^13.4.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "Database\\Factories\\": "database/factories/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "setup": [
+            "composer install",
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@php artisan key:generate",
+            "@php artisan migrate --force",
+            "@php artisan codex:bestand",
+            "npm install",
+            "npm run build"
+        ],
+        "dev": [
+            "Composer\\Config::disableProcessTimeout",
+            "npx concurrently -k -n server,vite \"php artisan serve\" \"npm run dev\""
+        ],
+        "lint": [
+            "pint --parallel"
+        ],
+        "lint:check": [
+            "pint --parallel --test"
+        ],
+        "types:check": [
+            "phpstan analyse --memory-limit=1G"
+        ],
+        "test": [
+            "@php artisan config:clear --ansi",
+            "@php artisan test"
+        ],
+        "ci:check": [
+            "Composer\\Config::disableProcessTimeout",
+            "@lint:check",
+            "@types:check",
+            "npm run check",
+            "npm run types:check",
+            "@test"
+        ],
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "post-update-cmd": [
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "dont-discover": []
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "php-http/discovery": true
+        },
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-4hy6-m98j-dz9f": "Fehlerhafte Versionsangabe bei Packagist (>=12.45.0|<13.27.0 trifft jede Version); tatsächlich betroffen <13.27.0, verlangt ^13.46 (EduKSX-Core#138)",
+                    "PKSA-8qx3-n5y5-vvnd": "Fehlerhafte Versionsangabe bei Packagist (<11.44.1|>=12|<12.1.1 trifft jede Version); tatsächlich betroffen <12.1.1, verlangt ^13.46 (EduKSX-Core#138)"
+                }
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

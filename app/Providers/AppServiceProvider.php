@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Providers;
+
+use App\Database\PostgresSchema;
+use App\Http\Middleware\ContentSecurityPolicy;
+use App\Models\User;
+use Carbon\CarbonImmutable;
+use EduKSX\Core\Auth\PasswordRules;
+use EduKSX\Core\Http\SearchIndex;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Events\ConnectionEstablished;
+use Illuminate\Foundation\Http\Events\RequestHandled;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function boot(): void
+    {
+        Date::use(CarbonImmutable::class);
+        DB::prohibitDestructiveCommands($this->app->isProduction());
+        Password::defaults(fn (): Password => PasswordRules::rule());
+
+        // Schema «codex» anlegen, falls es fehlt (DB-Standard E2); auch für schon offene Verbindungen
+        Event::listen(fn (ConnectionEstablished $event) => PostgresSchema::ensureFor($event->connection));
+        foreach (DB::getConnections() as $connection) {
+            PostgresSchema::ensureFor($connection);
+        }
+
+        // Kopfzeile erst nach den Kopfzeilen von eduksx/core vervollständigen
+        Event::listen(fn (RequestHandled $event) => ContentSecurityPolicy::finalize($event->response));
+        SearchIndex::when(fn (): bool => (bool) config('codex.search_engines'));
+
+        // Rechte (CX2, MV1): geprüft wird immer auf dem Server
+        Gate::define('content.edit', fn (User $user): bool => $user->isEditor() && $user->hasTwoFactor());
+        Gate::define('content.edit-shared', fn (User $user): bool => $user->mayEditShared() && $user->hasTwoFactor());
+        Gate::define('publisher.edit', fn (User $user, string $publisherId): bool => $user->hasTwoFactor() && $user->mayEditPublisher($publisherId));
+        Gate::define('administration.access', fn (User $user): bool => $user->isAdmin() && $user->hasTwoFactor());
+
+        $ip = fn (Request $request): string => hash('xxh128', (string) config('app.key').$request->ip());
+        RateLimiter::for('anmeldung', fn (Request $request) => Limit::perMinute(10)->by('anmeldung:'.$ip($request)));
+        RateLimiter::for('pin', fn (Request $request) => Limit::perMinute(10)->by('pin:'.$ip($request)));
+        RateLimiter::for('csp-bericht', fn (Request $request) => Limit::perMinute(30)->by('csp:'.$ip($request)));
+        RateLimiter::for('pdf', fn (Request $request) => Limit::perMinute(60)->by('pdf:'.$ip($request)));
+    }
+}
