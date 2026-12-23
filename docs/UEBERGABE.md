@@ -1,10 +1,10 @@
 # Übergabe an einen neuen Chat – EduKSX-Codex
 
-Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung ist mit #33 auf `main`.
+Stand: **2026-12-24** – noch kein Release; die ganze Umsetzung ist mit #33 auf `main`.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen.
 
-## Start nächster Chat (Übergabe 2026-12-23, spät abends)
+## Start nächster Chat (Übergabe 2026-12-24)
 
 **Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → passende KONZEPT-*.md.
 
@@ -36,6 +36,11 @@ Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung 
 | #68 | – | `_2 in Arbeit` | Konzept mit den Unterlagen des Prototyps zusammengeführt |
 | #69 | 0.5.0 | `_2 in Arbeit` | Konzept: Gemeindearten und Kreissekundarschulen |
 | #70, #71 | 0.5.0 | `triage` | Kampagne für eine Auswahl von Schulträgern, Funktionsadressen der Kreissekundarschulen prüfen |
+| #76, #77 | 0.5.0 | `triage` | Fragen mit KI: mit echten Anbietern prüfen; Anbieter festlegen und ins Konzept aufnehmen |
+| #78 bis #80 | 0.5.0 | `triage` | E-Mail echt prüfen und Mitteilungen einschalten, Löschfristen, Nutzungsbedingungen von Fedlex und ZH-Lex |
+| #81, #82 | 0.5.0 | `triage` | Rest beim Text aus PDF; `zeitplan` sauber beenden, Protokollzeile bei `konto` |
+| #83, #84 | 0.5.0 | `triage` | Repository aufräumen (`__pycache__`, Renovate, #15 und #18); lokale Umstellung abschliessen, Sicherungen entfernen |
+| #59 | – | `triage` | Meldung von CodeQL, als Fehlalarm beurteilt |
 
 Schliessen erst mit abgehakter Testliste.
 
@@ -43,18 +48,13 @@ Schliessen erst mit abgehakter Testliste.
 
 | Punkt | Vorschlag, so umgesetzt | Status |
 | --- | --- | --- |
-| Löschfristen (`docs/DATENSCHUTZ.md` §2) | 12 und 24 Monate, ausgeschaltet | Offen |
-| Mitteilungen einschalten | erst nach Prüfung der Adressen in der Vorschau, ausgeschaltet | Offen |
+| Löschfristen (`docs/DATENSCHUTZ.md` §2, #79) | 12 und 24 Monate, ausgeschaltet | Offen |
+| Mitteilungen einschalten (#78) | erst nach Prüfung der Adressen in der Vorschau, ausgeschaltet | Offen |
 | Maschinelle Vorschläge der Normenhierarchie öffentlich zeigen | **Entschieden 24.12.2026:** erst nach Bestätigung; heute noch sichtbar, Anpassung in #67 | Erledigt 🟢 |
-| Nutzungsbedingungen von Fedlex und ZH-Lex (CDX-P-01) | vor dem ersten Lauf prüfen, sonst Nachführung ausschalten | Offen |
-| Fragen mit KI (#54): Anbieter in den USA zulassen? | Infomaniak (Schweiz) steht zuoberst, Mistral, Anthropic und OpenAI sind wählbar; einschränken in `config/ki.php` | Offen |
-| Fragen mit KI (#54) im Konzept der Architektur nachtragen | eigener Schlüssel je Person statt eines Zugangs der Plattform | Offen |
-| Meldung von CodeQL (Stufe mittel, #4) | als Fehlalarm beurteilt, nicht geschlossen | Offen |
-
-
-- Pull Requests #15 und #18 (Blueprint 0.11.1 und 0.15.0) sind durch Blueprint 0.16.0 auf `main` überholt und können zu.
-- `.github/blueprint/__pycache__` ist eingecheckt, obwohl es nur erzeugte Dateien enthält; ebenfalls erst nach Rückfrage löschen.
-- `renovate.json` und der Abschnitt `[renovate]` werden nicht mehr gebraucht; gelöscht wird nur nach Rückfrage.
+| Nutzungsbedingungen von Fedlex und ZH-Lex (CDX-P-01, #80) | vor dem ersten Lauf prüfen, sonst Nachführung ausschalten | Offen |
+| Fragen mit KI (#54, #77): Anbieter in den USA zulassen? | Infomaniak (Schweiz) steht zuoberst, Mistral, Anthropic und OpenAI sind wählbar; einschränken in `config/ki.php` | Offen |
+| Fragen mit KI (#54, #77) im Konzept der Architektur nachtragen | eigener Schlüssel je Person statt eines Zugangs der Plattform | Offen |
+| Meldung von CodeQL (Stufe mittel, #59) | als Fehlalarm beurteilt, nicht geschlossen | Offen |
 
 **Hinweise für die Arbeit**
 
@@ -85,6 +85,13 @@ Schliessen erst mit abgehakter Testliste.
 
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-24 – Merge, lokaler Betrieb und Abschluss des Threads «EduKSX-Codex nach Prototyp umsetzen»
+
+- Die ganze Umsetzung ist mit #33 auf `main`; «Einstellungen anwenden» und `ci` laufen mit dem erneuerten Token.
+- Lokaler Betrieb unter Windows (#60, #62): umgestellt auf die Gruppe `eduksx-codex`, Daten vollständig übernommen.
+- Text aus PDF und Nachführung gegen die echten Dienste geprüft (#55), KI-Anbindung wie von aussen geprüft (#54).
+- Entscheid 24.12.2026: Offenes als Issue anlegen, dann den Thread schliessen. Angelegt: #76 bis #84 (`triage`, 0.5.0).
 
 ### Sitzung 2026-12-24 – Abgleich Chat «Kreissekundarschulen» (06.12.2026)
 
