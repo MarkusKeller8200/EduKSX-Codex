@@ -9,7 +9,7 @@ services:
     app:
         build:
             context: ..
-        image: eduksx-codex:lokal
+        image: ${CODEX_IMAGE:-eduksx-codex:lokal}
         restart: unless-stopped
         depends_on:
             db:
@@ -30,7 +30,7 @@ services:
 
     # Geplante Aufgaben: Mitteilungen, Löschfristen, Aufräumen der Protokolle
     zeitplan:
-        image: eduksx-codex:lokal
+        image: ${CODEX_IMAGE:-eduksx-codex:lokal}
         restart: unless-stopped
         depends_on:
             app:

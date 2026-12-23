@@ -64,11 +64,12 @@ final class PdfText
         $process = new Process([...($limit === null ? [] : [$limit, '--as='.self::MEMORY]), $binary, '-enc', 'UTF-8', '-bbox-layout', '-', '-'], input: $pdf, timeout: self::SECONDS);
         $process->disableOutput();
         $pages = [];
+        $known = ['heights' => [], 'width' => 0.0];
         $lines = 0;
         $buffer = '';
         try {
             // Seite um Seite lesen, damit nie die ganze Ausgabe im Speicher liegt
-            $process->run(function (string $type, string $chunk) use (&$pages, &$lines, &$buffer, $process, $sideTitles): void {
+            $process->run(function (string $type, string $chunk) use (&$pages, &$lines, &$buffer, &$known, $process, $sideTitles): void {
                 if ($type !== Process::OUT || $lines > self::MAX_LINES) {
                     return;
                 }
@@ -76,7 +77,7 @@ final class PdfText
                 $buffer .= $chunk;
                 while (($end = strpos($buffer, '</page>', $from)) !== false) {
                     $page = substr($buffer, 0, $end);
-                    $pages[] = $found = self::page($page, $sideTitles);
+                    $pages[] = $found = self::page($page, $sideTitles, $known);
                     $lines = mb_check_encoding($page, 'UTF-8') ? $lines + count($found) : PHP_INT_MAX;
                     $buffer = substr($buffer, $end + 7);
                     $from = 0;
@@ -95,15 +96,16 @@ final class PdfText
         $count = max(1, count($pages));
         $chars = array_sum(array_map(fn (array $page): int => array_sum(array_map(fn (array $l): int => mb_strlen($l['text']), $page)), $pages));
 
-        return ['markdown' => self::markdown($pages, $sideTitles), 'seiten' => $count, 'scan' => $chars < self::SCAN * $count];
+        return ['markdown' => self::markdown($pages, $sideTitles ? array_key_first($known['heights']) : null), 'seiten' => $count, 'scan' => $chars < self::SCAN * $count];
     }
 
     /**
      * Zeilen einer Seite in Lesereihenfolge mit Lage und Schrifthöhe.
      *
+     * @param  array{heights: array<array-key, int>, width: float}  $known  Schrifthöhen und Breite der Textspalte aus den Seiten davor
      * @return list<Zeile>
      */
-    private static function page(string $page, bool $sideTitles): array
+    private static function page(string $page, bool $sideTitles, array &$known): array
     {
         $rows = [];
         preg_match_all('~<line [^>]*>(.*?)</line>~s', $page, $found);
@@ -111,10 +113,13 @@ final class PdfText
             preg_match_all('~<word xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="([\d.-]+)" yMax="([\d.-]+)">(.*?)</word>~s', $inner, $words, PREG_SET_ORDER);
             $words = array_map(fn (array $w): array => ['left' => (float) $w[1], 'top' => (float) $w[2], 'right' => (float) $w[3], 'bottom' => (float) $w[4], 'height' => (float) $w[4] - (float) $w[2],
                 'text' => trim((string) preg_replace('/[\x{AD}\x00-\x08]/u', '', html_entity_decode($w[5], ENT_QUOTES | ENT_XML1, 'UTF-8')))], $words);
-            $rows[] = array_values(array_filter($words, fn (array $w): bool => $w['text'] !== ''));
+            $words = array_values(array_filter($words, fn (array $w): bool => $w['text'] !== ''));
+            // Gedrehter Text (Register am Rand) gehört nicht zum Erlass
+            if ($words !== [] && ! array_all($words, fn (array $w): bool => mb_strlen($w['text']) > 3 && 0.6 * $w['height'] > $w['right'] - $w['left'])) {
+                $rows[] = $words;
+            }
         }
-        $rows = array_values(array_filter($rows));
-        [$rows, $titles] = $sideTitles && $rows !== [] ? self::sideColumn($rows) : [$rows, []];
+        [$rows, $titles] = $sideTitles && $rows !== [] ? self::sideColumn($rows, $known) : [$rows, []];
 
         return self::withSideTitles(self::withLabels(array_map(self::line(...), $rows)), $titles);
     }
@@ -130,10 +135,15 @@ final class PdfText
         // Hochgestellte Zahlen sind kleiner als der Text: am Anfang oder nach «§ 1.» die Absatznummer, sonst eine Fussnote
         foreach ($words as $i => $word) {
             $raised = count($words) > 1 && $word['height'] < 0.85 * $height && preg_match('/^(\d{1,2})([.,;:]?)$/', $word['text'], $m) === 1;
-            if ($raised && ($i === 0 || $m[1] === '1' && preg_match('/^(?:§|Art\.|Artikel)\s*\d+\s?[a-z]?\.?$/u', trim($text)) === 1)) {
+            $space = $i === 0 ? 0.0 : $word['left'] - $words[$i - 1]['right'];
+            if ($raised && ($i === 0 || $m[1] === '1' && $space > 0.2 * $height && preg_match('/^\s*(?:§|Art\.|Artikel)\s*\d+\s?[a-z]?\.?(?:\x{1}\[\^\d+\])*$/u', $text) === 1)) {
                 $text .= ' '.strtr($m[1], self::RAISED);
+            } elseif ($raised) {
+                $text .= "\u{1}[^{$m[1]}]{$m[2]}";
             } else {
-                $text .= $raised ? "\u{1}[^{$m[1]}]{$m[2]}" : " {$word['text']}";
+                // Kapitälchen: grosser Anfangsbuchstabe ohne Abstand zum Rest («T RÄGERGEMEINDEN»)
+                $joined = $i > 0 && $space < 0.02 * $height && preg_match('/^\p{Lu}$/u', $words[$i - 1]['text']) === 1 && preg_match('/^\p{Lu}{2}/u', $word['text']) === 1;
+                $text .= ($joined ? '' : ' ').$word['text'];
             }
         }
 
@@ -148,17 +158,27 @@ final class PdfText
      * Wörter neben der Textspalte herauslösen; poppler hängt sie sonst an die Zeile, neben der sie stehen.
      *
      * @param  non-empty-list<non-empty-list<Wort>>  $rows
+     * @param  array{heights: array<array-key, int>, width: float}  $known
      * @return array{list<non-empty-list<Wort>>, list<Zeile>} übrige Zeilen und Titel, mehrzeilige zusammengefügt
      */
-    private static function sideColumn(array $rows): array
+    private static function sideColumn(array $rows, array &$known): array
     {
-        $weight = [];
-        foreach (array_merge(...$rows) as $word) {
-            $weight[(string) round($word['height'], 1)] = ($weight[(string) round($word['height'], 1)] ?? 0) + mb_strlen($word['text']);
+        $words = array_merge(...$rows);
+        // Grundschrift ist die der Paragrafen; nach Zeichen gezählt gewännen am Schluss oft die Fussnoten
+        foreach ($rows as $row) {
+            if (str_starts_with($row[0]['text'], '§')) {
+                $known['heights'][(string) round($row[0]['height'], 1)] = ($known['heights'][(string) round($row[0]['height'], 1)] ?? 0) + 1;
+            }
         }
-        arsort($weight);
-        $body = (float) array_key_first($weight);
-        $text = array_filter(array_merge(...$rows), fn (array $w): bool => abs($w['height'] - $body) < 0.07 * $body);
+        if ($known['heights'] === []) {
+            return [$rows, []];
+        }
+        arsort($known['heights']);
+        $body = (float) array_key_first($known['heights']);
+        $text = array_filter($words, fn (array $w): bool => abs($w['height'] - $body) < 0.07 * $body);
+        if ($text === []) {
+            return [$rows, []];
+        }
         $lefts = array_column($text, 'left');
         $rights = array_column($text, 'right');
         sort($lefts);
@@ -166,6 +186,8 @@ final class PdfText
         // Blocksatz: der Rand der Spalte ist scharf; einzelne Ausreisser zählen nicht
         $left = $lefts[intdiv(count($lefts), 50)];
         $right = $rights[count($rights) - 1 - intdiv(count($rights), 50)];
+        $known['width'] = max($known['width'], $right - $left);
+        $right = max($right, $left + $known['width']);
         $side = [];
         foreach ($rows as $r => $row) {
             $beside = array_filter($row, fn (array $w): bool => $w['height'] < 0.93 * $body && ($w['left'] > $right + 4 || $w['right'] < $left - 4));
@@ -214,7 +236,7 @@ final class PdfText
             foreach ($lines as $i => $line) {
                 if ($line['bottom'] > $title['top']) {
                     $below = min($below, $i);
-                    if (abs($line['top'] - $title['top']) < 0.8 * $line['height'] && preg_match('/^(§§?\s*\d+(?:\s?[a-z]\b)?\.?)(\s.*)?$/u', $line['text'], $m) === 1) {
+                    if (abs($line['top'] - $title['top']) < 0.8 * $line['height'] && preg_match('/^(§§?\s*\d+(?:\s?[a-z]\b)?\.?(?:\[\^\d+\])*)(\s.*)?$/u', $line['text'], $m) === 1) {
                         $lines[$i]['text'] = "{$m[1]} \u{2}{$title['text']}\u{2}".($m[2] ?? '');
 
                         continue 2;
@@ -284,20 +306,29 @@ final class PdfText
         return array_values($lines);
     }
 
-    /** @param  list<list<Zeile>>  $pages */
-    private static function markdown(array $pages, bool $sideTitles): string
+    /**
+     * @param  list<list<Zeile>>  $pages
+     * @param  int|string|null  $sections  Zürcher Gesetzessammlung: Schrifthöhe der Paragrafen
+     */
+    private static function markdown(array $pages, int|string|null $sections): string
     {
-        $body = self::bodyHeight($pages);
+        $body = $sections === null ? self::bodyHeight($pages) : (float) $sections;
         $notes = [];
         $pages = array_map(function (array $lines) use ($body, &$notes): array {
             return self::withoutNotes($lines, $body, $notes);
-        }, self::withoutMargins($pages, $sideTitles ? 1.12 * $body : null));
+        }, self::withoutMargins($pages, $sections === null ? null : 1.12 * $body));
         $blocks = [];
         $text = '';
         $before = $body;
         $heading = 0.0;   // Schrifthöhe des Titels, der gerade über mehrere Zeilen läuft
         $untitled = false;   // Artikel ohne Titel auf derselben Zeile
         foreach (self::spaced($pages, $body) as ['text' => $line, 'height' => $height, 'gap' => $gap, 'tight' => $tight]) {
+            // «§ 3.[^21] …»: Die Fussnote des Paragrafen kommt hinter seinen Titel
+            $mark = '';
+            if (preg_match('/^((?:Art\.|Artikel|§)\s*\d+\s?[a-z]?\.?)((?:\[\^\d+\])+)(?=\s|$)/u', $line, $m) === 1) {
+                $mark = $m[2];
+                $line = $m[1].mb_substr($line, mb_strlen($m[0]));
+            }
             $large = $height > 1.12 * $body;
             if ($heading > 0.0 && $tight && abs($heading - $height) < 0.3 && preg_match(self::ARTICLE, $line) !== 1) {
                 $blocks[] = self::join((string) array_pop($blocks), $line);
@@ -308,7 +339,7 @@ final class PdfText
             $changed = abs($height - $before) > 1;
             $before = $height;
             $ended = $text === '' || $gap === true || ($large && $changed) || preg_match('/[.:;!?»)]$/u', self::tail($text)) === 1;
-            if (preg_match(self::ARTICLE, $line, $m) === 1 && ($ended || $large || str_contains($line, "\u{2}")) && self::startsArticle($m[4] ?? '')) {
+            if (preg_match(self::ARTICLE, $line, $m) === 1 && ($ended || $large || str_contains($line, "\u{2}") || $gap === null && self::opensPage($m[4] ?? '', $text)) && self::startsArticle($m[4] ?? '')) {
                 $blocks = self::closed($blocks, $text);
                 $text = '';
                 $suffix = $m[3] ?? '';
@@ -320,7 +351,7 @@ final class PdfText
                     $title = self::isTitle($rest) ? $rest : '';
                     $text = $title === '' ? $rest : '';
                 }
-                $blocks[] = rtrim("### {$name} {$title}");
+                $blocks[] = rtrim("### {$name} {$title}").$mark;
                 $untitled = $rest === '';
                 $heading = $large && $title !== '' ? $height : 0.0;
 
@@ -329,7 +360,8 @@ final class PdfText
             if ($untitled) {
                 $untitled = false;
                 if (self::isTitle($line) && ! self::isHeading($line)) {
-                    $blocks[] = array_pop($blocks)." {$line}";
+                    preg_match('/^(.*?)((?:\[\^\d+\])*)$/u', (string) array_pop($blocks), $m);
+                    $blocks[] = ($m[1] ?? '')." {$line}".($m[2] ?? '');
 
                     continue;
                 }
@@ -358,7 +390,7 @@ final class PdfText
                 $blocks = self::closed($blocks, $text);
                 $text = '';
                 $text = $line;
-            } elseif (preg_match('/^(\d{1,2})\s?(?=\p{Lu})/u', $line, $m) === 1 && $ended) {
+            } elseif (preg_match('/^(\d)\s?(?=\p{Lu})/u', $line, $m) === 1 && $ended) {
                 $blocks = self::closed($blocks, $text);
                 $text = '';
                 $text = strtr($m[1], self::RAISED).' '.mb_substr($line, mb_strlen($m[0]));
@@ -429,11 +461,11 @@ final class PdfText
         foreach ($pages as $p => $page) {
             $leaders = array_filter($page, fn (array $l): bool => preg_match(self::LEADER, $l['text']) === 1);
             // Inhaltsverzeichnis: alles auf der Zeile der Punkte, dazu Nummern ohne Text und die Überschrift
-            $listed = fn (array $line): bool => count($leaders) >= 3 && (preg_match(self::LABEL, $line['text']) === 1 || preg_match('/^Inhalt(?:sverzeichnis)?$/iu', $line['text']) === 1
+            $listed = fn (array $line): bool => count($leaders) >= 3 && (preg_match(self::LABEL, $line['text']) === 1 || preg_match('/^(?:Inhalt(?:sverzeichnis)?|Seiten?)$/iu', $line['text']) === 1
                 || array_any($leaders, fn (array $l): bool => min($l['bottom'], $line['bottom']) - max($l['top'], $line['top']) > 0.5 * min($l['height'], $line['height'])));
             $out[] = array_values(array_filter($page, function (array $line, int $i) use ($edge, $count, $shape, $limit, $p, $title, $listed): bool {
-                if ($title !== null && preg_match('/^(?:\d{1,3} )?\d{1,2}\. ?\d{1,2}\. ?\d{2} [-–] \d{1,3}(?: \d{1,3})?$/u', $line['text']) === 1) {
-                    return false;   // Fusszeile «1. 1. 22 - 115»
+                if ($title !== null && preg_match('/^\d{2,3}(?:\.\d+)+$|^(?:\d{1,3} )?\d{1,2}\. ?\d{1,2}\. ?\d{2} [-–] \d{1,3}(?: \d{1,3})?$/u', $line['text']) === 1) {
+                    return false;   // Ordnungsnummer und Fusszeile «1. 1. 22 - 115»
                 }
                 $margin = isset($edge[$p][$i]) && ! ($title !== null && $p === 0 && $line['height'] > $title) && preg_match(self::ARTICLE, $line['text']) !== 1
                     && ($count[$shape($line['text'])] >= $limit || preg_match('/^(?:Seite\s*)?[-–]?\s*\d{1,3}\s*[-–]?(?:\s*(?:\/|von)\s*\d{1,3})?$/ui', $line['text']) === 1);
@@ -472,6 +504,12 @@ final class PdfText
 
         return array_map(fn (array $l): array => ['text' => $l['text'], 'height' => $l['height'], 'gap' => $l['step'] === null ? null : $l['step'] > 1.3 * $usual || $l['step'] < 0,
             'tight' => $l['step'] !== null && $l['step'] > 0 && 1.35 * $l['height'] > $l['step'] * $body], $kept);
+    }
+
+    /** Artikel zuoberst auf der Seite, auch wenn der Text davor ohne Satzzeichen endet; nicht nach «gemäss», «und» … */
+    private static function opensPage(string $rest, string $before): bool
+    {
+        return self::isTitle(trim($rest)) && preg_match('/(?:^|\s)(?:gemäss|nach|und|oder|sowie|von|vom|in|im|mit|zu|bis|laut|aus|auf|durch|an|siehe|vgl\.|Art\.|[,;(–-])$/u', self::tail($before)) !== 1;
     }
 
     /** «Art. 5 Abs. 2 …» mitten im Satz ist ein Verweis, keine Überschrift. */

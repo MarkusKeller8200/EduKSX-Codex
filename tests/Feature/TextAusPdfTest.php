@@ -51,10 +51,12 @@ final class TextAusPdfTest extends BestandTestCase
     {
         $text = PdfText::extract((string) file_get_contents(base_path('tests/Fixtures/zhlex.pdf')), sideTitles: true)['markdown'] ?? '';
         $this->assertStringStartsWith("# Musterschulgesetz (MSG)\n\n(vom 7. Februar 2025)[^1]", $text);
-        foreach (["### § 1. Gegenstand, Geltungsbereich\n\n¹ Dieses Gesetz regelt", "\n\n² Das Gesetz gilt", "### § 2. Bildungs- und Erziehungsaufgaben\n\nDie Volksschule erzieht zu einem Verhalten, das sich an christlichen", "### § 3 a. Personendaten a. Im Allgemeinen[^2]\n\n", "### § 4. b. Meldepflichten\n\nBei einem"] as $expected) {
+        foreach (["### § 1. Gegenstand, Geltungsbereich\n\n¹ Dieses Gesetz regelt", "\n\n² Das Gesetz gilt", "### § 2. Bildungs- und Erziehungsaufgaben[^2]\n\nDie Volksschule erzieht zu einem Verhalten, das sich an christlichen", "### § 3 a. Personendaten a. Im Allgemeinen[^2][^1]\n\n¹ Die zuständigen", "### § 4. b. Meldepflichten\n\nBei einem"] as $expected) {
             $this->assertStringContainsString($expected, $text);
         }
+        $this->assertStringContainsString("[^1]: OS 81, 194; Begründung siehe Amtsblatt.\n\n[^2]: Fassung", $text);
         $this->assertStringNotContainsString('135', $text);
+        $this->assertStringNotContainsString('999.100', $text);
         $this->assertSame(1, substr_count($text, 'Musterschulgesetz'));
     }
 
@@ -62,7 +64,11 @@ final class TextAusPdfTest extends BestandTestCase
     {
         $text = PdfText::extract((string) file_get_contents(base_path('tests/Fixtures/inhaltsverzeichnis.pdf')))['markdown'] ?? '';
         $this->assertStringStartsWith("# REGLEMENT\n\nSchulgemeinde Musterwil\n\n## A. Allgemeines\n\n### Art. 1 Zweck\n\nDieses Reglement", $text);
-        $this->assertSame([3, 1, 1], [substr_count($text, '### Art. '), substr_count($text, 'I. Organisation'), substr_count($text, '2.1. Schulleitung')]);
+        $this->assertStringContainsString("- die Mitarbeitenden der Schule\n\n### Art. 4 Finanzen\n\nDie Schule führt", $text);
+        $this->assertStringContainsString("\n\n11 Übertragung, Ausgleich", $text);
+        $this->assertStringContainsString('TRÄGERGEMEINDEN', $text);
+        $this->assertStringNotContainsString('Seite', $text);
+        $this->assertSame([4, 1, 1], [substr_count($text, '### Art. '), substr_count($text, 'I. Organisation'), substr_count($text, '2.1. Schulleitung')]);
     }
 
     /** Eine kleine Datei mit sehr vielen Seiten darf weder Speicher noch Zeit aufbrauchen */
