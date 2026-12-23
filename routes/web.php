@@ -2,8 +2,10 @@
 
 use App\Http\Controllers\CspReportController;
 use App\Http\Controllers\DatenController;
+use App\Http\Controllers\NachbauController;
 use App\Http\Controllers\PruefstandController;
 use App\Http\Controllers\SeitenController;
+use App\Http\Controllers\VorschauController;
 use Illuminate\Support\Facades\Route;
 
 // Rechtssammlung: öffentlich lesbar (CX2)
@@ -37,6 +39,11 @@ Route::controller(DatenController::class)->group(function (): void {
     Route::get('/daten/{bereich}', 'slice')->name('daten.bereich');
     Route::get('/texte/{ls}/{nachtrag}.md', 'markdown')->name('texte.markdown');
 });
+
+// Nachbau der Gemeinde-Websites und Vorschau der verlinkten PDF
+Route::get('/demo/{org}', [NachbauController::class, 'show'])->name('nachbau');
+Route::get('/demo/{org}/iframe', [NachbauController::class, 'iframe'])->name('nachbau.iframe');
+Route::get('/vorschau/{dokument}', VorschauController::class)->middleware('throttle:pdf')->name('vorschau');
 
 // Kleine Angaben der Redaktion direkt in den Ansichten; der Controller prüft das Recht je Organisation
 Route::controller(PruefstandController::class)->prefix('redaktion')->middleware(['auth', 'can:content.edit'])->name('redaktion.')->group(function (): void {

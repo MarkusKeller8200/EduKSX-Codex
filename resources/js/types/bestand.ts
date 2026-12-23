@@ -34,7 +34,7 @@ export interface TraegerKurz {
     typ: string;
     name: string;
     schulgebiet: string;
-    anschlussvertrag: null;
+    anschlussvertrag: string | null;
 }
 
 export interface TraegerKarte {

@@ -30,7 +30,41 @@
     }
     a {
         color: var(--link);
+        text-decoration: underline;
         text-underline-offset: 2px;
+    }
+    /* Vorgaben des Browsers, die Tailwind zurücksetzt */
+    ul,
+    ol {
+        margin: 1em 0;
+        padding-left: 40px;
+        list-style: disc;
+    }
+    ol {
+        list-style: decimal;
+    }
+    li > ul,
+    li > ol {
+        margin: 0;
+    }
+    blockquote {
+        margin: 1em 40px;
+    }
+    .sprunglink {
+        position: absolute;
+        left: 0.5rem;
+        top: -4rem;
+        z-index: 100;
+        padding: 0.5rem 0.9rem;
+        background: var(--card);
+        border: 2px solid var(--ring);
+        border-radius: 8px;
+    }
+    .sprunglink:focus {
+        top: 0.5rem;
+    }
+    .fehlertext {
+        color: var(--destructive);
     }
     :focus-visible {
         outline: 2px solid var(--ring);
