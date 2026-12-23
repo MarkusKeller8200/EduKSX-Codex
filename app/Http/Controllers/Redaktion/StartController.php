@@ -22,7 +22,7 @@ final class StartController extends Controller
     {
         /** @var User $user */
         $user = $request->user();
-        $shared = Gate::allows('content.edit-shared');
+        $shared = Gate::allows('shared_content.edit');
         $publishers = Publisher::query()->where('level', 'municipal')->whereNull('deleted_at')->when(! $shared, fn ($q) => $q->whereKey($user->publishers()->pluck('publishers.id')))->orderBy('name')->get();
         $drafts = DB::table('act_versions')->join('legal_acts', 'legal_acts.id', '=', 'legal_act_id')->where('act_versions.status', 'draft')->whereNull('legal_acts.deleted_at')->groupBy('publisher_id')->selectRaw('publisher_id, count(*) as n')->pluck('n', 'publisher_id');
         $taken = Publisher::query()->get(['municipality_id', 'school_community_id']);

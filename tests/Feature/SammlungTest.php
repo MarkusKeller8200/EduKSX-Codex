@@ -45,7 +45,8 @@ final class SammlungTest extends BestandTestCase
         $act = Erlass::query()->where('title', 'Reglement Testbetrieb')->firstOrFail();
         $version = $act->versions()->firstOrFail();
         $this->assertSame('draft', $version->status);
-        $this->get((string) $version->file_url)->assertOk();
+        $draft = $this->get((string) $version->file_url)->assertOk();
+        $this->assertStringContainsString('no-store', (string) $draft->headers->get('Cache-Control'));
 
         $this->post('/abmelden');
         $this->assertStringNotContainsString('Testbetrieb', (string) $this->get('/daten/organisationen')->getContent());

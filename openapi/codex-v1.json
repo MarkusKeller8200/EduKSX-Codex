@@ -126,6 +126,7 @@
         ],
         "operationId": "getStatus",
         "summary": "Stand der Schnittstelle",
+        "x-eduksx-ability": "public",
         "description": "Version, Stand der Daten und Lizenz.",
         "responses": {
           "200": {
@@ -189,6 +190,7 @@
         ],
         "operationId": "getActFile",
         "summary": "Original einer Fassung öffnen",
+        "x-eduksx-ability": "public",
         "description": "Leitet zum Original auf der amtlichen Website weiter.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -229,6 +231,7 @@
         ],
         "operationId": "getActText",
         "summary": "Textfassung mit Gliederung",
+        "x-eduksx-ability": "public",
         "description": "Textfassung mit Gliederung.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -283,6 +286,7 @@
         ],
         "operationId": "resolveCitation",
         "summary": "Fundstelle auflösen",
+        "x-eduksx-ability": "public",
         "description": "z. B. «LS 412.100 § 12» oder «SR 101 Art. 19» → Erlass, gültige Fassung, Stelle.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -295,6 +299,7 @@
             "in": "query",
             "required": false,
             "description": "Erlass und Stelle",
+            "example": "§ 42 VSG",
             "schema": {
               "type": "string",
               "title": "Fundstelle"
@@ -364,6 +369,7 @@
         "x-eduksx-purpose": "Einlesen der Website bzw. der Sammlung; Steckbrief, Befunde, Kennzahlen",
         "operationId": "listCollectionAnalyses",
         "summary": "Analysen auflisten",
+        "x-eduksx-ability": "public",
         "description": "Liste der Analysen (Cursor). Einlesen der Website bzw. der Sammlung; Steckbrief, Befunde, Kennzahlen",
         "security": [],
         "parameters": [
@@ -447,6 +453,7 @@
         "x-eduksx-purpose": "Einlesen der Website bzw. der Sammlung; Steckbrief, Befunde, Kennzahlen",
         "operationId": "getCollectionAnalysis",
         "summary": "Analyse lesen",
+        "x-eduksx-ability": "public",
         "description": "Analyse mit allen Feldern der Positivliste.",
         "security": [],
         "responses": {
@@ -497,6 +504,7 @@
         ],
         "operationId": "exportContent",
         "summary": "Redaktionelle Inhalte exportieren (Vorlage für Änderungen)",
+        "x-eduksx-ability": "public",
         "description": "Gleiches Format wie der Import: JSON-Paket, Excel oder ZIP mit CSV. So lassen sich Inhalte herunterladen, ändern und wieder einlesen.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -530,6 +538,7 @@
             "in": "query",
             "required": false,
             "description": "kommagetrennt: norm_hierarchies, parent_guide_topics, mandatory_documents, legal_bases",
+            "example": "norm_hierarchies,legal_bases",
             "schema": {
               "type": "string",
               "title": "Teile"
@@ -587,6 +596,7 @@
         "x-eduksx-purpose": "Pflege-API (Probelauf und Übernahme); Protokoll, wer was wann geändert hat",
         "operationId": "listContentImports",
         "summary": "Importläufe auflisten",
+        "x-eduksx-ability": "codex:content_imports.read",
         "description": "Liste der Importläufe (Cursor). Pflege-API (Probelauf und Übernahme); Protokoll, wer was wann geändert hat Braucht ein Dienstkonto mit dem Recht «codex:content_imports.read».",
         "security": [
           {
@@ -707,6 +717,7 @@
         ],
         "operationId": "importContentBundle",
         "summary": "Inhaltspaket (JSON) prüfen oder übernehmen",
+        "x-eduksx-ability": "codex:content_imports.write",
         "description": "Mit «mode=dry_run» (Vorgabe) wird nur geprüft: Schlüssel, Fundstellen, Stellen in den Textfassungen, reguläre Ausdrücke, Verweise zwischen Knoten. Der Prüfbericht zeigt je Datensatz neu/geändert/gelöscht/unverändert. Mit «mode=apply» werden die Änderungen als Entwurf gespeichert. Braucht ein Dienstkonto mit dem Recht «codex:content_imports.write».",
         "security": [
           {
@@ -792,6 +803,7 @@
         ],
         "operationId": "importContentFile",
         "summary": "CSV- oder Excel-Datei prüfen oder übernehmen",
+        "x-eduksx-ability": "codex:content_imports.write",
         "description": "Excel-Arbeitsmappe bzw. ZIP mit CSV-Dateien nach der Importvorlage (Blätter bzw. Dateien hierarchien, knoten, verbindungen, belege, beschluesse, elternthemen, elternstellen, pflichtdokumente, rechtsgrundlagen, loeschen). Wird in ein Inhaltspaket umgewandelt und wie dieses geprüft. Braucht ein Dienstkonto mit dem Recht «codex:content_imports.write».",
         "security": [
           {
@@ -906,6 +918,7 @@
         "x-eduksx-purpose": "Pflege-API (Probelauf und Übernahme); Protokoll, wer was wann geändert hat",
         "operationId": "getContentImport",
         "summary": "Importlauf lesen",
+        "x-eduksx-ability": "codex:content_imports.read",
         "description": "Importlauf mit allen Feldern der Positivliste. Braucht ein Dienstkonto mit dem Recht «codex:content_imports.read».",
         "security": [
           {
@@ -966,6 +979,7 @@
         ],
         "operationId": "applyContentImport",
         "summary": "Geprüften Probelauf übernehmen (als Entwurf)",
+        "x-eduksx-ability": "codex:content_imports.write",
         "description": "Übernimmt einen Probelauf ohne Fehler; die Inhalte werden als Entwurf gespeichert und müssen von der Redaktion freigegeben werden. Erlaubt auch dem technischen Zugang der KI-Recherche (Entscheid 22.11.2026). Braucht ein Dienstkonto mit dem Recht «codex:content_imports.write».",
         "security": [
           {
@@ -1028,6 +1042,7 @@
         ],
         "operationId": "getEmbedData",
         "summary": "Daten für das Website-Widget",
+        "x-eduksx-ability": "public",
         "description": "Rubriken und Dokumente einer Sammlung für den Baustein auf der Website der Gemeinde. Nur veröffentlichte Inhalte.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -1087,6 +1102,7 @@
         "x-eduksx-purpose": "Website der Gemeinde, Fedlex, ZH-Lex oder Redaktion; Listen, Suche, Widget",
         "operationId": "listLegalActs",
         "summary": "Erlasse auflisten",
+        "x-eduksx-ability": "public",
         "description": "Liste der Erlasse (Cursor). Website der Gemeinde, Fedlex, ZH-Lex oder Redaktion; Listen, Suche, Widget",
         "security": [],
         "parameters": [
@@ -1163,6 +1179,7 @@
             "in": "query",
             "required": false,
             "description": "z. B. «LS 412.100», «SR 101»",
+            "example": "LS 412.100",
             "schema": {
               "type": "string",
               "title": "Fundstelle"
@@ -1238,6 +1255,7 @@
         "x-eduksx-purpose": "Website der Gemeinde, Fedlex, ZH-Lex oder Redaktion; Listen, Suche, Widget",
         "operationId": "getLegalAct",
         "summary": "Erlass lesen",
+        "x-eduksx-ability": "public",
         "description": "Erlass mit allen Feldern der Positivliste.",
         "security": [],
         "responses": {
@@ -1288,6 +1306,7 @@
         ],
         "operationId": "compareActVersions",
         "summary": "Zwei Fassungen vergleichen",
+        "x-eduksx-ability": "public",
         "description": "Zwei Fassungen vergleichen.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -1371,6 +1390,7 @@
         ],
         "operationId": "listActVersions",
         "summary": "Fassungen eines Erlasses auflisten",
+        "x-eduksx-ability": "public",
         "description": "Alle erfassten Fassungen, neueste zuerst. Mit «valid_on» nur die an diesem Tag geltende.",
         "parameters": [
           {
@@ -1443,6 +1463,7 @@
         "x-eduksx-purpose": "Rechtsgrundlagenverzeichnis; Ansicht «Rechtsgrundlagen Volksschule»",
         "operationId": "listLegalBases",
         "summary": "Rechtsgrundlagen auflisten",
+        "x-eduksx-ability": "public",
         "description": "Liste der Rechtsgrundlagen (Cursor). Rechtsgrundlagenverzeichnis; Ansicht «Rechtsgrundlagen Volksschule»",
         "security": [],
         "parameters": [
@@ -1526,6 +1547,7 @@
         "x-eduksx-purpose": "Rechtsgrundlagenverzeichnis; Ansicht «Rechtsgrundlagen Volksschule»",
         "operationId": "getLegalBasis",
         "summary": "Rechtsgrundlage lesen",
+        "x-eduksx-ability": "public",
         "description": "Rechtsgrundlage mit allen Feldern der Positivliste.",
         "security": [],
         "responses": {
@@ -1576,6 +1598,7 @@
         ],
         "operationId": "listLegalChanges",
         "summary": "Rechtsänderungen mit betroffenen Verbindungen und Dokumenten",
+        "x-eduksx-ability": "public",
         "description": "Je Erlass die geltenden Änderungen im Zeitraum: geänderte Stellen (ohne reine Umbrüche), Verbindungen mit geänderter Belegstelle, Rechtsstellen im Elternwegweiser, kommunale Dokumente zu prüfen bzw. zur Kenntnis.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -1666,6 +1689,7 @@
         "x-eduksx-purpose": "Recherche Pflichtdokumente (zu prüfen); Zeilen der Matrix, automatische Zuordnung über Suchmuster",
         "operationId": "listMandatoryDocuments",
         "summary": "Pflichtdokumente auflisten",
+        "x-eduksx-ability": "public",
         "description": "Liste der Pflichtdokumente (Cursor). Recherche Pflichtdokumente (zu prüfen); Zeilen der Matrix, automatische Zuordnung über Suchmuster",
         "security": [],
         "parameters": [
@@ -1765,6 +1789,7 @@
         ],
         "operationId": "putMandatoryDocumentByKey",
         "summary": "Pflichtdokument anlegen oder ersetzen",
+        "x-eduksx-ability": "codex:content_imports.write",
         "description": "Pflichtdokument anlegen oder ersetzen. Braucht ein Dienstkonto mit dem Recht «codex:content_imports.write».",
         "security": [
           {
@@ -1860,6 +1885,7 @@
         "x-eduksx-purpose": "Recherche Pflichtdokumente (zu prüfen); Zeilen der Matrix, automatische Zuordnung über Suchmuster",
         "operationId": "getMandatoryDocument",
         "summary": "Pflichtdokument lesen",
+        "x-eduksx-ability": "public",
         "description": "Pflichtdokument mit allen Feldern der Positivliste.",
         "security": [],
         "responses": {
@@ -1910,6 +1936,7 @@
         ],
         "operationId": "getMatrix",
         "summary": "Vergleichsmatrix",
+        "x-eduksx-ability": "public",
         "description": "Vergleichsmatrix.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -1922,6 +1949,7 @@
             "in": "query",
             "required": false,
             "description": "Schlüssel, kommagetrennt",
+            "example": "ps-hoeri,ps-truellikon",
             "schema": {
               "type": "string",
               "title": "Herausgeber"
@@ -1987,6 +2015,7 @@
         "x-eduksx-purpose": "Verzeichnis der Gemeinden des Gemeindeamts, BFS-Gebietsstammdaten; Menü «Bezirk › Gemeinden»",
         "operationId": "listMunicipalities",
         "summary": "Gemeinden auflisten",
+        "x-eduksx-ability": "public",
         "description": "Liste der Gemeinden (Cursor). Verzeichnis der Gemeinden des Gemeindeamts, BFS-Gebietsstammdaten; Menü «Bezirk › Gemeinden»",
         "security": [],
         "parameters": [
@@ -2004,6 +2033,7 @@
             "in": "query",
             "required": false,
             "description": "Gliederung im Menü",
+            "example": "Bülach",
             "schema": {
               "type": "string",
               "title": "Bezirk"
@@ -2100,6 +2130,7 @@
         "x-eduksx-purpose": "Verzeichnis der Gemeinden des Gemeindeamts, BFS-Gebietsstammdaten; Menü «Bezirk › Gemeinden»",
         "operationId": "getMunicipality",
         "summary": "Gemeinde lesen",
+        "x-eduksx-ability": "public",
         "description": "Gemeinde mit allen Feldern der Positivliste.",
         "security": [],
         "responses": {
@@ -2155,6 +2186,7 @@
         "x-eduksx-purpose": "Redaktion bzw. Import (KI-Recherche, Excel); Ansicht «Normenhierarchie», Themenwahl nach Gruppen",
         "operationId": "listNormHierarchies",
         "summary": "Normenhierarchien auflisten",
+        "x-eduksx-ability": "public",
         "description": "Liste der Normenhierarchien (Cursor). Redaktion bzw. Import (KI-Recherche, Excel); Ansicht «Normenhierarchie», Themenwahl nach Gruppen",
         "security": [],
         "parameters": [
@@ -2172,6 +2204,7 @@
             "in": "query",
             "required": false,
             "description": "z. B. «Schule», «Kinder», «Behörden & Organisation»",
+            "example": "Schule",
             "schema": {
               "type": "string",
               "title": "Gruppe"
@@ -2231,6 +2264,7 @@
         ],
         "operationId": "getNormHierarchyByKey",
         "summary": "Normenhierarchie über den Schlüssel lesen",
+        "x-eduksx-ability": "public",
         "description": "Ohne Parameter die geltende Fassung; mit «as_of» die Fassung, die zu diesem Zeitpunkt galt.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -2292,6 +2326,7 @@
         ],
         "operationId": "putNormHierarchyByKey",
         "summary": "Normenhierarchie anlegen oder vollständig ersetzen",
+        "x-eduksx-ability": "codex:content_imports.write",
         "description": "Idempotent über den Schlüssel; Knoten und Verbindungen werden abgeglichen (nicht aufgeführte entfernt). Ergebnis ist ein Entwurf, öffentlich erst nach der Freigabe durch die Redaktion. Fundstellen werden den Erlassen zugeordnet, Auszüge der Belegstellen aus der geltenden Fassung gelesen. Braucht ein Dienstkonto mit dem Recht «codex:content_imports.write».",
         "security": [
           {
@@ -2367,6 +2402,7 @@
         ],
         "operationId": "deleteNormHierarchyByKey",
         "summary": "Normenhierarchie löschen",
+        "x-eduksx-ability": "codex:content_imports.write",
         "description": "Normenhierarchie löschen. Braucht ein Dienstkonto mit dem Recht «codex:content_imports.write».",
         "security": [
           {
@@ -2447,6 +2483,7 @@
         ],
         "operationId": "listNormHierarchyVersions",
         "summary": "Fassungen einer Normenhierarchie",
+        "x-eduksx-ability": "public",
         "description": "Alle veröffentlichten Fassungen mit Gültigkeit und Änderungsübersicht (ohne vollständigen Stand).",
         "security": [],
         "x-eduksx-data-classes": [
@@ -2519,6 +2556,7 @@
         ],
         "operationId": "getNormHierarchyVersion",
         "summary": "Bestimmte Fassung einer Normenhierarchie",
+        "x-eduksx-ability": "public",
         "description": "Bestimmte Fassung einer Normenhierarchie.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -2597,6 +2635,7 @@
         "x-eduksx-purpose": "Redaktion bzw. Import (KI-Recherche, Excel); Ansicht «Normenhierarchie», Themenwahl nach Gruppen",
         "operationId": "getNormHierarchy",
         "summary": "Normenhierarchie lesen",
+        "x-eduksx-ability": "public",
         "description": "Normenhierarchie mit allen Feldern der Positivliste.",
         "security": [],
         "responses": {
@@ -2647,6 +2686,7 @@
         ],
         "operationId": "getHierarchyForPublisher",
         "summary": "Hierarchie mit den kommunalen Erlassen eines Herausgebers",
+        "x-eduksx-ability": "public",
         "description": "Hierarchie mit den passenden Dokumenten der Organisation je kommunalem Knoten (examples).",
         "security": [],
         "x-eduksx-data-classes": [
@@ -2704,6 +2744,7 @@
         ],
         "operationId": "listEdgeSuggestions",
         "summary": "Maschinelle Verbindungsvorschläge",
+        "x-eduksx-ability": "public",
         "description": "Maschinelle Verbindungsvorschläge.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -2760,6 +2801,7 @@
         ],
         "operationId": "getOverview",
         "summary": "Kennzahlen, Fortschritt je Bezirk, Handlungsbedarf",
+        "x-eduksx-ability": "public",
         "description": "Kennzahlen, Fortschritt je Bezirk, Handlungsbedarf.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -2811,6 +2853,7 @@
         "x-eduksx-purpose": "Redaktion bzw. Import; Ansicht «Elternwegweiser»",
         "operationId": "listParentGuideTopics",
         "summary": "Themen des Elternwegweisers auflisten",
+        "x-eduksx-ability": "public",
         "description": "Liste der Themen des Elternwegweisers (Cursor). Redaktion bzw. Import; Ansicht «Elternwegweiser»",
         "security": [],
         "parameters": [
@@ -2877,6 +2920,7 @@
         ],
         "operationId": "putParentGuideTopicByKey",
         "summary": "Thema des Elternwegweisers anlegen oder ersetzen",
+        "x-eduksx-ability": "codex:content_imports.write",
         "description": "Idempotent über den Schlüssel; Ergebnis ist ein Entwurf, öffentlich erst nach der Freigabe durch die Redaktion. Braucht ein Dienstkonto mit dem Recht «codex:content_imports.write».",
         "security": [
           {
@@ -2952,6 +2996,7 @@
         ],
         "operationId": "deleteParentGuideTopicByKey",
         "summary": "Thema des Elternwegweisers löschen",
+        "x-eduksx-ability": "codex:content_imports.write",
         "description": "Thema des Elternwegweisers löschen. Braucht ein Dienstkonto mit dem Recht «codex:content_imports.write».",
         "security": [
           {
@@ -3037,6 +3082,7 @@
         "x-eduksx-purpose": "Redaktion bzw. Import; Ansicht «Elternwegweiser»",
         "operationId": "getParentGuideTopic",
         "summary": "Thema des Elternwegweisers lesen",
+        "x-eduksx-ability": "public",
         "description": "Thema des Elternwegweisers mit allen Feldern der Positivliste.",
         "security": [],
         "responses": {
@@ -3092,6 +3138,7 @@
         "x-eduksx-purpose": "Quellenkatalog; Ansicht «Herkunftsliste» und Importdienste",
         "operationId": "listPublicationSources",
         "summary": "Publikationsquellen auflisten",
+        "x-eduksx-ability": "public",
         "description": "Liste der Publikationsquellen (Cursor). Quellenkatalog; Ansicht «Herkunftsliste» und Importdienste",
         "security": [],
         "parameters": [
@@ -3109,6 +3156,7 @@
             "in": "query",
             "required": false,
             "description": "staatliche Ebene: International, Bund, Interkantonal, Kanton, Bezirk, Gemeinde",
+            "example": "Kanton",
             "schema": {
               "type": "string",
               "title": "Ebene"
@@ -3194,6 +3242,7 @@
         "x-eduksx-purpose": "Quellenkatalog; Ansicht «Herkunftsliste» und Importdienste",
         "operationId": "getPublicationSource",
         "summary": "Publikationsquelle lesen",
+        "x-eduksx-ability": "public",
         "description": "Publikationsquelle mit allen Feldern der Positivliste.",
         "security": [],
         "responses": {
@@ -3249,6 +3298,7 @@
         "x-eduksx-purpose": "Erfassung in der Evaluation bzw. Redaktion; Steckbrief einer Organisation",
         "operationId": "listPublishers",
         "summary": "Herausgeber auflisten",
+        "x-eduksx-ability": "public",
         "description": "Liste der Herausgeber (Cursor). Erfassung in der Evaluation bzw. Redaktion; Steckbrief einer Organisation",
         "security": [],
         "parameters": [
@@ -3293,6 +3343,7 @@
             "in": "query",
             "required": false,
             "description": "Gliederung",
+            "example": "Bülach",
             "schema": {
               "type": "string",
               "title": "Bezirk"
@@ -3357,6 +3408,7 @@
         "x-eduksx-purpose": "Erfassung in der Evaluation bzw. Redaktion; Steckbrief einer Organisation",
         "operationId": "getPublisher",
         "summary": "Herausgeber lesen",
+        "x-eduksx-ability": "public",
         "description": "Herausgeber mit allen Feldern der Positivliste.",
         "security": [],
         "responses": {
@@ -3407,6 +3459,7 @@
         ],
         "operationId": "getSectionTree",
         "summary": "Rubrikenbaum mit Erlassen",
+        "x-eduksx-ability": "public",
         "description": "Rubrikenbaum mit Erlassen.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -3493,6 +3546,7 @@
         "x-eduksx-purpose": "Verzeichnis der Gemeinden des Gemeindeamts; Menü «Schulgemeinden»",
         "operationId": "listSchoolCommunities",
         "summary": "Schulgemeinden auflisten",
+        "x-eduksx-ability": "public",
         "description": "Liste der Schulgemeinden (Cursor). Verzeichnis der Gemeinden des Gemeindeamts; Menü «Schulgemeinden»",
         "security": [],
         "parameters": [
@@ -3510,6 +3564,7 @@
             "in": "query",
             "required": false,
             "description": "Gliederung im Menü",
+            "example": "Bülach",
             "schema": {
               "type": "string",
               "title": "Bezirk"
@@ -3597,6 +3652,7 @@
         "x-eduksx-purpose": "Verzeichnis der Gemeinden des Gemeindeamts; Menü «Schulgemeinden»",
         "operationId": "getSchoolCommunity",
         "summary": "Schulgemeinde lesen",
+        "x-eduksx-ability": "public",
         "description": "Schulgemeinde mit allen Feldern der Positivliste.",
         "security": [],
         "responses": {
@@ -3652,6 +3708,7 @@
         "x-eduksx-purpose": "Schulverzeichnis der Bildungsdirektion, Gebäudeadressverzeichnis und swissNAMES3D (swisstopo), Open Data Stadt Zürich; Karte «Schulstandorte»",
         "operationId": "listSchoolSites",
         "summary": "Schulstandorte auflisten",
+        "x-eduksx-ability": "public",
         "description": "Liste der Schulstandorte (Cursor). Schulverzeichnis der Bildungsdirektion, Gebäudeadressverzeichnis und swissNAMES3D (swisstopo), Open Data Stadt Zürich; Karte «Schulstandorte»",
         "security": [],
         "parameters": [
@@ -3728,6 +3785,7 @@
             "in": "query",
             "required": false,
             "description": "Nummer der Schulbehörde («Gde-Nr.»)",
+            "example": "0051",
             "schema": {
               "type": "string",
               "title": "VSA-Nr."
@@ -3803,6 +3861,7 @@
         "x-eduksx-purpose": "Schulverzeichnis der Bildungsdirektion, Gebäudeadressverzeichnis und swissNAMES3D (swisstopo), Open Data Stadt Zürich; Karte «Schulstandorte»",
         "operationId": "getSchoolSite",
         "summary": "Schulstandort lesen",
+        "x-eduksx-ability": "public",
         "description": "Schulstandort mit allen Feldern der Positivliste.",
         "security": [],
         "responses": {
@@ -3853,6 +3912,7 @@
         ],
         "operationId": "searchActs",
         "summary": "Volltextsuche über Titel und Texte",
+        "x-eduksx-ability": "public",
         "description": "Volltextsuche über Titel und Texte.",
         "security": [],
         "x-eduksx-data-classes": [
@@ -3865,6 +3925,7 @@
             "in": "query",
             "required": true,
             "description": "Suchbegriffe, mindestens zwei Zeichen; alle müssen vorkommen",
+            "example": "Volksschulgesetz",
             "schema": {
               "type": "string",
               "title": "Suche"
@@ -3887,6 +3948,7 @@
             "in": "query",
             "required": false,
             "description": "Filter",
+            "example": "Kanton",
             "schema": {
               "type": "string",
               "title": "Ebene"
@@ -3966,6 +4028,7 @@
         "x-eduksx-purpose": "Gliederung der Sammlung nach dem Leitfaden des Gemeindeamts; Menü «Rubriken», Widget",
         "operationId": "listSections",
         "summary": "Rubriken auflisten",
+        "x-eduksx-ability": "public",
         "description": "Liste der Rubriken (Cursor). Gliederung der Sammlung nach dem Leitfaden des Gemeindeamts; Menü «Rubriken», Widget",
         "security": [],
         "parameters": [
@@ -4061,6 +4124,7 @@
         "x-eduksx-purpose": "Gliederung der Sammlung nach dem Leitfaden des Gemeindeamts; Menü «Rubriken», Widget",
         "operationId": "getSection",
         "summary": "Rubrik lesen",
+        "x-eduksx-ability": "public",
         "description": "Rubrik mit allen Feldern der Positivliste.",
         "security": [],
         "responses": {

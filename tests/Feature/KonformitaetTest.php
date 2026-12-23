@@ -48,4 +48,14 @@ final class KonformitaetTest extends BestandTestCase
     {
         $this->assertLoggingMasksPersonalData('single');
     }
+
+    public function test_klassifizierung(): void
+    {
+        $this->assertClassificationConforms();
+    }
+
+    public function test_rollen(): void
+    {
+        $this->assertRolesConform();
+    }
 }

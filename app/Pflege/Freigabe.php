@@ -17,7 +17,7 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
- * Veröffentlicht Entwürfe oder lehnt sie ab (CDX-F-23): nur durch einen Menschen mit dem Recht «content.edit-shared». Jede
+ * Veröffentlicht Entwürfe oder lehnt sie ab (CDX-F-23): nur durch einen Menschen mit dem Recht «shared_content.edit». Jede
  * Freigabe einer Normenhierarchie legt eine unveränderliche Fassung ab (CDX-F-30).
  */
 final class Freigabe

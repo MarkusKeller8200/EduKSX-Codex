@@ -17,7 +17,7 @@ return [
         'roles' => [],
         'events_emitted' => [],
         'events_consumed' => [],
-        'classification' => 'internal',
+        'classification' => 'confidential', // Konten, Einladungen und Empfänger; die Rechtssammlung selbst ist öffentlich
         'data_license' => 'CC-BY-4.0',
         'ui' => [
             'elements' => '/embed/v1/codex.js',
@@ -49,6 +49,23 @@ return [
         'login_path' => '/anmelden',
         'admin_paths' => ['admin', 'admin/*'],
         'step_up_minutes' => 10,
+    ],
+
+    // Rollen und Rechte (KONZEPT-ROLLEN RO1, RO2); durchgesetzt über die Gates im AppServiceProvider, immer mit zweitem Faktor.
+    // Eine Zuteilung zu Herausgebern schränkt die Redaktion auf diese Sammlungen ein (User::mayEditPublisher).
+    'access' => [
+        'abilities' => [
+            'collection.read' => ['scope_action' => 'read', 'label' => 'Rechtssammlung lesen (öffentlich)'],
+            'content.edit' => ['scope_action' => 'write', 'label' => 'Redaktion öffnen'],
+            'shared_content.edit' => ['scope_action' => 'write', 'label' => 'Gemeinsame Inhalte pflegen und veröffentlichen (Konten ohne Zuteilung)'],
+            'publisher.edit' => ['scope_action' => 'write', 'label' => 'Sammlung eines Herausgebers pflegen und publizieren'],
+            'administration.access' => ['scope_action' => 'admin', 'label' => 'Administration: Konten, Dienstkonten, Protokoll'],
+        ],
+        'roles' => [
+            'reader' => ['collection.read'],
+            'editor' => ['reader', 'content.edit', 'shared_content.edit', 'publisher.edit'],
+            'admin' => ['editor', 'administration.access'],
+        ],
     ],
 
     // Heikle Schritte der Administration nur mit frischer Bestätigung (KONZEPT-ADMIN AD8)

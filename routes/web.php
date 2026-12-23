@@ -172,7 +172,7 @@ Route::prefix('redaktion')->middleware(['auth', 'zweiter-faktor', 'can:content.e
             Route::delete('/erlasse/{id}/fassungen/{version}', 'destroyVersion')->name('fassung.loeschen');
         });
     });
-    Route::middleware('can:content.edit-shared')->group(function (): void {
+    Route::middleware('can:shared_content.edit')->group(function (): void {
         Route::controller(ImportController::class)->prefix('importe')->whereUuid('id')->group(function (): void {
             Route::get('/', 'index')->name('importe');
             Route::post('/', 'store')->name('importe.pruefen');

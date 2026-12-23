@@ -28,7 +28,7 @@ class HandleInertiaRequests extends Middleware
                 // Nur für die Anzeige; geprüft wird immer auf dem Server
                 'can' => [
                     'edit' => Gate::allows('content.edit'),
-                    'editShared' => Gate::allows('content.edit-shared'),
+                    'editShared' => Gate::allows('shared_content.edit'),
                     'administration' => Gate::allows('administration.access'),
                 ],
                 'publishers' => $user !== null && ! $user->mayEditShared() ? $user->publishers()->pluck('publishers.publisher_key')->all() : [],

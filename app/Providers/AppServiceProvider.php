@@ -45,7 +45,7 @@ class AppServiceProvider extends ServiceProvider
 
         // Rechte (CX2, MV1): geprüft wird immer auf dem Server
         Gate::define('content.edit', fn (User $user): bool => $user->isEditor() && $user->hasTwoFactor());
-        Gate::define('content.edit-shared', fn (User $user): bool => $user->mayEditShared() && $user->hasTwoFactor());
+        Gate::define('shared_content.edit', fn (User $user): bool => $user->mayEditShared() && $user->hasTwoFactor());
         Gate::define('publisher.edit', fn (User $user, string $publisherId): bool => $user->hasTwoFactor() && $user->mayEditPublisher($publisherId));
         Gate::define('administration.access', fn (User $user): bool => $user->isAdmin() && $user->hasTwoFactor());
 

@@ -26,7 +26,7 @@ class VorschauController extends Controller
     {
         $own = $this->stored($dokument, $request->query('fassung'));
         if ($own !== null) {
-            return $this->pdf($own, $dokument);
+            return $this->pdf($own['body'], $dokument, $own['public']);
         }
         abort_unless((bool) config('codex.pdf_preview'), 404);
         $document = array_find(Bereiche::get('dokumente'), fn (array $d): bool => $d['vid'] === $dokument);
@@ -57,8 +57,12 @@ class VorschauController extends Controller
         return $this->pdf($body, $dokument);
     }
 
-    /** Von der Gemeinde hochgeladenes PDF; ohne Angabe die geltende Fassung. Entwürfe sieht nur, wer die Sammlung pflegt. */
-    private function stored(string $key, mixed $version): ?string
+    /**
+     * Von der Gemeinde hochgeladenes PDF; ohne Angabe die geltende Fassung. Entwürfe sieht nur, wer die Sammlung pflegt.
+     *
+     * @return array{body: string, public: bool}|null
+     */
+    private function stored(string $key, mixed $version): ?array
     {
         $row = DB::table('act_versions')->join('legal_acts', 'legal_acts.id', '=', 'legal_act_id')->where('act_key', $key)->whereNull('legal_acts.deleted_at')->whereNotNull('storage_reference')
             ->when(is_string($version) && Str::isUuid($version), fn ($q) => $q->where('act_versions.id', $version), fn ($q) => $q->where('act_versions.status', 'current'))
@@ -68,14 +72,14 @@ class VorschauController extends Controller
         }
         abort_if($row->status === 'draft' && ! Gate::allows('publisher.edit', $row->publisher_id), 404);
 
-        return Ablage::read($row->storage_reference) ?? abort(404);
+        return ['body' => Ablage::read($row->storage_reference) ?? abort(404), 'public' => $row->status !== 'draft'];
     }
 
-    private function pdf(string $body, string $name): Response
+    private function pdf(string $body, string $name, bool $public = true): Response
     {
         return response($body, 200, [
             'Content-Type' => 'application/pdf', 'Content-Disposition' => 'inline; filename="'.Str::slug($name).'.pdf"',
-            'Cache-Control' => 'public, max-age=3600', 'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => $public ? 'public, max-age=3600' : 'private, no-store', 'X-Content-Type-Options' => 'nosniff',
             ContentSecurityPolicy::EMBEDDABLE => '1',
         ]);
     }

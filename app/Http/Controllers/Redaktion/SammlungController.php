@@ -57,7 +57,7 @@ final class SammlungController extends Controller
     /** Leere Sammlung für einen Schulträger, der den Codex als Rechtssammlung nutzen will */
     public function create(Request $request): RedirectResponse
     {
-        Gate::authorize('content.edit-shared');
+        Gate::authorize('shared_content.edit');
         $data = $request->validate(['traeger' => ['required', 'string'], 'website' => ['nullable', 'url:https', 'max:300']]);
         [$kind, $id] = array_pad(explode(':', $data['traeger'], 2), 2, '');
         abort_unless(in_array($kind, ['sg', 'eg'], true), 422);
