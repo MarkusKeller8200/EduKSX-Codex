@@ -52,8 +52,8 @@ export default function AngabenPruefen({
                         <ol className="small">
                             <li>
                                 Die Redaktion stellt je Schulträger einen
-                                zufälligen PIN aus. Gespeichert ist er nur
-                                verschlüsselt als Prüfwert.
+                                zufälligen PIN aus. Gespeichert ist nur ein
+                                Prüfwert, nie der PIN selbst.
                             </li>
                             <li>
                                 Der PIN geht per E-Mail oder Brief an die

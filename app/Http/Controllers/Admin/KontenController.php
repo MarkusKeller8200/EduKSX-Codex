@@ -27,7 +27,7 @@ final class KontenController extends Controller
         return Inertia::render('admin/konten', [
             'konten' => User::query()->with('publishers')->orderBy('name')->get()->map(fn (User $u): array => [
                 'id' => $u->id, 'name' => $u->name, 'email' => $u->email, 'role' => $u->role, 'is_active' => $u->is_active, 'zweiFaktor' => $u->hasTwoFactor(),
-                'zuletzt' => $u->last_login_at?->toDateString(), 'publishers' => $u->publishers->pluck('publisher_key')->all(),
+                'zuletzt' => $u->last_login_at?->format('d.m.Y'), 'publishers' => $u->publishers->pluck('publisher_key')->all(),
             ])->all(),
             'rollen' => User::ROLES,
             'organisationen' => Publisher::query()->where('level', 'municipal')->whereNull('deleted_at')->orderBy('name')->get(['publisher_key', 'name'])->map->only(['publisher_key', 'name'])->all(),

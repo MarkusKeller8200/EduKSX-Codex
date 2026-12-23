@@ -133,41 +133,43 @@ export default function Uebersicht() {
             <div className="spalten">
                 <section className="karte">
                     <h2>Fortschritt je Bezirk</h2>
-                    <table className="kompakt">
-                        <thead>
-                            <tr>
-                                <th scope="col">Bezirk</th>
-                                <th scope="col">Politische Gemeinden</th>
-                                <th scope="col">Schulgemeinden</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {bezirke.map((x, i) => (
-                                <tr key={i}>
-                                    <th scope="row">
-                                        <Link href={link('bezirk', x.b)}>
-                                            {x.b}
-                                        </Link>
-                                    </th>
-                                    <td>
-                                        <Balken teil={x.erf} ganz={x.n} />
-                                    </td>
-                                    <td>
-                                        {x.sg ? (
-                                            <Balken
-                                                teil={x.sgErf}
-                                                ganz={x.sg}
-                                            />
-                                        ) : (
-                                            <span className="small muted">
-                                                keine
-                                            </span>
-                                        )}
-                                    </td>
+                    <div className="tabelle-wrap">
+                        <table className="kompakt">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Bezirk</th>
+                                    <th scope="col">Politische Gemeinden</th>
+                                    <th scope="col">Schulgemeinden</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
+                            </thead>
+                            <tbody>
+                                {bezirke.map((x, i) => (
+                                    <tr key={i}>
+                                        <th scope="row">
+                                            <Link href={link('bezirk', x.b)}>
+                                                {x.b}
+                                            </Link>
+                                        </th>
+                                        <td>
+                                            <Balken teil={x.erf} ganz={x.n} />
+                                        </td>
+                                        <td>
+                                            {x.sg ? (
+                                                <Balken
+                                                    teil={x.sgErf}
+                                                    ganz={x.sg}
+                                                />
+                                            ) : (
+                                                <span className="small muted">
+                                                    keine
+                                                </span>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
                 </section>
                 <section className="karte">
                     <h2>Handlungsbedarf nach Leitfaden</h2>
@@ -210,66 +212,70 @@ export default function Uebersicht() {
             <div className="spalten">
                 <section className="karte">
                     <h2>Erfasste Rechtssammlungen</h2>
-                    <table className="kompakt">
-                        <thead>
-                            <tr>
-                                {[
-                                    'Organisation',
-                                    'Bezirk',
-                                    'Dok.',
-                                    'Analyse',
-                                    'Leitfaden',
-                                ].map((t, i) => (
-                                    <th key={i} scope="col">
-                                        {t}
-                                    </th>
-                                ))}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {orgsSortiert.map((o, i) => (
-                                <tr key={i}>
-                                    <th scope="row">
-                                        <Link href={link('org', o.id)}>
-                                            {o.kurz}
-                                        </Link>
-                                        <div className="small muted">
-                                            {o.typ}
-                                        </div>
-                                    </th>
-                                    <td>{o.bezirk}</td>
-                                    <td className="zahlrechts">
-                                        {o.anzahl_dokumente}
-                                    </td>
-                                    <td className="nowrap small">{`v${o.analyse_version} · ${o.analysiert_am}`}</td>
-                                    <td className="nowrap">
-                                        <LfZusammenfassung o={o} />
-                                    </td>
+                    <div className="tabelle-wrap">
+                        <table className="kompakt">
+                            <thead>
+                                <tr>
+                                    {[
+                                        'Organisation',
+                                        'Bezirk',
+                                        'Dok.',
+                                        'Analyse',
+                                        'Leitfaden',
+                                    ].map((t, i) => (
+                                        <th key={i} scope="col">
+                                            {t}
+                                        </th>
+                                    ))}
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </section>
-                <section className="karte">
-                    <h2>Dokumentarten (alle erfassten Dokumente)</h2>
-                    <table className="kompakt">
-                        <tbody>
-                            {Object.keys(arten)
-                                .sort((a, b) => arten[b] - arten[a])
-                                .map((a, i) => (
+                            </thead>
+                            <tbody>
+                                {orgsSortiert.map((o, i) => (
                                     <tr key={i}>
-                                        <th scope="row">{D.arten[a]}</th>
-                                        <td>
-                                            <Balken
-                                                teil={arten[a]}
-                                                ganz={dokumente}
-                                                text={`${arten[a]} · ${Math.round((arten[a] / dokumente) * 100)} %`}
-                                            />
+                                        <th scope="row">
+                                            <Link href={link('org', o.id)}>
+                                                {o.kurz}
+                                            </Link>
+                                            <div className="small muted">
+                                                {o.typ}
+                                            </div>
+                                        </th>
+                                        <td>{o.bezirk}</td>
+                                        <td className="zahlrechts">
+                                            {o.anzahl_dokumente}
+                                        </td>
+                                        <td className="nowrap small">{`v${o.analyse_version} · ${o.analysiert_am}`}</td>
+                                        <td className="nowrap">
+                                            <LfZusammenfassung o={o} />
                                         </td>
                                     </tr>
                                 ))}
-                        </tbody>
-                    </table>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section className="karte">
+                    <h2>Dokumentarten (alle erfassten Dokumente)</h2>
+                    <div className="tabelle-wrap">
+                        <table className="kompakt">
+                            <tbody>
+                                {Object.keys(arten)
+                                    .sort((a, b) => arten[b] - arten[a])
+                                    .map((a, i) => (
+                                        <tr key={i}>
+                                            <th scope="row">{D.arten[a]}</th>
+                                            <td>
+                                                <Balken
+                                                    teil={arten[a]}
+                                                    ganz={dokumente}
+                                                    text={`${arten[a]} · ${Math.round((arten[a] / dokumente) * 100)} %`}
+                                                />
+                                            </td>
+                                        </tr>
+                                    ))}
+                            </tbody>
+                        </table>
+                    </div>
                     <p className="small muted">
                         Einordnung nach Leitfaden Ziff. 5–8 anhand von Titel und
                         Ablageort – ein Anhaltspunkt, keine rechtliche Prüfung.

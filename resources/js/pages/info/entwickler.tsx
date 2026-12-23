@@ -88,7 +88,7 @@ export default function Entwickler({
                     </button>{' '}
                     <a
                         className="btn"
-                        href={`/embed/${org}`}
+                        href={`/embed/${encodeURIComponent(org)}`}
                         target="_blank"
                         rel="noopener"
                     >
@@ -96,7 +96,7 @@ export default function Entwickler({
                     </a>{' '}
                     <a
                         className="btn"
-                        href={`/demo/${org}/iframe`}
+                        href={`/demo/${encodeURIComponent(org)}/iframe`}
                         target="_blank"
                         rel="noopener"
                     >

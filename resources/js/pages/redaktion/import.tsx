@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { useState } from 'react';
 import { Badge, type Ton } from '@/components/bausteine';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
+import { feldname } from '@/lib/felder';
 import { type Import, ImportStatus } from '@/pages/redaktion/importe';
 
 type Eintrag = {
@@ -203,7 +204,7 @@ function Unterschiede({ u }: { u: NonNullable<Eintrag['aenderungen']> }) {
                 <tbody>
                     {Object.entries(u).map(([feld, w]) => (
                         <tr key={feld}>
-                            <th scope="row">{feld}</th>
+                            <th scope="row">{feldname(feld)}</th>
                             <td className="break-words">{lesbar(w.old)}</td>
                             <td className="break-words">{lesbar(w.new)}</td>
                         </tr>

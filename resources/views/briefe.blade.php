@@ -13,7 +13,7 @@
     </style>
 </head>
 <body>
-    <p class="hinweis"><strong>Bitte jetzt drucken.</strong> Diese PIN werden nirgends gespeichert und nur dieses eine Mal gezeigt. Beim Neuladen der Seite entstehen keine weiteren.</p>
+    <p class="hinweis"><strong>Bitte jetzt drucken.</strong> Diese PIN werden nirgends gespeichert und nur dieses eine Mal gezeigt. Die Seite bitte nicht neu laden, sonst werden neue PIN ausgestellt.</p>
     @forelse ($briefe as $brief)
         <section class="brief">
             <p class="adresse">{{ $brief['name'] }}@foreach ($brief['adresse'] as $zeile)<br>{{ $zeile }}@endforeach</p>

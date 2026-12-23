@@ -2,6 +2,7 @@ import { router } from '@inertiajs/react';
 import { useState } from 'react';
 import { Feld } from '@/components/formular';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
+import { NAMEN } from '@/lib/felder';
 
 /** s Text, i Zahl, a Liste mit einer Zeile je Wert, sonst Name einer Unterliste */
 type Felder = Record<string, Record<string, string>>;
@@ -9,55 +10,6 @@ type Wert = string | number | string[] | Eintrag[] | undefined;
 type Eintrag = { [feld: string]: Wert };
 type Werte = Record<string, Record<string, string>>;
 
-const NAMEN: Record<string, string> = {
-    hierarchy_key: 'Schlüssel',
-    topic_key: 'Schlüssel',
-    document_key: 'Schlüssel',
-    number: 'Nummer',
-    title: 'Titel',
-    short_title: 'Kurztitel',
-    hierarchy_group: 'Gruppe',
-    levels: 'Ebenen',
-    note: 'Hinweis',
-    position: 'Reihenfolge',
-    nodes: 'Erlasse in der Hierarchie',
-    edges: 'Verbindungen',
-    node_key: 'Kürzel',
-    level_index: 'Ebene (0 = oberste)',
-    citation: 'Fundstelle',
-    act_kind: 'Art des Erlasses',
-    external_url: 'Adresse',
-    match_pattern: 'Suchmuster',
-    exclusion_pattern: 'Ausschlussmuster',
-    uncertain_pattern: 'Muster «unsicher»',
-    links: 'Beschlüsse und weitere Links',
-    url: 'Adresse',
-    from_node_key: 'Von (Kürzel)',
-    to_node_key: 'Nach (Kürzel)',
-    relation: 'Beschreibung',
-    relation_type: 'Art der Verbindung',
-    evidences: 'Belegstellen',
-    location: 'Stelle',
-    side: 'Seite des Belegs',
-    audience: 'Zielgruppe',
-    questions: 'Fragen',
-    hierarchy_keys: 'Hierarchien (Schlüssel)',
-    provisions: 'Gesetzesstellen',
-    notes: 'Hinweise kantonaler Stellen',
-    publisher_name: 'Herausgeber',
-    retrieved_at: 'Abgerufen am',
-    category_number: 'Nummer der Kategorie',
-    category_title: 'Kategorie',
-    document: 'Dokument',
-    obligation: 'Pflicht',
-    intake: 'Aufnahme',
-    document_class: 'Dokumenttyp',
-    source: 'Quelle',
-    source_url: 'Adresse der Quelle',
-    remark: 'Bemerkung',
-    legal_area_number: 'Nummer des Rechtsgebiets',
-    relevance: 'Relevanz',
-};
 const LANG = ['note', 'remark', 'relevance', 'relation'];
 
 export default function Inhalt({

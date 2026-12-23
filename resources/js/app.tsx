@@ -13,12 +13,22 @@ function cspNonce(): string | undefined {
     );
 }
 
+function lesbar(teil: string): string {
+    try {
+        return decodeURIComponent(teil);
+    } catch {
+        return teil;
+    }
+}
+
 // Adressen des Prototyps (#/org/…) weiterleiten: gleiche Pfade, nur ohne #
 const alt = /^#[\\/]+(\w.*)$/.exec(window.location.hash);
 if (alt) {
-    window.location.replace(
-        `/${alt[1].replace(/^eltern(?=\/|$)/, 'wegweiser')}`,
-    );
+    const teile = alt[1]
+        .replace(/^eltern(?=\/|$)/, 'wegweiser')
+        .split('/')
+        .map((teil) => encodeURIComponent(lesbar(teil)));
+    window.location.replace(`/${teile.join('/')}`);
 }
 
 void createInertiaApp({
