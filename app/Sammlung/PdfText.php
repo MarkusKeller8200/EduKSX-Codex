@@ -149,7 +149,9 @@ final class PdfText
             } else {
                 // Kapitälchen: grosser Anfangsbuchstabe ohne Abstand zum Rest («T RÄGERGEMEINDEN»)
                 $joined = $i > 0 && $space < 0.02 * $height && preg_match('/^\p{Lu}$/u', $words[$i - 1]['text']) === 1 && preg_match('/^\p{Lu}{2}/u', $word['text']) === 1;
-                $text .= ($joined ? '' : ' ').$word['text'];
+                // «1.   Aussprache»: Sprung nach der Nummer heisst Aufzählung, ein Wortabstand («55. Altersjahr») nicht
+                $jump = $space > 0.5 * $height && preg_match('/^\s*\d{1,2}\.(?:,?\x{1}\[\^\d+\])*$/u', $text) === 1;
+                $text .= ($joined ? '' : ' ').($jump ? "\u{3}" : '').$word['text'];
             }
         }
 
@@ -277,7 +279,8 @@ final class PdfText
             }
             if ($best !== null) {
                 $raised = preg_match('/^\d{1,2}$/', $label['text']) === 1 && $label['height'] < 0.85 * $lines[$best]['height'];
-                $lines[$best] = [...$lines[$best], 'text' => ($raised ? strtr($label['text'], self::RAISED) : $label['text']).' '.$lines[$best]['text'], 'left' => $label['left']];
+                $jump = preg_match('/^\d{1,2}\.$/', $label['text']) === 1 ? "\u{3}" : '';
+                $lines[$best] = [...$lines[$best], 'text' => ($raised ? strtr($label['text'], self::RAISED) : $label['text'])." {$jump}".$lines[$best]['text'], 'left' => $label['left']];
                 $lines[$i] = [...$label, 'text' => ''];
             }
         }
@@ -330,6 +333,8 @@ final class PdfText
         $heading = 0.0;   // Schrifthöhe des Titels, der gerade über mehrere Zeilen läuft
         $untitled = false;   // Artikel ohne Titel auf derselben Zeile
         foreach (self::spaced($pages, $body) as ['text' => $line, 'height' => $height, 'gap' => $gap, 'tight' => $tight]) {
+            $item = $sections !== null && str_contains($line, "\u{3}");
+            $line = str_replace("\u{3}", '', $line);
             // «§ 3.[^21] …», «D.[^56] Titel»: Die Fussnote der Nummer kommt hinter den Titel
             $mark = '';
             $original = $line;
@@ -374,7 +379,7 @@ final class PdfText
                     continue;
                 }
             }
-            if (($large && mb_strlen($line) <= 120 && $ended) || (self::isHeading($line) && $ended)) {
+            if (! $item && $ended && ($large && mb_strlen($line) <= 120 || self::isHeading($line))) {
                 $blocks = self::closed($blocks, $text);
                 $text = '';
                 $blocks[] = ($blocks === [] ? '# ' : '## ').$line.$mark;
@@ -395,9 +400,8 @@ final class PdfText
                 $blocks = self::closed($blocks, $text);
                 $text = '';
                 $text = "- {$line}";
-            } elseif ($sections !== null && preg_match('/^- (?:[a-z]{1,2}|\d{1,2})\. /u', $text) === 1 && preg_match('/^\d{1,2}\.\s+(?!(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b)\p{L}/u', $line) === 1
-                && preg_match('/\b(?:vom|am|ab|per|zum|bis|und)$/u', self::withoutMark($text)) !== 1) {
-                $blocks = self::closed($blocks, $text);   // «1. Aussprache,» unter «a. durch die Schulleitung»
+            } elseif ($item) {
+                $blocks = self::closed($blocks, $text);
                 $text = "- {$line}";
             } elseif (preg_match('/^[⁰¹²³⁴⁵⁶⁷⁸⁹]+\s/u', $line) === 1) {
                 $blocks = self::closed($blocks, $text);

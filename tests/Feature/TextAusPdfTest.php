@@ -51,7 +51,7 @@ final class TextAusPdfTest extends BestandTestCase
     {
         $text = PdfText::extract((string) file_get_contents(base_path('tests/Fixtures/zhlex.pdf')), sideTitles: true)['markdown'] ?? '';
         $this->assertStringStartsWith("# Musterschulgesetz (MSG)\n\n(vom 7. Februar 2025)[^1]", $text);
-        foreach (["### § 1. Gegenstand, Geltungsbereich\n\n¹ Dieses Gesetz regelt", "\n\n² Das Gesetz gilt", "### § 2. Bildungs- und Erziehungsaufgaben[^2]\n\nDie Volksschule erzieht zu einem Verhalten, das sich an christlichen", "### § 3 a. Personendaten a. Im Allgemeinen[^2][^1],[^5]\n\n¹ Die zuständigen", "### § 4. b. Meldepflichten\n\nBei einem", "bisherige Recht.[^3]\n\n## C. Schlussbestimmungen[^4]\n\n### § 6 e. c. Massnahmen\n\n", "- a. durch die Schulleitung\n\n- 1. Aussprache,\n\n- 2. schriftlicher"] as $expected) {
+        foreach (["### § 1. Gegenstand, Geltungsbereich\n\n¹ Dieses Gesetz regelt", "\n\n² Das Gesetz gilt", "### § 2. Bildungs- und Erziehungsaufgaben[^2]\n\nDie Volksschule erzieht zu einem Verhalten, das sich an christlichen", "### § 3 a. Personendaten a. Im Allgemeinen[^2][^1],[^5]\n\n¹ Die zuständigen", "### § 4. b. Meldepflichten\n\nBei einem", "bisherige Recht.[^3]\n\n## C. Schlussbestimmungen[^4]\n\n### § 6 e. c. Massnahmen\n\n", "- a. durch die Schulleitung\n\n- 1. Aussprache,\n\n- 2.[^5] schriftlicher Verweis nach Vollendung des 55. Altersjahres.", "- 5. Das Gesetz über die Schulen und Horte,\n\n- 6. das Reglement."] as $expected) {
             $this->assertStringContainsString($expected, $text);
         }
         $this->assertStringContainsString("[^1]: OS 81, 194; Begründung siehe Amtsblatt.\n\n[^2]: Fassung", $text);
