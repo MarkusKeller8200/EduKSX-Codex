@@ -4,17 +4,15 @@ namespace App\Http\Controllers\Api;
 
 use App\Fachlogik\Textstelle;
 use App\Fachlogik\Textvergleich;
-use App\Sammlung\Erlasse;
 use App\Schnittstelle\Beschreibung;
 use App\Schnittstelle\Ressourcen;
+use App\Schnittstelle\Suche;
 use EduKSX\Core\Http\ETag;
 use EduKSX\Core\Problem\ProblemException;
-use Illuminate\Database\Query\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use stdClass;
 
@@ -69,26 +67,14 @@ final class ErlassController
         if (mb_strlen($query) < 2 || mb_strlen($query) > 200) {
             throw ProblemException::common(422, 'validation_failed', 'q muss 2 bis 200 Zeichen lang sein.');
         }
-        $words = array_slice(preg_split('/\s+/u', $query) ?: [], 0, 8);
+        $words = array_slice(preg_split('/\s+/u', $query) ?: [$query], 0, 8);
         $limit = $request->filled('limit') ? min(200, max(1, $request->integer('limit'))) : 50;
         $publisher = $request->query('publisher_id');
         $valid = self::date($request, 'valid_on') ?? now()->toDateString();
-        $versions = Ressourcen::versions($valid)->select('*')->distinct('legal_act_id')->reorder('legal_act_id')->orderByRaw('valid_from desc nulls last')->orderBy('position');
-        $rows = Erlasse::published(DB::table('legal_acts as a'), table: 'a')->join('publishers as p', 'p.id', '=', 'a.publisher_id')->leftJoinSub($this->first($versions), 'v', 'v.legal_act_id', '=', 'a.id')
-            ->whereNull('a.deleted_at')->whereNull('p.deleted_at');
-        foreach ($words as $word) {
-            $like = '%'.addcslashes($word, '%_\\').'%';
-            $rows->where(fn ($w) => $w->whereLike('a.title', $like)->orWhereLike('a.citation', $like)->orWhereLike('v.text_markdown', $like));
+        if (is_string($publisher) && $publisher !== '' && ! Str::isUuid($publisher)) {
+            throw ProblemException::common(422, 'validation_failed', 'publisher_id ist ungültig.');
         }
-        if (is_string($publisher) && $publisher !== '') {
-            $rows->where('p.id', Str::isUuid($publisher) ? $publisher : throw ProblemException::common(422, 'validation_failed', 'publisher_id ist ungültig.'));
-        }
-        if ($request->filled('level')) {
-            $rows->where('p.level', (string) $request->string('level'));
-        }
-        $first = '%'.addcslashes($words[0], '%_\\').'%';
-        $found = $rows->orderByRaw('(a.title ILIKE ?) DESC', [$first])->orderBy('a.title')->orderBy('a.id')->limit($limit + 1)
-            ->get(['a.id', 'a.title', 'a.citation', 'a.act_key', 'p.name as publisher', 'v.label', 'v.supplement_number', 'v.text_markdown', 'v.file_url', 'v.source_url', 'v.paragraph_count']);
+        $found = Suche::find($words, $valid, is_string($publisher) && $publisher !== '' ? $publisher : null, $request->filled('level') ? (string) $request->string('level') : null, $limit + 1);
 
         return ETag::publicJson($request, [
             'data' => $found->take($limit)->map(fn (stdClass $r): array => $this->hit($r, $words))->all(),
@@ -164,11 +150,6 @@ final class ErlassController
         }
 
         return $version?->paragraph_count === null ? ($version->file_url ?? $version->source_url ?? null) : route('text', ['ls' => $key, 'nachtrag' => $version->supplement_number]);
-    }
-
-    private function first(Builder $versions): Builder
-    {
-        return $versions->select(['legal_act_id', 'label', 'supplement_number', 'text_markdown', 'file_url', 'source_url', 'paragraph_count']);
     }
 
     /**
