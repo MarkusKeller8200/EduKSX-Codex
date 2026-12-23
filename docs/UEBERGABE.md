@@ -71,6 +71,8 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 ### Sitzung 2026-12-23, Abend – Aufnahme, Muster und Betrieb
 
 - Auftrag: bis 24.12., 04:00 selbständig weiterarbeiten und alles selbst entscheiden. Umgesetzt: #34 bis #44.
+- Zweite Durchsicht des Codes: Dateien mit mehrdeutigem Namen warten im Eingangskorb, statt das Hochladen abzubrechen (#34);
+  künftige Nachträge des Kantons werden erst ab ihrem Publikationsdatum vorgeschlagen (#41).
 - Durchsicht aller Seiten mit axe (WCAG 2.1 AA), hell und dunkel, PC und Handy: Tabellen mit der Tastatur erreichbar,
   Farben im dunklen Modus, kein seitliches Überlaufen, Dialoge wieder in der Mitte.
 - Suche mit 11 000 Fassungen gemessen und beschleunigt; Lieferung mit 10 000 Einträgen in 13 s geprüft (CDX-NF-08).
