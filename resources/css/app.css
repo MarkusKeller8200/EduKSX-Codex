@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@eduksx/ui/tokens.css';
+@import '@eduksx/ui/theme.css';
+@import './codex.css';
+
+@source '../views';
+@source '../../node_modules/@eduksx/ui/dist';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before {
+        border-color: var(--border);
+    }
+    body {
+        background: var(--background);
+        color: var(--foreground);
+    }
+}

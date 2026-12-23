@@ -40,8 +40,9 @@ final class Hierarchien
                     'text' => isset($counts[$node->legal_act_id]),
                     'versionen' => $node->legal_act_id !== null ? (int) ($counts[$node->legal_act_id] ?? 0) : null,
                     'themen' => $topics[$node->citation] ?? [],
-                    'liste' => $list,
-                    'beispiele' => self::examples($node->match_pattern, $node->exclusion_pattern),
+                    // nur wo vorgesehen: die Anzeige unterscheidet «keine Beispiele gefunden» von «führt keine»
+                    ...($list === [] ? [] : ['liste' => $list]),
+                    ...($node->match_pattern === null ? [] : ['beispiele' => self::examples($node->match_pattern, $node->exclusion_pattern)]),
                 ];
             })->values()->all();
             $byId = $own->keyBy('id');

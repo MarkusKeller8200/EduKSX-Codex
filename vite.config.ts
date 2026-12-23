@@ -3,7 +3,6 @@ import babel from '@rolldown/plugin-babel';
 import tailwindcss from '@tailwindcss/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
@@ -15,14 +14,6 @@ export default defineConfig({
                 'resources/js/api-docs.ts',
             ],
             refresh: true,
-            // Inter: beim Build geladen und selbst ausgeliefert, keine Verbindung zu Dritten im Browser
-            fonts: [
-                bunny('Inter', {
-                    weights: [400, 500, 600, 700],
-                    // Ohne Zusatzpaket «fontaine»: Fallback ist system-ui (app.css --font-sans)
-                    optimizedFallbacks: false,
-                }),
-            ],
         }),
         inertia(),
         react(),

@@ -35,6 +35,8 @@ final class Recht
                 'version' => $current['version'] ?? null,
                 'veroeffentlicht' => $current === null ? null : ($current['veroeffentlicht'] ?? $current['inkraft']),
                 'themen' => $topics[Importer::firstCitation((string) $row->citation) ?? ''] ?? [],
+                'abk' => '',
+                'direkt' => [],
                 ...Felder::toDisplay('legal_bases', $row),
             ];
         });

@@ -61,9 +61,9 @@ return [
         'setting' => null,
     ],
 
-    // Vorschau der PDF und Nachbau in eigenen Rahmen; Kartenkacheln regelt ContentSecurityPolicy
+    // Vorschau der PDF und Nachbau in eigenen Rahmen; https: für «Original ⟷ Nachbau» mit den Websites der Gemeinden
     'security_headers' => [
-        'frame_src' => ["'self'"],
+        'frame_src' => ["'self'", 'https:'],
         'hsts' => 'max-age=31536000; includeSubDomains',
     ],
 

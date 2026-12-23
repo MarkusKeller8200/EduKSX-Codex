@@ -63,6 +63,9 @@ final class Bereiche
             'elternwegweiser' => Wegweiser::topics('parents'),
             'praxisthemen' => Wegweiser::topics('school_leaders'),
             'monitoring' => app(Rechtsaenderung::class)->all(),
+            // Zusammengestellt für die Oberfläche (resources/js/lib/bestand.ts)
+            'grund' => Verzeichnis::base(),
+            'schulstandorte' => [...self::get('standorte'), 'verwaltungen' => self::get('verwaltungen'), 'anlagen' => self::get('anlagen'), 'schultraegerkarte' => self::get('schultraegerkarte')],
             'stand', 'bezirke', 'leitfaden', 'arten', 'gemeindearten', 'schulstufen', 'gemeindeamt_eckwerte', 'standorte', 'schultraegerkarte' => Verzeichnis::reference($name),
             default => throw new InvalidArgumentException("Unbekannter Bereich «{$name}»."),
         };

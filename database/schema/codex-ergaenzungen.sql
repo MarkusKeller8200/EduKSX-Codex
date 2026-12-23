@@ -30,7 +30,7 @@ COMMENT ON COLUMN act_version_differences.summary IS 'Zusammenfassung – Anzahl
 -- Redaktionelle Stammangaben ohne eigene Tabelle: Leitfaden, Eckwerte, Bezeichnungen, Karte der Schulträger, Stand der Daten
 CREATE TABLE reference_data (
     data_key    text PRIMARY KEY,
-    value       jsonb NOT NULL,
+    value       json NOT NULL,   -- json statt jsonb: die Reihenfolge der Schlüssel zählt (Legenden)
     updated_at  timestamptz NOT NULL DEFAULT now()
 );
 COMMENT ON TABLE reference_data IS 'Stammangaben der Anzeige (Leitfaden, Eckwerte, Bezeichnungen, Schulträgerkarte)';

@@ -62,7 +62,8 @@ final class Matrix
     }
 
     /**
-     * Pflichtkatalog je Organisation: Treffer über die Suchmuster; «keine Relevanz» der Redaktion zählt nicht mit.
+     * Pflichtkatalog je Organisation: Treffer über die Suchmuster; «keine Relevanz» der Redaktion zählt nicht mit. Die Bemerkung dazu ist intern und
+     * geht nur an die Redaktion (App\Fachlogik\Pruefstand).
      *
      * @return array{list<array<string, mixed>>, array<string, array<string, array<string, mixed>>>, array<string, array<string, mixed>>}
      */
@@ -77,8 +78,8 @@ final class Matrix
         }
         $excluded = [];
         foreach (DB::table('mandatory_document_assessments')->join('publishers', 'publishers.id', '=', 'publisher_id')->join('mandatory_documents', 'mandatory_documents.id', '=', 'mandatory_document_id')
-            ->where('is_relevant', false)->whereNull('mandatory_document_assessments.deleted_at')->get(['publisher_key', 'document_key', 'reason', 'note']) as $a) {
-            $excluded[$a->publisher_key][$a->document_key] = ['grund' => $a->reason, 'bemerkung' => $a->note];
+            ->where('is_relevant', false)->whereNull('mandatory_document_assessments.deleted_at')->get(['publisher_key', 'document_key', 'reason', 'decided_at']) as $a) {
+            $excluded[$a->publisher_key][$a->document_key] = ['grund' => $a->reason, 'am' => $a->decided_at === null ? null : substr((string) $a->decided_at, 0, 10)];
         }
         $rows = [];
         $cells = [];

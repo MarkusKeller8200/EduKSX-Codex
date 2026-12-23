@@ -3,6 +3,7 @@
 namespace App\Anzeige;
 
 use App\Bestand\Felder;
+use App\Support\Bereiche;
 use App\Support\Zeilen;
 use Illuminate\Support\Facades\DB;
 use stdClass;
@@ -14,7 +15,7 @@ final class Verzeichnis
     public static function municipalities(): array
     {
         return array_values(DB::table('municipalities')->orderBy('position')->orderBy('name')->get()->map(function (stdClass $row): array {
-            return [...Felder::toDisplay('municipalities', $row), 'schultraeger' => ['primar' => $row->primary_school_provider, 'sek' => $row->secondary_school_provider]];
+            return ['verwaltungen' => [], ...Felder::toDisplay('municipalities', $row), 'schultraeger' => ['primar' => $row->primary_school_provider, 'sek' => $row->secondary_school_provider]];
         })->all());
     }
 
@@ -28,6 +29,7 @@ final class Verzeichnis
             $own = Zeilen::of($members, $row->id);
 
             return [
+                'verwaltungen' => [],
                 ...Felder::toDisplay('school_communities', $row),
                 'kuerzel' => implode('-', array_filter([$row->community_kind, $row->school_level])),
                 'mitglieder' => $own->where('is_confirmed', true)->pluck('name')->values()->all(),
@@ -66,6 +68,32 @@ final class Verzeichnis
 
                 return ['adresse' => $address, ...$map($row), 'id' => explode('#', $row->site_key)[0]];
             })->all());
+    }
+
+    /**
+     * Stammangaben und Anzahlen für Menü und Rahmen.
+     *
+     * @return array<string, mixed>
+     */
+    public static function base(): array
+    {
+        $names = ['bezirke', 'leitfaden', 'arten', 'gemeindearten', 'schulstufen', 'gemeindeamt_eckwerte'];
+        $standing = self::reference('stand');
+
+        return [
+            ...array_combine($names, array_map(self::reference(...), $names)),
+            'stand' => $standing['stand'] ?? '', 'quelle_sg' => $standing['quelle_sg'] ?? '',
+            'zahlen' => [
+                'rechtsgrundlagen' => count(Bereiche::get('rechtsgrundlagen')['eintraege']),
+                'hierarchien' => count(Bereiche::get('hierarchien')),
+                'texte' => count(Bereiche::get('texte')['erlasse']),
+                'aenderungen' => count(Bereiche::get('monitoring')['aenderungen']),
+                'praxisthemen' => count(Bereiche::get('praxisthemen')),
+                'elternwegweiser' => count(Bereiche::get('elternwegweiser')),
+                'verwaltungen' => count(Bereiche::get('verwaltungen')),
+                'pflicht' => array_sum(array_map(fn (array $k): int => count($k['eintraege']), Bereiche::get('pflichtkatalog')['kategorien'])),
+            ],
+        ];
     }
 
     /** @return array<array-key, mixed> */

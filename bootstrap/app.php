@@ -33,6 +33,8 @@ return Application::configure(basePath: dirname(__DIR__))
             NoStoreWhenAuthenticated::class,
         ]);
         $middleware->alias(['zweiter-faktor' => RequireTwoFactor::class]);
+        // Berichte des Browsers tragen kein CSRF-Token
+        $middleware->preventRequestForgery(except: ['csp-bericht']);
         $middleware->redirectGuestsTo('/anmelden');
     })
     ->withExceptions(function (Exceptions $exceptions): void {

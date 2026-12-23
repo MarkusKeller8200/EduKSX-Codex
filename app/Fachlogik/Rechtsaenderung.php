@@ -189,7 +189,7 @@ final class Rechtsaenderung
                 if ($from['fundstelle'] !== 'kommunal') {
                     continue;
                 }
-                foreach ($from['beispiele'] as $example) {
+                foreach ($from['beispiele'] ?? [] as $example) {
                     if ($hits !== []) {
                         $documents["{$example['org']}|{$example['titel']}|{$h['id']}"] ??= ['org' => $example['org'], 'orgname' => $example['orgname'], 'titel' => $example['titel'],
                             'url' => $example['url'], 'thema' => $h['id'], 'thema_titel' => $h['kurz'], 'stellen' => $hits];
