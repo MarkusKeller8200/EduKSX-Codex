@@ -340,7 +340,25 @@ einzelner Erlasse über die API (schreibende API, [#48](https://github.com/Marku
 | Anweisung für die KI-Recherche | [`KI-RECHERCHE.md`](https://github.com/MarkusKeller8200/EduKSX-Prototyp/blob/68d93d22215ca56be4c53d2a5ce634650fb8dbab/docs/umsetzung/codex/KI-RECHERCHE.md) |
 | Evaluation der Rechtssammlungen | [`evaluation.md`](https://github.com/MarkusKeller8200/EduKSX-Prototyp/blob/68d93d22215ca56be4c53d2a5ce634650fb8dbab/prototypen/rechtssammlung/docs/evaluation.md) |
 
-## 13. Verlauf
+## 13. Rahmen der Anwendung
+
+Festgelegt bei der Einrichtung am 10./11.12.2026 ([#6](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/6),
+[#11](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/11)), technisch in `.github/blueprint.toml` (`[projekt]`,
+`[datenschutz]`, `[betrieb]`).
+
+| Punkt | Festlegung | Status |
+| --- | --- | --- |
+| Art | Web-Anwendung (Laravel), keine Desktop-Anwendung | Erledigt (10.12.2026) |
+| Lizenz | AGPL-3.0-or-later wie Glossary und Ident, Inhaber MarkusKeller8200 | Erledigt (10.12.2026) |
+| Sprache | Oberfläche nur auf Deutsch (Schweiz) | Erledigt (10.12.2026) |
+| Barrierefreiheit | WCAG 2.1 AA (eCH-0059), weil öffentliche Organe Codex nutzen; ergänzt CDX-NF-06; für das eigene CSS der Gemeinden gilt §4.2 | Erledigt (10.12.2026) |
+| Daten und Schutzbedarf | Personendaten (wenig, §7); Schutzbedarf «öffentlich», weil die Rechtssammlung öffentlich ist | Erledigt (10.12.2026) |
+| Anwendbares Recht | IDG Kanton Zürich für die Schulträger; zusätzlich DSG, weil bei der Einrichtung auch Unternehmen und der Bund als Nutzende angegeben wurden. Welche Rolle sie haben (z. B. Webdienstleister über die öffentliche API, §4.1), ist zu klären | Offen |
+| Datenschutz-Folgenabschätzung | ob eine DSFA bzw. Vorabkontrolle nötig ist ([#8](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/8), [DATENSCHUTZ-FOLGENABSCHAETZUNG.md](DATENSCHUTZ-FOLGENABSCHAETZUNG.md)) | Offen |
+| Umgebungen | Entwicklung (DEV), Test (TEST) und Produktion (PROD) getrennt, je mit eigenen Daten und Zugängen | Erledigt (10.12.2026) |
+| Abhängigkeiten | nur geprüfte Pakete (Lizenz und Pflege), Fremdkomponenten werden monatlich geprüft | Erledigt (10.12.2026) |
+
+## 14. Verlauf
 
 - 26.11.2026: Angelegt (MarkusKeller8200/EduKSX-Architektur#119) mit den Vorgaben von Markus Keller; CX1–CX8 im Chat entschieden.
 - 26.11.2026: §6 Aufnahme und Pflege der Dokumente (MarkusKeller8200/EduKSX-Architektur#121); CX9–CX16 im Chat entschieden.
@@ -348,3 +366,4 @@ einzelner Erlasse über die API (schreibende API, [#48](https://github.com/Marku
 - 24.12.2026: §1.1 Schulträger und Gemeindearten mit den 25 Kreissekundarschulen ergänzt (Chat vom 06.12.2026, #69).
 - 24.12.2026: Mit Pflichtenheft, Konzept «Versionen» und Entscheiden des Prototyps zusammengeführt (CX17–CX30, §9 bis §12); CX21 und
   CX22 per Kachel entschieden.
+- 24.12.2026: §13 Rahmen der Anwendung aus der Einrichtung vom 10./11.12.2026 nachgetragen ([#74](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/74)).
