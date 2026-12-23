@@ -51,10 +51,13 @@ final class TextAusPdfTest extends BestandTestCase
     {
         $text = PdfText::extract((string) file_get_contents(base_path('tests/Fixtures/zhlex.pdf')), sideTitles: true)['markdown'] ?? '';
         $this->assertStringStartsWith("# Musterschulgesetz (MSG)\n\n(vom 7. Februar 2025)[^1]", $text);
-        foreach (["### § 1. Gegenstand, Geltungsbereich\n\n¹ Dieses Gesetz regelt", "\n\n² Das Gesetz gilt", "### § 2. Bildungs- und Erziehungsaufgaben[^2]\n\nDie Volksschule erzieht zu einem Verhalten, das sich an christlichen", "### § 3 a. Personendaten a. Im Allgemeinen[^2][^1]\n\n¹ Die zuständigen", "### § 4. b. Meldepflichten\n\nBei einem"] as $expected) {
+        foreach (["### § 1. Gegenstand, Geltungsbereich\n\n¹ Dieses Gesetz regelt", "\n\n² Das Gesetz gilt", "### § 2. Bildungs- und Erziehungsaufgaben[^2]\n\nDie Volksschule erzieht zu einem Verhalten, das sich an christlichen", "### § 3 a. Personendaten a. Im Allgemeinen[^2][^1],[^5]\n\n¹ Die zuständigen", "### § 4. b. Meldepflichten\n\nBei einem", "bisherige Recht.[^3]\n\n## C. Schlussbestimmungen[^4]\n\n### § 6 e. c. Massnahmen\n\n", "- a. durch die Schulleitung\n\n- 1. Aussprache,\n\n- 2. schriftlicher"] as $expected) {
             $this->assertStringContainsString($expected, $text);
         }
         $this->assertStringContainsString("[^1]: OS 81, 194; Begründung siehe Amtsblatt.\n\n[^2]: Fassung", $text);
+        // auch die Seite, auf der nur Fussnoten stehen
+        $this->assertSame(range(1, 29), array_map(intval(...), preg_match_all('/^\[\^(\d+)\]: \S.*\.$/m', $text, $m) > 0 ? $m[1] : []));
+        $this->assertStringContainsString('[^29]: Eingefügt durch Gesetz vom 29. April 2026, in Kraft seit 1. August 2026 (OS 81, 229).', $text);
         $this->assertStringNotContainsString('135', $text);
         $this->assertStringNotContainsString('999.100', $text);
         $this->assertSame(1, substr_count($text, 'Musterschulgesetz'));

@@ -53,9 +53,10 @@ Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgeha
 - Tests brauchen die Datenbank `codex_test`; die Tests laden den Bestand einmal je Lauf.
 - `extra` (jsonb) überschreibt Spalten in der Anzeige. Wird eine Spalte bearbeitet, den Schlüssel aus `extra` entfernen.
 - Adressen hochgeladener PDF sind vollständig gespeichert. Ein Wechsel von `APP_URL` verlangt eine Anpassung der Daten.
-- `codex:nachfuehren --trocken` zuerst laufen lassen. Zwei echte Läufe vom 23.12. haben Fedlex, ZH-Lex,
-  swisstopo und acht PDF von Gemeinden gelesen: Die Nachführung stimmt, der Text aus PDF der Zürcher Gesetzessammlung ist
-  danach nochmals verbessert (#55) und braucht eine Gegenprobe. Diese Dienste sind in der Entwicklungsumgebung gesperrt.
+- `codex:nachfuehren --trocken` zuerst laufen lassen. Echte Läufe vom 23.12. haben Fedlex, ZH-Lex,
+  swisstopo und acht PDF von Gemeinden gelesen: Die Nachführung stimmt, in vier Zürcher Erlassen werden alle Paragrafen
+  erkannt (459). Nicht sauber gelesen werden zweispaltige Begriffslisten (VSG), Tabellen, einzelne
+  Verweiszahlen und das PDF des Anstaltsvertrags KZU in Höri, dem Ziffern fehlen (#55).
   Der Text von ZH-Lex kommt aus dem PDF und bleibt darum ein Vorschlag.
 - «Fragen (KI)»: Code in `app/Ki`, Anbieter in `config/ki.php`. Das Modell bekommt keine Werkzeuge; was kein wörtliches Zitat
   aus ganzen Wörtern einer gefundenen Stelle hat, wird verworfen (`Auskunft::checked`). Restrisiko: Ob die Folgerung zum
