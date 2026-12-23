@@ -44,7 +44,9 @@ function Initialize-EnvFile {
 
     $containers = @(& docker ps --all --quiet --filter "label=com.docker.compose.project=$project")
     foreach ($container in $containers) {
-        $folder = & docker inspect --format '{{ index .Config.Labels "com.docker.compose.project.working_dir" }}' $container
+        # Alle Labels lesen: Anführungszeichen im Format gehen unter Windows PowerShell 5.1 verloren
+        $labels = (& docker inspect --format '{{ json .Config.Labels }}' $container) | ConvertFrom-Json
+        $folder = $labels.'com.docker.compose.project.working_dir'
         $previous = if ($folder) { Join-Path $folder '.env' }
         if ($previous -and (Test-Path -LiteralPath $previous)) {
             Copy-Item -LiteralPath $previous -Destination $envFile
