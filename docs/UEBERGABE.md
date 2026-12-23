@@ -73,6 +73,8 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 - Auftrag: bis 24.12., 04:00 selbständig weiterarbeiten und alles selbst entscheiden. Umgesetzt: #34 bis #44.
 - Zweite Durchsicht des Codes: Dateien mit mehrdeutigem Namen warten im Eingangskorb, statt das Hochladen abzubrechen (#34);
   künftige Nachträge des Kantons werden erst ab ihrem Publikationsdatum vorgeschlagen (#41).
+- Abgleich mit dem Pflichtenheft: Es fehlten die Suche auf der Oberfläche (CDX-F-07) und die fünf Zustände je Prüfauftrag
+  (CDX-F-28); beides ergänzt (#49, #50). Dazu der überwachte Ordner (#52) und das Auslesen einer ganzen Sammlung (#51).
 - Durchsicht aller Seiten mit axe (WCAG 2.1 AA), hell und dunkel, PC und Handy: Tabellen mit der Tastatur erreichbar,
   Farben im dunklen Modus, kein seitliches Überlaufen, Dialoge wieder in der Mitte.
 - Suche mit 11 000 Fassungen gemessen und beschleunigt; Lieferung mit 10 000 Einträgen in 13 s geprüft (CDX-NF-08).
@@ -96,6 +98,9 @@ gehören zusätzlich in AGENTS.md.
   - Mitteilungen und Löschfristen sind ausgeschaltet, bis Adressen und Fristen bestätigt sind.
   - Die Nachführung ist eingeschaltet, legt aber nur Entwürfe an; der MCP-Server ist eingeschaltet, liest nur Öffentliches.
   - Übernommene Vorschläge der Normenhierarchie laufen über Entwurf und Freigabe, Ablehnen wirkt sofort und ist umkehrbar.
+  - Der überwachte Ordner ergänzt die Wege aus CX16: Codex sieht nur den Ordner, braucht keine Zugangsdaten und löscht nichts.
+  - Die schreibende API (#48) bleibt zurückgestellt: kein Abnehmer, mehr Angriffsfläche. Die Muster für politische Gemeinden
+    (#47) brauchen einen fachlichen Vorschlag, die Ereignisse (#46) zuerst eine Erweiterung in `eduksx/core`.
   - Eine Zuordnung von Hand in Matrix und Pflichtkatalog geht dem Suchmuster vor.
 - **2026-12-23, bei der Umsetzung gewählt, noch zu bestätigen:** PostgreSQL in allen Umgebungen (kein SQLite);
   Lieferungen über die API werden immer Entwürfe; PIN aus 4 Zeichen Kennung und 8 geheimen Zeichen, Sperre nach fünf

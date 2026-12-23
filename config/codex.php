@@ -26,6 +26,8 @@ return [
     'csp_enforce' => (bool) env('CODEX_CSP_ENFORCE', false),
     // Kacheln der Landeskarte (swisstopo WMTS); leer = Karte ohne Hintergrund, keine Verbindung nach aussen
     'map_tiles' => (string) env('CODEX_KARTEN_KACHELN', 'https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg'),
+    // Überwachter Ordner mit einem Unterordner je Sammlung (Schlüssel wie in der Adresse); leer = aus (#52)
+    'intake_folder' => rtrim((string) env('CODEX_EINGANG_PFAD', ''), '/'),
     // PDF der Gemeinden für die Vorschau durch den Codex laden (gleiche Herkunft wie die hinterlegte Adresse)
     'pdf_preview' => (bool) env('CODEX_PDF_VORSCHAU', true),
 ];

@@ -15,6 +15,8 @@
 | Nachführung Bund und Kanton, Mitteilungen | bereit zum Test, noch nie gegen die echten Dienste gelaufen | 0.5.0 | #41, #37 |
 | Passkeys, Löschfristen, «Meine Daten», MCP-Server | bereit zum Test | 0.5.0 | #38, #39, #44, #40 |
 | Vorschläge der Normenhierarchien, Zuordnung von Hand | bereit zum Test | 0.5.0 | #42, #43 |
+| Suche, Stand je Prüfauftrag | bereit zum Test | 0.5.0 | #49, #50 |
+| Überwachter Ordner, Texte einer ganzen Sammlung | bereit zum Test | 0.5.0 | #52, #51 |
 
 Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature/ParitaetTest.php`.
 
@@ -22,7 +24,7 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 
 | Punkt | Status |
 | --- | --- |
-| Aufnahme über E-Mail, OneDrive und Dropbox (#45) | Offen, wartet auf Freigabe |
+| Aufnahme über E-Mail sowie direkte Anbindung an OneDrive und Dropbox (#45); über einen abgeglichenen Ordner geht es schon | Offen, wartet auf Freigabe |
 | Ereignisse an andere Module (#46) | Offen, zuerst in `eduksx/core` |
 | Mustersystematik für politische Gemeinden (#47) | Offen, fachlicher Vorschlag fehlt |
 | Schreibende API für einzelne Datensätze (#48) | Offen, Bedarf zu klären |
@@ -41,4 +43,4 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 - **Datenbank:** PostgreSQL in allen Umgebungen, Schema `codex`, SQL in `database/schema`, Bestand in `database/bestand`.
 - **Neue Spalte:** immer auch in `app/Support/Datenklassen.php` eintragen, sonst scheitert der Konformitätstest.
 - **Rechte:** [ROLLEN-RECHTE.md](ROLLEN-RECHTE.md), erzeugt mit `php artisan eduksx:rollen-rechte`.
-- **Prüfen:** `composer ci:check` (129 Tests, rund eine Minute)
+- **Prüfen:** `composer ci:check` (178 Tests, rund eine Minute)

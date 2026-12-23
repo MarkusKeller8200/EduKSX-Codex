@@ -12,6 +12,7 @@ use App\Sammlung\Erlasse;
 use App\Sammlung\Muster;
 use App\Sammlung\PdfText;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Testing\TestResponse;
 use Inertia\Testing\AssertableInertia;
@@ -131,6 +132,33 @@ final class EingangskorbTest extends BestandTestCase
         $this->assertSame(['Konzept Pausenaufsicht Musterwil.pdf', "# Konzept\n\nText", 'non_legislative'], [$item->file_name, $item->text_markdown, $item->act_type]);
         $this->assertCount(1, Storage::disk('erlasse')->allFiles());
         $this->upload('kaputt.zip', 'PK kein zip')->assertUnprocessable();
+    }
+
+    /** Überwachter Ordner (#52): aufnehmen, verschieben, nichts löschen; frische und fremde Dateien bleiben liegen */
+    public function test_ueberwachter_ordner(): void
+    {
+        $root = sys_get_temp_dir().'/codex-eingang-'.bin2hex(random_bytes(4));
+        $own = "{$root}/ps-truellikon";
+        File::ensureDirectoryExists($own);
+        File::ensureDirectoryExists("{$root}/gibt-es-nicht");
+        foreach (['Konzept Mittagstisch Musterwil.pdf' => $this->pdf('o'), 'Konzept Mittagstisch Musterwil.md' => '# Konzept', 'falsch.pdf' => '<html>', 'kaputt.zip' => 'PK', 'notiz.txt' => 'x', '../gibt-es-nicht/a.pdf' => $this->pdf('p'), 'frisch.pdf' => $this->pdf('q')] as $name => $content) {
+            file_put_contents("{$own}/{$name}", $content);
+            touch("{$own}/{$name}", time() - ($name === 'frisch.pdf' ? 5 : 300));
+        }
+        try {
+            $this->artisan('codex:eingang')->assertSuccessful();
+            $this->assertSame(0, Eingang::query()->count());   // ohne Einstellung aus
+            config(['codex.intake_folder' => $root]);
+            $this->artisan('codex:eingang')->assertSuccessful();
+            $item = Eingang::query()->sole();
+            $this->assertSame(['folder', '# Konzept', null], [$item->getAttribute('source'), $item->text_markdown, $item->getAttribute('created_by_id')]);
+            $left = collect(File::allFiles($root))->map(fn ($f): string => $f->getRelativePathname())->sort()->values()->all();
+            $this->assertSame(['gibt-es-nicht/a.pdf', 'ps-truellikon/abgelehnt/falsch.pdf', 'ps-truellikon/abgelehnt/kaputt.zip', 'ps-truellikon/erledigt/Konzept Mittagstisch Musterwil.md', 'ps-truellikon/erledigt/Konzept Mittagstisch Musterwil.pdf', 'ps-truellikon/frisch.pdf', 'ps-truellikon/notiz.txt'], $left);
+            $this->artisan('codex:eingang')->assertSuccessful();
+            $this->assertSame(1, Eingang::query()->count());
+        } finally {
+            File::deleteDirectory($root);
+        }
     }
 
     public function test_fremde_sammlung_und_leserolle_kommen_nicht_heran(): void

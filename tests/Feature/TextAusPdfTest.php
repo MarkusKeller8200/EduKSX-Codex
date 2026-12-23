@@ -9,7 +9,9 @@ use App\Models\Rubrik;
 use App\Models\User;
 use App\Sammlung\PdfText;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Sleep;
 use Inertia\Testing\AssertableInertia;
 use Tests\BestandTestCase;
 
@@ -50,6 +52,18 @@ final class TextAusPdfTest extends BestandTestCase
         $this->assertStringContainsString('Dokument in der SR eine eindeutige Nummer', $text);
         $this->assertStringContainsString("\n\n---\n\n[^1]: § 7 Abs. 2 GG.", $text);
         $this->assertStringContainsString("- Sämtliche Schulgemeinden\n\n- Zweckverbände", $text);
+    }
+
+    /** Ersterfassung (#51): alle Dokumente einer Sammlung, nur Entwürfe, ein Fehler hält die übrigen nicht auf */
+    public function test_texte_einer_ganzen_sammlung(): void
+    {
+        Sleep::fake();
+        Http::fakeSequence()->push((string) file_get_contents(base_path('tests/Fixtures/reglement.pdf')))->push('<html>weg</html>')->whenEmpty(Http::response('', 404));
+        $this->artisan('codex:texte', ['sammlung' => 'ps-truellikon', '--hoechstens' => 3])->expectsOutputToContain('1 von 3 Texten')->assertSuccessful();
+        $version = Fassung::query()->whereNotNull('text_draft')->sole();
+        $this->assertSame([null, 5], [$version->text_markdown, $version->getAttribute('page_count')]);
+        $this->assertStringContainsString('### Art. 1 Zweck', (string) $version->text_draft);
+        $this->artisan('codex:texte', ['sammlung' => 'gibt-es-nicht'])->assertFailed();
     }
 
     public function test_erstellen_pruefen_freigeben_zurueckziehen(): void

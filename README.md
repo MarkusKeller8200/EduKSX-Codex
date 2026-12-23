@@ -50,6 +50,8 @@ composer ci:check                       # Stil, Typen und Tests
 | Bestand | `php artisan codex:bestand` übernimmt `database/bestand` nur in eine leere Datenbank |
 | Dateien | hochgeladene PDF in `storage/app/private/erlasse` (Volume sichern), Pfad änderbar mit `CODEX_ABLAGE` |
 | Adresse | `APP_URL`; hochgeladene PDF speichern ihre vollständige Adresse, vor dem ersten Hochladen also richtig setzen |
+| Überwachter Ordner | `CODEX_EINGANG` in Compose (sonst `CODEX_EINGANG_PFAD`): ein Unterordner je Sammlung, z. B. `ps-truellikon`; auch ein mit OneDrive oder Dropbox abgeglichener Ordner. Verarbeitetes wandert nach `erledigt` oder `abgelehnt`, Codex löscht nichts. Der Ordner muss für Codex beschreibbar sein |
+| Ersterfassung | `php artisan codex:texte <sammlung>` liest den Text aller Dokumente ohne Text aus den PDF, als Entwurf |
 | E-Mail | `MAIL_*`; ohne Versand zeigt die Administration Links zum Weitergeben |
 | Suchmaschinen | `CODEX_SUCHMASCHINEN=true` nur auf der öffentlichen Instanz |
 | Zeitplan | Dienst `zeitplan` in Compose, sonst `php artisan schedule:work`: Nachführung (montags), Mitteilungen, Löschfristen |

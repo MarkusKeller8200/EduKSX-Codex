@@ -26,6 +26,13 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Suche (#49):** eigene Seite für die Suche in Titeln und Texten, mit Filter nach Ebene, Organisation, Thema und Stichtag.
+  Eine Fundstelle wie «LS 412.100 § 28» führt direkt zur Bestimmung.
+- **Stand je Prüfauftrag (#50):** offen, keine Anpassung nötig, Anpassung nötig, angepasst oder nicht relevant, dazu eine
+  Bemerkung; sichtbar nur für die Redaktion.
+- **Überwachter Ordner (#52):** Dokumente aus einem Ordner je Sammlung kommen von selbst in den Eingangskorb, auch wenn der
+  Ordner mit OneDrive oder Dropbox abgeglichen ist.
+- **Texte einer ganzen Sammlung (#51):** `codex:texte` liest für die Ersterfassung alle PDF einer Sammlung, als Entwurf.
 - **Grundgerüst und Bestand (#19, #20, #21):** Laravel 13 mit PHP 8.5, Inertia, React und PostgreSQL; Datenmodell im
   Schema `codex` und Übernahme des Bestands aus dem Prototyp mit `php artisan codex:bestand`.
 - **Öffentliche Ansichten (#22 bis #27):** alle Ansichten des Prototyps, darunter Übersicht, Rechtssammlungen,
