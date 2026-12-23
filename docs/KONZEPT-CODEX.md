@@ -1,8 +1,11 @@
 # Konzept: Codex – systematische Rechtssammlung
 
 Stand: 24.12.2026 · Verantwortlich: Markus Keller · Herkunft: MarkusKeller8200/EduKSX-Architektur#119 und MarkusKeller8200/EduKSX-Architektur#121 (am 26.11.2026 hierher
-verschoben, Architektur verweist auf dieses Dokument) · Status: **BESCHLOSSEN** 26.11.2026 (CX1–CX16), **ZU PRÜFEN**:
+verschoben, Architektur verweist auf dieses Dokument) · Status: **BESCHLOSSEN** 26.11.2026 (CX1–CX16), 22.11. bis 24.12.2026 (CX17–CX30), **ZU PRÜFEN**:
 Funktionsliste §2 · Verbindlichkeit: Stufen nach [KONZEPT-VORLAGE.md](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-VORLAGE.md).
+
+Seit dem 24.12.2026 enthält dieses Konzept auch die fachlichen Bereiche, Entscheide und Anforderungen aus dem Prototyp
+(§9 bis §12). Nummerierung der Dokumente: [KONZEPT-NUMMERIERUNG.md](KONZEPT-NUMMERIERUNG.md).
 
 Ergänzt den Abschnitt `codex` der [Modulübersicht](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/MODULE-UEBERSICHT.md). Grundlagen:
 [Anmeldung](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-ANMELDUNG.md), [Design](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-DESIGN.md) (DS4, Ausnahme DS14), [Plugins](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-PLUGINS.md) (P2, P7),
@@ -112,6 +115,8 @@ Einbettung.
   Gegenüberstellung.
 - **Deaktiviert im Vergleich (CX8):** In der eigenen Rechtssammlung ist ein deaktivierter Eintrag unsichtbar. In der
   Gegenüberstellung erscheint die Gemeinde mit **«kein Erlass»** – das ist selbst eine Aussage.
+- **Nummern (CX21):** dreistellig nach Sachgebiet und Gruppe, z. B. «120.1 Personalverordnung»
+  ([KONZEPT-NUMMERIERUNG.md](KONZEPT-NUMMERIERUNG.md)). Umgesetzt ist heute noch «1.09 Personalverordnung».
 - Ändert sich die Mustersystematik, bleibt jede Zuordnung erhalten; neue Einträge erscheinen der Gemeinde als
   «noch nicht entschieden».
 
@@ -190,10 +195,156 @@ und Publikation wird protokolliert und lässt sich zurücknehmen.
 | CX14 | Erkennen beim Hochladen | Doppelte, neue Fassungen und neue Erlasse erkennen; Kategorie vorschlagen | BESCHLOSSEN 26.11.2026 |
 | CX15 | Nomenklatur stimmt | direkte Einordnung ohne Prüfung | BESCHLOSSEN 26.11.2026 |
 | CX16 | Publikation nach direkter Einordnung; Einlieferung | je Gemeinde einstellbar (Vorgabe «nur einordnen»); Einlieferung per Ziehen und Ablegen, E-Mail, OneDrive/SharePoint, Dropbox | BESCHLOSSEN 26.11.2026 |
+| CX17 | Verhältnis zur amtlichen Sammlung | Codex ist vorerst Hilfsmittel neben der amtlichen Publikation. Nutzt eine Gemeinde Codex als Publikationsorgan, erhält sie ein Login für die eigene Sammlung | BESCHLOSSEN 22.11.2026 |
+| CX18 | Quellenklassen | Bildungsratsbeschlüsse Klasse B (verbindlich); Merkblätter von Volksschulamt und anderen Behörden Klasse C, nur als Hinweis mit Quelle und Link, auch in den Praxisthemen | BESCHLOSSEN 22.11.2026, bestätigt 24.11.2026 (Flow E23) |
+| CX19 | Normenhierarchien | jede Freigabe speichert eine unveränderliche Fassung; neun Gruppen vorerst bestätigt | BESCHLOSSEN 22.11.2026 |
+| CX20 | KI-Recherche | monatlich und auf Anlass, auch auf Wunsch einer Gemeinde; die KI reicht Probeläufe ein und übernimmt sie als Entwurf, veröffentlichen darf nur die Redaktion | BESCHLOSSEN 22.11.2026 |
+| CX21 | Nummern der Mustersystematik | dreistellig mit Laufnummer (120.1) statt kurz (1.09) | BESCHLOSSEN 24.12.2026 (Kachel); Umbau Offen ([#66](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/66)) |
+| CX22 | Maschinelle Vorschläge der Normenhierarchie | öffentlich erst nach Bestätigung; vorher sieht sie nur die Redaktion | BESCHLOSSEN 24.12.2026 (Kachel); Anpassung Offen ([#67](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/67)) |
+| CX23 | Dokumenttyp A/B/C | bleibt Vorschlag «zu prüfen» bis zur fachlichen Abnahme | BESCHLOSSEN 22.11.2026 |
+| CX24 | Rechtsänderungen | geänderte Belegstelle ergibt einen Prüfauftrag, andere Änderungen gehen zur Kenntnis; Empfänger je Organisation einstellbar | BESCHLOSSEN 22.11.2026 |
+| CX25 | Gemeindearten | PG, EG, EG-P, EG-S, SG und KSG mit Stufe; Sekundarschule Bülach ist eine Kreissekundarschule (KSG-S); Liste in §1.1 | BESCHLOSSEN 22.11.2026 |
+| CX26 | Beta mit den Verwaltungen | jede Verwaltung erhält beim offiziellen Beta-Release einmalig einen PIN und kann ihre Angaben richtigstellen | BESCHLOSSEN 22.11.2026 |
+| CX27 | Privatschulen | ausgeblendet, werden voraussichtlich später entfernt | BESCHLOSSEN 22.11.2026 |
+| CX28 | Fragen mit KI | nur mit dem eigenen Schlüssel der Person, kein Schlüssel der Plattform; Fragen werden nicht gespeichert | BESCHLOSSEN 23.12.2026; Anbieter in den USA OFFEN |
+| CX29 | Gemeindeeigene Erlasse und Merkblätter für andere Module | Codex führt Erlasse und Fassungen, EduKSX-Flow verweist nur mit Stelle und geprüfter Fassung | BESCHLOSSEN 10.12.2026 (Flow E20, E24) |
+| CX30 | Fassungen und Datum | alte Fassungen bleiben, Spalten «Veröffentlicht» und «Version»; fehlt ein Datum, gilt das der Datei mit Vermerk «aus Datei» | BESCHLOSSEN 20.11.2026 |
 
-## 9. Verlauf
+## 9. Fachliche Bereiche aus dem Prototyp
+
+Umgesetzt ist der Prototyp «Rechtssammlung» 0.41.4; alles steht im Beta-Test ([PROJEKTSTAND.md](PROJEKTSTAND.md)).
+
+| Bereich | Inhalt | Status |
+| --- | --- | --- |
+| Verzeichnis | alle 160 politischen Gemeinden und 60 Schulgemeinden mit Gemeindeart, Mitgliedern, Standorten und Schulträgerkarte | Im Test |
+| Rechtssammlungen | 16 erfasste Sammlungen mit 935 Dokumenten, Prüfung gegen den Leitfaden des Gemeindeamts, Nachbau, Vergleich | Im Test |
+| Bundes- und Kantonsrecht | Fassungen aus Fedlex und ZH-Lex mit Text und farbigen Unterschieden je Paragraf | Im Test |
+| Normenhierarchien | Themen in neun Gruppen (Schule, Kinder, Eltern, Personal, Unterricht, Behörden & Organisation, Finanzen & Beschaffung, Information & ICT, Infrastruktur & Sicherheit), jede Verbindung mit Belegstelle | Im Test |
+| Elternwegweiser, Praxisthemen | 13 Elternfragen und fünf Themen für Schulleitungen mit Rechtsstellen und Hinweisen | Im Test |
+| Pflichtkatalog | 40 Dokumente einer Schulgemeinde mit Pflichtstufe P/B/O und Typ A/B/C, «keine Relevanz» je Organisation | Im Test; fachlich ZU PRÜFEN |
+| Rechtsänderungen | Prüfaufträge bei neuer Fassung mit fünf Zuständen, Mitteilungen | Im Test |
+| Angaben prüfen | PIN je Schulträger, Korrekturen, Entscheid der Redaktion | Im Test |
+
+**Ebene und Behörde sind getrennt:** Ebenen sind International, Bund, Interkantonal, Kanton, Bezirk und Gemeinde. Kantonsrat,
+Regierungsrat, Bildungsrat, Volksschulamt und Gemeindeamt sind Behörden innerhalb des Kantons.
+
+### Zusammenspiel mit anderen Modulen
+
+| Partner | Inhalt | Status |
+| --- | --- | --- |
+| `flow` | Erlasse, Fassungen und Unterschiede je Paragraf; Ereignis `codex.act_version.created` löst dort Reviews aus | Offen ([#46](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/46)) |
+| `staffing` | Gesetzestexte (LPG, LPVO, VVO) für die Hilfe statt eigener Kopie | API Im Test |
+| EduKSX-AI | Codex als Werkzeug über MCP, nur lesend | MCP Im Test |
+| `sign` | Unterschriften unter Erlasse | Offen |
+
+## 10. Anforderungen
+
+Aus dem Pflichtenheft des Prototyps, mit dem Stand im Repo vom 23.12.2026. «Im Test» heisst: Das verlinkte Issue steht auf
+`_3 Beta-Test`; die Abnahme steht aus.
+
+| ID | Anforderung | Priorität | Herkunft im Prototyp | Status |
+| --- | --- | --- | --- | --- |
+| CDX-F-01 | Verzeichnis der Bezirke, politischen Gemeinden (BFS-Nr., Einheitsgemeinde, Schulträger) und Schulgemeinden mit Mitgliedern; Erfassungsstand je Bezirk. | MUSS | Menü Bezirk › Gemeinden / Schulgemeinden | Im Test ([#25](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/25)) |
+| CDX-F-02 | Rechtssammlung je Organisation: Rubriken (verschachtelt, Nummer, Reihenfolge), Erlasse mit Art, Fundstelle, Abkürzung. | MUSS | Organisation › Struktur | Im Test ([#25](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/25)) |
+| CDX-F-03 | Fassungen je Erlass mit Bezeichnung, Nachtrag, Publikation, Inkraft/Aufhebung, Herkunft des Datums, Originaldatei (Prüfsumme) und Textfassung. | MUSS | Dokumente, Fassungen | Im Test ([#23](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/23)) |
+| CDX-F-04 | Gültige Fassung zu einem Stichtag; Vergleich zweier Fassungen mit Unterschieden. | MUSS | Gesetzestexte & Verordnungen | Im Test ([#23](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/23), [#49](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/49)) |
+| CDX-F-05 | Einteilung jedes Dokuments nach Art (Gemeindeerlass, Behördenerlass, Vertrag, nicht rechtsetzend, Raumplan, gehört nicht in die SR, unklar). | MUSS | Arten | Im Test ([#25](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/25)) |
+| CDX-F-06 | Bundes- und Kantonsrecht automatisch aus Fedlex und ZH-Lex übernehmen (Fassungen, Text, Verweise), als gemeinsamer Bestand für alle Mandanten. | MUSS | Bundesrecht aus Fedlex, ZH-Lex-Fassungen | Im Test ([#23](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/23), [#41](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/41)) |
+| CDX-F-07 | Volltextsuche über Titel und Texte, Filter nach Organisation, Ebene, Thema, Stichtag; Auflösen von Fundstellen («LS 412.100 § 12»). | MUSS | Suche | Im Test ([#28](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/28), [#49](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/49)) |
+| CDX-F-08 | Rechtsgrundlagen für Schulen: Erlass + Stelle + Relevanz je Sachbereich; Quellenkatalog mit Klassen, Priorität, Versionierung, Verbindlichkeit. | MUSS | Rechtsgrundlagen | Im Test ([#23](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/23)) |
+| CDX-F-09 | Normenhierarchien je Thema (Volksschule, Sonderpädagogik, Personal, Datenschutz & ICT, Finanzen …) mit Ebenen, Knoten, Kanten mit Beleg; Ansicht je Organisation mit kommunalen Erlassen. | SOLL | Normenhierarchie | Im Test ([#24](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/24)) |
+| CDX-F-10 | Maschinelle Verbindungsvorschläge aus Verweisen; Redaktion bestätigt oder lehnt ab; fehlende Erlasse werden gemeldet. | SOLL | Vorschläge | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31), [#42](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/42)); Sichtbarkeit nach CX22 Offen ([#67](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/67)) |
+| CDX-F-11 | Pflichtkatalog Schulgemeinde (Kategorien, P/B/O, Aufnahme, Quelle, Suchmuster) mit Prüfstatus. | MUSS | Pflichtkatalog | Im Test ([#27](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/27)) |
+| CDX-F-12 | Vergleichsmatrix Pflichtdokumente × Organisationen mit automatischer Zuordnung über Suchmuster und Handkorrektur. | SOLL | Matrix | Im Test ([#25](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/25), [#43](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/43)) |
+| CDX-F-13 | Leitfaden-Prüfung je Organisation (Gliederung, max. 9 Sachgebiete, Nummern, nur Erlasse/Verträge, Kennzeichnung nicht rechtsetzend, Systematik Anhang 1/2) als Anhaltspunkt mit Status ja/nein/unsicher/info. | SOLL | Grundlagen, Leitfaden | Im Test ([#25](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/25)) |
+| CDX-F-14 | Analysen versioniert je Organisation (Erfassung, Nachführung) mit Befunden und Kennzahlen. | SOLL | Evaluation | Im Test ([#25](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/25)) |
+| CDX-F-15 | Einbettbares Widget für die Website der Schulgemeinde (Sachgebiet › Unterordner › Dokument, Suche, PDF-Vorschau, Höhe per `postMessage`). | MUSS | `embed/` | Im Test ([#29](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/29)) |
+| CDX-F-16 | Redaktion der eigenen Sammlung: Rubriken pflegen, Erlass anlegen, neue Fassung hochladen (Text wird erzeugt), alte Fassung aufheben. | MUSS | – (Ausbau) | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31), [#34](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/34)) |
+| CDX-F-17 | Bereitstellung für andere Module: Gesetzestexte für die Hilfe (Staffing), Quellenlinks (Flow), Ereignis bei neuer Fassung. | SOLL | Staffing-Hilfe | API Im Test ([#28](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/28)), Ereignisse Offen ([#46](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/46)) |
+| CDX-F-18 | Darstellung der Rechtssammlung im Auftritt der Gemeinde (Schrift, Farben, ohne Logo), gekennzeichnet als «keine offizielle Seite», solange Codex nicht die amtliche Sammlung ist. | KANN | Demo-Seiten | Im Test ([#25](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/25)) |
+| CDX-F-19 | Redaktionelle Inhalte (Normenhierarchien, Elternwegweiser, Pflichtkatalog, Rechtsgrundlagen) liegen in der Datenbank und werden ohne Deploy gepflegt; Zuordnung siehe 3.7. | MUSS | heute im Generator `build.py` | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31)) |
+| CDX-F-20 | Pflege-API über fachliche Schlüssel: Hierarchie, Elternthema und Pflichtdokument per `PUT …/by-key/{key}` anlegen oder vollständig ersetzen, per `DELETE` löschen; `dry_run` prüft ohne zu speichern. | MUSS | `tools/inhalte.py pruefen` | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31)) |
+| CDX-F-21 | Import als Inhaltspaket (JSON), Excel-Arbeitsmappe oder CSV-Dateien nach Importvorlage; Probelauf mit Prüfbericht je Datensatz (neu, geändert, gelöscht, unverändert; Fehler, Warnungen), danach Übernahme. | MUSS | `tools/inhalte.py`, `data/inhalte/` | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31)) |
+| CDX-F-22 | Export im selben Format (JSON, Excel, CSV) als Ausgangspunkt für Änderungen («herunterladen – ändern – einlesen»). | MUSS | `tools/inhalte.py export` | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31)) |
+| CDX-F-23 | Freigabe: Importe und Änderungen über die API sind Entwürfe; öffentlich erst nach fachlicher Prüfung und Freigabe durch die zentrale Redaktion (`…/publication`), mit Ereignis `codex.content.published`. | MUSS | – | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31)) |
+| CDX-F-24 | Nachvollziehbarkeit: jeder Importlauf mit Herkunft (API, CSV, Excel, KI-Recherche), Recherchevermerk, Quellen, Prüfsumme der Datei und Protokoll je Datensatz; Datensätze verweisen auf den letzten Importlauf. | MUSS | – | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31)) |
+| CDX-F-25 | KI-gestützte Aktualisierung nach der Anweisung [`KI-RECHERCHE.md`](https://github.com/MarkusKeller8200/EduKSX-Prototyp/blob/68d93d22215ca56be4c53d2a5ce634650fb8dbab/docs/umsetzung/codex/KI-RECHERCHE.md): Abgleich mit ZH-Lex/Fedlex, Lieferung als Inhaltspaket, nie direkte Veröffentlichung. | SOLL | Recherchen im Chat | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31)) |
+| CDX-F-26 | Dokumenttyp A/B/C je Pflichtdokument und je kommunalem Dokument: A Rechtserlass (gehört in die Rechtssammlung, § 7 Abs. 2 GG), B verbindliches Führungsdokument, C ergänzendes Dokument; A/B je nach Ausgestaltung. Vorschlag bis zur fachlichen Abnahme sichtbar als «zu prüfen». | SOLL | Pflichtkatalog, Struktur-Matrix, Dokumentlisten | Im Test ([#27](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/27)) |
+| CDX-F-27 | Je Organisation und Pflichtdokument «keine Relevanz» setzen, mit Grund (gibt es nicht, muss nicht geregelt werden, anderswo geregelt, anderer Grund) und Bemerkung; nicht relevante Einträge zählen nicht zur Vollständigkeit und erscheinen in der Struktur-Matrix als «keine Relevanz». Recht: Redaktion der Organisation. | MUSS | Pflichtkatalog «Für Organisation erfassen» (im Prototyp nur im Browser gespeichert) | Im Test ([#27](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/27), [#32](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/32)) |
+| CDX-F-28 | Rechtsänderungs-Monitoring: bei neuer Fassung die geänderten Stellen bestimmen (reine Umbrüche der Umwandlung ausgenommen), Verbindungen mit geänderter Belegstelle und Rechtsstellen im Elternwegweiser kennzeichnen und für die kommunalen Dokumente der betroffenen Knoten Prüfaufträge anlegen (zu prüfen bzw. zur Kenntnis); Status je Prüfauftrag (offen, keine Anpassung, Anpassung nötig, angepasst, nicht relevant); Mitteilung an die Organisation. | MUSS | Seite «Rechtsänderungen & Prüfliste» (Prüfstatus im Prototyp nur im Browser) | Im Test ([#27](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/27), [#32](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/32), [#37](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/37), [#50](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/50)) |
+| CDX-F-29 | Praxisthemen für Schulleitungen (KI, Prävention, Notfall, Kommunikation, Partizipation): Fragen, Rechtsstellen, Normenhierarchien, Regelungen der Gemeinde und Hinweise kantonaler Stellen mit Quelle, als ergänzende Quelle (Klasse C) getrennt von den Rechtsstellen. | SOLL | Seite «Praxisthemen Schulleitung» | Im Test ([#24](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/24)) |
+| CDX-F-30 | Versionierung der Normenhierarchien: jede Freigabe speichert eine unveränderliche Fassung mit Gültigkeit (ab/bis), vollständigem Stand und Änderungsübersicht; Abruf der geltenden Fassung, einer bestimmten Fassung und der Fassung an einem Stichtag. | MUSS | – (Datenmodell, API) | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31)) |
+| CDX-F-31 | Gemeindeart je Gemeinde und Schulgemeinde mit Kürzel: PG (politische Gemeinde ohne Schulaufgaben), EG / EG-P / EG-S (Einheitsgemeinde ganz bzw. je Stufe), SG (Schulgemeinde, eine politische Gemeinde), KSG (Kreisschulgemeinde, mehrere politische Gemeinden, § 3 Abs. 1 GG), bei Schulgemeinden mit Stufe -P, -S, -V; «?» bei hergeleiteter Einordnung. | SOLL | Menü, Gemeinden, Schulgemeinden | Im Test ([#24](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/24)) |
+| CDX-F-32 | Empfänger der Mitteilungen bei Rechtsänderungen je Organisation einstellbar: Rolle (Schulverwaltung, Schulpflege, Schulleitung, Gemeindeschreiber/in, andere), E-Mail (leer = Funktionsadresse), Anlass (nur Prüfaufträge oder auch «zur Kenntnis»), aktiv; Vorgabe alle vier Rollen. Tabelle `change_notification_recipients`, API `…/publishers/{key}/notification-recipients`. | MUSS | Rechtsänderungen (je Organisation) | Im Test ([#27](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/27), [#32](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/32), [#37](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/37)) |
+| CDX-F-33 | Mitglieder der Schulgemeinden als pflegbare Liste mit Quelle je Zeile (`data/schulgemeinden-mitglieder.csv` → `school_community_members`, `is_confirmed`); Abgleich mit den amtlichen Eckwerten des Gemeindeamts (160 politische Gemeinden, 114 mit Schulaufgaben, 60 Schulgemeinden, 8 Volksschulgemeinden) mit Hinweis bei Abweichung. | SOLL | Gemeinden, Schulgemeinden | ZU PRÜFEN (kein eigenes Issue) |
+| CDX-F-34 | Ebene = staatliche Ebene (International, Bund, Interkantonal, Kanton, Bezirk, Gemeinde); Behörden innerhalb einer Ebene getrennt geführt (Feld Behörde/Erlassgeber): Kantonsrat, Regierungsrat, Bildungsrat (eigene Rechtsetzung, Klasse B), Volksschulamt und Gemeindeamt (Vollzug und Aufsicht, Klasse C), Bezirksrat (Rekurs, Klasse E). Sortierung: Ebene, innerhalb Kanton nach Behörde. | MUSS | Rechtsgrundlagen, Publikationsquellen, Normenhierarchien | Im Test ([#23](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/23)) |
+| CDX-F-35 | Schulstammdaten je Schulträger nach Review 22.11.2026: Kanton, Bezirk, politische Gemeinde, Schulorganisation, Organisationstyp, Stufe, VSA-Nr., Adresse, Website, E-Mail (Funktionsadresse), Telefon, Trägerschaft (öffentlich/privat), Quelle, letzte Prüfung, eindeutige ID. Import aus dem Schulverzeichnis der Bildungsdirektion (`tools/schulverzeichnis.py`); keine Personendaten. | MUSS | Schulstandorte, Schulgemeinden, Gemeinden | Im Test ([#26](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/26)) |
+| CDX-F-36 | Standorte getrennt vom Schulträger (`school_sites`): Verwaltung, Sekretariat, Gemeindeverwaltung, Schulhaus, Kindergarten – ein Hauptstandort der Verwaltung, weitere Standorte beliebig (abweichender Verwaltungsstandort). Lage gebäudegenau aus dem amtlichen Gebäudeadressverzeichnis (EGID, BFS-Nr.), Schulhäuser aus swissNAMES3D bzw. Open Data der Stadt Zürich; Karte mit Filter nach Bezirk, Art und Schulträger. | MUSS | Schulstandorte (Karte) | Im Test ([#26](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/26)) |
+| CDX-F-37 | Gemeindeart aus dem Schulverzeichnis ableiten (eigene Primar- bzw. Sekundarbehörde → EG, EG-P, EG-S; sonst PG) und mit den Eckwerten des Gemeindeamts abgleichen; Abweichungen zu früheren Erfassungen anzeigen. | SOLL | Gemeinden, Schulgemeinden | Im Test ([#26](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/26)) |
+| CDX-F-38 | Schulträgerkarte des Gemeindeamts übernehmen: Primar- und Sekundarschulträger je Gemeinde mit Code, Schulgebiet, Anschlussvertrag, Zweckverband und Gebietsgeometrie; massgebend für Gemeindeart und Mitgliedgemeinden. Abweichungen zum Schulverzeichnis anzeigen. | MUSS | Gemeinden, Schulgemeinden, Karte | Im Test ([#26](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/26)) |
+| CDX-F-39 | Links je Schulträger erzeugen und beim Schulträger speichern (`links`): Codex-Karte mit Schulträgergebiet (stabil), Schulträgerkarte, Schulverzeichnis, Website, map.geo.admin.ch (LV95). | SOLL | Schulgemeinde, Gemeinde | Im Test ([#26](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/26)) |
+| CDX-F-40 | Beta-Release: je Schulträger ein einmaliger PIN (zufällig, nur Hash, Ablauf, Sperre nach 5 Fehlversuchen) an die Funktionsadresse; Prüfsitzung nur für diesen Schulträger; Bestätigen oder Korrekturen je Feld einreichen (Verwaltung, Kontakt, Schulanlagen mit Stufe, Mitgliedgemeinden); Redaktion übernimmt oder lehnt ab. Tabellen `data_review_campaigns`, `data_review_invitations`, `data_corrections`, API `/data-review/…`. | MUSS | Angaben prüfen (Beta) | Im Test ([#32](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/32)) |
+| CDX-F-41 | Weitere amtliche Standortlisten: Sonderschulen (Volksschulamt, nach Bezirk und Typ), Sekundarstufe II (Geodatensatz GIS-ZH 600); Privatschulen (Register Volksschulamt) importiert, aber ausgeblendet. | KANN | Schulstandorte (Karte) | Im Test ([#26](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/26)) |
+| CDX-F-42 | Zweite Darstellung «Schulträgerkarte» als Flächenkarte wie beim Gemeindeamt: Wechsel Primar/Sekundar, Gemeinde suchen, Auswahl (Chips, im Link), Legende «Trägertyp (effektiv)» mit Anzahl, Tabelle Schulträger/Trägertyp/Gemeindegebiet; Quellenangabe Gemeindeamt/Statistisches Amt auf der Seite und im Code (eigene Umsetzung). | SOLL | Schulträgerkarte | Im Test ([#26](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/26)) |
+
+Nicht fachliche Anforderungen:
+
+| ID | Anforderung | Priorität | Status |
+| --- | --- | --- | --- |
+| CDX-NF-01 | Öffentliche Leseansicht ohne Anmeldung, cachebar (CDN), mit `noindex` bis zur Freigabe als amtliche Sammlung. | MUSS | Offen (im Beta-Test prüfen) |
+| CDX-NF-02 | Abrufe bei Fedlex (SPARQL) und ZH-Lex (PDF) zeitgesteuert, schonend (Rate-Limit), mit Prüfsumme; Änderungen nur bei neuer Fassung. | MUSS | Offen (im Beta-Test prüfen) |
+| CDX-NF-03 | Textaufbereitung reproduzierbar (gleiche PDF → gleicher Text), Abweichungen zum Original prüfbar. | MUSS | Offen (im Beta-Test prüfen) |
+| CDX-NF-04 | Suche < 500 ms über 10 000 Fassungen; Volltextindex Deutsch. | SOLL | Offen (im Beta-Test prüfen) |
+| CDX-NF-05 | Original-Dateien unverändert in der Dokumentenablage; Codex zeigt Hinweis, dass die Originalquelle massgeblich ist. | MUSS | Offen (im Beta-Test prüfen) |
+| CDX-NF-06 | Barrierefreie Darstellung von Gesetzestexten (Überschriften, Anker je Paragraf, Fussnoten). | MUSS | Offen (im Beta-Test prüfen) |
+| CDX-NF-07 | Import idempotent: dasselbe Paket zweimal eingelesen ergibt keine Änderung; Übernahme in einer Transaktion (alles oder nichts). | MUSS | Offen (im Beta-Test prüfen) |
+| CDX-NF-08 | Importgrösse bis 5 MB bzw. 10 000 Zeilen in unter 30 s geprüft; grössere Lieferungen als Warteschlangen-Job. | SOLL | Offen (im Beta-Test prüfen) |
+
+Anpassung gegenüber dem Pflichtenheft: Import und Textaufbereitung laufen in PHP, nicht als eigener Python-Dienst. Das Anlegen
+einzelner Erlasse über die API (schreibende API, [#48](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/48)) ist zurückgestellt; Pakete und fachliche Schlüssel decken CDX-F-20 ab.
+
+## 11. Prüfpunkte vor dem Echtbetrieb
+
+| Nr. | Prüfpunkt | Bereich | Status |
+| --- | --- | --- | --- |
+| CDX-P-01 | Nutzungsbedingungen von Fedlex und ZH-Lex für automatischen Abruf und Wiedergabe geprüft; Quellenangabe in jeder Ansicht. | Recht | Offen |
+| CDX-P-02 | Urheber- und Publikationsrechte für Erlasse der Gemeinden geklärt (Einverständnis der Gemeinde für Übernahme/Einbettung). | Recht | Offen |
+| CDX-P-03 | Hinweis «massgeblich ist die amtliche Publikation» überall sichtbar; Codex nicht als amtliche Sammlung bezeichnet, solange nicht beschlossen. | Recht | Offen |
+| CDX-P-04 | Textaufbereitung stichprobenweise gegen Original geprüft (je Erlass mind. 3 Paragrafen, Fussnoten, Tabellen). | Fachlich | Offen |
+| CDX-P-05 | Pflichtkatalog (Status «ZU PRÜFEN») fachlich abgenommen (Gemeindeamt bzw. Fachstelle). | Fachlich | Offen |
+| CDX-P-06 | Normenhierarchien: alle Verbindungen mit Beleg; maschinelle Vorschläge öffentlich erst nach Bestätigung sichtbar (CX22). | Fachlich | Offen |
+| CDX-P-07 | Stichtagsabfrage gegen bekannte Fassungswechsel getestet (Inkraft/Aufhebung, rückwirkende Änderungen). | Tests | Offen |
+| CDX-P-08 | Widget auf einer Pilot-Website eingebunden (CSP, `frame-ancestors`, Barrierefreiheit, Höhe). | Abnahme | Offen |
+| CDX-P-09 | Import-Jobs überwacht (Fehler, Laufzeit, Änderungen) und ohne Last für die Quellen (Rate-Limit). | Betrieb | Offen |
+| CDX-P-10 | Keine Personendaten in Erlassen veröffentlicht, die nicht amtlich publiziert sind (z. B. Unterschriften, Kontaktdaten). | Datenschutz | Offen |
+
+## 12. Offene Punkte aus dem Prototyp
+
+| Punkt | Verbindlichkeit | Status |
+| --- | --- | --- |
+| Normenhierarchien und Pflichtkatalog durch Volksschulamt, Gemeindeamt oder Rechtsdienst prüfen lassen | ZU PRÜFEN | Offen |
+| Gemeindeart bei Zweckverband oder Anschlussvertrag (Kilchberg, Rüschlikon, Erlenbach, Herrliberg, Brütten, Seegräben, Zumikon) | ZU PRÜFEN | Offen |
+| 36 Schulareale ohne sichere Zuordnung und 12 Sonderschulen ohne Lage | ZU PRÜFEN | Offen |
+| Versand der PIN (E-Mail oder Brief), Gültigkeit (Vorschlag 30 Tage), Verwaltungen ohne Funktionsadresse | ZU PRÜFEN | Offen |
+| UVG (SR 832.20) in die Rechtsgrundlagen Volksschule aufnehmen (Unfallmeldung, Befund aus EduKSX-Flow) | EMPFOHLEN | Offen |
+| Vier-Augen-Prinzip bei der Freigabe | EMPFOHLEN | Offen |
+| Nutzungsbedingungen von Fedlex und ZH-Lex (CDX-P-01) | ZU PRÜFEN | Offen |
+
+### Quellen
+
+| Was | Wo |
+| --- | --- |
+| Klickbarer Prototyp | <https://markuskeller8200.github.io/EduKSX-Prototyp/rechtssammlung/> |
+| Pflichtenheft | [`PFLICHTENHEFT.md`](https://github.com/MarkusKeller8200/EduKSX-Prototyp/blob/68d93d22215ca56be4c53d2a5ce634650fb8dbab/docs/umsetzung/codex/PFLICHTENHEFT.md) |
+| Konzept Versionen, Textfassung, Normenhierarchie | [`KONZEPT-CODEX-VERSIONEN.md`](https://github.com/MarkusKeller8200/EduKSX-Prototyp/blob/68d93d22215ca56be4c53d2a5ce634650fb8dbab/docs/KONZEPT-CODEX-VERSIONEN.md) |
+| Anweisung für die KI-Recherche | [`KI-RECHERCHE.md`](https://github.com/MarkusKeller8200/EduKSX-Prototyp/blob/68d93d22215ca56be4c53d2a5ce634650fb8dbab/docs/umsetzung/codex/KI-RECHERCHE.md) |
+| Evaluation der Rechtssammlungen | [`evaluation.md`](https://github.com/MarkusKeller8200/EduKSX-Prototyp/blob/68d93d22215ca56be4c53d2a5ce634650fb8dbab/prototypen/rechtssammlung/docs/evaluation.md) |
+
+## 13. Verlauf
 
 - 26.11.2026: Angelegt (MarkusKeller8200/EduKSX-Architektur#119) mit den Vorgaben von Markus Keller; CX1–CX8 im Chat entschieden.
 - 26.11.2026: §6 Aufnahme und Pflege der Dokumente (MarkusKeller8200/EduKSX-Architektur#121); CX9–CX16 im Chat entschieden.
 - 26.11.2026: Aus EduKSX-Architektur ins Repo EduKSX-Codex verschoben.
 - 24.12.2026: §1.1 Schulträger und Gemeindearten mit den 25 Kreissekundarschulen ergänzt (Chat vom 06.12.2026, #69).
+- 24.12.2026: Mit Pflichtenheft, Konzept «Versionen» und Entscheiden des Prototyps zusammengeführt (CX17–CX30, §9 bis §12); CX21 und
+  CX22 per Kachel entschieden.

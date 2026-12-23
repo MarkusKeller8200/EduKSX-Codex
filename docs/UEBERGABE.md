@@ -32,6 +32,8 @@ Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung 
 | #60 | 0.5.0 | `_3 Beta-Test` | Start unter Windows mit einem Aufruf |
 | #62 | 0.5.0 | `_3 Beta-Test` | Aktualisieren unter Windows, Container `eduksx-codex` |
 | #45 bis #48 | 0.5.0 | `triage` | E-Mail und OneDrive, Ereignisse, Muster für politische Gemeinden, schreibende API |
+| #66, #67 | – | `triage` | dreistellige Nummern der Mustersystematik, Vorschläge erst nach Bestätigung |
+| #68 | – | `_2 in Arbeit` | Konzept mit den Unterlagen des Prototyps zusammengeführt |
 | #69 | 0.5.0 | `_2 in Arbeit` | Konzept: Gemeindearten und Kreissekundarschulen |
 | #70, #71 | 0.5.0 | `triage` | Kampagne für eine Auswahl von Schulträgern, Funktionsadressen der Kreissekundarschulen prüfen |
 
@@ -43,7 +45,7 @@ Schliessen erst mit abgehakter Testliste.
 | --- | --- | --- |
 | Löschfristen (`docs/DATENSCHUTZ.md` §2) | 12 und 24 Monate, ausgeschaltet | Offen |
 | Mitteilungen einschalten | erst nach Prüfung der Adressen in der Vorschau, ausgeschaltet | Offen |
-| Maschinelle Vorschläge der Normenhierarchie öffentlich zeigen | wie im Prototyp sichtbar und als Vorschlag gekennzeichnet; CDX-P-06 verlangt sie erst nach der Bestätigung | Offen |
+| Maschinelle Vorschläge der Normenhierarchie öffentlich zeigen | **Entschieden 24.12.2026:** erst nach Bestätigung; heute noch sichtbar, Anpassung in #67 | Erledigt 🟢 |
 | Nutzungsbedingungen von Fedlex und ZH-Lex (CDX-P-01) | vor dem ersten Lauf prüfen, sonst Nachführung ausschalten | Offen |
 | Fragen mit KI (#54): Anbieter in den USA zulassen? | Infomaniak (Schweiz) steht zuoberst, Mistral, Anthropic und OpenAI sind wählbar; einschränken in `config/ki.php` | Offen |
 | Fragen mit KI (#54) im Konzept der Architektur nachtragen | eigener Schlüssel je Person statt eines Zugangs der Plattform | Offen |
@@ -120,6 +122,8 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
 gehören zusätzlich in AGENTS.md.
 
+- **2026-12-24, Kacheln:** Mustersystematik mit dreistelligen Nummern (CX21, #66); maschinelle Vorschläge der Normenhierarchie öffentlich
+  erst nach Bestätigung (CX22, #67). Entscheide des Prototyps als CX17 bis CX30 in KONZEPT-CODEX.md (#68).
 - **2026-12-23, Auftrag Projektverantwortliche:r:** Codex vollständig nach dem Prototyp umsetzen, Aufbau wie Glossary.
 - **2026-12-23, Auftrag Projektverantwortliche:r:** KI nur mit dem eigenen Schlüssel der Nutzer:innen, kein Schlüssel der Plattform.
 - **2026-12-23, ohne Rückfrage entschieden (Auftrag vom 23.12., 19:06), noch zu bestätigen:**
