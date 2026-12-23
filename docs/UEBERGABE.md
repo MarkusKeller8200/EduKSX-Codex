@@ -1,10 +1,10 @@
 # Übergabe an einen neuen Chat – EduKSX-Codex
 
-Stand: **2026-12-23 (19:00)** – noch kein Release; die ganze Umsetzung liegt im Pull Request #33 (Entwurf).
+Stand: **2026-12-23 (22:00)** – noch kein Release; die ganze Umsetzung liegt im Pull Request #33 (Entwurf).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen.
 
-## Start nächster Chat (Übergabe 2026-12-23, 19:00)
+## Start nächster Chat (Übergabe 2026-12-23, 22:00)
 
 **Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → passende KONZEPT-*.md.
 
@@ -13,7 +13,7 @@ Stand: **2026-12-23 (19:00)** – noch kein Release; die ganze Umsetzung liegt i
 - Branch `claude/project-thread-74qie5`, Pull Request #33. `main` enthält die Umsetzung noch nicht.
 - Der Workflow `ci` startet erst nach dem Merge: `shivammathur/setup-php` ist in den Actions-Einstellungen noch nicht
   erlaubt. Die Freigabe steht in `.github/blueprint.toml`; «Einstellungen anwenden» setzt sie, sobald sie auf `main` ist.
-  Bis dahin lokal prüfen: `composer ci:check` (129 Tests).
+  Bis dahin lokal prüfen: `composer ci:check` (rund 180 Tests).
 - `VERSION` steht auf 0.1.0, ein Release gibt es noch nicht. Nur auf ausdrückliche Freigabe.
 
 **Offene Issues und ihr Status**
@@ -24,10 +24,21 @@ Stand: **2026-12-23 (19:00)** – noch kein Release; die ganze Umsetzung liegt i
 | #22 bis #27 | 0.2.0 | `_2 in Arbeit` | öffentliche Ansichten |
 | #28, #29 | 0.3.0 | `_2 in Arbeit` | API, Einbindung |
 | #30 bis #32 | 0.4.0 | `_2 in Arbeit` | Anmeldung, Redaktion, Angaben prüfen |
+| #34 bis #44 | 0.5.0 | `_2 in Arbeit` | Eingangskorb, Text aus PDF, Muster, Mitteilungen, Passkeys, Löschfristen, MCP, Nachführung, Vorschläge, Zuordnung, Meine Daten |
+| #45 bis #48 | 0.5.0 | `triage` | E-Mail und OneDrive, Ereignisse, Muster für politische Gemeinden, schreibende API |
 
 Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgehakter Testliste.
 
 **Zu entscheiden durch Projektverantwortliche:r**
+
+| Punkt | Vorschlag, so umgesetzt | Status |
+| --- | --- | --- |
+| Löschfristen (`docs/DATENSCHUTZ.md` §2) | 12 und 24 Monate, ausgeschaltet | Offen |
+| Mitteilungen einschalten | erst nach Prüfung der Adressen in der Vorschau, ausgeschaltet | Offen |
+| Maschinelle Vorschläge der Normenhierarchie öffentlich zeigen | wie im Prototyp sichtbar und als Vorschlag gekennzeichnet; CDX-P-06 verlangt sie erst nach der Bestätigung | Offen |
+| Nutzungsbedingungen von Fedlex und ZH-Lex (CDX-P-01) | vor dem ersten Lauf prüfen, sonst Nachführung ausschalten | Offen |
+| Meldung von CodeQL (Stufe mittel, #4) | als Fehlalarm beurteilt, nicht geschlossen | Offen |
+
 
 - Pull Requests #15 und #18 (Blueprint 0.11.1 und 0.15.0) sind durch Blueprint 0.16.0 in #33 überholt und können zu.
 - `.github/blueprint/__pycache__` ist eingecheckt, obwohl es nur erzeugte Dateien enthält; ebenfalls erst nach Rückfrage löschen.
@@ -39,6 +50,10 @@ Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgeha
 - Tests brauchen die Datenbank `codex_test`; die Tests laden den Bestand einmal je Lauf.
 - `extra` (jsonb) überschreibt Spalten in der Anzeige. Wird eine Spalte bearbeitet, den Schlüssel aus `extra` entfernen.
 - Adressen hochgeladener PDF sind vollständig gespeichert. Ein Wechsel von `APP_URL` verlangt eine Anpassung der Daten.
+- `codex:nachfuehren --trocken` zuerst laufen lassen: Fedlex und ZH-Lex waren in der Entwicklungsumgebung gesperrt, geprüft
+  ist nur gegen nachgestellte Antworten. Der Text von ZH-Lex kommt aus dem PDF und bleibt darum ein Vorschlag.
+- Die Suche braucht für hohes Tempo die Erweiterung `pg_trgm`; darf der Datenbankbenutzer sie nicht anlegen, läuft sie
+  langsamer, aber richtig.
 - Mit `eduksx.mail.environment` läuft der Versand nur über `MAIL_*`; die Tabelle der Mailverbindungen gibt es nicht.
 
 **Arbeitsregeln** (siehe AGENTS.md)
@@ -53,6 +68,13 @@ Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgeha
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
+### Sitzung 2026-12-23, Abend – Aufnahme, Muster und Betrieb
+
+- Auftrag: bis 24.12., 04:00 selbständig weiterarbeiten und alles selbst entscheiden. Umgesetzt: #34 bis #44.
+- Durchsicht aller Seiten mit axe (WCAG 2.1 AA), hell und dunkel, PC und Handy: Tabellen mit der Tastatur erreichbar,
+  Farben im dunklen Modus, kein seitliches Überlaufen, Dialoge wieder in der Mitte.
+- Suche mit 11 000 Fassungen gemessen und beschleunigt; Lieferung mit 10 000 Einträgen in 13 s geprüft (CDX-NF-08).
+
 ### Sitzung 2026-12-23 – Umsetzung nach Prototyp
 
 - Meilensteine 0.1.0 bis 0.4.0 umgesetzt (#19 bis #32), Blueprint 0.16.0 übernommen, Image und Compose vorbereitet.
@@ -64,6 +86,15 @@ Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJ
 gehören zusätzlich in AGENTS.md.
 
 - **2026-12-23, Auftrag Projektverantwortliche:r:** Codex vollständig nach dem Prototyp umsetzen, Aufbau wie Glossary.
+- **2026-12-23, ohne Rückfrage entschieden (Auftrag vom 23.12., 19:06), noch zu bestätigen:**
+  - Passkeys ergänzen die Authenticator-App, sie ersetzen sie nicht; höchstens zehn je Konto.
+  - Aus PDF gelesener Text wird erst nach einer Freigabe öffentlich und bleibt gekennzeichnet.
+  - Der Eingangskorb legt Dokumente als Entwurf ab; sofort publiziert wird nur, wenn die Sammlung es so einstellt.
+  - Die Mustersystematik gilt nur für Schulgemeinden und heisst «Vorschlag, zu prüfen».
+  - Mitteilungen und Löschfristen sind ausgeschaltet, bis Adressen und Fristen bestätigt sind.
+  - Die Nachführung ist eingeschaltet, legt aber nur Entwürfe an; der MCP-Server ist eingeschaltet, liest nur Öffentliches.
+  - Übernommene Vorschläge der Normenhierarchie laufen über Entwurf und Freigabe, Ablehnen wirkt sofort und ist umkehrbar.
+  - Eine Zuordnung von Hand in Matrix und Pflichtkatalog geht dem Suchmuster vor.
 - **2026-12-23, bei der Umsetzung gewählt, noch zu bestätigen:** PostgreSQL in allen Umgebungen (kein SQLite);
   Lieferungen über die API werden immer Entwürfe; PIN aus 4 Zeichen Kennung und 8 geheimen Zeichen, Sperre nach fünf
   Fehlversuchen, Adresse und PIN nie in derselben Nachricht.

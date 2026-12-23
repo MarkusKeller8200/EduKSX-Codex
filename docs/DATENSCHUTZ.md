@@ -20,7 +20,7 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 **Status: OFFEN**
 
 Stand der Umsetzung (2026-12-23), Einzelheiten im [Verzeichnis der Bearbeitungen](DATENSCHUTZ-VERZEICHNIS.md):
-Konten der Redaktion, Empfänger der Prüfliste, Einladungen und Korrekturen zu Angaben der Behörden. Die Rechtssammlung
+Konten der Redaktion mit Passkeys (nur öffentlicher Schlüssel und Name des Geräts), Empfänger der Mitteilungen, Einladungen und Korrekturen zu Angaben der Behörden. Die Rechtssammlung
 selbst ist öffentlich. Alles liegt in PostgreSQL und im Dateispeicher der Instanz; E-Mail geht über den Dienst in `MAIL_*`.
 
 - Welche Personendaten werden erhoben, von wem, zu welchem Zweck?
@@ -96,7 +96,8 @@ Stand der Umsetzung: keine. Zu sichern sind die Datenbank und das Volume `codex-
 
 **Status: OFFEN**
 
-Stand der Umsetzung: Hinweise unter `/datenschutz`; Auskunft und Löschung gehen von Hand über die Administration.
+Stand der Umsetzung: Hinweise unter `/datenschutz`. Auskunft: «Meine Daten» im eigenen Konto und für die Administration
+(#44, Status: Im Test). Löschung: Konto sperren, danach nach Frist (#39, ausgeschaltet) oder von Hand.
 
 - Auskunft, Berichtigung, Löschung: Ablauf und zuständige Stelle.
 - Information der betroffenen Personen (Datenschutzerklärung bzw. Hinweis in der Anwendung).

@@ -26,9 +26,10 @@ Hand gepflegt.
 
 | Zweck | Rechtsgrundlage / Auftrag | Betroffene | Datenkategorien (Klassen) | Tabellen | Operationen (`operationId`) | Empfänger (Scopes, Module, Dritte) | Löschfrist |
 |---|---|---|---|---|---|---|---|
-| Konten für Redaktion und Administration | offen | Redaktion, Administration | Name, E-Mail, Rolle, Passwort und zweiter Faktor (nur geschützt gespeichert) | `users`, `publisher_editors`, `sessions` | keine (nur Oberfläche) | keine | offen |
-| Empfänger der Prüfliste je Organisation | offen | Verwaltung, Behörden | Rolle, E-Mail | `change_notification_recipients` | keine | nur Redaktion der Organisation | offen |
-| Angaben der Behörden prüfen | offen | Behörden, Verwaltung | Adresse der Organisation, PIN (Hash), eingereichte Korrekturen | `data_review_campaigns`, `data_review_invitations`, Korrekturen | keine | Redaktion | PIN bis Ende der Kampagne, sonst offen |
+| Konten für Redaktion und Administration | offen | Redaktion, Administration | Name, E-Mail, Rolle, Passwort und zweiter Faktor (nur geschützt gespeichert), Passkeys (öffentlicher Schlüssel, Name des Geräts) | `users`, `publisher_editors`, `sessions`, `auth_passkeys` | keine (nur Oberfläche) | keine | Vorschlag: 12 Monate nach der Sperre |
+| Mitteilungen bei Rechtsänderungen | offen | Verwaltung, Behörden | Rolle, E-Mail; im Versandprotokoll nur ein Hash der Adresse | `change_notification_recipients`, `change_notifications` | `listNotificationRecipients`, `setNotificationRecipients` | Redaktion der Organisation, Dienstkonten mit `codex:change_review_items.*`, E-Mail-Dienst | offen |
+| Dokumente aufnehmen | offen | Redaktion; Personen, die in einem Dokument vorkommen | Datei, Name der Datei, Konto | `intake_documents`, Dateiablage | keine | Redaktion der Organisation | Vorschlag: 30 Tage nach dem Einordnen |
+| Angaben der Behörden prüfen | offen | Behörden, Verwaltung | Adresse der Organisation, PIN (Hash), eingereichte Korrekturen | `data_review_campaigns`, `data_review_invitations`, Korrekturen | keine | Redaktion | PIN bis Ende der Kampagne, sonst Vorschlag 12 Monate danach |
 | Nachvollziehbarkeit und Sicherheit | offen | Redaktion, Administration | Konto, Zeitpunkt, Vorgang | Sicherheitsprotokoll, Spalten `created_by_id`, `updated_by_id` | keine | Administration | offen |
 
 ## 3. Bekanntgaben und Unterauftragnehmer
@@ -36,7 +37,8 @@ Hand gepflegt.
 | Empfänger | Zweck | Daten | Ort | Grundlage / Vertrag |
 |---|---|---|---|---|
 | swisstopo (geo.admin.ch) | Kartenbild | IP-Adresse der Besucher:innen, direkt vom Browser | Schweiz | öffentlicher Dienst |
-| E-Mail-Dienst | Einladungen, Passwort | E-Mail-Adresse, Inhalt der Nachricht | offen | offen |
+| E-Mail-Dienst | Einladungen, Passwort, Mitteilungen | E-Mail-Adresse, Inhalt der Nachricht | offen | offen |
+| Fedlex, Kanton Zürich | neue Fassungen abrufen | keine Personendaten, nur Fundstellen | Schweiz | öffentliche Dienste, Nutzungsbedingungen zu prüfen (CDX-P-01) |
 | EduKSX-Ident | Anmeldung (noch nicht angebunden) | keine | – | – |
 
 ## 4. Technische und organisatorische Massnahmen
@@ -52,11 +54,12 @@ Hand gepflegt.
 
 | Recht | Umsetzung im Modul |
 |---|---|
-| Auskunft, Datenherausgabe | von Hand durch die Administration; ein Export («Meine Daten», DB B8) fehlt noch |
+| Auskunft, Datenherausgabe | «Meine Daten» im eigenen Konto, für schriftliche Anfragen unter Administration › Konten (DB B8) |
 | Berichtigung | Name im eigenen Konto, E-Mail durch die Administration |
-| Löschung | Konto sperren durch die Administration; Löschen nach Frist fehlt noch |
+| Löschung | Konto sperren durch die Administration; Löschen nach Frist ist umgesetzt und noch ausgeschaltet |
 | Einschränkung | noch nicht umgesetzt (DB B13) |
 
 ## 6. Verlauf
 
 - 2026-12-23: angelegt, aus dem Code ausgefüllt.
+- 2026-12-23: Passkeys, Mitteilungen, Eingangskorb, Nachführung, «Meine Daten» und Löschfristen ergänzt.

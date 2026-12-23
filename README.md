@@ -10,11 +10,15 @@ Aktuelle Version: siehe [VERSION](VERSION) und [CHANGELOG.md](CHANGELOG.md). Bis
 
 - **Rechtssammlungen** von Gemeinden und Schulgemeinden mit Prüfung gegen den kantonalen Leitfaden, Struktur-Matrix und
   Pflichtkatalog
-- **Rechtsgrundlagen, Normenhierarchien und Textfassungen** mit Unterschieden, Rechtsänderungen und Prüfliste
+- **Rechtsgrundlagen, Normenhierarchien und Textfassungen** mit Unterschieden, Rechtsänderungen, Prüfliste und einem Link
+  je Paragraf; neue Fassungen von Bund und Kanton kommen als Entwurf dazu
 - **Elternwegweiser und Praxisthemen**, Karte der Schulstandorte und Schulträger
-- **Redaktion**: eigene Sammlung mit Entwurf und Publikation, eigenes CSS, Import (JSON, CSV, Excel) mit Freigabe
+- **Redaktion**: eigene Sammlung mit Eingangskorb, Entwurf und Publikation, Text aus PDF, eigenes CSS, Import (JSON, CSV,
+  Excel) mit Freigabe
+- **Mustersystematik** für Schulgemeinden mit Zuordnung und Vergleich
 - **Angaben prüfen** durch Behörden mit einmaligem PIN, per E-Mail oder Brief
-- **Einbindung** als JavaScript-Baustein, iFrame oder über die öffentliche API (`/api/docs`)
+- **Einbindung** als JavaScript-Baustein, iFrame, über die öffentliche API (`/api/docs`) oder für
+  KI-Assistenten über MCP (`/mcp`, nur lesend)
 
 ## Lokal starten
 
@@ -48,6 +52,10 @@ composer ci:check                       # Stil, Typen und Tests
 | Adresse | `APP_URL`; hochgeladene PDF speichern ihre vollständige Adresse, vor dem ersten Hochladen also richtig setzen |
 | E-Mail | `MAIL_*`; ohne Versand zeigt die Administration Links zum Weitergeben |
 | Suchmaschinen | `CODEX_SUCHMASCHINEN=true` nur auf der öffentlichen Instanz |
+| Zeitplan | Dienst `zeitplan` in Compose, sonst `php artisan schedule:work`: Nachführung (montags), Mitteilungen, Löschfristen |
+| Schalter | Administration › Betrieb: MCP und Nachführung sind ein-, Mitteilungen und Löschfristen ausgeschaltet; dort steht auch eine Vorschau |
+| Text aus PDF | braucht `pdftotext` (poppler), im Image enthalten |
+| Ausgehend | `fedlex.data.admin.ch`, `www.zh.ch`, `www.notes.zh.ch` (Nachführung), Websites der Gemeinden (PDF-Vorschau) |
 | Zustand | `/health`, `/up` und `/.well-known/eduksx-module.json` |
 
 ## Konzept

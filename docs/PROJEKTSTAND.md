@@ -1,7 +1,7 @@
 # EduKSX-Codex – Projektstand
 
-> Stand 2026-12-23 (19:00): Der Prototyp «Rechtssammlung» ist als Anwendung umgesetzt (Meilensteine 0.1.0 bis 0.4.0) und
-> liegt als Pull Request #33 zur Prüfung bereit. Als Nächstes folgen Merge, Beta-Test und das erste Release.
+> Stand 2026-12-23 (22:00): Der Prototyp «Rechtssammlung» ist als Anwendung umgesetzt (Meilensteine 0.1.0 bis 0.4.0), dazu
+> Aufnahme, Muster und Betrieb (0.5.0). Alles liegt als Pull Request #33 zur Prüfung bereit. Als Nächstes folgen Merge, Beta-Test und das erste Release.
 
 ## Umgesetzt
 
@@ -11,23 +11,32 @@
 | Öffentliche Ansichten, Karte, Nachbau | bereit zum Test | 0.2.0 | #22 bis #27 |
 | API, Austausch, Einbindung, Entwicklerseiten | bereit zum Test | 0.3.0 | #28, #29 |
 | Anmeldung, Administration, Redaktion, Angaben prüfen | bereit zum Test | 0.4.0 | #30, #31, #32 |
+| Eingangskorb, Text aus PDF, Mustersystematik | bereit zum Test | 0.5.0 | #34, #35, #36 |
+| Nachführung Bund und Kanton, Mitteilungen | bereit zum Test, noch nie gegen die echten Dienste gelaufen | 0.5.0 | #41, #37 |
+| Passkeys, Löschfristen, «Meine Daten», MCP-Server | bereit zum Test | 0.5.0 | #38, #39, #44, #40 |
+| Vorschläge der Normenhierarchien, Zuordnung von Hand | bereit zum Test | 0.5.0 | #42, #43 |
 
 Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature/ParitaetTest.php`.
 
 ## Offen bzw. geplant
 
-- Muster-Systematik der Gemeinden (CX5 bis CX8) und Text aus PDF automatisch lesen (CX9 bis CX11, eigener Dienst nötig)
-- Aufnahme über E-Mail, OneDrive und Dropbox, Einstellung je Gemeinde (CX16)
-- Passkeys und Anbindung an EduKSX-Ident, Entra ID und Google (CX2)
-- Automatisches Löschen alter Einladungen, Korrekturen und Protokolle (siehe [DATENSCHUTZ.md](DATENSCHUTZ.md) §2)
-- Hosting, Registry für das Image, Sicherung und Wiederherstellung
-- Von aussen zu prüfen: Vorschau echter PDF der Gemeinden, Kartenkacheln von swisstopo, Versand von E-Mail
+| Punkt | Status |
+| --- | --- |
+| Aufnahme über E-Mail, OneDrive und Dropbox (#45) | Offen, wartet auf Freigabe |
+| Ereignisse an andere Module (#46) | Offen, zuerst in `eduksx/core` |
+| Mustersystematik für politische Gemeinden (#47) | Offen, fachlicher Vorschlag fehlt |
+| Schreibende API für einzelne Datensätze (#48) | Offen, Bedarf zu klären |
+| Texterkennung für gescannte PDF | Offen, Scans werden erkannt und gemeldet |
+| Anbindung an EduKSX-Ident, Entra ID und Google (CX2) | Offen |
+| Hosting, Registry für das Image, Sicherung und Wiederherstellung | Offen |
+| Von aussen zu prüfen: Fedlex und ZH-Lex, PDF der Gemeinden, Kartenkacheln, Versand von E-Mail | Offen |
 
 ## Technik
 
 - **Server:** Laravel 13, PHP 8.5, `eduksx/core`. Seiten in `app/Http/Controllers`, abgeleitete Daten in
   `app/Fachlogik`, Anzeigebereiche in `app/Anzeige` (zwischengespeichert über `App\Support\Bereiche`), Import und Freigabe
-  in `app/Pflege`, eigene Sammlung in `app/Sammlung`, PIN und Kampagnen in `app/Angaben`.
+  in `app/Pflege`, eigene Sammlung, Eingangskorb und Text aus PDF in `app/Sammlung`, Bundes- und Kantonsrecht in `app/Nachfuehrung`,
+  MCP-Werkzeuge in `app/Mcp`, PIN und Kampagnen in `app/Angaben`.
 - **Oberfläche:** Inertia, React 19, TypeScript und Tailwind 4 in `resources/js`, Einbettung in `resources/embed`.
 - **Datenbank:** PostgreSQL in allen Umgebungen, Schema `codex`, SQL in `database/schema`, Bestand in `database/bestand`.
 - **Neue Spalte:** immer auch in `app/Support/Datenklassen.php` eintragen, sonst scheitert der Konformitätstest.
