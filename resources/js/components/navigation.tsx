@@ -65,6 +65,12 @@ export default function Navigation({ pfad }: { pfad: string }) {
                     Gesetzestexte &amp; Verordnungen
                 </li>
                 {haupt(
+                    'suche',
+                    'Suche',
+                    undefined,
+                    'In Titeln und Texten aller Erlasse, auch nach Fundstelle und Stichtag',
+                )}
+                {haupt(
                     'herkunft',
                     'Publikationsquellen',
                     undefined,

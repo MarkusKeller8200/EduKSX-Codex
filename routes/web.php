@@ -27,6 +27,7 @@ use App\Http\Controllers\Redaktion\StartController;
 use App\Http\Controllers\Redaktion\TextController;
 use App\Http\Controllers\Redaktion\VorschlagController;
 use App\Http\Controllers\SeitenController;
+use App\Http\Controllers\SucheController;
 use App\Http\Controllers\VorschauController;
 use App\Http\Middleware\EnsureAccountActive;
 use App\Http\Middleware\HandleInertiaRequests;
@@ -65,6 +66,8 @@ Route::controller(SeitenController::class)->group(function (): void {
     Route::get('/grundlagen', 'grundlagen')->name('grundlagen');
     Route::get('/muster', 'muster')->name('muster');
 });
+
+Route::get('/suche', SucheController::class)->middleware('throttle:suche')->name('suche');
 
 // Informationen und Unterlagen (Fusszeile)
 Route::controller(InfoController::class)->group(function (): void {

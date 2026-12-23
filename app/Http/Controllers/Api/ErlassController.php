@@ -7,6 +7,7 @@ use App\Fachlogik\Textvergleich;
 use App\Schnittstelle\Beschreibung;
 use App\Schnittstelle\Ressourcen;
 use App\Schnittstelle\Suche;
+use App\Schnittstelle\Treffer;
 use EduKSX\Core\Http\ETag;
 use EduKSX\Core\Problem\ProblemException;
 use Illuminate\Http\JsonResponse;
@@ -67,7 +68,7 @@ final class ErlassController
         if (mb_strlen($query) < 2 || mb_strlen($query) > 200) {
             throw ProblemException::common(422, 'validation_failed', 'q muss 2 bis 200 Zeichen lang sein.');
         }
-        $words = array_slice(preg_split('/\s+/u', $query) ?: [$query], 0, 8);
+        $words = Suche::words($query);
         $limit = $request->filled('limit') ? min(200, max(1, $request->integer('limit'))) : 50;
         $publisher = $request->query('publisher_id');
         $valid = self::date($request, 'valid_on') ?? now()->toDateString();
@@ -77,7 +78,7 @@ final class ErlassController
         $found = Suche::find($words, $valid, is_string($publisher) && $publisher !== '' ? $publisher : null, $request->filled('level') ? (string) $request->string('level') : null, $limit + 1);
 
         return ETag::publicJson($request, [
-            'data' => $found->take($limit)->map(fn (stdClass $r): array => $this->hit($r, $words))->all(),
+            'data' => $found->take($limit)->map(fn (stdClass $r): array => Treffer::hit($r, $words))->all(),
             'meta' => ['limit' => $limit, 'next_cursor' => null, 'has_more' => $found->count() > $limit], 'links' => ['next' => null],
         ]);
     }
@@ -85,31 +86,12 @@ final class ErlassController
     /** Fundstelle wie «LS 412.100 § 28» dem Erlass und der Fassung am Stichtag zuordnen. */
     public function citation(Request $request): JsonResponse|Response
     {
-        $citation = trim((string) preg_replace('/\s+/u', ' ', (string) $request->string('citation')));
-        if (preg_match('/^((?:LS|SR|GS)\s[\d.a-z]*\d)\s*,?\s*((?:§§?|Art\.?)\s*\d+\s*[a-z]?)?/ui', $citation, $m) !== 1) {
+        $citation = Treffer::parse((string) $request->string('citation'));
+        if ($citation === null) {
             throw ProblemException::common(422, 'validation_failed', 'citation muss mit «LS» oder «SR» und der Nummer beginnen.');
         }
-        $act = Ressourcen::query('legal-acts')->join('publishers as p', 'p.id', '=', 'publisher_id')->whereRaw('lower(citation) = ?', [mb_strtolower($m[1])])->first(['legal_acts.*', 'p.name as publisher']);
-        abort_if($act === null, 404);
-        $version = Ressourcen::versions(self::date($request, 'valid_on') ?? now()->toDateString())->where('legal_act_id', $act->id)->first();
-        $location = null;
-        $text = '';
-        if (isset($m[2]) && $version?->text_markdown !== null) {
-            $number = trim((string) preg_replace('/^(§§?|Art\.?)\s*/ui', '', $m[2]));
-            foreach (["§ {$number}.", "Art. {$number}"] as $candidate) {
-                $text = Textstelle::text($version->text_markdown, $candidate);
-                if ($text !== '') {
-                    $location = $candidate;
-                    break;
-                }
-            }
-            abort_if($location === null, 404);
-        }
 
-        return ETag::publicJson($request, ['data' => [
-            'legal_act_id' => $act->id, 'title' => $act->title, 'publisher_name' => $act->publisher, 'version_label' => $version?->label, 'location' => $location, 'excerpt' => $text,
-            'type' => 'legal_act', 'url' => self::page($act->act_key, $version, $location),
-        ]]);
+        return ETag::publicJson($request, ['data' => Treffer::citation($citation, self::date($request, 'valid_on') ?? now()->toDateString()) ?? abort(404)]);
     }
 
     /**
@@ -141,44 +123,6 @@ final class ErlassController
         }
 
         return $value;
-    }
-
-    /** Seite mit dem Text, möglichst gleich bei der Stelle; sonst das Original. */
-    private static function page(?string $key, ?stdClass $version, ?string $location): ?string
-    {
-        $anchor = Textstelle::anchor($location);
-        $anchor = $anchor === null ? '' : "#{$anchor}";
-        if ($version?->paragraph_count === null && $version?->text_markdown !== null) {
-            return route('dokument', ['dokument' => $key]).$anchor;
-        }
-
-        return $version?->paragraph_count === null ? ($version->file_url ?? $version->source_url ?? null) : route('text', ['ls' => $key, 'nachtrag' => $version->supplement_number]).$anchor;
-    }
-
-    /**
-     * @param  list<string>  $words
-     * @return array<string, mixed>
-     */
-    private function hit(stdClass $row, array $words): array
-    {
-        $location = null;
-        $excerpt = '';
-        if ($row->text_markdown !== null) {
-            $paragraphs = Textstelle::paragraphs($row->text_markdown);
-            foreach ($paragraphs as $i => $paragraph) {
-                $at = mb_stripos($paragraph, $words[0]);
-                if ($at !== false) {
-                    $location = Textstelle::locations($paragraphs)[$i] ?? null;
-                    $excerpt = trim(mb_substr(Textstelle::withoutNotes($paragraph), max(0, $at - 80), 240));
-                    break;
-                }
-            }
-        }
-
-        return [
-            'legal_act_id' => $row->id, 'title' => $row->title, 'publisher_name' => $row->publisher, 'version_label' => $row->label, 'location' => $location, 'excerpt' => $excerpt,
-            'type' => $row->citation === null ? 'document' : 'legal_act', 'url' => self::page($row->act_key, $row, $location),
-        ];
     }
 
     private function act(string $id): void

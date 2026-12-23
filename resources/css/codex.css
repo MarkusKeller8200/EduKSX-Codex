@@ -1147,11 +1147,29 @@
     table.rg td:nth-child(5) {
         min-width: 220px;
     }
+    .stand-notiz {
+        box-sizing: border-box;
+        margin-top: 0.25rem;
+        width: 100%;
+    }
+    .treffer h3,
+    .auszug {
+        overflow-wrap: anywhere;
+    }
+    .auszug {
+        white-space: pre-line;
+    }
+    mark {
+        background: none;
+        color: inherit;
+        font-weight: 700;
+    }
     .ok-mark {
         color: var(--success);
         font-weight: 700;
     }
     .filterzeile input[type='search'],
+    .filterzeile input[type='date'],
     .filterzeile select {
         font: inherit;
         padding: 0.45rem 0.6rem;

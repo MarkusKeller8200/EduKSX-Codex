@@ -22,17 +22,25 @@ final class Suche
 
     private const COLUMNS = ['a.id', 'a.title', 'a.citation', 'a.act_key', 'p.name as publisher', 'v.label', 'v.supplement_number', 'v.text_markdown', 'v.file_url', 'v.source_url', 'v.paragraph_count'];
 
+    /** @return non-empty-list<string> höchstens acht Wörter */
+    public static function words(string $query): array
+    {
+        return array_slice(preg_split('/\s+/u', trim($query)) ?: [$query], 0, 8);
+    }
+
     /**
      * @param  non-empty-list<string>  $words
+     * @param  list<string>|null  $only  nur diese Erlasse (Kennungen)
      * @return Collection<int, stdClass>
      */
-    public static function find(array $words, string $validOn, ?string $publisherId, ?string $level, int $limit): Collection
+    public static function find(array $words, string $validOn, ?string $publisherId, ?string $level, int $limit, ?array $only = null): Collection
     {
         $longest = array_reduce($words, fn (string $best, string $w): string => mb_strlen($w) > mb_strlen($best) ? $w : $best, '');
         $versions = Ressourcen::versions($validOn)->select(['id', 'legal_act_id'])->distinct('legal_act_id')->reorder('legal_act_id')->orderByRaw('valid_from desc nulls last')->orderBy('position');
         $rows = Erlasse::published(DB::table('legal_acts as a'), table: 'a')->join('publishers as p', 'p.id', '=', 'a.publisher_id')->leftJoinSub($versions, 'g', 'g.legal_act_id', '=', 'a.id')
             ->whereNull('a.deleted_at')->whereNull('p.deleted_at')
             ->when($publisherId !== null, fn (Builder $q) => $q->where('p.id', $publisherId))->when($level !== null, fn (Builder $q) => $q->where('p.level', $level))
+            ->when($only !== null, fn (Builder $q) => $q->whereIn('a.id', $only))
             ->orderByRaw('(a.title ILIKE ?) DESC', [self::like($words[0])])->orderBy('a.title')->orderBy('a.id')
             ->select(['a.id', 'g.id as version'])->selectRaw("(a.title ILIKE ? OR coalesce(a.citation, '') ILIKE ?) AS named", [self::like($longest), self::like($longest)])->get();
 

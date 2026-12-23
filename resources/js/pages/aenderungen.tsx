@@ -13,9 +13,23 @@ import { speichern } from '@/lib/speichern';
 import type { Aenderung, Organisation, Pruefdokument } from '@/types/bestand';
 import Tabellenrahmen from '@/components/tabellenrahmen';
 
+type Stand = { status: string; am: string; notiz: string };
+
+/** Stand eines Prüfauftrags; ohne Eintrag ist er offen */
+const STAND: Record<string, string> = {
+    open: 'offen',
+    checked_no_change: 'keine Anpassung nötig',
+    adaptation_needed: 'Anpassung nötig',
+    adapted: 'angepasst',
+    not_relevant: 'nicht relevant',
+};
+
+const istErledigt = (stand?: Stand): boolean =>
+    stand !== undefined && stand.status !== 'adaptation_needed';
+
 type Pruefung = {
-    /** «Erlass|Fassung|Organisation|Titel» → Datum der Prüfung */
-    geprueft: Record<string, string>;
+    /** «Erlass|Fassung|Organisation|Titel» → Stand der Prüfung */
+    geprueft: Record<string, Stand>;
     empfaenger: Record<string, Record<string, Empfaenger>>;
 };
 
@@ -56,9 +70,12 @@ export default function Aenderungen({
                 .reduce((n, [, zahl]) => n + zahl, 0),
         }));
     const alle = liste.flatMap(({ a, dokumente }) =>
-        dokumente.map((d) => ({ d, erledigt: schluessel(a, d) in geprueft })),
+        dokumente.map((d) => ({ d, stand: geprueft[schluessel(a, d)] })),
     );
-    const erledigt = alle.filter((x) => x.erledigt).length;
+    const erledigt = alle.filter((x) => istErledigt(x.stand)).length;
+    const anpassen = alle.filter(
+        (x) => x.stand?.status === 'adaptation_needed',
+    ).length;
     const sichtbar = liste.filter(
         (x) => !org || x.dokumente.length || x.kenntnis,
     );
@@ -67,14 +84,15 @@ export default function Aenderungen({
             link('aenderungen', neueOrg ?? 'alle', String(neueMonate)),
             { preserveScroll: true },
         );
-    const markieren = async (a: Aenderung, d: Pruefdokument, an: boolean) => {
+    const markieren = async (a: Aenderung, d: Pruefdokument, neu: Stand) => {
         setFehler('');
         try {
             await speichern(`/redaktion/pruefliste/${d.org}`, {
                 erlass: a.nr,
                 fassung: a.nach,
                 titel: d.titel,
-                geprueft: an,
+                status: neu.status,
+                notiz: neu.notiz || null,
             });
         } catch (x) {
             setFehler(x instanceof Error ? x.message : String(x));
@@ -82,12 +100,9 @@ export default function Aenderungen({
         }
         setGeprueft((alt) => {
             const { [schluessel(a, d)]: _alt, ...rest } = alt;
-            return an
-                ? {
-                      ...rest,
-                      [schluessel(a, d)]: new Date().toISOString().slice(0, 10),
-                  }
-                : rest;
+            return neu.status === 'open'
+                ? rest
+                : { ...rest, [schluessel(a, d)]: neu };
         });
     };
     return (
@@ -101,7 +116,7 @@ export default function Aenderungen({
                 {D.monitoring.hinweis}
                 {pruefung
                     ? ''
-                    : ' Als geprüft markieren kann die Redaktion der Organisation nach der Anmeldung.'}
+                    : ' Den Stand je Dokument setzt die Redaktion der Organisation nach der Anmeldung.'}
             </p>
             {fehler ? (
                 <p className="meldung fehler" role="alert">
@@ -144,9 +159,12 @@ export default function Aenderungen({
                     titel="Dokumente zu prüfen"
                     zahl={alle.length - erledigt}
                     text={
-                        erledigt
-                            ? `${erledigt} als geprüft markiert`
-                            : 'Belegstelle geändert'
+                        [
+                            erledigt ? `${erledigt} geprüft` : '',
+                            anpassen ? `bei ${anpassen} Anpassung nötig` : '',
+                        ]
+                            .filter(Boolean)
+                            .join(', ') || 'Belegstelle geändert'
                     }
                 />
                 <Zahl
@@ -176,7 +194,7 @@ export default function Aenderungen({
                     org={org}
                     geprueft={geprueft}
                     darf={(o) => pruefung?.empfaenger[o] !== undefined}
-                    onMarkieren={(d, an) => void markieren(x.a, d, an)}
+                    onMarkieren={(d, neu) => void markieren(x.a, d, neu)}
                 />
             ))}
             {sichtbar.length ? null : (
@@ -214,7 +232,7 @@ function Uebersicht({
 }: {
     org: string | null;
     monate: number;
-    alle: { d: Pruefdokument; erledigt: boolean }[];
+    alle: { d: Pruefdokument; stand?: Stand }[];
     aenderungen: Aenderung[];
     empfaenger: Pruefung['empfaenger'] | null;
 }) {
@@ -222,7 +240,7 @@ function Uebersicht({
         .filter((o) => !org || o.id === org)
         .map((o) => {
             const eigene = alle.filter((x) => x.d.org === o.id);
-            const erledigt = eigene.filter((x) => x.erledigt).length;
+            const erledigt = eigene.filter((x) => istErledigt(x.stand)).length;
             return {
                 o,
                 erledigt,
@@ -318,9 +336,9 @@ function Karte({
     dokumente: Pruefdokument[];
     kenntnis: number;
     org: Organisation | null;
-    geprueft: Record<string, string>;
+    geprueft: Record<string, Stand>;
     darf: (org: string) => boolean;
-    onMarkieren: (d: Pruefdokument, an: boolean) => void;
+    onMarkieren: (d: Pruefdokument, neu: Stand) => void;
 }) {
     const mitPruefung = dokumente.some((d) => darf(d.org));
     const orte = Object.keys(a.kenntnis).length;
@@ -395,7 +413,7 @@ function Karte({
                                         'Dokument',
                                         'Thema',
                                         'Geänderte Belegstelle',
-                                        ...(mitPruefung ? ['Geprüft'] : []),
+                                        ...(mitPruefung ? ['Stand'] : []),
                                     ].map((x) => (
                                         <th key={x} scope="col">
                                             {x}
@@ -436,26 +454,17 @@ function Karte({
                                         {mitPruefung ? (
                                             <td>
                                                 {darf(d.org) ? (
-                                                    <label className="small">
-                                                        <input
-                                                            type="checkbox"
-                                                            aria-label={`Geprüft: ${d.titel}`}
-                                                            checked={
-                                                                schluessel(
-                                                                    a,
-                                                                    d,
-                                                                ) in geprueft
-                                                            }
-                                                            onChange={(e) =>
-                                                                onMarkieren(
-                                                                    d,
-                                                                    e.target
-                                                                        .checked,
-                                                                )
-                                                            }
-                                                        />{' '}
-                                                        geprüft
-                                                    </label>
+                                                    <StandWahl
+                                                        titel={d.titel}
+                                                        stand={
+                                                            geprueft[
+                                                                schluessel(a, d)
+                                                            ]
+                                                        }
+                                                        onWahl={(neu) =>
+                                                            onMarkieren(d, neu)
+                                                        }
+                                                    />
                                                 ) : null}
                                             </td>
                                         ) : null}
@@ -470,5 +479,60 @@ function Karte({
                 <p className="small muted">{`Zur Kenntnis: ${anzahl(kenntnis, 'Dokument', 'Dokumente')}${org ? '' : ` in ${anzahl(orte, 'Organisation', 'Organisationen')}`} ${kenntnis === 1 ? 'stützt' : 'stützen'} sich auf diesen Erlass; geändert wurden andere Stellen.`}</p>
             ) : null}
         </section>
+    );
+}
+
+/** Stand und Bemerkung zu einem Prüfauftrag; beides sieht nur die Redaktion. */
+function StandWahl({
+    titel,
+    stand,
+    onWahl,
+}: {
+    titel: string;
+    stand?: Stand;
+    onWahl: (neu: Stand) => void;
+}) {
+    const heute = new Date().toISOString().slice(0, 10);
+    return (
+        <>
+            <select
+                aria-label={`Stand: ${titel}`}
+                value={stand?.status ?? 'open'}
+                onChange={(e) =>
+                    onWahl({
+                        status: e.target.value,
+                        am: heute,
+                        notiz: stand?.notiz ?? '',
+                    })
+                }
+            >
+                {Object.entries(STAND).map(([wert, text]) => (
+                    <option key={wert} value={wert}>
+                        {text}
+                    </option>
+                ))}
+            </select>
+            {stand ? (
+                <>
+                    <input
+                        type="text"
+                        className="stand-notiz"
+                        aria-label={`Bemerkung: ${titel}`}
+                        placeholder="Bemerkung"
+                        maxLength={500}
+                        defaultValue={stand.notiz}
+                        onBlur={(e) => {
+                            const notiz = e.target.value.trim();
+                            if (notiz !== stand.notiz) {
+                                onWahl({ ...stand, am: heute, notiz });
+                            }
+                        }}
+                    />
+                    <div className="small muted">
+                        {`am ${stand.am.split('-').reverse().join('.')}`}
+                    </div>
+                </>
+            ) : null}
+        </>
     );
 }

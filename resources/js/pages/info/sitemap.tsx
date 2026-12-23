@@ -5,6 +5,7 @@ import { D } from '@/lib/bestand';
 type Seite = [adresse: string, titel: string, ausserhalb?: boolean];
 
 const RECHT: Seite[] = [
+    ['/suche', 'Suche in Titeln und Texten'],
     ['/herkunft', 'Publikationsquellen'],
     ['/rechtsgrundlagen', 'Rechtsgrundlagen Volksschule'],
     ['/hierarchie', 'Normenhierarchien'],

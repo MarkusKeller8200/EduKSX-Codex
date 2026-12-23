@@ -43,7 +43,8 @@ class PruefstandController extends Controller
     {
         $publisher = $this->publisher($org);
         $values = $request->validate([
-            'erlass' => ['required', 'string', 'max:60'], 'fassung' => ['required', 'string', 'max:60'], 'titel' => ['required', 'string', 'max:500'], 'geprueft' => ['required', 'boolean'],
+            'erlass' => ['required', 'string', 'max:60'], 'fassung' => ['required', 'string', 'max:60'], 'titel' => ['required', 'string', 'max:500'],
+            'status' => ['required', Rule::in(Pruefstand::STATUSES)], 'notiz' => ['nullable', 'string', 'max:500'],
         ]);
         $find = fn (): ?Pruefauftrag => Pruefauftrag::query()->where('publisher_id', $publisher->id)
             ->whereIn('difference_id', DB::table('act_version_differences')->join('act_versions', 'act_versions.id', '=', 'new_version_id')->join('legal_acts', 'legal_acts.id', '=', 'legal_act_id')
@@ -55,8 +56,8 @@ class PruefstandController extends Controller
             $item = $find();
         }
         abort_if($item === null, 404);
-        $checked = (bool) $values['geprueft'];
-        $item->update(['status' => $checked ? 'checked_no_change' : 'open', 'checked_by_id' => $checked ? $request->user()?->getAuthIdentifier() : null, 'checked_at' => $checked ? now() : null]);
+        $checked = $values['status'] !== 'open';
+        $item->update(['status' => $values['status'], 'note' => $checked ? ($values['notiz'] ?? null) : null, 'checked_by_id' => $checked ? $request->user()?->getAuthIdentifier() : null, 'checked_at' => $checked ? now() : null]);
 
         return response()->noContent();
     }

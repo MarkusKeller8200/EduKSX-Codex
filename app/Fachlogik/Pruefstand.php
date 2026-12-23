@@ -16,6 +16,9 @@ final class Pruefstand
 {
     public const ROLES = ['school_administration', 'school_board', 'school_management', 'municipal_clerk'];
 
+    /** Stand eines Prüfauftrags (CDX-F-28); offen bleibt er auch, solange eine Anpassung nötig ist */
+    public const STATUSES = ['open', 'checked_no_change', 'adaptation_needed', 'adapted', 'not_relevant'];
+
     /** @return array<string, string> Bemerkung je Katalogeintrag */
     public static function notes(string $publisher): array
     {
@@ -26,7 +29,7 @@ final class Pruefstand
     }
 
     /**
-     * Geprüfte Dokumente («Erlass|Fassung|Organisation|Titel» → Datum) und Empfänger je Organisation.
+     * Bearbeitete Prüfaufträge («Erlass|Fassung|Organisation|Titel» → Stand) und Empfänger je Organisation.
      *
      * @return array{geprueft: object, empfaenger: object}|null
      */
@@ -40,8 +43,8 @@ final class Pruefstand
         foreach (DB::table('change_review_items')->join('act_version_differences', 'act_version_differences.id', '=', 'difference_id')->join('act_versions', 'act_versions.id', '=', 'new_version_id')
             ->join('legal_acts as changed', 'changed.id', '=', 'act_versions.legal_act_id')->join('legal_acts as document', 'document.id', '=', 'change_review_items.legal_act_id')
             ->join('publishers', 'publishers.id', '=', 'change_review_items.publisher_id')->whereIn('publishers.id', $publishers)->where('change_review_items.status', '<>', 'open')
-            ->get(['changed.act_key', 'supplement_number', 'publisher_key', 'document.title', 'checked_at']) as $item) {
-            $checked["{$item->act_key}|{$item->supplement_number}|{$item->publisher_key}|{$item->title}"] = substr((string) $item->checked_at, 0, 10);
+            ->get(['changed.act_key', 'supplement_number', 'publisher_key', 'document.title', 'change_review_items.status', 'change_review_items.note', 'checked_at']) as $item) {
+            $checked["{$item->act_key}|{$item->supplement_number}|{$item->publisher_key}|{$item->title}"] = ['status' => $item->status, 'am' => substr((string) $item->checked_at, 0, 10), 'notiz' => (string) $item->note];
         }
         // Vorgabe: alle vier Rollen werden informiert (Entscheid 22.11.2026)
         $recipients = array_fill_keys(array_keys($publishers), array_fill_keys(self::ROLES, ['aktiv' => true, 'email' => '', 'anlass' => 'evidence_changed']));
