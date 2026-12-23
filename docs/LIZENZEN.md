@@ -16,34 +16,35 @@ Erzeugt aus `docs/third-party.json` mit `python3 .github/blueprint/third_party.p
 
 ### Im Programm bzw. auf dem Server enthalten
 
-| Komponente                                                                                                 | Verwendung                                                             | Lizenz       | Vermarkten |
-| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------ | ---------- |
-| [@eduksx/ui](https://github.com/MarkusKeller8200/EduKSX-UI)                                                | Gemeinsame Oberflächenbausteine der EduKSX-Module, auch Lucide-Symbole | MIT          | ✅ frei    |
-| [@fontsource-variable/inter](https://github.com/rsms/inter)                                                | Schrift Inter, selbst ausgeliefert                                     | OFL-1.1      | ✅ frei    |
-| [@inertiajs/react](https://inertiajs.com/)                                                                 | Verbindung Laravel–React (Seiten)                                      | MIT          | ✅ frei    |
-| [@inertiajs/vite](https://inertiajs.com/)                                                                  | Inertia-Seiten beim Bauen                                              | MIT          | ✅ frei    |
-| [@scalar/api-reference](https://github.com/scalar/scalar)                                                  | API-Dokumentation (OpenAPI)                                            | MIT          | ✅ frei    |
-| [@tailwindcss/vite](https://tailwindcss.com)                                                               | Tailwind CSS beim Bauen                                                | MIT          | ✅ frei    |
-| [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react)                 | Typen für TypeScript                                                   | MIT          | ✅ frei    |
-| [@types/react-dom](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom)         | Typen für TypeScript                                                   | MIT          | ✅ frei    |
-| [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#readme) | React beim Bauen                                                       | MIT          | ✅ frei    |
-| [clsx](https://github.com/lukeed/clsx#readme)                                                              | CSS-Klassen zusammensetzen                                             | MIT          | ✅ frei    |
-| [laravel-vite-plugin](https://github.com/laravel/vite-plugin)                                              | Laravel-Anbindung für Vite                                             | MIT          | ✅ frei    |
-| [leaflet](https://leafletjs.com/)                                                                          | Karte der Schulstandorte und Schulträger                               | BSD-2-Clause | ✅ frei    |
-| [qrcode](https://github.com/soldair/node-qrcode)                                                           | QR-Codes (Zwei-Faktor, Teilen)                                         | MIT          | ✅ frei    |
-| [react](https://react.dev/)                                                                                | Oberfläche                                                             | MIT          | ✅ frei    |
-| [react-dom](https://react.dev/)                                                                            | Oberfläche im Browser                                                  | MIT          | ✅ frei    |
-| [tailwind-merge](https://github.com/dcastil/tailwind-merge)                                                | CSS-Klassen zusammenführen                                             | MIT          | ✅ frei    |
-| [tailwindcss](https://tailwindcss.com)                                                                     | CSS-Framework                                                          | MIT          | ✅ frei    |
-| [typescript](https://www.typescriptlang.org/)                                                              | Typprüfung                                                             | Apache-2.0   | ✅ frei    |
-| [vite](https://vite.dev)                                                                                   | Bauen der Oberfläche                                                   | MIT          | ✅ frei    |
-| [concurrently](https://github.com/open-cli-tools/concurrently#readme)                                      | Entwicklungsserver parallel starten                                    | MIT          | ✅ frei    |
-| [eduksx/core](https://github.com/MarkusKeller8200/EduKSX-Core)                                             | Gemeinsame Bausteine der EduKSX-Module (API, Sicherheit, Protokoll)    | MIT          | ✅ frei    |
-| [inertiajs/inertia-laravel](https://github.com/inertiajs/inertia-laravel)                                  | Verbindung Laravel–React (Server)                                      | MIT          | ✅ frei    |
-| [laravel/framework](https://laravel.com)                                                                   | Anwendungs-Framework                                                   | MIT          | ✅ frei    |
-| [laravel/tinker](https://github.com/laravel/tinker)                                                        | Konsole für Wartung                                                    | MIT          | ✅ frei    |
-| [openspout/openspout](https://github.com/openspout/openspout)                                              | Excel-Dateien für Austausch und Import                                 | MIT          | ✅ frei    |
-| [web-auth/webauthn-lib](https://github.com/web-auth/webauthn-lib)                                          | Prüft Passkeys bei der Anmeldung (WebAuthn)                            | MIT          | ✅ frei    |
+| Komponente                                                                                                 | Verwendung                                                             | Lizenz           | Vermarkten |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------- | ---------- |
+| [@eduksx/ui](https://github.com/MarkusKeller8200/EduKSX-UI)                                                | Gemeinsame Oberflächenbausteine der EduKSX-Module, auch Lucide-Symbole | MIT              | ✅ frei    |
+| [@fontsource-variable/inter](https://github.com/rsms/inter)                                                | Schrift Inter, selbst ausgeliefert                                     | OFL-1.1          | ✅ frei    |
+| [@inertiajs/react](https://inertiajs.com/)                                                                 | Verbindung Laravel–React (Seiten)                                      | MIT              | ✅ frei    |
+| [@inertiajs/vite](https://inertiajs.com/)                                                                  | Inertia-Seiten beim Bauen                                              | MIT              | ✅ frei    |
+| [@scalar/api-reference](https://github.com/scalar/scalar)                                                  | API-Dokumentation (OpenAPI)                                            | MIT              | ✅ frei    |
+| [@tailwindcss/vite](https://tailwindcss.com)                                                               | Tailwind CSS beim Bauen                                                | MIT              | ✅ frei    |
+| [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react)                 | Typen für TypeScript                                                   | MIT              | ✅ frei    |
+| [@types/react-dom](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom)         | Typen für TypeScript                                                   | MIT              | ✅ frei    |
+| [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#readme) | React beim Bauen                                                       | MIT              | ✅ frei    |
+| [clsx](https://github.com/lukeed/clsx#readme)                                                              | CSS-Klassen zusammensetzen                                             | MIT              | ✅ frei    |
+| [laravel-vite-plugin](https://github.com/laravel/vite-plugin)                                              | Laravel-Anbindung für Vite                                             | MIT              | ✅ frei    |
+| [leaflet](https://leafletjs.com/)                                                                          | Karte der Schulstandorte und Schulträger                               | BSD-2-Clause     | ✅ frei    |
+| [qrcode](https://github.com/soldair/node-qrcode)                                                           | QR-Codes (Zwei-Faktor, Teilen)                                         | MIT              | ✅ frei    |
+| [react](https://react.dev/)                                                                                | Oberfläche                                                             | MIT              | ✅ frei    |
+| [react-dom](https://react.dev/)                                                                            | Oberfläche im Browser                                                  | MIT              | ✅ frei    |
+| [tailwind-merge](https://github.com/dcastil/tailwind-merge)                                                | CSS-Klassen zusammenführen                                             | MIT              | ✅ frei    |
+| [tailwindcss](https://tailwindcss.com)                                                                     | CSS-Framework                                                          | MIT              | ✅ frei    |
+| [typescript](https://www.typescriptlang.org/)                                                              | Typprüfung                                                             | Apache-2.0       | ✅ frei    |
+| [vite](https://vite.dev)                                                                                   | Bauen der Oberfläche                                                   | MIT              | ✅ frei    |
+| [concurrently](https://github.com/open-cli-tools/concurrently#readme)                                      | Entwicklungsserver parallel starten                                    | MIT              | ✅ frei    |
+| [eduksx/core](https://github.com/MarkusKeller8200/EduKSX-Core)                                             | Gemeinsame Bausteine der EduKSX-Module (API, Sicherheit, Protokoll)    | MIT              | ✅ frei    |
+| [inertiajs/inertia-laravel](https://github.com/inertiajs/inertia-laravel)                                  | Verbindung Laravel–React (Server)                                      | MIT              | ✅ frei    |
+| [laravel/framework](https://laravel.com)                                                                   | Anwendungs-Framework                                                   | MIT              | ✅ frei    |
+| [laravel/tinker](https://github.com/laravel/tinker)                                                        | Konsole für Wartung                                                    | MIT              | ✅ frei    |
+| [openspout/openspout](https://github.com/openspout/openspout)                                              | Excel-Dateien für Austausch und Import                                 | MIT              | ✅ frei    |
+| [web-auth/webauthn-lib](https://github.com/web-auth/webauthn-lib)                                          | Prüft Passkeys bei der Anmeldung (WebAuthn)                            | MIT              | ✅ frei    |
+| [Poppler (pdftotext)](https://poppler.freedesktop.org/)                                                    | Liest Text aus PDF, läuft auf dem eigenen Server als eigenes Programm  | GPL-2.0-or-later | ✅ frei    |
 
 ### Bau, Tests und Entwicklung (nicht ausgeliefert)
 

@@ -119,6 +119,7 @@ final class Dokumente
             'datum_herkunft' => $current->date_origin ?? null,
             'versionen' => $shown,
             'anzahl_versionen' => count($shown),
+            ...($versions->contains(fn (stdClass $v): bool => $v->text_markdown !== null) ? ['text' => true] : []),
         ];
     }
 

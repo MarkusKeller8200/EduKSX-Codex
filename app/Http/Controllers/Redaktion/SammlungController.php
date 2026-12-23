@@ -24,6 +24,8 @@ use Inertia\Response;
 /** Redaktion der eigenen Sammlung: Rubriken, Erlasse, Fassungen und eigenes CSS (CDX-F-16, CX4). */
 final class SammlungController extends Controller
 {
+    use GehoertZurSammlung;
+
     /** Dokumentarten kommunaler Sammlungen (act_type) */
     private const TYPES = [
         'municipal_act' => 'Gemeindeerlass', 'authority_act' => 'Behördenerlass', 'contract' => 'Vertrag', 'zoning_plan' => 'Raumplan',
@@ -46,7 +48,10 @@ final class SammlungController extends Controller
             'erlasse' => Erlass::query()->where('publisher_id', $publisher->id)->whereNull('deleted_at')->orderBy('position')->orderBy('title')->get()->map(fn (Erlass $a): array => [
                 ...$a->only(['id', 'section_id', 'title', 'order_number', 'act_type', 'document_class', 'act_key']),
                 'fassungen' => ($versions->get($a->id) ?? collect())->map(fn (Fassung $v): array => [
-                    ...$v->only(['id', 'label', 'status', 'valid_from', 'valid_until', 'file_size', 'file_url']), 'text' => $v->getAttribute('text_markdown') !== null,
+                    ...$v->only(['id', 'label', 'status', 'valid_from', 'valid_until', 'file_size', 'file_url']), 'text' => match (true) {
+                        $v->getAttribute('text_markdown') !== null => 'ja', $v->getAttribute('text_draft') !== null => 'entwurf', default => null
+                    },
+                    'pdf' => $v->storage_reference !== null || str_starts_with((string) $v->file_url, 'https://'),
                 ])->values()->all(),
             ])->all(),
             'arten' => self::TYPES, 'klassen' => self::CLASSES, 'stufen' => Fassung::STATUSES,
@@ -216,27 +221,9 @@ final class SammlungController extends Controller
         return back()->with('status', 'Das CSS für die Einbettung ist gespeichert.');
     }
 
-    private function publisher(string $key): Publisher
-    {
-        $publisher = Publisher::query()->where('publisher_key', $key)->where('level', 'municipal')->whereNull('deleted_at')->firstOrFail();
-        Gate::authorize('publisher.edit', $publisher->id);
-
-        return $publisher;
-    }
-
     private function find(Publisher $publisher, string $id): Rubrik
     {
         return Rubrik::query()->where('publisher_id', $publisher->id)->whereKey($id)->firstOrFail();
-    }
-
-    private function findAct(Publisher $publisher, string $id): Erlass
-    {
-        return Erlass::query()->where('publisher_id', $publisher->id)->whereNull('deleted_at')->whereKey($id)->firstOrFail();
-    }
-
-    private function findVersion(string $org, string $act, string $id): Fassung
-    {
-        return Fassung::query()->where('legal_act_id', $this->findAct($this->publisher($org), $act)->id)->whereKey($id)->firstOrFail();
     }
 
     /** @return Builder<Rubrik> */
@@ -285,7 +272,7 @@ final class SammlungController extends Controller
         return [
             ...Ablage::store($data['datei']),
             'label' => ($data['label'] ?? null) ?: ($from !== null ? 'Stand '.Felder::displayDate($from) : 'Stand '.now()->format('d.m.Y')),
-            'valid_from' => $from, 'published_on' => $data['published_on'] ?? null, 'date_origin' => $from !== null ? 'Redaktion' : null, 'text_markdown' => $text,
+            'valid_from' => $from, 'published_on' => $data['published_on'] ?? null, 'date_origin' => $from !== null ? 'Redaktion' : null, 'text_markdown' => $text, 'text_origin' => $text === null ? null : 'publisher',
         ];
     }
 

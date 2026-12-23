@@ -113,6 +113,26 @@ final class Erlasse
         return $version;
     }
 
+    /**
+     * Text der Fassung setzen: von der Gemeinde geliefert oder aus dem PDF erstellt und freigegeben (CX11).
+     */
+    public function approveText(Fassung $version, string $markdown, bool $generated, ?string $userId): void
+    {
+        DB::transaction(function () use ($version, $markdown, $generated, $userId): void {
+            $version->update(['text_markdown' => $markdown, 'text_origin' => $generated ? 'generated' : 'publisher', 'text_draft' => null, 'text_approved_by_id' => $userId, 'text_approved_at' => now()]);
+            Erlass::query()->whereKey($version->legal_act_id)->firstOrFail()->update(['has_full_text' => true]);
+        });
+    }
+
+    public function removeText(Fassung $version): void
+    {
+        DB::transaction(function () use ($version): void {
+            $version->update(['text_markdown' => null, 'text_origin' => null, 'text_approved_by_id' => null, 'text_approved_at' => null]);
+            Erlass::query()->whereKey($version->legal_act_id)->firstOrFail()
+                ->update(['has_full_text' => Fassung::query()->where('legal_act_id', $version->legal_act_id)->whereNotNull('text_markdown')->exists()]);
+        });
+    }
+
     /** Dieselbe Datei zweimal in einer Sammlung ist immer ein Versehen (CX14). */
     private function assertNew(Publisher $publisher, ?string $hash): void
     {

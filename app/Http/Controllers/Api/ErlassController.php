@@ -49,6 +49,7 @@ final class ErlassController
 
         return ETag::publicJson($request, ['data' => [
             'act_version_id' => $version->id, 'text_markdown' => $version->text_markdown,
+            'text_origin' => $version->text_origin, 'authoritative_url' => $version->file_url ?? $version->source_url,
             'outline' => array_values(array_unique(Textstelle::locations(Textstelle::paragraphs($version->text_markdown)))),
         ]]);
     }
@@ -158,6 +159,10 @@ final class ErlassController
 
     private static function page(?string $key, ?stdClass $version): ?string
     {
+        if ($version?->paragraph_count === null && $version?->text_markdown !== null) {
+            return route('dokument', ['dokument' => $key]);
+        }
+
         return $version?->paragraph_count === null ? ($version->file_url ?? $version->source_url ?? null) : route('text', ['ls' => $key, 'nachtrag' => $version->supplement_number]);
     }
 

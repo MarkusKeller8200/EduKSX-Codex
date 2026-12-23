@@ -1,0 +1,109 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Erlass;
+use App\Models\Fassung;
+use App\Models\Publisher;
+use App\Models\Rubrik;
+use App\Models\User;
+use App\Sammlung\PdfText;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia;
+use Tests\BestandTestCase;
+
+/** Text aus PDF (#35): auslesen, prüfen, freigeben; öffentlich erst danach und mit Hinweis auf das PDF. */
+final class TextAusPdfTest extends BestandTestCase
+{
+    private const URL = '/redaktion/sammlungen/ps-truellikon/erlasse';
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        if (! PdfText::available()) {
+            $this->markTestSkipped('pdftotext (poppler) fehlt.');
+        }
+        Storage::fake('erlasse');
+        $this->actingAs(User::factory()->editor()->create());
+    }
+
+    public function test_gliederung_absaetze_und_trennstriche(): void
+    {
+        $result = PdfText::extract((string) file_get_contents(base_path('tests/Fixtures/reglement.pdf')));
+        $this->assertNotNull($result);
+        $this->assertSame([5, false], [$result['seiten'], $result['scan']]);
+        $text = $result['markdown'];
+        $this->assertStringStartsWith("# Reglement über die Benützung der Schulanlagen\n\nvom 12. März 2024\n\n", $text);
+        foreach (["## I. Allgemeine Bestimmungen\n\n### Art. 1 Zweck\n\nDieses Reglement", '¹ Es gilt für alle Schulanlagen', '- a) die Hausordnung;', '## II. Benützung', 'Schul- und Sportanlagen, soweit', '### Art. 14 Inkrafttreten'] as $expected) {
+            $this->assertStringContainsString($expected, $text);
+        }
+        foreach (['Schule Musterwil', 'Benützungsreglement 1', "\u{2010}"] as $unexpected) {
+            $this->assertStringNotContainsString($unexpected, $text);
+        }
+        $this->assertNull(PdfText::extract("%PDF-1.4\nkaputt"));
+    }
+
+    public function test_fussnoten_im_leitfaden(): void
+    {
+        $text = PdfText::extract((string) file_get_contents(public_path('quellen/leitfaden_systematische_rechtssammlung.pdf')))['markdown'] ?? '';
+        $this->assertStringContainsString('Dokument in der SR eine eindeutige Nummer', $text);
+        $this->assertStringContainsString("\n\n---\n\n[^1]: § 7 Abs. 2 GG.", $text);
+        $this->assertStringContainsString("- Sämtliche Schulgemeinden\n\n- Zweckverbände", $text);
+    }
+
+    public function test_erstellen_pruefen_freigeben_zurueckziehen(): void
+    {
+        [$act, $version] = $this->uploaded();
+        $url = self::URL."/{$act->id}/fassungen/{$version->id}/text";
+        $public = '/dokument/'.rawurlencode($act->act_key);
+        $this->post($url)->assertRedirect($url);
+        $this->get($url)->assertInertia(fn (AssertableInertia $p) => $p->component('redaktion/text')->where('stand', 'entwurf')->where('text', fn (string $t): bool => str_contains($t, '### Art. 1 Zweck')));
+        // Entwurf ist nirgends öffentlich
+        $this->get($public)->assertInertia(fn (AssertableInertia $p) => $p->component('dokument')->where('text', null));
+        $this->getJson("/api/v1/act-versions/{$version->id}/text")->assertNotFound();
+
+        $this->put($url, ['text' => "# Reglement\r\n\r\n### Art. 1 Zweck\r\n\r\nGeprüft.", 'freigeben' => true])->assertSessionHasNoErrors();
+        $this->get($public)->assertInertia(fn (AssertableInertia $p) => $p->where('text.text', "# Reglement\n\n### Art. 1 Zweck\n\nGeprüft.")->where('hinweis', true)->where('erstellt', true));
+        $this->getJson("/api/v1/act-versions/{$version->id}/text")->assertOk()->assertJsonPath('data.text_origin', 'generated')->assertJsonPath('data.outline', ['Ingress', 'Art. 1']);
+        $this->get("{$public}/{$version->id}.md")->assertOk()->assertSee('Geprüft.');
+        // Kommunale Texte gehören nicht zu den Textfassungen des übergeordneten Rechts
+        $this->getJson('/daten/texte')->assertOk()->assertJsonMissing(['titel' => $act->title]);
+        $this->get('/texte')->assertOk();
+
+        $this->delete($url)->assertSessionHasNoErrors();
+        $this->get($public)->assertInertia(fn (AssertableInertia $p) => $p->where('text', null));
+        $this->assertFalse((bool) $act->refresh()->getAttribute('has_full_text'));
+    }
+
+    public function test_scan_und_fremde_sammlung(): void
+    {
+        [$act, $version] = $this->uploaded("%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj trailer<</Root 1 0 R>>\n%%EOF");
+        $url = self::URL."/{$act->id}/fassungen/{$version->id}/text";
+        $this->from('/redaktion')->post($url)->assertSessionHasErrors('text');
+        $other = User::factory()->editor()->create();
+        $other->publishers()->attach(Publisher::query()->where('publisher_key', 'pg-meilen')->value('id'));
+        $this->actingAs($other)->get($url)->assertForbidden();
+        $this->actingAs($other)->put($url, ['text' => 'x', 'freigeben' => true])->assertForbidden();
+    }
+
+    public function test_unterschied_zur_fassung_davor(): void
+    {
+        [$act, $first] = $this->uploaded();
+        $old = "### Art. 1 Zweck\n\nDas Reglement regelt die Benützung der Anlagen.";
+        $this->put(self::URL."/{$act->id}/fassungen/{$first->id}/text", ['text' => $old, 'freigeben' => true])->assertSessionHasNoErrors();
+        $this->post(self::URL."/{$act->id}/fassungen", ['datei' => UploadedFile::fake()->createWithContent('b.pdf', "%PDF-1.4\nb"), 'textdatei' => UploadedFile::fake()->createWithContent('b.md', str_replace('Anlagen', 'Schulanlagen', $old)), 'valid_from' => '2026-09-01', 'publizieren' => true])->assertSessionHasNoErrors();
+        $this->get('/dokument/'.rawurlencode($act->act_key))->assertInertia(fn (AssertableInertia $p) => $p->where('text.delta.zusammenfassung.geaendert', 1)->where('erstellt', false)->has('fassungen', 2));
+    }
+
+    /** @return array{Erlass, Fassung} */
+    private function uploaded(?string $pdf = null): array
+    {
+        $section = Rubrik::query()->where('publisher_id', Publisher::query()->where('publisher_key', 'ps-truellikon')->value('id'))->firstOrFail();
+        $this->post(self::URL, ['title' => 'Benützung Testanlagen', 'section_id' => $section->id, 'act_type' => 'authority_act', 'document_class' => 'A', 'publizieren' => true, 'valid_from' => '2024-08-01',
+            'datei' => UploadedFile::fake()->createWithContent('a.pdf', $pdf ?? (string) file_get_contents(base_path('tests/Fixtures/reglement.pdf')))])->assertSessionHasNoErrors();
+        $act = Erlass::query()->where('title', 'Benützung Testanlagen')->firstOrFail();
+
+        return [$act, Fassung::query()->where('legal_act_id', $act->id)->firstOrFail()];
+    }
+}

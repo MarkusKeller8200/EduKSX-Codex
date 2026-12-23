@@ -123,7 +123,16 @@ function Dokumente({ dokumente }: { dokumente: Dokument[] }) {
                                             onClick={() => setVorschau(d)}
                                         >
                                             Vorschau
-                                        </button>
+                                        </button>{' '}
+                                        {d.text ? (
+                                            <Link
+                                                className="btn klein"
+                                                aria-label={`Text ${d.titel}`}
+                                                href={link('dokument', d.vid)}
+                                            >
+                                                Text
+                                            </Link>
+                                        ) : null}
                                     </>
                                 ) : (
                                     <>

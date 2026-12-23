@@ -4,14 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Http\Middleware\ContentSecurityPolicy;
 use App\Sammlung\Ablage;
+use App\Sammlung\Original;
 use App\Support\Bereiche;
-use Illuminate\Http\Client\ConnectionException;
-use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
 /**
@@ -20,8 +18,6 @@ use Illuminate\Support\Str;
  */
 class VorschauController extends Controller
 {
-    private const MAX_BYTES = 25 * 1024 * 1024;
-
     public function __invoke(Request $request, string $dokument): Response
     {
         $own = $this->stored($dokument, $request->query('fassung'));
@@ -31,26 +27,9 @@ class VorschauController extends Controller
         abort_unless((bool) config('codex.pdf_preview'), 404);
         $document = array_find(Bereiche::get('dokumente'), fn (array $d): bool => $d['vid'] === $dokument);
         $url = $document['url'] ?? null;
-        abort_unless(is_string($url) && self::allowed($url), 404);
-        try {
-            $response = Http::timeout(20)->connectTimeout(5)->withOptions([
-                'allow_redirects' => ['max' => 3, 'strict' => true, 'protocols' => ['https'], 'on_redirect' => function ($request, $response, $uri) use ($url): void {
-                    // Weiterleitungen nur innerhalb derselben Website
-                    if (self::site((string) $uri) !== self::site($url)) {
-                        throw new ConnectionException('Weiterleitung auf eine andere Website.');
-                    }
-                }],
-                'progress' => function ($total, $loaded): void {
-                    if (max($total, $loaded) > self::MAX_BYTES) {
-                        throw new ConnectionException('Datei zu gross.');
-                    }
-                },
-            ])->get($url)->throw();
-        } catch (ConnectionException|RequestException) {
-            return $this->unavailable($url);
-        }
-        $body = $response->body();
-        if (! str_starts_with($body, '%PDF-') || strlen($body) > self::MAX_BYTES) {
+        abort_unless(is_string($url) && Original::allowed($url), 404);
+        $body = Original::read(null, $url);
+        if ($body === null) {
             return $this->unavailable($url);
         }
 
@@ -82,23 +61,6 @@ class VorschauController extends Controller
             'Cache-Control' => $public ? 'public, max-age=3600' : 'private, no-store', 'X-Content-Type-Options' => 'nosniff',
             ContentSecurityPolicy::EMBEDDABLE => '1',
         ]);
-    }
-
-    /** Nur öffentliche Websites, keine Adressen im eigenen Netz. */
-    private static function allowed(string $url): bool
-    {
-        $host = parse_url($url, PHP_URL_HOST);
-        if (parse_url($url, PHP_URL_SCHEME) !== 'https' || ! is_string($host) || parse_url($url, PHP_URL_PORT) !== null || ! str_contains($host, '.')) {
-            return false;
-        }
-
-        return filter_var($host, FILTER_VALIDATE_IP) === false && array_all(gethostbynamel($host) ?: [], fn (string $ip): bool => filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false);
-    }
-
-    /** gemeinde.ch und www.gemeinde.ch gelten als dieselbe Website */
-    private static function site(string $url): string
-    {
-        return preg_replace('/^www\./', '', strtolower((string) parse_url($url, PHP_URL_HOST))) ?? '';
     }
 
     private function unavailable(string $url): Response

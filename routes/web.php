@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\PasskeyController;
 use App\Http\Controllers\Auth\PasswortController;
 use App\Http\Controllers\CspReportController;
 use App\Http\Controllers\DatenController;
+use App\Http\Controllers\DokumentController;
 use App\Http\Controllers\EinbettungController;
 use App\Http\Controllers\InfoController;
 use App\Http\Controllers\NachbauController;
@@ -19,6 +20,7 @@ use App\Http\Controllers\Redaktion\InhalteController;
 use App\Http\Controllers\Redaktion\KampagnenController;
 use App\Http\Controllers\Redaktion\SammlungController;
 use App\Http\Controllers\Redaktion\StartController;
+use App\Http\Controllers\Redaktion\TextController;
 use App\Http\Controllers\SeitenController;
 use App\Http\Controllers\VorschauController;
 use App\Http\Middleware\EnsureAccountActive;
@@ -79,6 +81,8 @@ Route::controller(DatenController::class)->group(function (): void {
 });
 
 // Nachbau der Gemeinde-Websites und Vorschau der verlinkten PDF
+Route::get('/dokument/{dokument}/{fassung}.md', [DokumentController::class, 'markdown'])->whereUuid('fassung')->name('dokument.markdown');
+Route::get('/dokument/{dokument}/{fassung?}', [DokumentController::class, 'show'])->whereUuid('fassung')->name('dokument');
 Route::get('/demo/{org}', [NachbauController::class, 'show'])->name('nachbau');
 Route::get('/demo/{org}/iframe', [NachbauController::class, 'iframe'])->name('nachbau.iframe');
 Route::get('/vorschau/{dokument}', VorschauController::class)->middleware('throttle:pdf')->name('vorschau');
@@ -182,6 +186,12 @@ Route::prefix('redaktion')->middleware(['auth', 'zweiter-faktor', 'can:content.e
             Route::put('/erlasse/{id}/fassungen/{version}/publizieren', 'publish')->name('fassung.publizieren');
             Route::delete('/erlasse/{id}/fassungen/{version}', 'destroyVersion')->name('fassung.loeschen');
         });
+    });
+    Route::controller(TextController::class)->prefix('sammlungen/{org}/erlasse/{id}/fassungen/{version}/text')->whereUuid(['id', 'version'])->group(function (): void {
+        Route::get('/', 'show')->name('text');
+        Route::post('/', 'extract')->name('text.erstellen');
+        Route::put('/', 'save')->name('text.speichern');
+        Route::delete('/', 'destroy')->name('text.loeschen');
     });
     Route::middleware('can:shared_content.edit')->group(function (): void {
         Route::controller(ImportController::class)->prefix('importe')->whereUuid('id')->group(function (): void {

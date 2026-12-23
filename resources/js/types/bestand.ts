@@ -13,6 +13,8 @@ export interface Dokument {
     art: string;
     veroeffentlicht: string | null;
     datum_herkunft: string | null;
+    /** Es gibt mindestens eine Fassung mit Text */
+    text?: boolean;
     version: null;
     vid: string;
     versionen: Version[];

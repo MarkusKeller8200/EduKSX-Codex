@@ -20,8 +20,8 @@ final class Datenklassen
             'internal' => 'id',
         ],
         'act_versions' => [
-            'public' => 'legal_act_id label supplement_number published_on valid_from valid_until date_origin status source_url file_url file_type file_size file_sha256 page_count paragraph_count footnote_count text_markdown captured_on position',
-            'internal' => 'id storage_reference extra',
+            'public' => 'legal_act_id label supplement_number published_on valid_from valid_until date_origin status source_url file_url file_type file_size file_sha256 page_count paragraph_count footnote_count text_markdown text_origin captured_on position',
+            'internal' => 'id storage_reference extra text_draft text_approved_by_id text_approved_at',
         ],
         'change_notification_recipients' => [
             'internal' => 'id publisher_id recipient_role notify_on is_active created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id',
@@ -156,7 +156,7 @@ final class Datenklassen
         ],
         'publishers' => [
             'public' => 'owner_platform_id publisher_key level authority publisher_type name short_name district municipality_id school_community_id seat website_url legal_collection_url menu_path other_entries structure_note numbering_note is_embeddable has_pdf_preview appearance captured_on position embed_css',
-            'internal' => 'id created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id extra',
+            'internal' => 'id text_notice created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id extra',
         ],
         'reference_data' => [
             'public' => 'data_key value',

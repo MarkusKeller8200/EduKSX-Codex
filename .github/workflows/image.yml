@@ -35,3 +35,4 @@ jobs:
           docker compose -f docker/compose.yaml up -d --wait --wait-timeout 240 || { docker compose -f docker/compose.yaml logs; exit 1; }
           curl -sSf http://127.0.0.1:8080/health
           curl -sSf -o /dev/null http://127.0.0.1:8080/
+          docker compose -f docker/compose.yaml exec -T app php -r 'require "vendor/autoload.php"; exit(str_contains(App\Sammlung\PdfText::extract(file_get_contents("public/quellen/leitfaden_systematische_rechtssammlung.pdf"))["markdown"] ?? "", "## 9. Vorgeschlagene Systematik") ? 0 : 1);'

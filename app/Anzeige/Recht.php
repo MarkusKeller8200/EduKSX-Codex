@@ -60,7 +60,7 @@ final class Recht
     /** @return array{erlasse: array<string, array<string, mixed>>, stand: mixed} */
     public static function texts(): array
     {
-        $acts = DB::table('legal_acts')->where('has_full_text', true)->whereNull('deleted_at')->orderBy('position')->get();
+        $acts = DB::table('legal_acts')->where('has_full_text', true)->whereNotNull('citation')->whereNull('deleted_at')->orderBy('position')->get();
         $versions = self::versions()->whereNotNull('paragraph_count')->groupBy('legal_act_id');
         $references = DB::table('act_references')->orderByDesc('reference_count')->orderBy('position')->get()->groupBy('from_act_id');
         $differences = DB::table('act_version_differences')->pluck('summary', 'new_version_id');

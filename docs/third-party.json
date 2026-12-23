@@ -598,6 +598,15 @@
       }
     },
     {
+      "id": "poppler",
+      "group": "laufzeit",
+      "name": "Poppler (pdftotext)",
+      "use": "Liest Text aus PDF, läuft auf dem eigenen Server als eigenes Programm",
+      "license": "GPL-2.0-or-later",
+      "vermarkten": "ja",
+      "url": "https://poppler.freedesktop.org/"
+    },
+    {
       "id": "packagist:fakerphp/faker",
       "group": "entwicklung",
       "name": "fakerphp/faker",

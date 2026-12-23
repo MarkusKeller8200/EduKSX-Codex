@@ -7451,6 +7451,17 @@
             "title": "Text",
             "description": "Markdown"
           },
+          "text_origin": {
+            "type": ["string", "null"],
+            "enum": ["publisher", "generated", null],
+            "title": "Herkunft des Textes",
+            "description": "publisher = von der Gemeinde geliefert; generated = aus dem PDF ausgelesen und von der Redaktion freigegeben; leer = aus der amtlichen Fassung aufbereitet"
+          },
+          "authoritative_url": {
+            "type": ["string", "null"],
+            "title": "Massgebende Fassung",
+            "description": "Adresse der publizierten Originalfassung; sie geht dem Text vor"
+          },
           "outline": {
             "type": "array",
             "title": "Gliederung",

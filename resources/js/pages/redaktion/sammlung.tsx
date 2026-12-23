@@ -1,4 +1,4 @@
-import { router, useForm } from '@inertiajs/react';
+import { Link, router, useForm } from '@inertiajs/react';
 import { type FormEvent, useState } from 'react';
 import { Badge, type Ton } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
@@ -17,7 +17,9 @@ type Fassung = {
     valid_from: string | null;
     valid_until: string | null;
     file_url: string | null;
-    text: boolean;
+    /** entwurf: ausgelesen, noch nicht freigegeben */
+    text: 'ja' | 'entwurf' | null;
+    pdf: boolean;
 };
 type Erlass = {
     id: string;
@@ -99,7 +101,7 @@ export default function Sammlung(p: Eigenschaften) {
                 </>
             }
         >
-            <Fehlermeldung felder={['rubrik', 'erlass', 'fassung']} />
+            <Fehlermeldung felder={['rubrik', 'erlass', 'fassung', 'text']} />
             {offen === 'rubrik' ? (
                 <RubrikFormular adresse={adresse} reihe={reihe} fertig={zu} />
             ) : null}
@@ -662,7 +664,33 @@ function ErlassBlock({ e, ...t }: Teile & { e: Erlass }) {
                             {f.valid_until
                                 ? ` bis ${datum(f.valid_until)}`
                                 : ''}
-                            {f.text ? ', mit Textfassung' : ''}{' '}
+                            {f.text === 'ja' ? ', mit Textfassung' : ''}{' '}
+                            {f.text ? (
+                                <Link
+                                    className="btn klein"
+                                    aria-label={`${e.title}, ${f.label}: ${f.text === 'ja' ? 'Text bearbeiten' : 'Text prüfen'}`}
+                                    href={`${adresse}/fassungen/${f.id}/text`}
+                                >
+                                    {f.text === 'ja'
+                                        ? 'Text bearbeiten'
+                                        : 'Text prüfen'}
+                                </Link>
+                            ) : f.pdf ? (
+                                <button
+                                    type="button"
+                                    className="btn klein"
+                                    aria-label={`${e.title}, ${f.label}: Text aus PDF erstellen`}
+                                    onClick={() =>
+                                        router.post(
+                                            `${adresse}/fassungen/${f.id}/text`,
+                                            {},
+                                            { preserveScroll: true },
+                                        )
+                                    }
+                                >
+                                    Text aus PDF erstellen
+                                </button>
+                            ) : null}{' '}
                             {f.status === 'draft' ? (
                                 <>
                                     <button

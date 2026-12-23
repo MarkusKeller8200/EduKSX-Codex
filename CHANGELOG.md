@@ -31,6 +31,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - **Anmeldung und Administration (#30):** Konten mit zweitem Faktor, Dienstkonten und Sicherheitsprotokoll.
 - **Passkeys (#38):** Anmelden ohne Passwort mit Fingerabdruck, Gesicht oder PIN des Geräts; einrichten und entfernen im
   eigenen Konto. Die Authenticator-App bleibt als zweiter Weg Pflicht.
+- **Text aus PDF (#35):** Codex liest den Text eines Erlasses mit Gliederung, Absätzen und Fussnoten aus dem PDF. Er wird
+  neben dem PDF geprüft und erst nach der Freigabe öffentlich, mit Hinweis auf die massgebende Originalfassung. Neue Seite
+  je kommunalem Dokument mit Fassungen und Unterschied zur Fassung davor.
 - **Redaktion (#31):** Import und Freigabe, Pflege der gemeinsamen Inhalte, eigene Sammlung mit Entwurf, Publikation
   und Aufhebung, eigenes CSS mit Prüfung.
 - **Angaben prüfen (#32):** Kampagnen mit einmaligem PIN per E-Mail oder Brief, Korrekturen mit Entscheid.
