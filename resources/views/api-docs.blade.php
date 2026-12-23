@@ -3,8 +3,8 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>API – EduKSX-Glossary</title>
-        <meta name="description" content="Interaktive Dokumentation der öffentlichen REST-API des EduKSX-Glossary (OpenAPI 3.1).">
+        <title>API – EduKSX-Codex</title>
+        <meta name="description" content="Interaktive Dokumentation der öffentlichen REST-API des EduKSX-Codex (OpenAPI 3.1).">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         @include('partials.api-style')
     </head>

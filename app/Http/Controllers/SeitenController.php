@@ -5,15 +5,11 @@ namespace App\Http\Controllers;
 use App\Fachlogik\Pruefstand;
 use App\Support\Bereiche;
 use Illuminate\Http\RedirectResponse;
-use Inertia\Inertia;
 use Inertia\Response;
 
 /** Ansichten der Rechtssammlung. Jede nennt die Bereiche, die sie braucht; die Daten lädt der Browser über /daten. */
 class SeitenController extends Controller
 {
-    /** Menü und Rahmen brauchen diese Bereiche immer. */
-    private const BASE = ['grund', 'gemeinden', 'schulgemeinden', 'organisationen'];
-
     public function uebersicht(): Response
     {
         return $this->page('uebersicht');
@@ -170,14 +166,5 @@ class SeitenController extends Controller
         abort_if($publisher === null, 404);
 
         return $publisher;
-    }
-
-    /**
-     * @param  list<string>  $slices
-     * @param  array<string, mixed>  $props
-     */
-    private function page(string $component, array $slices = [], array $props = []): Response
-    {
-        return Inertia::render($component, [...$props, 'bereiche' => [...self::BASE, ...$slices]]);
     }
 }

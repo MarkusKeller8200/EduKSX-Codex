@@ -11,6 +11,9 @@ const config = {
     hideDownloadButton: false,
     // Entwickler-Leiste von Scalar (nur auf localhost sichtbar, Teilen über die Scalar Registry) aus
     showDeveloperTools: 'never',
+    // Assistent und MCP von Scalar würden Anfragen an fremde Dienste senden
+    agent: { disabled: true },
+    mcp: { disabled: true },
     defaultHttpClient: { targetKey: 'shell', clientKey: 'curl' },
     metaData: { title: 'API – EduKSX-Codex' },
 };

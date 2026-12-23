@@ -760,6 +760,61 @@
     a.btn {
         text-decoration: none;
     }
+    .lesetext {
+        max-width: 50rem;
+    }
+    .lesetext h2 {
+        margin-top: 1.75rem;
+    }
+    .lesetext h3 {
+        margin-top: 1rem;
+    }
+    .lesetext table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    .lesetext :is(th, td) {
+        padding: 0.4rem 0.6rem;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--border);
+    }
+    .code-block {
+        overflow-x: auto;
+        padding: 0.75rem 1rem;
+        background: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 0.85rem;
+        white-space: pre;
+    }
+    .diagramm-wrap {
+        max-height: 70vh;
+        overflow: auto;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+    }
+    .diagramm rect {
+        fill: var(--card);
+        stroke: var(--border);
+    }
+    .diagramm .kante {
+        fill: none;
+        stroke: var(--muted-foreground);
+        opacity: 0.45;
+    }
+    .diagramm text {
+        fill: var(--foreground);
+        font-size: 11px;
+    }
+    .diagramm .name {
+        font-weight: 650;
+    }
+    .diagramm a:hover rect,
+    .diagramm a:focus rect {
+        stroke: var(--ring);
+        stroke-width: 2;
+    }
     dl.fakten {
         display: grid;
         grid-template-columns: 9rem 1fr;

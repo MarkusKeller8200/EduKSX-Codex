@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CspReportController;
 use App\Http\Controllers\DatenController;
+use App\Http\Controllers\InfoController;
 use App\Http\Controllers\NachbauController;
 use App\Http\Controllers\PruefstandController;
 use App\Http\Controllers\SeitenController;
@@ -33,6 +34,20 @@ Route::controller(SeitenController::class)->group(function (): void {
     Route::get('/pflicht/{org?}', 'pflicht')->name('pflicht');
     Route::get('/grundlagen', 'grundlagen')->name('grundlagen');
 });
+
+// Informationen und Unterlagen (Fusszeile)
+Route::controller(InfoController::class)->group(function (): void {
+    Route::get('/hilfe', 'hilfe')->name('hilfe');
+    Route::get('/ki-hinweise', 'kiHinweise')->name('ki-hinweise');
+    Route::get('/rechtliches', 'rechtliches')->name('rechtliches');
+    Route::get('/datenschutz', 'datenschutz')->name('datenschutz');
+    Route::get('/impressum', 'impressum')->name('impressum');
+    Route::get('/versionen', 'versionen')->name('versionen');
+    Route::get('/sitemap', 'sitemap')->name('sitemap');
+    Route::get('/entwickler', 'entwickler')->name('entwickler');
+    Route::get('/entwickler/datenmodell.sql', 'schema')->name('entwickler.schema');
+});
+Route::view('/api/docs', 'api-docs')->name('api.docs');
 
 Route::controller(DatenController::class)->group(function (): void {
     Route::get('/daten/text/{ls}/{nachtrag}', 'text')->name('daten.text');
