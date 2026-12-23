@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Konten\Einladung;
+use App\Konten\MeineDaten;
 use App\Konten\ZweiterFaktor;
 use App\Models\Publisher;
 use App\Models\User;
 use EduKSX\Core\Security\SecurityLog;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -68,6 +70,12 @@ final class KontenController extends Controller
         SecurityLog::record($user->is_active ? 'account.updated' : 'account.deactivated', details: ['account' => $user->id, 'role' => $user->role]);
 
         return back()->with('status', "Das Konto «{$user->name}» ist gespeichert.");
+    }
+
+    /** Auskunft für eine schriftliche Anfrage */
+    public function data(User $user): JsonResponse
+    {
+        return MeineDaten::download($user);
     }
 
     public function invite(User $user): RedirectResponse

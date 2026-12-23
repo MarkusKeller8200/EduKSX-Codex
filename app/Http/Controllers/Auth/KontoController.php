@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Konten\Einladung;
+use App\Konten\MeineDaten;
 use App\Konten\ZweiterFaktor;
 use App\Models\User;
 use EduKSX\Core\Auth\LocalLogin;
@@ -12,6 +13,7 @@ use EduKSX\Core\Auth\Passkeys;
 use EduKSX\Core\Auth\PasswordRules;
 use EduKSX\Core\Auth\StepUp;
 use EduKSX\Core\Auth\Totp;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -39,6 +41,12 @@ final class KontoController extends Controller
         self::user($request)->update($request->validate(['name' => ['required', 'string', 'max:120']]));
 
         return back()->with('status', 'Der Name ist gespeichert.');
+    }
+
+    /** «Meine Daten» als Datei */
+    public function data(Request $request): JsonResponse
+    {
+        return MeineDaten::download(self::user($request));
     }
 
     public function password(Request $request): RedirectResponse

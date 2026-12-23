@@ -120,6 +120,7 @@ Route::middleware('auth')->group(function (): void {
     Route::controller(KontoController::class)->prefix('konto')->group(function (): void {
         Route::get('/', 'show')->name('konto');
         Route::put('/', 'update')->name('konto.speichern');
+        Route::get('/meine-daten', 'data')->name('konto.daten');
         Route::put('/passwort', 'password')->name('konto.passwort');
         Route::get('/zwei-faktor', 'secondFactor')->name('konto.zwei-faktor');
         Route::post('/zwei-faktor', 'confirmSecondFactor')->name('konto.zwei-faktor.bestaetigen');
@@ -147,6 +148,7 @@ Route::prefix('admin')->middleware(['auth', 'zweiter-faktor', 'can:administratio
         Route::controller(KontenController::class)->prefix('konten')->group(function (): void {
             Route::post('/', 'store')->name('admin.konten.anlegen');
             Route::put('/{user}', 'update')->name('admin.konten.speichern');
+            Route::get('/{user}/daten', 'data')->name('admin.konten.daten');
             Route::post('/{user}/einladung', 'invite')->name('admin.konten.einladen');
             Route::delete('/{user}/zwei-faktor', 'resetSecondFactor')->name('admin.konten.zwei-faktor');
         });

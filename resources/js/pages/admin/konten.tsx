@@ -281,6 +281,15 @@ function Formular({
                             Neuen Passwort-Link ausstellen
                         </button>
                     ) : null}{' '}
+                    {konto ? (
+                        <a
+                            className="btn"
+                            href={`/admin/konten/${konto.id}/daten`}
+                            download
+                        >
+                            Auskunft herunterladen
+                        </a>
+                    ) : null}{' '}
                     {konto?.zweiFaktor ? (
                         <button
                             type="button"

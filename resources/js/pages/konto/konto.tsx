@@ -156,6 +156,16 @@ export default function Konto({
                     </div>
                 </form>
             </section>
+            <section className="karte">
+                <h2>Meine Daten</h2>
+                <p>
+                    Alles, was Codex zu Ihrem Konto gespeichert hat, als
+                    JSON-Datei. Passwort und Schlüssel sind nicht enthalten.
+                </p>
+                <a className="btn" href="/konto/meine-daten" download>
+                    Herunterladen
+                </a>
+            </section>
         </div>
     );
 }
