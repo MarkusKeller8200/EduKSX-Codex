@@ -1000,6 +1000,7 @@
         white-space: nowrap;
     }
     .vorschau-dialog {
+        margin: auto;
         width: min(1000px, 95vw);
     }
     .vorschau-frame {

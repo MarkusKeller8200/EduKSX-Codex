@@ -7,11 +7,16 @@ import {
     StufeBadge,
     TypBadge,
 } from '@/components/bausteine';
-import { keineRelevanz, NR_GRUENDE } from '@/components/relevanz';
+import {
+    keineRelevanz,
+    NR_GRUENDE,
+    useDarfPflegen,
+} from '@/components/relevanz';
 import { D } from '@/lib/bestand';
 import { link, SYM } from '@/lib/hilfen';
 import type { Matrixzeile, Organisation } from '@/types/bestand';
 import Tabellenrahmen from '@/components/tabellenrahmen';
+import Zuordnen from '@/components/zuordnen';
 
 const kurz = (titel: string): string =>
     titel.length > 46 ? `${titel.slice(0, 44)}…` : titel;
@@ -30,7 +35,11 @@ export default function MatrixTabelle({ ids }: { ids: string[] }) {
         const f = text.trim().toLowerCase();
         const gewaehlt = auswahl.split(',');
         return D.matrix.zeilen.filter((z) => {
-            const treffer = gewaehlt.some((id) => D.matrix.zellen[z.key]?.[id]);
+            const treffer = gewaehlt.some((id) =>
+                ['ja', 'unsicher'].includes(
+                    D.matrix.zellen[z.key]?.[id]?.status,
+                ),
+            );
             return (
                 (mitFremden || !z.menu.startsWith('Gehört nicht in die SR')) &&
                 (!nurPflicht || z.pflicht) &&
@@ -191,6 +200,7 @@ function Dokumentzeile({ z }: { z: Matrixzeile }) {
 
 function Zelle({ z, o }: { z: Matrixzeile; o: Organisation }) {
     const c = D.matrix.zellen[z.key]?.[o.id];
+    const pflegen = useDarfPflegen(o.id);
     const ohne =
         z.pflicht && c?.status !== 'ja' ? keineRelevanz(o.id, z.key) : null;
     if (ohne) {
@@ -243,6 +253,7 @@ function Zelle({ z, o }: { z: Matrixzeile; o: Organisation }) {
                     ) : null}
                 </ul>
             ) : null}
+            {pflegen ? <Zuordnen o={o} zeile={z.key} /> : null}
         </td>
     );
 }

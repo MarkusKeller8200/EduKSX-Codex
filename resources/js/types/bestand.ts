@@ -165,6 +165,8 @@ export interface Matrixzelle {
     status: string;
     docs: { titel: string; url: string | null; ablage: null }[];
     hinweise: string[];
+    /** von Hand zugeordnet */
+    hand?: boolean;
 }
 
 export interface PflichtStand {

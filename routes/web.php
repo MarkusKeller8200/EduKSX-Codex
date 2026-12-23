@@ -19,6 +19,7 @@ use App\Http\Controllers\Redaktion\EingangController;
 use App\Http\Controllers\Redaktion\ImportController;
 use App\Http\Controllers\Redaktion\InhalteController;
 use App\Http\Controllers\Redaktion\KampagnenController;
+use App\Http\Controllers\Redaktion\MatrixController;
 use App\Http\Controllers\Redaktion\MusterController;
 use App\Http\Controllers\Redaktion\NachfuehrungController;
 use App\Http\Controllers\Redaktion\SammlungController;
@@ -211,6 +212,11 @@ Route::prefix('redaktion')->middleware(['auth', 'zweiter-faktor', 'can:content.e
         Route::get('/{id}', 'show')->name('nachfuehrung.fassung');
         Route::put('/{id}', 'accept')->name('nachfuehrung.freigeben');
         Route::delete('/{id}', 'reject')->name('nachfuehrung.ablehnen');
+    });
+    Route::controller(MatrixController::class)->prefix('matrix/{org}/{zeile}')->group(function (): void {
+        Route::get('/', 'show')->name('matrix.zelle');
+        Route::put('/', 'update')->name('matrix.zuordnen');
+        Route::delete('/', 'destroy')->name('matrix.automatisch');
     });
     Route::controller(MusterController::class)->prefix('sammlungen/{org}/muster')->whereUuid('entry')->group(function (): void {
         Route::get('/', 'show')->name('muster');

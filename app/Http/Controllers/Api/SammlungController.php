@@ -89,7 +89,7 @@ final class SammlungController
                 'status' => ['ja' => 'found', 'unsicher' => 'uncertain'][$cell['status'] ?? ''] ?? ($cell['status'] ?? 'found'),
                 'documents' => array_map(fn (array $d): array => ['title' => $d['titel'], 'url' => $d['url'] ?? null], $cell['docs'] ?? []),
                 'notes' => $cell['hinweise'] ?? [],
-            ], array_intersect_key($matrix['zellen'][$r['key']] ?? [], array_flip($keys))),
+            ], array_filter(array_intersect_key($matrix['zellen'][$r['key']] ?? [], array_flip($keys)), fn (array $cell): bool => ($cell['status'] ?? '') !== 'nein')),
         ], $rows))]]);
     }
 

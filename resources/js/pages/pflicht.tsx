@@ -18,6 +18,7 @@ import { D, ORG } from '@/lib/bestand';
 import { letzteFassung, link, SYM } from '@/lib/hilfen';
 import type { Katalogeintrag, Organisation } from '@/types/bestand';
 import Tabellenrahmen from '@/components/tabellenrahmen';
+import Zuordnen from '@/components/zuordnen';
 
 const STUFEN = ['P', 'B', 'O'];
 
@@ -168,6 +169,14 @@ export default function Pflicht({
                                                     o={org}
                                                     e={e}
                                                 />
+                                                {pflegen ? (
+                                                    <div>
+                                                        <Zuordnen
+                                                            o={org}
+                                                            zeile={e.id}
+                                                        />
+                                                    </div>
+                                                ) : null}
                                                 {D.matrix.zellen[e.id]?.[org.id]
                                                     ?.status === 'ja' ? null : (
                                                     <RelevanzFeld

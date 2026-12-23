@@ -31,24 +31,13 @@ final class Matrix
     /** @return array{zeilen: list<array<string, mixed>>, zellen: array<string, array<string, array<string, mixed>>>, nicht_zugeordnet: array<string, list<array<string, mixed>>>, pflicht: array<string, array<string, mixed>>} */
     public static function all(): array
     {
-        [$rows, $cells, $summary] = self::mandatory();
-        $assigned = [];
+        $byKey = array_column(Bereiche::get('dokumente'), null, 'vid');
+        [$assigned, $stored] = self::stored($byKey);
+        [$rows, $cells, $summary] = self::mandatory($stored);
         foreach (DB::table('matrix_rows')->whereNull('mandatory_document_id')->orderBy('position')->get() as $row) {
             $rows[] = Felder::toDisplay('matrix_rows', $row);
-        }
-        $documents = DB::table('matrix_cell_acts')->join('matrix_cells', 'matrix_cells.id', '=', 'matrix_cell_id')->join('matrix_rows', 'matrix_rows.id', '=', 'matrix_row_id')
-            ->join('publishers', 'publishers.id', '=', 'publisher_id')->join('legal_acts', 'legal_acts.id', '=', 'legal_act_id')
-            ->orderBy('matrix_cell_acts.position')->get(['row_key', 'publisher_key', 'act_key']);
-        $byKey = array_column(Bereiche::get('dokumente'), null, 'vid');
-        foreach (DB::table('matrix_cells')->join('matrix_rows', 'matrix_rows.id', '=', 'matrix_row_id')->join('publishers', 'publishers.id', '=', 'publisher_id')
-            ->orderBy('publishers.position')->get(['row_key', 'publisher_key', 'matrix_cells.status', 'notes']) as $cell) {
-            $cells[$cell->row_key][$cell->publisher_key] = ['status' => Felder::fromColumn('zelle', $cell->status), 'docs' => [], 'hinweise' => Felder::phpArray($cell->notes)];
-        }
-        foreach ($documents as $d) {
-            $document = $byKey[$d->act_key] ?? null;
-            $assigned[$d->act_key] = true;
-            if ($document !== null) {
-                $cells[$d->row_key][$d->publisher_key]['docs'][] = ['titel' => $document['titel'], 'url' => $document['url'], 'ablage' => null];
+            if (isset($stored[$row->row_key])) {
+                $cells[$row->row_key] = $stored[$row->row_key];
             }
         }
         $open = [];
@@ -62,12 +51,41 @@ final class Matrix
     }
 
     /**
+     * Gespeicherte Zellen: feste Zeilen und Zuordnungen von Hand.
+     *
+     * @param  array<array-key, array<string, mixed>>  $byKey
+     * @return array{array<string, true>, array<string, array<string, array<string, mixed>>>} zugeordnete Dokumente, Zellen
+     */
+    private static function stored(array $byKey): array
+    {
+        $cells = [];
+        $assigned = [];
+        foreach (DB::table('matrix_cells')->join('matrix_rows', 'matrix_rows.id', '=', 'matrix_row_id')->join('publishers', 'publishers.id', '=', 'publisher_id')
+            ->orderBy('matrix_rows.position')->orderBy('publishers.position')->get(['row_key', 'publisher_key', 'matrix_cells.status', 'notes', 'assignment']) as $cell) {
+            $cells[$cell->row_key][$cell->publisher_key] = ['status' => Felder::fromColumn('zelle', $cell->status), 'docs' => [], 'hinweise' => Felder::phpArray($cell->notes), ...($cell->assignment === 'manual' ? ['hand' => true] : [])];
+        }
+        $documents = DB::table('matrix_cell_acts')->join('matrix_cells', 'matrix_cells.id', '=', 'matrix_cell_id')->join('matrix_rows', 'matrix_rows.id', '=', 'matrix_row_id')
+            ->join('publishers', 'publishers.id', '=', 'publisher_id')->join('legal_acts', 'legal_acts.id', '=', 'legal_act_id')
+            ->orderBy('matrix_cell_acts.position')->get(['row_key', 'publisher_key', 'act_key']);
+        foreach ($documents as $d) {
+            $document = $byKey[$d->act_key] ?? null;
+            $assigned[$d->act_key] = true;
+            if ($document !== null) {
+                $cells[$d->row_key][$d->publisher_key]['docs'][] = ['titel' => $document['titel'], 'url' => $document['url'], 'ablage' => null];
+            }
+        }
+
+        return [$assigned, $cells];
+    }
+
+    /**
      * Pflichtkatalog je Organisation: Treffer über die Suchmuster; «keine Relevanz» der Redaktion zählt nicht mit. Die Bemerkung dazu ist intern und
      * geht nur an die Redaktion (App\Fachlogik\Pruefstand).
      *
+     * @param  array<string, array<string, array<string, mixed>>>  $stored  Zuordnungen von Hand gehen den Suchmustern vor
      * @return array{list<array<string, mixed>>, array<string, array<string, array<string, mixed>>>, array<string, array<string, mixed>>}
      */
-    private static function mandatory(): array
+    private static function mandatory(array $stored): array
     {
         $documents = [];
         foreach (Bereiche::get('dokumente') as $d) {
@@ -102,6 +120,14 @@ final class Matrix
                     }
                     [$found, $total] = $summary[$p['id']]['stufen'][$e['stufe']];
                     $summary[$p['id']]['stufen'][$e['stufe']] = [$found, $total + 1];
+                    if (isset($stored[$e['id']][$p['id']])) {
+                        $cells[$e['id']][$p['id']] = $stored[$e['id']][$p['id']];
+                        if ($stored[$e['id']][$p['id']]['status'] === 'ja') {
+                            $summary[$p['id']]['stufen'][$e['stufe']] = [$found + 1, $total + 1];
+                        }
+
+                        continue;
+                    }
                     $found = [];
                     $certain = false;
                     foreach ($documents[$p['id']] ?? [] as [$title, $document]) {

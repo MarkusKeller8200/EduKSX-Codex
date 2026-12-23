@@ -9,6 +9,7 @@ use App\Models\Rubrik;
 use App\Models\User;
 use App\Sammlung\Ablage;
 use App\Sammlung\EigenesCss;
+use App\Support\Bereiche;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia;
@@ -176,5 +177,32 @@ final class SammlungTest extends BestandTestCase
         $section = Rubrik::query()->where('publisher_id', Publisher::query()->where('publisher_key', 'ps-truellikon')->value('id'))->firstOrFail();
 
         return ['title' => 'Reglement Testbetrieb', 'section_id' => $section->id, 'act_type' => 'authority_act', 'document_class' => 'A', 'datei' => $this->pdf('a'), ...$more];
+    }
+
+    public function test_pflichtkatalog_von_hand_zuordnen(): void
+    {
+        $org = 'ps-truellikon';
+        $user = User::factory()->editor()->create();
+        $user->publishers()->attach(Publisher::query()->where('publisher_key', $org)->value('id'));
+        $this->actingAs($user);
+        $matrix = Bereiche::get('matrix');
+        $key = collect($matrix['zeilen'])->firstOrFail(fn (array $z): bool => $z['pflicht'] && ($z['stufe'] ?? '') === 'P' && ! isset($matrix['zellen'][$z['key']][$org]) && ! isset($matrix['pflicht'][$org]['keine_relevanz'][$z['key']]))['key'];
+        $count = fn (): int => Bereiche::get('matrix')['pflicht'][$org]['stufen']['P'][0];
+        $before = $count();
+        $url = "/redaktion/matrix/{$org}/{$key}";
+        $documents = $this->getJson($url)->assertOk()->assertJson(['status' => 'nein', 'hand' => false, 'katalog' => true])->json('dokumente');
+
+        $this->put($url, ['status' => 'ja', 'dokumente' => ['pg-truellikon:gemeindeordnung']])->assertSessionHasErrors();
+        $this->put($url, ['status' => 'ja', 'dokumente' => []])->assertSessionHasErrors();
+        $this->put($url, ['status' => 'ja', 'dokumente' => [$documents[0]['id']]])->assertSessionHasNoErrors();
+        $this->assertSame($before + 1, $count());
+        $this->getJson($url)->assertJson(['status' => 'ja', 'hand' => true])->assertJsonPath('dokumente.0.gewaehlt', true);
+        $this->put($url, ['status' => 'nein'])->assertSessionHasNoErrors();
+        $this->assertSame($before, $count());
+        $this->getJson("/api/v1/matrix?publisher_keys={$org}")->assertOk()->assertDontSee('"nein"', false);
+        $this->delete($url)->assertSessionHasNoErrors();
+        $this->getJson($url)->assertJson(['hand' => false]);
+
+        $this->put("/redaktion/matrix/pg-truellikon/{$key}", ['status' => 'nein'])->assertForbidden();
     }
 }

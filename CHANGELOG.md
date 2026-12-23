@@ -46,6 +46,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Fassungskette, Unterschiede und Prüfaufträge der Gemeinden nachgeführt.
 - **Vorschläge der Normenhierarchien (#42):** Aus den Texten erkannte Verbindungen lassen sich auf der Seite des Themas
   als Entwurf übernehmen, ablehnen und zurückholen.
+- **Zuordnung von Hand (#43):** Wer eine Sammlung pflegt, ordnet Dokumente in der Struktur-Matrix und im Pflichtkatalog
+  selbst zu, wenn das Suchmuster sie nicht erkennt.
 - **Mitteilungen bei Rechtsänderungen (#37):** Je Adresse eine gesammelte E-Mail an Werktagen, jede Änderung nur einmal.
   Ohne eigene Einstellung geht sie an die Funktionsadresse der Verwaltung. Ab Werk ausgeschaltet; die Vorschau unter
   Administration › Betrieb zeigt, wer was erhielte.
