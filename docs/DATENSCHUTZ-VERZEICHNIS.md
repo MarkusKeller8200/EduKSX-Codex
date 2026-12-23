@@ -31,6 +31,7 @@ Hand gepflegt.
 | Dokumente aufnehmen | offen | Redaktion; Personen, die in einem Dokument vorkommen | Datei, Name der Datei, Konto | `intake_documents`, Dateiablage, überwachter Ordner (wenn eingerichtet; dort räumt die Gemeinde selbst auf) | keine | Redaktion der Organisation | Vorschlag: 30 Tage nach dem Einordnen |
 | Angaben der Behörden prüfen | offen | Behörden, Verwaltung | Adresse der Organisation, PIN (Hash), eingereichte Korrekturen | `data_review_campaigns`, `data_review_invitations`, Korrekturen | keine | Redaktion | PIN bis Ende der Kampagne, sonst Vorschlag 12 Monate danach |
 | Nachvollziehbarkeit und Sicherheit | offen | Redaktion, Administration | Konto, Zeitpunkt, Vorgang | Sicherheitsprotokoll, Spalten `created_by_id`, `updated_by_id` | keine | Administration | offen |
+| Fragen mit KI (#54) | freiwillig, eigener Schlüssel | Nutzer:innen | Anbieter, Modell, Produkt-ID, Schlüssel (verschlüsselt); Fragen und Antworten werden nicht gespeichert | `ai_accesses`, Sitzung | keine (nur Oberfläche) | gewählter KI-Anbieter | bis zum Entfernen oder mit dem Konto, sonst Ende der Sitzung |
 
 ## 3. Bekanntgaben und Unterauftragnehmer
 
@@ -39,6 +40,7 @@ Hand gepflegt.
 | swisstopo (geo.admin.ch) | Kartenbild | IP-Adresse der Besucher:innen, direkt vom Browser | Schweiz | öffentlicher Dienst |
 | E-Mail-Dienst | Einladungen, Passwort, Mitteilungen | E-Mail-Adresse, Inhalt der Nachricht | offen | offen |
 | Fedlex, Kanton Zürich | neue Fassungen abrufen | keine Personendaten, nur Fundstellen | Schweiz | öffentliche Dienste, Nutzungsbedingungen zu prüfen (CDX-P-01) |
+| KI-Anbieter nach Wahl der Person (#54) | Fragen beantworten | Frage, bisheriges Gespräch, öffentliche Textstellen, eigener Schlüssel | Schweiz, EU oder USA | Vertrag der Person mit dem Anbieter |
 | EduKSX-Ident | Anmeldung (noch nicht angebunden) | keine | – | – |
 
 ## 4. Technische und organisatorische Massnahmen

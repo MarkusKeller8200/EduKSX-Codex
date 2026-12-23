@@ -4,6 +4,7 @@ import { Badge, type Ton } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
 import { anzahl } from '@/lib/hilfen';
+import { xsrf } from '@/lib/xsrf';
 
 type Offen = {
     id: string;
@@ -265,7 +266,6 @@ async function senden(
     if (text) {
         daten.set('text', text);
     }
-    const token = /(?:^|; )XSRF-TOKEN=([^;]+)/.exec(document.cookie)?.[1];
     const fehler = (grund: string) => [
         { name: datei.name, ergebnis: 'abgelehnt', text: grund },
     ];
@@ -274,7 +274,7 @@ async function senden(
             method: 'POST',
             headers: {
                 Accept: 'application/json',
-                ...(token ? { 'X-XSRF-TOKEN': decodeURIComponent(token) } : {}),
+                ...xsrf(),
             },
             body: daten,
         });

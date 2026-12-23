@@ -62,6 +62,8 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('csp-bericht', fn (Request $request) => Limit::perMinute(30)->by('csp:'.$ip($request)));
         RateLimiter::for('mcp', fn (Request $request) => Limit::perMinute(60)->by('mcp:'.$ip($request)));
         RateLimiter::for('suche', fn (Request $request) => Limit::perMinute(60)->by('suche:'.$ip($request)));
+        RateLimiter::for('ki', fn (Request $request) => [Limit::perMinute(6)->by('ki:'.$ip($request)), Limit::perDay(200)->by('ki-tag:'.$ip($request))]);
+        RateLimiter::for('ki-schluessel', fn (Request $request) => [Limit::perMinute(6)->by('ki-schluessel:'.$ip($request)), Limit::perDay(40)->by('ki-schluessel-tag:'.$ip($request))]);
         RateLimiter::for('pdf', fn (Request $request) => Limit::perMinute(60)->by('pdf:'.$ip($request)));
     }
 }

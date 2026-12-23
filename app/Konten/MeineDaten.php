@@ -36,6 +36,7 @@ final class MeineDaten
             ]])],
             'assigned_collections' => ['Zugeteilte Sammlungen', DB::table('publisher_editors')->join('publishers', 'publishers.id', '=', 'publisher_id')->where('user_id', $id)->orderBy('name')->get(['publisher_key', 'name', 'publisher_editors.created_at'])],
             'passkeys' => ['Passkeys', DB::table('auth_passkeys')->where('account_id', $id)->get(['label', 'transports', 'created_on', 'last_used_on'])],
+            'ai_access' => ['Zugang zu einem KI-Anbieter (der Schlüssel selbst steht nicht hier)', DB::table('ai_accesses')->where('user_id', $id)->get(['provider', 'product_id', 'model', 'created_at'])],
             'sessions' => ['Aktive Sitzungen', DB::table('sessions')->where('user_id', $id)->get(['ip_address', 'user_agent', 'last_activity'])],
             'pending_links' => ['Offene Links zum Setzen des Passworts', DB::table('invitation_tokens')->where('email', $email)->get(['email', 'created_at'])->concat(DB::table('password_reset_tokens')->where('email', $email)->get(['email', 'created_at']))],
             'notification_recipient' => ['Empfang von Mitteilungen bei Rechtsänderungen mit dieser Adresse', DB::table('change_notification_recipients')->join('publishers', 'publishers.id', '=', 'publisher_id')->whereRaw('lower(email) = ?', [$email])->get(['publisher_key', 'recipient_role', 'change_notification_recipients.name', 'email', 'notify_on', 'change_notification_recipients.is_active'])],

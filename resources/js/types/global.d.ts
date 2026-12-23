@@ -29,6 +29,8 @@ declare module '@inertiajs/core' {
                 support: string;
                 datenlizenz: { name: string; url: string; attribution: string };
             };
+            /** «Fragen (KI)» ist eingeschaltet. */
+            ki: boolean;
             karte: { kacheln: string };
             flash: { status: string | null };
             /** Bereiche der Daten, welche die Seite braucht. */

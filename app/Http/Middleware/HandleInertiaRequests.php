@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Models\User;
 use App\Support\AppVersion;
 use App\Support\Bereiche;
+use EduKSX\Core\Settings\Settings;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Middleware;
@@ -41,6 +42,7 @@ class HandleInertiaRequests extends Middleware
                 'support' => (string) config('codex.support_url'),
                 'datenlizenz' => config('codex.data_license'),
             ],
+            'ki' => app(Settings::class)->enabled('ki.aktiv'),
             'karte' => ['kacheln' => (string) config('codex.map_tiles')],
             'flash' => ['status' => fn () => $request->hasSession() ? $request->session()->get('status') : null],
         ];

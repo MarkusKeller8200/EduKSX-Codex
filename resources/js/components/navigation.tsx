@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { D, ORG } from '@/lib/bestand';
 import {
@@ -24,6 +24,7 @@ export default function Navigation({ pfad }: { pfad: string }) {
         .slice(1)
         .map(decodeURIComponent);
     const ort = { art, a, b };
+    const kiAktiv = usePage().props.ki;
     const nav = useRef<HTMLElement>(null);
     const [suche, setSuche] = useState('');
     const f = suche.trim().toLowerCase();
@@ -70,6 +71,14 @@ export default function Navigation({ pfad }: { pfad: string }) {
                     undefined,
                     'In Titeln und Texten aller Erlasse, auch nach Fundstelle und Stichtag',
                 )}
+                {kiAktiv
+                    ? haupt(
+                          'ki',
+                          'Fragen (KI)',
+                          undefined,
+                          'Fragen zum Schulrecht, beantwortet aus den Texten im Codex, mit eigenem Schlüssel bei einem KI-Anbieter',
+                      )
+                    : null}
                 {haupt(
                     'herkunft',
                     'Publikationsquellen',

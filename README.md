@@ -19,6 +19,8 @@ Aktuelle Version: siehe [VERSION](VERSION) und [CHANGELOG.md](CHANGELOG.md). Bis
 - **Angaben prüfen** durch Behörden mit einmaligem PIN, per E-Mail oder Brief
 - **Einbindung** als JavaScript-Baustein, iFrame, über die öffentliche API (`/api/docs`) oder für
   KI-Assistenten über MCP (`/mcp`, nur lesend)
+- **Fragen mit KI**: Antworten aus den Texten im Codex mit geprüften Zitaten; jede Person verwendet den eigenen Schlüssel bei
+  Infomaniak, Mistral, Anthropic oder OpenAI
 
 ## Lokal starten
 
@@ -55,9 +57,10 @@ composer ci:check                       # Stil, Typen und Tests
 | E-Mail | `MAIL_*`; ohne Versand zeigt die Administration Links zum Weitergeben |
 | Suchmaschinen | `CODEX_SUCHMASCHINEN=true` nur auf der öffentlichen Instanz |
 | Zeitplan | Dienst `zeitplan` in Compose, sonst `php artisan schedule:work`: Nachführung (montags), Mitteilungen, Löschfristen |
-| Schalter | Administration › Betrieb: MCP und Nachführung sind ein-, Mitteilungen und Löschfristen ausgeschaltet; dort steht auch eine Vorschau |
+| Schalter | Administration › Betrieb: MCP, Fragen mit KI (`CODEX_KI`) und Nachführung sind ein-, Mitteilungen und Löschfristen ausgeschaltet; dort steht auch eine Vorschau |
+| Fragen mit KI | kein Schlüssel auf dem Server; höchstens `CODEX_KI_PLAETZE` (4) Fragen gleichzeitig, eine Antwort dauert bis 3 Minuten |
 | Text aus PDF | braucht `pdftotext` (poppler), im Image enthalten |
-| Ausgehend | `fedlex.data.admin.ch`, `www.zh.ch`, `www.notes.zh.ch` (Nachführung), Websites der Gemeinden (PDF-Vorschau) |
+| Ausgehend | `fedlex.data.admin.ch`, `www.zh.ch`, `www.notes.zh.ch` (Nachführung), `api.infomaniak.com`, `api.mistral.ai`, `api.anthropic.com`, `api.openai.com` (Fragen mit KI), Websites der Gemeinden (PDF-Vorschau) |
 | Zustand | `/health`, `/up` und `/.well-known/eduksx-module.json` |
 
 ## Konzept

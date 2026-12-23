@@ -6,6 +6,7 @@ type Seite = [adresse: string, titel: string, ausserhalb?: boolean];
 
 const RECHT: Seite[] = [
     ['/suche', 'Suche in Titeln und Texten'],
+    ['/ki', 'Fragen mit KI und eigenem Schlüssel'],
     ['/herkunft', 'Publikationsquellen'],
     ['/rechtsgrundlagen', 'Rechtsgrundlagen Volksschule'],
     ['/hierarchie', 'Normenhierarchien'],

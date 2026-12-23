@@ -23,6 +23,10 @@ final class Datenklassen
             'public' => 'legal_act_id label supplement_number published_on valid_from valid_until date_origin status source_url file_url file_type file_size file_sha256 page_count paragraph_count footnote_count text_markdown text_origin captured_on position',
             'internal' => 'id storage_reference extra text_draft text_approved_by_id text_approved_at',
         ],
+        'ai_accesses' => [
+            'internal' => 'user_id provider product_id model created_at',
+            'secret' => 'api_key',
+        ],
         'change_notification_recipients' => [
             'internal' => 'id publisher_id recipient_role notify_on is_active created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id',
             'personal' => 'name email',

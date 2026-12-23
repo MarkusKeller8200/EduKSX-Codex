@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Nachführung nach dem ersten echten Lauf verbessert (#55):** Die heute gültige Fassung wird auch erkannt, wenn schon eine
+  künftige bekannt ist; eine Fassung gilt am Stichtag von selbst als ersetzt. Randtitel der Zürcher Gesetzessammlung
+  werden Titel der Paragrafen, Inhaltsverzeichnisse in PDF hinterlassen keine leeren Artikel.
 - **Bedienung und Sicherheit nachgebessert (#22, #30):** Breite Tabellen sind mit der Tastatur erreichbar, Fehlerfarben im
   dunklen Modus gut lesbar, keine Seite läuft auf dem Handy über den Rand. «Passwort vergessen» verrät auch über die
   Antwortzeit nicht, ob es ein Konto gibt; die PDF-Vorschau prüft auch IPv6-Adressen und Weiterleitungen.
@@ -28,6 +31,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Fragen mit KI (#54):** Fragen zum Schulrecht in eigenen Worten stellen. Codex sucht die Textstellen, ein KI-Modell
+  formuliert die Antwort; gezeigt wird nur, was ein geprüftes wörtliches Zitat hat. Jede Person verwendet den eigenen
+  Schlüssel bei Infomaniak, Mistral, Anthropic oder OpenAI. Fragen werden nicht gespeichert; abschaltbar unter
+  Administration › Betrieb.
 - **Eigene Fehlerseiten (#53):** «Kein Zugriff», «Seite nicht gefunden» und Serverfehler auf Deutsch, mit Links und
   Fehlernummer; läuft ein Formular ab, bleiben die Eingaben stehen.
 - **Suche (#49):** eigene Seite für die Suche in Titeln und Texten, mit Filter nach Ebene, Organisation, Thema und Stichtag.

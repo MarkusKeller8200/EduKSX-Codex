@@ -598,6 +598,24 @@
       }
     },
     {
+      "id": "packagist:anthropic-ai/sdk",
+      "group": "laufzeit",
+      "name": "anthropic-ai/sdk",
+      "use": "Aufruf von Claude für «Fragen (KI)» mit dem Schlüssel der Person; zieht open-telemetry/api (Apache-2.0), php-http/discovery (MIT) und standard-webhooks (MIT) nach",
+      "license": "Apache-2.0",
+      "vermarkten": "ja",
+      "url": "https://github.com/anthropics/anthropic-sdk-php",
+      "check": {
+        "type": "packagist",
+        "package": "anthropic-ai/sdk"
+      },
+      "checked": {
+        "version": "1.25.0",
+        "license": "Apache-2.0",
+        "date": "2026-12-23"
+      }
+    },
+    {
       "id": "packagist:web-auth/webauthn-lib",
       "group": "laufzeit",
       "name": "web-auth/webauthn-lib",
@@ -775,6 +793,38 @@
       "use": "Hintergrund der Karten; der Browser lädt die Kacheln direkt von geo.admin.ch",
       "license": "Nutzungsbedingungen geo.admin.ch, Quellenangabe Pflicht",
       "url": "https://www.geo.admin.ch/de/allgemeine-nutzungsbedingungen-bgdi"
+    },
+    {
+      "id": "dienst:infomaniak",
+      "group": "dienst",
+      "name": "Infomaniak AI Tools",
+      "use": "KI-Modell für «Fragen (KI)», nur mit dem eigenen Schlüssel der Person",
+      "license": "Vertrag der Person mit dem Anbieter",
+      "url": "https://www.infomaniak.com/"
+    },
+    {
+      "id": "dienst:mistral",
+      "group": "dienst",
+      "name": "Mistral AI",
+      "use": "KI-Modell für «Fragen (KI)», nur mit dem eigenen Schlüssel der Person",
+      "license": "Vertrag der Person mit dem Anbieter",
+      "url": "https://mistral.ai/"
+    },
+    {
+      "id": "dienst:anthropic",
+      "group": "dienst",
+      "name": "Anthropic (Claude)",
+      "use": "KI-Modell für «Fragen (KI)», nur mit dem eigenen Schlüssel der Person",
+      "license": "Vertrag der Person mit dem Anbieter",
+      "url": "https://www.anthropic.com/"
+    },
+    {
+      "id": "dienst:openai",
+      "group": "dienst",
+      "name": "OpenAI",
+      "use": "KI-Modell für «Fragen (KI)», nur mit dem eigenen Schlüssel der Person",
+      "license": "Vertrag der Person mit dem Anbieter",
+      "url": "https://openai.com/"
     },
     {
       "id": "vorlage:leitfaden-rechtssammlung",

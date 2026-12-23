@@ -12,11 +12,12 @@
 | API, Austausch, Einbindung, Entwicklerseiten | bereit zum Test | 0.3.0 | #28, #29 |
 | Anmeldung, Administration, Redaktion, Angaben prüfen | bereit zum Test | 0.4.0 | #30, #31, #32 |
 | Eingangskorb, Text aus PDF, Mustersystematik | bereit zum Test | 0.5.0 | #34, #35, #36 |
-| Nachführung Bund und Kanton, Mitteilungen | bereit zum Test, noch nie gegen die echten Dienste gelaufen | 0.5.0 | #41, #37 |
+| Nachführung Bund und Kanton, Mitteilungen | bereit zum Test; Abruf gegen Fedlex, ZH-Lex und Gemeinden am 23.12. geprüft, Verbesserungen daraus nur mit nachgestellten Dateien; Versand von E-Mail nie echt geprüft | 0.5.0 | #41, #37, #55 |
 | Passkeys, Löschfristen, «Meine Daten», MCP-Server | bereit zum Test | 0.5.0 | #38, #39, #44, #40 |
 | Vorschläge der Normenhierarchien, Zuordnung von Hand | bereit zum Test | 0.5.0 | #42, #43 |
 | Suche, Stand je Prüfauftrag | bereit zum Test | 0.5.0 | #49, #50 |
 | Überwachter Ordner, Texte einer ganzen Sammlung | bereit zum Test | 0.5.0 | #52, #51 |
+| Fragen mit KI und eigenem Schlüssel | bereit zum Test, Anbieter nur nachgestellt geprüft | 0.5.0 | #54 |
 | Eigene Fehlerseiten | bereit zum Test | 0.5.0 | #53 |
 
 Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature/ParitaetTest.php`.

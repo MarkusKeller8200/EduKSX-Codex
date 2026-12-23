@@ -13,6 +13,10 @@ EduKSX-Codex veröffentlicht Recht, keine Personendaten. Erfasst werden nur Anga
 - **PDF-Vorschau:** Der Server des Codex holt das PDF bei der Gemeinde. Die Gemeinde sieht dabei nur den Server.
 - **Originalseiten:** Die Ansicht «Original neben Nachbau» lädt die Website der Gemeinde in einem Rahmen. Dann gelten deren Bestimmungen.
 
+## Fragen mit KI
+
+Die Seite [Fragen (KI)](/ki) arbeitet nur mit einem Schlüssel, den Sie selbst hinterlegen. Frage, bisheriges Gespräch und gefundene Textstellen gehen dann vom Server des Codex an den gewählten Anbieter, je nach Wahl in der Schweiz, der EU oder den USA. Der Anbieter sieht Ihren Schlüssel, aber nicht Ihre IP-Adresse. Codex speichert weder Fragen noch Antworten. Den Schlüssel speichert er verschlüsselt: mit Konto, bis Sie ihn entfernen, ohne Konto bis zum Ende der Sitzung. Bitte geben Sie keine Personendaten ein.
+
 ## Auf Websites mit eingebetteter Rechtssammlung
 
 Der Baustein lädt die Sammlung der Gemeinde vom Codex. Er setzt keine Cookies und überträgt keine Angaben über Besucherinnen und Besucher ausser der technisch nötigen IP-Adresse.

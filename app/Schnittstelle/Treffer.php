@@ -91,7 +91,7 @@ final class Treffer
     }
 
     /** Seite mit dem Text, möglichst gleich bei der Stelle; sonst das Original. */
-    private static function page(?string $key, ?stdClass $version, ?string $location): ?string
+    public static function page(?string $key, ?stdClass $version, ?string $location): ?string
     {
         $anchor = Textstelle::anchor($location);
         $anchor = $anchor === null ? '' : "#{$anchor}";

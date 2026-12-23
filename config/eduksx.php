@@ -16,6 +16,7 @@ return [
         'loeschfristen.angaben_monate' => ['type' => 'int', 'label' => 'Korrekturen und Adressen aus «Angaben prüfen»', 'default' => 12, 'min' => 1, 'max' => 60, 'unit' => 'Monate'],
         'loeschfristen.importe_monate' => ['type' => 'int', 'label' => 'Inhalt alter Lieferungen', 'default' => 24, 'min' => 1, 'max' => 120, 'unit' => 'Monate'],
         'loeschfristen.verlauf_monate' => ['type' => 'int', 'label' => 'Namen im Verlauf', 'default' => 12, 'min' => 1, 'max' => 60, 'unit' => 'Monate'],
+        'ki.aktiv' => ['type' => 'bool', 'label' => '«Fragen» mit eigenem Schlüssel bei einem KI-Anbieter', 'default' => true, 'env' => 'CODEX_KI'],
     ]],
 
     // Modulschlüssel aus dem Modulregister (EduKSX-Architektur docs/REGISTER-MODULE.md), nie geändert

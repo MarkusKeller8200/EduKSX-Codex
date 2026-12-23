@@ -1,3 +1,5 @@
+import { xsrf } from '@/lib/xsrf';
+
 /**
  * Kleine Angaben der Redaktion speichern, ohne die Seite neu zu zeichnen. Der Server prüft Rechte und Werte; bei einem
  * Fehler bleibt die bisherige Angabe stehen.
@@ -6,13 +8,12 @@ export async function speichern(
     adresse: string,
     werte: Record<string, unknown>,
 ): Promise<void> {
-    const token = /(?:^|; )XSRF-TOKEN=([^;]+)/.exec(document.cookie)?.[1];
     const antwort = await fetch(adresse, {
         method: 'PUT',
         headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
-            ...(token ? { 'X-XSRF-TOKEN': decodeURIComponent(token) } : {}),
+            ...xsrf(),
         },
         body: JSON.stringify(werte),
     });

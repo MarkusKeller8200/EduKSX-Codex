@@ -13,6 +13,7 @@ use App\Http\Controllers\DatenController;
 use App\Http\Controllers\DokumentController;
 use App\Http\Controllers\EinbettungController;
 use App\Http\Controllers\InfoController;
+use App\Http\Controllers\KiController;
 use App\Http\Controllers\NachbauController;
 use App\Http\Controllers\PruefstandController;
 use App\Http\Controllers\Redaktion\EingangController;
@@ -68,6 +69,14 @@ Route::controller(SeitenController::class)->group(function (): void {
 });
 
 Route::get('/suche', SucheController::class)->middleware('throttle:suche')->name('suche');
+
+// Fragen mit eigenem Schlüssel bei einem KI-Anbieter (#54)
+Route::controller(KiController::class)->prefix('ki')->group(function (): void {
+    Route::get('/', 'show')->name('ki');
+    Route::post('/fragen', 'ask')->middleware('throttle:ki')->name('ki.fragen');
+    Route::post('/schluessel', 'store')->middleware('throttle:ki-schluessel')->name('ki.schluessel');
+    Route::delete('/schluessel', 'destroy')->name('ki.schluessel.entfernen');
+});
 
 // Informationen und Unterlagen (Fusszeile)
 Route::controller(InfoController::class)->group(function (): void {

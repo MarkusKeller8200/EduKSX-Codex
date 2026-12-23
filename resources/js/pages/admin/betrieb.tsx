@@ -199,6 +199,16 @@ export default function Betrieb({
                     </p>
                     <div className="my-3">{schalter('mcp.aktiv')}</div>
                 </section>
+                <section className="karte">
+                    <h2>Fragen mit KI</h2>
+                    <p className="small muted">
+                        Besucher:innen stellen Fragen mit dem eigenen Schlüssel
+                        bei einem KI-Anbieter. Codex hat keinen eigenen
+                        Schlüssel und speichert keine Fragen. Ausgeschaltet
+                        verschwindet die Seite; hinterlegte Schlüssel bleiben.
+                    </p>
+                    <div className="my-3">{schalter('ki.aktiv')}</div>
+                </section>
                 {form.errors.werte ? (
                     <p className="fehlertext" role="alert">
                         {form.errors.werte}

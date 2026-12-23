@@ -1,10 +1,10 @@
 # Übergabe an einen neuen Chat – EduKSX-Codex
 
-Stand: **2026-12-23 (22:00)** – noch kein Release; die ganze Umsetzung liegt im Pull Request #33 (Entwurf).
+Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung liegt im Pull Request #33 (Entwurf).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen.
 
-## Start nächster Chat (Übergabe 2026-12-23, 22:00)
+## Start nächster Chat (Übergabe 2026-12-23, spät abends)
 
 **Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → passende KONZEPT-*.md.
 
@@ -13,7 +13,7 @@ Stand: **2026-12-23 (22:00)** – noch kein Release; die ganze Umsetzung liegt i
 - Branch `claude/project-thread-74qie5`, Pull Request #33. `main` enthält die Umsetzung noch nicht.
 - Der Workflow `ci` startet erst nach dem Merge: `shivammathur/setup-php` ist in den Actions-Einstellungen noch nicht
   erlaubt. Die Freigabe steht in `.github/blueprint.toml`; «Einstellungen anwenden» setzt sie, sobald sie auf `main` ist.
-  Bis dahin lokal prüfen: `composer ci:check` (rund 180 Tests).
+  Bis dahin lokal prüfen: `composer ci:check` (rund 210 Tests).
 - `VERSION` steht auf 0.1.0, ein Release gibt es noch nicht. Nur auf ausdrückliche Freigabe.
 
 **Offene Issues und ihr Status**
@@ -25,6 +25,7 @@ Stand: **2026-12-23 (22:00)** – noch kein Release; die ganze Umsetzung liegt i
 | #28, #29 | 0.3.0 | `_2 in Arbeit` | API, Einbindung |
 | #30 bis #32 | 0.4.0 | `_2 in Arbeit` | Anmeldung, Redaktion, Angaben prüfen |
 | #34 bis #44 | 0.5.0 | `_2 in Arbeit` | Eingangskorb, Text aus PDF, Muster, Mitteilungen, Passkeys, Löschfristen, MCP, Nachführung, Vorschläge, Zuordnung, Meine Daten |
+| #49 bis #55 | 0.5.0 | `_2 in Arbeit` | Suche, Stand je Prüfauftrag, ganze Sammlung auslesen, überwachter Ordner, Fehlerseiten, Fragen mit KI, Befunde aus dem echten Lauf |
 | #45 bis #48 | 0.5.0 | `triage` | E-Mail und OneDrive, Ereignisse, Muster für politische Gemeinden, schreibende API |
 
 Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgehakter Testliste.
@@ -37,6 +38,8 @@ Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgeha
 | Mitteilungen einschalten | erst nach Prüfung der Adressen in der Vorschau, ausgeschaltet | Offen |
 | Maschinelle Vorschläge der Normenhierarchie öffentlich zeigen | wie im Prototyp sichtbar und als Vorschlag gekennzeichnet; CDX-P-06 verlangt sie erst nach der Bestätigung | Offen |
 | Nutzungsbedingungen von Fedlex und ZH-Lex (CDX-P-01) | vor dem ersten Lauf prüfen, sonst Nachführung ausschalten | Offen |
+| Fragen mit KI (#54): Anbieter in den USA zulassen? | Infomaniak (Schweiz) steht zuoberst, Mistral, Anthropic und OpenAI sind wählbar; einschränken in `config/ki.php` | Offen |
+| Fragen mit KI (#54) im Konzept der Architektur nachtragen | eigener Schlüssel je Person statt eines Zugangs der Plattform | Offen |
 | Meldung von CodeQL (Stufe mittel, #4) | als Fehlalarm beurteilt, nicht geschlossen | Offen |
 
 
@@ -50,8 +53,11 @@ Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgeha
 - Tests brauchen die Datenbank `codex_test`; die Tests laden den Bestand einmal je Lauf.
 - `extra` (jsonb) überschreibt Spalten in der Anzeige. Wird eine Spalte bearbeitet, den Schlüssel aus `extra` entfernen.
 - Adressen hochgeladener PDF sind vollständig gespeichert. Ein Wechsel von `APP_URL` verlangt eine Anpassung der Daten.
-- `codex:nachfuehren --trocken` zuerst laufen lassen: Fedlex und ZH-Lex waren in der Entwicklungsumgebung gesperrt, geprüft
-  ist nur gegen nachgestellte Antworten. Der Text von ZH-Lex kommt aus dem PDF und bleibt darum ein Vorschlag.
+- `codex:nachfuehren --trocken` zuerst laufen lassen. Der erste echte Lauf vom 23.12. hat Fedlex, ZH-Lex, swisstopo und acht
+  PDF von Gemeinden gelesen; die Verbesserungen daraus (#55) sind nur mit nachgestellten Dateien geprüft, weil diese Dienste
+  in der Entwicklungsumgebung gesperrt sind. Der Text von ZH-Lex kommt aus dem PDF und bleibt darum ein Vorschlag.
+- «Fragen (KI)»: Code in `app/Ki`, Anbieter in `config/ki.php`. Das Modell bekommt keine Werkzeuge; was kein wörtliches Zitat
+  aus einer gefundenen Stelle hat, wird verworfen (`Auskunft::checked`). Mit echten Anbietern noch nie geprüft.
 - Die Suche braucht für hohes Tempo die Erweiterung `pg_trgm`; darf der Datenbankbenutzer sie nicht anlegen, läuft sie
   langsamer, aber richtig.
 - Mit `eduksx.mail.environment` läuft der Versand nur über `MAIL_*`; die Tabelle der Mailverbindungen gibt es nicht.
@@ -75,6 +81,8 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
   künftige Nachträge des Kantons werden erst ab ihrem Publikationsdatum vorgeschlagen (#41).
 - Abgleich mit dem Pflichtenheft: Es fehlten die Suche auf der Oberfläche (CDX-F-07) und die fünf Zustände je Prüfauftrag
   (CDX-F-28); beides ergänzt (#49, #50). Dazu der überwachte Ordner (#52) und das Auslesen einer ganzen Sammlung (#51).
+- Auftrag vom 23.12., 21:00: KI-Anbindung über die API eines Anbieters, jede Person mit eigenem Schlüssel; umgesetzt als
+  «Fragen (KI)» (#54). Danach Befunde aus dem ersten Lauf gegen die echten Dienste behoben (#55).
 - Letzte Prüfrunde vom 23.12.: Redaktion mit jeder Rolle im Browser durchgespielt, Update vom ersten Docker-Stand mit eigenen
   Daten ohne Verlust geprüft, Grenzen für PDF und ZIP, eigene Fehlerseiten (#53). In #45 bis #48 steht, welche Angaben fehlen.
 - Durchsicht aller Seiten mit axe (WCAG 2.1 AA), hell und dunkel, PC und Handy: Tabellen mit der Tastatur erreichbar,
@@ -92,6 +100,7 @@ Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJ
 gehören zusätzlich in AGENTS.md.
 
 - **2026-12-23, Auftrag Projektverantwortliche:r:** Codex vollständig nach dem Prototyp umsetzen, Aufbau wie Glossary.
+- **2026-12-23, Auftrag Projektverantwortliche:r:** KI nur mit dem eigenen Schlüssel der Nutzer:innen, kein Schlüssel der Plattform.
 - **2026-12-23, ohne Rückfrage entschieden (Auftrag vom 23.12., 19:06), noch zu bestätigen:**
   - Passkeys ergänzen die Authenticator-App, sie ersetzen sie nicht; höchstens zehn je Konto.
   - Aus PDF gelesener Text wird erst nach einer Freigabe öffentlich und bleibt gekennzeichnet.
@@ -103,6 +112,7 @@ gehören zusätzlich in AGENTS.md.
   - Der überwachte Ordner ergänzt die Wege aus CX16: Codex sieht nur den Ordner, braucht keine Zugangsdaten und löscht nichts.
   - Die schreibende API (#48) bleibt zurückgestellt: kein Abnehmer, mehr Angriffsfläche. Die Muster für politische Gemeinden
     (#47) brauchen einen fachlichen Vorschlag, die Ereignisse (#46) zuerst eine Erweiterung in `eduksx/core`.
+  - «Fragen (KI)» geht auch ohne Konto; der Schlüssel gilt dann nur für die Sitzung. Codex speichert keine Fragen.
   - Eine Zuordnung von Hand in Matrix und Pflichtkatalog geht dem Suchmuster vor.
 - **2026-12-23, bei der Umsetzung gewählt, noch zu bestätigen:** PostgreSQL in allen Umgebungen (kein SQLite);
   Lieferungen über die API werden immer Entwürfe; PIN aus 4 Zeichen Kennung und 8 geheimen Zeichen, Sperre nach fünf

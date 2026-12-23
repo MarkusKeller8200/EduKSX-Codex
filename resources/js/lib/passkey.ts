@@ -1,3 +1,5 @@
+import { xsrf } from '@/lib/xsrf';
+
 /** Passkeys im Browser: Aufgabe des Servers holen, Gerät fragen, Antwort als JSON zurückgeben. */
 
 export const passkeysMoeglich = (): boolean =>
@@ -9,12 +11,11 @@ export const passkeysMoeglich = (): boolean =>
 export class BestaetigungNoetig extends Error {}
 
 async function optionen<T>(adresse: string): Promise<T> {
-    const token = /(?:^|; )XSRF-TOKEN=([^;]+)/.exec(document.cookie)?.[1];
     const antwort = await fetch(adresse, {
         method: 'POST',
         headers: {
             Accept: 'application/json',
-            ...(token ? { 'X-XSRF-TOKEN': decodeURIComponent(token) } : {}),
+            ...xsrf(),
         },
     });
     if (antwort.status === 423) {

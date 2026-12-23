@@ -71,8 +71,7 @@ Fehlversuchen, Sicherheitsprotokoll. Notfallzugriff und regelmässige Kontrolle 
 
 Stand der Umsetzung: Karten laden Kacheln direkt von `wmts.geo.admin.ch` (swisstopo erhält die IP-Adresse der
 Besucher:innen). Die PDF-Vorschau ruft die Website der Gemeinde vom Server ab, ohne Angaben zur Person. «Original und
-Nachbau» zeigt die Website der Gemeinde im Rahmen. Schriften liegen auf der eigenen Instanz. Die Anwendung ruft keinen
-KI-Dienst auf. Über den MCP-Server (`/mcp`, abschaltbar) fragen KI-Assistenten der Nutzer:innen öffentliche Daten ab;
+Nachbau» zeigt die Website der Gemeinde im Rahmen. Schriften liegen auf der eigenen Instanz. Über den MCP-Server (`/mcp`, abschaltbar) fragen KI-Assistenten der Nutzer:innen öffentliche Daten ab;
 für deren Anbieter ist die Person verantwortlich, die den Assistenten verwendet. Eingaben werden nicht protokolliert. Hosting und E-Mail-Dienst sind noch zu bestimmen.
 
 - Welche externen Dienste (Hosting, E-Mail, Analyse, Bibliotheken mit Netzwerkzugriff) erhalten Daten?
@@ -82,6 +81,19 @@ für deren Anbieter ist die Person verantwortlich, die den Assistenten verwendet
 
 Abrufe durch den Server (#41): Die Nachführung fragt `fedlex.data.admin.ch`, `www.zh.ch` und `www.notes.zh.ch` nach
 neuen Fassungen. Übertragen werden nur Fundstellen von Bundes- und Kantonsrecht, keine Personendaten. (Status: Im Test)
+
+«Fragen (KI)» (#54): Die Anwendung ruft einen KI-Dienst nur auf, wenn eine Person ihren eigenen Schlüssel hinterlegt hat.
+(Status: Im Test)
+
+- Anbieter zur Auswahl: Infomaniak (Schweiz), Mistral (EU), Anthropic und OpenAI (USA). Der Vertrag besteht zwischen der
+  Person oder ihrer Stelle und dem Anbieter; die Angaben zu Ort und Aufbewahrung stammen von den Anbietern.
+- Übertragen werden Frage, höchstens drei vorangehende Fragen mit Antworten, Name der gewählten Organisation und
+  öffentliche Textstellen. E-Mail, Telefon, AHV-Nummer und Namen mit Anrede, Titel oder Funktion weist Codex zurück;
+  Textstellen mit solchen Angaben gehen nicht mit. Namen ohne Anrede erkennt die Prüfung nicht.
+- Prompt, Antwort und Schlüssel werden weder gespeichert noch protokolliert; im Protokoll stehen Anbieter und Statuscode.
+- Der Schlüssel liegt verschlüsselt (`APP_KEY`) im Konto oder in der Sitzung. Abschalten: Administration › Betrieb.
+- **OFFEN:** Ob eine Stelle Anbieter in den USA zulässt, entscheidet sie selbst; die Auswahl liesse sich in `config/ki.php`
+  einschränken.
 
 ## 5. Backups und Wiederherstellung
 

@@ -93,7 +93,7 @@ final class BetriebTest extends BestandTestCase
     public function test_seite_betrieb_nur_fuer_administration_und_mit_frischer_bestaetigung(): void
     {
         $this->actingAs(User::factory()->editor()->create())->get('/admin/betrieb')->assertForbidden();
-        $this->actingAs(User::factory()->admin()->create())->get('/admin/betrieb')->assertInertia(fn (AssertableInertia $p) => $p->component('admin/betrieb')->has('einstellungen', 8)->where('einstellungen.2.wert', false)->has('loeschen', 11));
+        $this->actingAs(User::factory()->admin()->create())->get('/admin/betrieb')->assertInertia(fn (AssertableInertia $p) => $p->component('admin/betrieb')->has('einstellungen', 9)->where('einstellungen.2.wert', false)->has('loeschen', 11));
         $this->put('/admin/betrieb', ['werte' => ['loeschfristen.aktiv' => true]])->assertRedirectContains('/bestaetigen');
         $this->assertFalse(app(Loeschfristen::class)->active());
         $this->withSession([StepUp::SESSION => now()->getTimestamp()]);
