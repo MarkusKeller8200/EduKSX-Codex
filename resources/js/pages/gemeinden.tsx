@@ -5,6 +5,7 @@ import { Status, ArtBadge, Kopf } from '@/components/bausteine';
 import { EckwerteAbgleich, ArtLegende } from '@/components/gemeindeart';
 import { D } from '@/lib/bestand';
 import { orgZuGemeinde, link } from '@/lib/hilfen';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export default function Gemeinden() {
     const [suche, setSuche] = useState('');
@@ -79,7 +80,7 @@ export default function Gemeinden() {
                     />
                 </label>
             </div>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table>
                     <thead>
                         <tr>
@@ -96,7 +97,7 @@ export default function Gemeinden() {
                     </thead>
                     {body}
                 </table>
-            </div>
+            </Tabellenrahmen>
         </>
     );
 }

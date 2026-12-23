@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Badge, type Ton } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 type Kampagne = {
     id: string;
@@ -181,7 +182,7 @@ export default function Angaben({
                             ))}
                         </select>
                     </label>
-                    <div className="tabelle-wrap mt-3">
+                    <Tabellenrahmen className="mt-3">
                         <table className="kompakt">
                             <thead>
                                 <tr>
@@ -225,7 +226,7 @@ export default function Angaben({
                                 ))}
                             </tbody>
                         </table>
-                    </div>
+                    </Tabellenrahmen>
                 </>
             ) : null}
         </RedaktionSeite>
@@ -348,7 +349,7 @@ function Korrekturen({ korrekturen }: { korrekturen: Korrektur[] }) {
             { preserveScroll: true },
         );
     return (
-        <div className="tabelle-wrap">
+        <Tabellenrahmen>
             <table className="kompakt">
                 <thead>
                     <tr>
@@ -410,6 +411,6 @@ function Korrekturen({ korrekturen }: { korrekturen: Korrektur[] }) {
                     ))}
                 </tbody>
             </table>
-        </div>
+        </Tabellenrahmen>
     );
 }

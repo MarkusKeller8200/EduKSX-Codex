@@ -17,6 +17,7 @@ import Titel from '@/components/titel';
 import { D, ORG } from '@/lib/bestand';
 import { letzteFassung, link, SYM } from '@/lib/hilfen';
 import type { Katalogeintrag, Organisation } from '@/types/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 const STUFEN = ['P', 'B', 'O'];
 
@@ -121,7 +122,7 @@ export default function Pflicht({
             {PK.kategorien.map((k) => (
                 <section key={k.nr} className="karte">
                     <h2>{`${k.nr}. ${k.titel}`}</h2>
-                    <div className="tabelle-wrap">
+                    <Tabellenrahmen>
                         <table className="kompakt">
                             <thead>
                                 <tr>
@@ -202,7 +203,7 @@ export default function Pflicht({
                                 ))}
                             </tbody>
                         </table>
-                    </div>
+                    </Tabellenrahmen>
                 </section>
             ))}
         </>
@@ -246,7 +247,7 @@ function Vollstaendigkeit({ pflegen }: { pflegen: boolean }) {
                 passt (✓). Bedingte und optionale Dokumente fehlen oft zu Recht
                 – massgebend ist, ob die Gemeinde die Aufgabe wahrnimmt.
             </p>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table className="kompakt">
                     <thead>
                         <tr>
@@ -312,7 +313,7 @@ function Vollstaendigkeit({ pflegen }: { pflegen: boolean }) {
                         })}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
         </section>
     );
 }

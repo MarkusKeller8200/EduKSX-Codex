@@ -3,6 +3,7 @@ import { Link } from '@inertiajs/react';
 import { Badge, Kopf } from '@/components/bausteine';
 import { D } from '@/lib/bestand';
 import { link, rang } from '@/lib/hilfen';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export default function Texte() {
     const E = D.texte.erlasse;
@@ -26,7 +27,7 @@ export default function Texte() {
                 (z. B. Lohnskalen im Anhang der LPVO) werden noch nicht als
                 Tabelle erkannt.
             </p>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table className="kompakt">
                     <thead>
                         <tr>
@@ -113,7 +114,7 @@ export default function Texte() {
                         })}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
         </>
     );
 }

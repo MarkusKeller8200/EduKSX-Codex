@@ -18,6 +18,7 @@ import {
     nachEbeneBehoerde,
 } from '@/lib/hilfen';
 import type { Rechtsgrundlage } from '@/types/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 /** Rechtsgrundlagen der Volksschule nach Sachbereich, mit Suche und Filter. */
 export default function Rechtsgrundlagen() {
@@ -232,7 +233,7 @@ function Sachbereich({
     return (
         <>
             <h2>{`${titel} (${eintraege.length})`}</h2>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table className="rg">
                     <thead>
                         <tr>
@@ -259,7 +260,7 @@ function Sachbereich({
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
         </>
     );
 }

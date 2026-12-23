@@ -2,6 +2,7 @@ import { Head, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import { Badge, Kopf } from '@/components/bausteine';
 import { Einmalig, Feld } from '@/components/formular';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 type Konto = {
     id: string;
@@ -59,7 +60,7 @@ export default function Konten({
                     fertig={() => setOffen(null)}
                 />
             ) : null}
-            <div className="tabelle-wrap mt-4">
+            <Tabellenrahmen className="mt-4">
                 <table>
                     <thead>
                         <tr>
@@ -126,7 +127,7 @@ export default function Konten({
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
         </div>
     );
 }

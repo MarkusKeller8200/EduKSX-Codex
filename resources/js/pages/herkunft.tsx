@@ -10,6 +10,7 @@ import {
 } from '@/components/bausteine';
 import { D } from '@/lib/bestand';
 import { link, nachEbene } from '@/lib/hilfen';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export default function Herkunft() {
     const R = D.rechtsgrundlagen;
@@ -71,7 +72,7 @@ export default function Herkunft() {
                     {` ${k.titel} (${q.length})`}
                     <span className="small muted">{` – Aufnahme: ${k.aufnahme}`}</span>
                 </h3>
-                <div className="tabelle-wrap">
+                <Tabellenrahmen>
                     <table className="kompakt">
                         <thead>
                             <tr>
@@ -125,7 +126,7 @@ export default function Herkunft() {
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </Tabellenrahmen>
             </Fragment>
         );
     });
@@ -146,7 +147,7 @@ export default function Herkunft() {
             <h2>{`Quellenkatalog nach Klassen A–F (${KAT.length} Quellen)`}</h2>
             {katalog}
             <h2>Massgebende Publikationsquellen der Rechtsgrundlagen-Liste</h2>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table>
                     <thead>
                         <tr>
@@ -225,7 +226,7 @@ export default function Herkunft() {
                         })}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
             <p className="small muted">{`${nach['Personalamt Kanton Zürich'] || 0} Einträge verweisen auf das Handbuch Personalrecht des Kantons, ${nach['Kanton Zürich'] || 0} auf weitere Seiten des Kantons (Leitfaden Informationsverwaltung, MAB-Grundlagen). Für die Rechtsgrundlagen-Liste werden diese Hinweise durch den direkten ZH-Lex- bzw. Fedlex-Link ergänzt.`}</p>
             <h2>Direktlinks</h2>
             <ul>
@@ -246,7 +247,7 @@ export default function Herkunft() {
                 </li>
             </ul>
             <h2>Weitere Quellen dieses Prototyps</h2>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table>
                     <thead>
                         <tr>
@@ -269,7 +270,7 @@ export default function Herkunft() {
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
         </>
     );
 }

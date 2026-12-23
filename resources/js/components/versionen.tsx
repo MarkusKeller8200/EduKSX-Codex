@@ -4,6 +4,7 @@ import { Badge, Extern, Fakten } from '@/components/bausteine';
 import Fenster from '@/components/fenster';
 import { D } from '@/lib/bestand';
 import { link } from '@/lib/hilfen';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 /** Fassung eines Erlasses, eines Dokuments oder einer Analyse. */
 export type Eintrag = {
@@ -68,7 +69,7 @@ export function VersionKnopf({
 
 function Historik({ versionen }: { versionen: Eintrag[] }) {
     return (
-        <div className="tabelle-wrap">
+        <Tabellenrahmen>
             <table className="kompakt">
                 <thead>
                     <tr>
@@ -117,7 +118,7 @@ function Historik({ versionen }: { versionen: Eintrag[] }) {
                     ))}
                 </tbody>
             </table>
-        </div>
+        </Tabellenrahmen>
     );
 }
 

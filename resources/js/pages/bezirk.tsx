@@ -10,6 +10,7 @@ import {
     orgZuGemeinde,
     link,
 } from '@/lib/hilfen';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export default function Bezirk({ bezirk: b }: { bezirk: string }) {
     const gem = gemeindenIn(b);
@@ -21,7 +22,7 @@ export default function Bezirk({ bezirk: b }: { bezirk: string }) {
                 unter={`${gem.length} politische Gemeinden · ${sgIn(b).length} Schulgemeinden`}
             />
             <h2>Politische Gemeinden</h2>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table>
                     <thead>
                         <tr>
@@ -77,7 +78,7 @@ export default function Bezirk({ bezirk: b }: { bezirk: string }) {
                         })}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
             <h2>Schulgemeinden</h2>
             {sgIn(b).length ? (
                 <SgTabelle liste={sgIn(b)} />

@@ -5,6 +5,7 @@ import PdfVorschau from '@/components/pdf-vorschau';
 import Titel from '@/components/titel';
 import { D } from '@/lib/bestand';
 import { link } from '@/lib/hilfen';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 /** Zuordnung der kommunalen Sachgebiete zu den Ordnern der Loseblattsammlung (Leitfaden Ziff. 9). */
 const LS_ORDNER: Record<string, string> = {
@@ -119,7 +120,7 @@ export default function Grundlagen() {
                 zeilen={L.ls_ordner}
             />
             <h2>Leitfaden-Prüfung im Vergleich</h2>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table>
                     <thead>
                         <tr>
@@ -155,14 +156,14 @@ export default function Grundlagen() {
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
         </>
     );
 }
 
 function Tabelle({ kopf, zeilen }: { kopf: string[]; zeilen: string[][] }) {
     return (
-        <div className="tabelle-wrap">
+        <Tabellenrahmen>
             <table>
                 <thead>
                     <tr>
@@ -189,6 +190,6 @@ function Tabelle({ kopf, zeilen }: { kopf: string[]; zeilen: string[][] }) {
                     ))}
                 </tbody>
             </table>
-        </div>
+        </Tabellenrahmen>
     );
 }

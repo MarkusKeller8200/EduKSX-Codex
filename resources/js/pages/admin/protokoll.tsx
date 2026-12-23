@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { Kopf } from '@/components/bausteine';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 const ZEIT = new Intl.DateTimeFormat('de-CH', {
     dateStyle: 'short',
@@ -45,7 +46,7 @@ export default function Protokoll({
                     </Link>
                 ))}
             </nav>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table>
                     <thead>
                         <tr>
@@ -87,7 +88,7 @@ export default function Protokoll({
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
             {eintraege.length ? null : <p>Noch keine Einträge.</p>}
             <p className="aktionen mt-3">
                 {seite > 1 ? (

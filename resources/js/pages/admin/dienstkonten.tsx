@@ -1,6 +1,7 @@
 import { Head, router, useForm } from '@inertiajs/react';
 import { Badge, Kopf } from '@/components/bausteine';
 import { Einmalig, Feld } from '@/components/formular';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 type Dienstkonto = {
     id: string;
@@ -64,7 +65,7 @@ export default function Dienstkonten({
                         ))}
                     </ul>
                     {k.schluessel.length ? (
-                        <div className="tabelle-wrap">
+                        <Tabellenrahmen>
                             <table>
                                 <thead>
                                     <tr>
@@ -112,7 +113,7 @@ export default function Dienstkonten({
                                     ))}
                                 </tbody>
                             </table>
-                        </div>
+                        </Tabellenrahmen>
                     ) : null}
                     {k.aktiv ? (
                         <Schluessel konto={k} maxTage={maxTage} />

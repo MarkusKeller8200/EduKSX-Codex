@@ -5,6 +5,7 @@ import Titel from '@/components/titel';
 import { D } from '@/lib/bestand';
 import { link } from '@/lib/hilfen';
 import type { Traeger } from '@/types/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 // Quelle: Darstellung (Aufbau: Karte wechseln, Gemeinde suchen, Auswahl-Chips, Legende «Trägertyp (effektiv)», Tabelle) nach der
 // Schulträgerkarte des Gemeindeamts Kanton Zürich, https://www.zh.ch/de/politik-staat/gemeinden.html (Umsetzung Statistisches Amt,
@@ -341,7 +342,7 @@ function Karte({
 
 function Auswahltabelle({ traeger }: { traeger: Traeger[] }) {
     return (
-        <div className="tabelle-wrap">
+        <Tabellenrahmen>
             <table className="kompakt">
                 <thead>
                     <tr>
@@ -419,6 +420,6 @@ function Auswahltabelle({ traeger }: { traeger: Traeger[] }) {
                     })}
                 </tbody>
             </table>
-        </div>
+        </Tabellenrahmen>
     );
 }

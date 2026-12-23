@@ -11,6 +11,7 @@ import { D, ORG } from '@/lib/bestand';
 import { anzahl, datumWert, link } from '@/lib/hilfen';
 import { speichern } from '@/lib/speichern';
 import type { Aenderung, Organisation, Pruefdokument } from '@/types/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 type Pruefung = {
     /** «Erlass|Fassung|Organisation|Titel» → Datum der Prüfung */
@@ -240,7 +241,7 @@ function Uebersicht({
     return (
         <section className="karte">
             <h2>Prüfliste je Organisation</h2>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table className="kompakt">
                     <thead>
                         <tr>
@@ -292,7 +293,7 @@ function Uebersicht({
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
         </section>
     );
 }
@@ -385,7 +386,7 @@ function Karte({
             {dokumente.length ? (
                 <>
                     <h3>{`Kommunale Dokumente zu prüfen (${dokumente.length})`}</h3>
-                    <div className="tabelle-wrap">
+                    <Tabellenrahmen>
                         <table className="kompakt">
                             <thead>
                                 <tr>
@@ -462,7 +463,7 @@ function Karte({
                                 ))}
                             </tbody>
                         </table>
-                    </div>
+                    </Tabellenrahmen>
                 </>
             ) : null}
             {kenntnis ? (

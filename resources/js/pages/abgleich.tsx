@@ -3,6 +3,7 @@ import { Link } from '@inertiajs/react';
 import { Kopf } from '@/components/bausteine';
 import { D } from '@/lib/bestand';
 import { alleDokumente, link } from '@/lib/hilfen';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export default function Abgleich() {
     const R = D.rechtsgrundlagen;
@@ -98,7 +99,7 @@ export default function Abgleich() {
                 </ol>
             </section>
             <h2>Stand je Organisation</h2>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table className="kompakt">
                     <thead>
                         <tr>
@@ -146,7 +147,7 @@ export default function Abgleich() {
                         })}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
             <p className="small muted">
                 «mit Datum»: Veröffentlichungsdatum laut Website. Wo die Website
                 keines zeigt, ergänzt der nächste Abgleich das Dateidatum

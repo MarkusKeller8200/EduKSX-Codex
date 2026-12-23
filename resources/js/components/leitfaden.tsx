@@ -4,6 +4,7 @@ import { LfBadge, TypBadge } from '@/components/bausteine';
 import { D } from '@/lib/bestand';
 import { anzahl, link } from '@/lib/hilfen';
 import type { Organisation } from '@/types/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export function LeitfadenKarte({ o }: { o: Organisation }) {
     const arten = Object.keys(o.arten).sort((a, b) => o.arten[b] - o.arten[a]);
@@ -22,7 +23,7 @@ export function LeitfadenKarte({ o }: { o: Organisation }) {
                     – nur anhand von Titeln und Ablageorten. Ein Anhaltspunkt,
                     keine rechtliche Beurteilung.
                 </p>
-                <div className="tabelle-wrap">
+                <Tabellenrahmen>
                     <table>
                         <thead>
                             <tr>
@@ -51,7 +52,7 @@ export function LeitfadenKarte({ o }: { o: Organisation }) {
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </Tabellenrahmen>
                 <h3>Dokumentarten (Einordnung nach Leitfaden Ziff. 5–8)</h3>
                 <ul>
                     {arten.map((a, i) => (

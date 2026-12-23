@@ -64,7 +64,7 @@
         top: 0.5rem;
     }
     .fehlertext {
-        color: var(--destructive);
+        color: var(--destructive-foreground);
     }
     :focus-visible {
         outline: 2px solid var(--ring);
@@ -78,6 +78,10 @@
     h3 {
         line-height: 1.25;
         margin: 0 0 0.5rem;
+    }
+    h1,
+    h2 {
+        overflow-wrap: anywhere;
     }
     h1 {
         font-size: 1.5rem;
@@ -304,7 +308,7 @@
         filter: brightness(0.95);
     }
     .btn.gefahr {
-        color: var(--destructive);
+        color: var(--destructive-foreground);
         border-color: var(--destructive);
     }
     .btn:disabled {
@@ -314,6 +318,15 @@
     .btn.klein {
         padding: 0.2rem 0.5rem;
         font-size: 0.8rem;
+    }
+    select,
+    input[type='file'] {
+        max-width: 100%;
+        min-width: 0;
+    }
+    label:has(> select) {
+        min-width: 0;
+        max-width: 100%;
     }
     select,
     input[type='text'],
@@ -350,6 +363,8 @@
     }
 
     .tabelle-wrap {
+        /* hält auch unsichtbare Texte (.sr-only) im Rahmen */
+        position: relative;
         overflow-x: auto;
         border: 1px solid var(--border);
         border-radius: var(--radius);
@@ -413,7 +428,7 @@
     }
     .badge.fehler {
         background: var(--destructive-soft);
-        color: var(--destructive);
+        color: var(--destructive-foreground);
         border-color: color-mix(in srgb, var(--destructive) 35%, transparent);
     }
     .badge.info {
@@ -452,6 +467,7 @@
     }
 
     .meldung {
+        overflow-wrap: anywhere;
         border-radius: var(--radius);
         padding: 0.6rem 0.9rem;
         margin-bottom: 1rem;
@@ -1486,7 +1502,7 @@
     }
     .filterzeile select {
         width: auto;
-        max-width: 22rem;
+        max-width: min(22rem, 100%);
         flex: 0 1 auto;
     }
     td.mz {
@@ -1684,6 +1700,10 @@
     }
     .leaflet-container {
         font: inherit;
+    }
+    .leaflet-control-attribution a {
+        /* sonst gewinnt das Stylesheet von Leaflet */
+        text-decoration: underline !important;
     }
 
     /* Formulare: Konto, Administration, Redaktion */

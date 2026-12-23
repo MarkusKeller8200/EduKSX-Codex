@@ -8,6 +8,7 @@ import Titel from '@/components/titel';
 import { D, ORG } from '@/lib/bestand';
 import { letzteFassung, link } from '@/lib/hilfen';
 import type { Hierarchie } from '@/types/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 type Eigenschaften = { thema: string; org: string | null };
 
@@ -167,7 +168,7 @@ function Abgleich({
                 )}
             </p>
             {V.length ? (
-                <div className="tabelle-wrap">
+                <Tabellenrahmen>
                     <table className="kompakt">
                         <caption className="small">
                             Vorschläge: Verbindungen zwischen Erlassen dieses
@@ -196,10 +197,10 @@ function Abgleich({
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </Tabellenrahmen>
             ) : null}
             {H.fehlende_erlasse.length ? (
-                <div className="tabelle-wrap">
+                <Tabellenrahmen>
                     <table className="kompakt">
                         <caption className="small">
                             Weitere Erlasse, auf die sich die Erlasse dieses
@@ -231,7 +232,7 @@ function Abgleich({
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </Tabellenrahmen>
             ) : null}
         </section>
     );

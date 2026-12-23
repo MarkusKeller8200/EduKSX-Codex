@@ -4,6 +4,7 @@ import { Kopf } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
 import { Fehlermeldung } from '@/components/redaktion';
 import Titel from '@/components/titel';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 type Traeger = {
     name: string;
@@ -204,7 +205,7 @@ function Formular({ t }: { t: Traeger }) {
             <fieldset className="karte grid gap-3">
                 <legend>{`Schulanlagen (${t.anlagen.length})`}</legend>
                 {t.anlagen.length ? (
-                    <div className="tabelle-wrap">
+                    <Tabellenrahmen>
                         <table className="kompakt">
                             <thead>
                                 <tr>
@@ -274,7 +275,7 @@ function Formular({ t }: { t: Traeger }) {
                                 })}
                             </tbody>
                         </table>
-                    </div>
+                    </Tabellenrahmen>
                 ) : (
                     <p className="small muted">
                         Keine Schulanlagen zugeordnet.

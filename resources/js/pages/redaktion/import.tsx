@@ -4,6 +4,7 @@ import { Badge, type Ton } from '@/components/bausteine';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
 import { feldname } from '@/lib/felder';
 import { type Import, ImportStatus } from '@/pages/redaktion/importe';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 type Eintrag = {
     id: string;
@@ -192,7 +193,7 @@ export default function ImportSeite({
 
 function Unterschiede({ u }: { u: NonNullable<Eintrag['aenderungen']> }) {
     return (
-        <div className="tabelle-wrap">
+        <Tabellenrahmen>
             <table className="kompakt">
                 <thead>
                     <tr>
@@ -211,7 +212,7 @@ function Unterschiede({ u }: { u: NonNullable<Eintrag['aenderungen']> }) {
                     ))}
                 </tbody>
             </table>
-        </div>
+        </Tabellenrahmen>
     );
 }
 

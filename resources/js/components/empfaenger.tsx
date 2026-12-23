@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { speichern } from '@/lib/speichern';
 import type { Organisation } from '@/types/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export type Empfaenger = { aktiv: boolean; email: string; anlass: string };
 
@@ -27,7 +28,7 @@ export default function EmpfaengerKarte({
                 Vorgabe: alle vier Rollen. Diese Angaben sind nur für die
                 Redaktion sichtbar.
             </p>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table className="kompakt">
                     <thead>
                         <tr>
@@ -54,7 +55,7 @@ export default function EmpfaengerKarte({
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
         </section>
     );
 }

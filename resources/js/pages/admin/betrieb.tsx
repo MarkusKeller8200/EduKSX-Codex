@@ -2,6 +2,7 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import { Kopf } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
 import { anzahl } from '@/lib/hilfen';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 type Einstellung = {
     key: string;
@@ -157,7 +158,7 @@ export default function Betrieb({
                         Das löscht der nächste Lauf nach den gespeicherten
                         Fristen
                     </h3>
-                    <div className="tabelle-wrap">
+                    <Tabellenrahmen>
                         <table className="kompakt">
                             <thead>
                                 <tr>
@@ -178,7 +179,7 @@ export default function Betrieb({
                                 ))}
                             </tbody>
                         </table>
-                    </div>
+                    </Tabellenrahmen>
                 </section>
                 <section className="karte">
                     <h2>Bundes- und Kantonsrecht</h2>

@@ -11,6 +11,7 @@ import { keineRelevanz, NR_GRUENDE } from '@/components/relevanz';
 import { D } from '@/lib/bestand';
 import { link, SYM } from '@/lib/hilfen';
 import type { Matrixzeile, Organisation } from '@/types/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 const kurz = (titel: string): string =>
     titel.length > 46 ? `${titel.slice(0, 44)}…` : titel;
@@ -76,7 +77,7 @@ export default function MatrixTabelle({ ids }: { ids: string[] }) {
                 <Badge cls="neutral" sym="–" text="fehlt" /> · Hinter dem Symbol
                 der Link zum Dokument.
             </p>
-            <div className="tabelle-wrap matrix-wrap">
+            <Tabellenrahmen className="matrix-wrap">
                 <table className="matrix">
                     <thead>
                         <tr>
@@ -120,7 +121,7 @@ export default function MatrixTabelle({ ids }: { ids: string[] }) {
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
             {offen.length ? (
                 <details className="karte">
                     <summary>{`Nicht zugeordnete Dokumente (${offen.reduce((n, x) => n + x.dokumente.length, 0)})`}</summary>

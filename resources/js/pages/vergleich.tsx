@@ -5,6 +5,7 @@ import { Link } from '@inertiajs/react';
 import { Badge, Kopf, Fakten, LfZusammenfassung } from '@/components/bausteine';
 import { D } from '@/lib/bestand';
 import { link } from '@/lib/hilfen';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export default function Vergleich() {
     const karten = D.organisationen.map((o, i) => (
@@ -92,7 +93,7 @@ export default function Vergleich() {
             <h2>{`Erfasst: ${D.organisationen.length} Organisationen`}</h2>
             <div className="gitter">{karten}</div>
             <h2>Vergleichstabelle</h2>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table>
                     <thead>
                         <tr>
@@ -119,7 +120,7 @@ export default function Vergleich() {
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
         </>
     );
 }

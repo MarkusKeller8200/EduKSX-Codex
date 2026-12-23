@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import { Badge, Kopf, StufeBadge } from '@/components/bausteine';
 import Titel from '@/components/titel';
 import { link } from '@/lib/hilfen';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 type Zelle = { vid: string; titel: string; nummer: string | null }[];
 type Muster = {
@@ -50,7 +51,7 @@ export default function MusterSeite({ muster }: { muster: Muster }) {
             {muster.bereiche.map((b) => (
                 <section key={b.titel} className="karte">
                     <h2>{b.titel}</h2>
-                    <div className="tabelle-wrap">
+                    <Tabellenrahmen>
                         <table className="kompakt">
                             <thead>
                                 <tr>
@@ -94,7 +95,7 @@ export default function MusterSeite({ muster }: { muster: Muster }) {
                                 ))}
                             </tbody>
                         </table>
-                    </div>
+                    </Tabellenrahmen>
                 </section>
             ))}
         </>

@@ -2,6 +2,7 @@ import { Link, useForm } from '@inertiajs/react';
 import { Badge } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export type Import = {
     id: string;
@@ -51,7 +52,7 @@ export default function Importe({
             titel="Import und Freigabe"
             unter="Jede Datei läuft zuerst zur Probe. Öffentlich wird nur, was ein Mensch veröffentlicht."
         >
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
                 <section className="karte">
                     <h2>Datei prüfen</h2>
                     <Fehlermeldung felder={['bundle', 'file']} />
@@ -152,7 +153,7 @@ export default function Importe({
             </div>
             <h2 className="mt-6">Bisherige Importe</h2>
             {importe.data.length ? (
-                <div className="tabelle-wrap">
+                <Tabellenrahmen>
                     <table>
                         <thead>
                             <tr>
@@ -185,7 +186,7 @@ export default function Importe({
                             ))}
                         </tbody>
                     </table>
-                </div>
+                </Tabellenrahmen>
             ) : (
                 <p className="muted">Noch keine Importe.</p>
             )}

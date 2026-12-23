@@ -29,7 +29,13 @@ final class Original
             return false;
         }
 
-        return filter_var($host, FILTER_VALIDATE_IP) === false && array_all(gethostbynamel($host) ?: [], fn (string $ip): bool => filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false);
+        return filter_var($host, FILTER_VALIDATE_IP) === false && array_all(self::addresses($host), fn (string $ip): bool => filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false);
+    }
+
+    /** @return list<string> IPv4 und IPv6 */
+    private static function addresses(string $host): array
+    {
+        return array_values(array_filter([...(gethostbynamel($host) ?: []), ...array_column(@dns_get_record($host, DNS_AAAA) ?: [], 'ipv6')], is_string(...)));
     }
 
     private static function fetch(string $url): ?string
@@ -38,7 +44,7 @@ final class Original
             $body = Http::timeout(20)->connectTimeout(5)->withOptions([
                 'allow_redirects' => ['max' => 3, 'strict' => true, 'protocols' => ['https'], 'on_redirect' => function ($request, $response, $uri) use ($url): void {
                     // Weiterleitungen nur innerhalb derselben Website
-                    if (self::site((string) $uri) !== self::site($url)) {
+                    if (self::site((string) $uri) !== self::site($url) || ! self::allowed((string) $uri)) {
                         throw new ConnectionException('Weiterleitung auf eine andere Website.');
                     }
                 }],

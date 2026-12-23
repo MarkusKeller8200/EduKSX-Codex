@@ -8,6 +8,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Bedienung und Sicherheit nachgebessert (#22, #30):** Breite Tabellen sind mit der Tastatur erreichbar, Fehlerfarben im
+  dunklen Modus gut lesbar, keine Seite läuft auf dem Handy über den Rand. «Passwort vergessen» verrät auch über die
+  Antwortzeit nicht, ob es ein Konto gibt; die PDF-Vorschau prüft auch IPv6-Adressen und Weiterleitungen.
 - **Blueprint 0.16.0 übernommen:** Skripte und Workflows aktualisiert, tägliche Prüfung der Abhängigkeiten, Skill
   `github-ablauf`, Dependabot für Composer, npm und Docker.
 - **Blueprint 0.11.0 übernommen (#11):** Skripte und Workflow auf den finalen Stand gebracht (u. a. Prüfsummen der

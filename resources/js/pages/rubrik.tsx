@@ -7,6 +7,7 @@ import { VersionKnopf } from '@/components/versionen';
 import { D, ORG } from '@/lib/bestand';
 import { link, zaehle } from '@/lib/hilfen';
 import type { Dokument, Rubrik } from '@/types/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 /** Rubrik einer Rechtssammlung mit Unterordnern und Dokumenten. */
 export default function RubrikSeite({
@@ -92,7 +93,7 @@ function Dokumente({ dokumente }: { dokumente: Dokument[] }) {
     const [vorschau, setVorschau] = useState<Dokument | null>(null);
     const gueltig = dokumente.some((d) => d.gueltig_seit);
     return (
-        <div className="tabelle-wrap">
+        <Tabellenrahmen>
             <table>
                 <thead>
                     <tr>
@@ -181,6 +182,6 @@ function Dokumente({ dokumente }: { dokumente: Dokument[] }) {
                     onSchliessen={() => setVorschau(null)}
                 />
             ) : null}
-        </div>
+        </Tabellenrahmen>
     );
 }

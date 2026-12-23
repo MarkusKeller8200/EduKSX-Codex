@@ -4,6 +4,7 @@ import { Badge, Status, Extern, ArtBadge } from '@/components/bausteine';
 import { D, ORG, VW } from '@/lib/bestand';
 import { link } from '@/lib/hilfen';
 import type { Schulgemeinde } from '@/types/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export function EckwerteAbgleich() {
     const E = D.gemeindeamt_eckwerte;
@@ -45,7 +46,7 @@ export function EckwerteAbgleich() {
                 (Liste <code>data/schulgemeinden-mitglieder.csv</code>, mit
                 Quelle je Zeile).
             </p>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table className="kompakt">
                     <thead>
                         <tr>
@@ -83,7 +84,7 @@ export function EckwerteAbgleich() {
                         )}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
             <p className="small">
                 Gemeindeart seit 22.11.2026 aus dem{' '}
                 <Link href={link('standorte')}>
@@ -127,7 +128,7 @@ export function ArtLegende() {
 
 export function SgTabelle({ liste }: { liste: Schulgemeinde[] }) {
     return (
-        <div className="tabelle-wrap">
+        <Tabellenrahmen>
             <table>
                 <thead>
                     <tr>
@@ -211,6 +212,6 @@ export function SgTabelle({ liste }: { liste: Schulgemeinde[] }) {
                     })}
                 </tbody>
             </table>
-        </div>
+        </Tabellenrahmen>
     );
 }

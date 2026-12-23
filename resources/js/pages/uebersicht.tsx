@@ -10,6 +10,7 @@ import {
 } from '@/components/bausteine';
 import { D } from '@/lib/bestand';
 import { gemeindenIn, sgIn, orgZuGemeinde, link } from '@/lib/hilfen';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export default function Uebersicht() {
     const orgs = D.organisationen;
@@ -133,7 +134,7 @@ export default function Uebersicht() {
             <div className="spalten">
                 <section className="karte">
                     <h2>Fortschritt je Bezirk</h2>
-                    <div className="tabelle-wrap">
+                    <Tabellenrahmen>
                         <table className="kompakt">
                             <thead>
                                 <tr>
@@ -169,7 +170,7 @@ export default function Uebersicht() {
                                 ))}
                             </tbody>
                         </table>
-                    </div>
+                    </Tabellenrahmen>
                 </section>
                 <section className="karte">
                     <h2>Handlungsbedarf nach Leitfaden</h2>
@@ -212,7 +213,7 @@ export default function Uebersicht() {
             <div className="spalten">
                 <section className="karte">
                     <h2>Erfasste Rechtssammlungen</h2>
-                    <div className="tabelle-wrap">
+                    <Tabellenrahmen>
                         <table className="kompakt">
                             <thead>
                                 <tr>
@@ -252,11 +253,11 @@ export default function Uebersicht() {
                                 ))}
                             </tbody>
                         </table>
-                    </div>
+                    </Tabellenrahmen>
                 </section>
                 <section className="karte">
                     <h2>Dokumentarten (alle erfassten Dokumente)</h2>
-                    <div className="tabelle-wrap">
+                    <Tabellenrahmen>
                         <table className="kompakt">
                             <tbody>
                                 {Object.keys(arten)
@@ -275,7 +276,7 @@ export default function Uebersicht() {
                                     ))}
                             </tbody>
                         </table>
-                    </div>
+                    </Tabellenrahmen>
                     <p className="small muted">
                         Einordnung nach Leitfaden Ziff. 5–8 anhand von Titel und
                         Ablageort – ein Anhaltspunkt, keine rechtliche Prüfung.

@@ -77,7 +77,7 @@ export default function Diagramm({ tabellen }: { tabellen: Tabelle[] }) {
                 width={x}
                 height={unten}
                 viewBox={`0 0 ${x} ${unten}`}
-                role="img"
+                role="group"
                 aria-label={`Beziehungsdiagramm mit ${alle.size} Tabellen; die Liste darunter enthält dieselben Angaben`}
             >
                 {[...alle.values()].flatMap((t) =>

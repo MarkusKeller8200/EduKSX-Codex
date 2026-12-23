@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 import { RedaktionSeite } from '@/components/redaktion';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export default function Inhalte({
     liste,
@@ -53,7 +54,7 @@ export default function Inhalte({
                     onChange={(e) => setSuche(e.target.value)}
                 />
             </label>
-            <div className="tabelle-wrap mt-4">
+            <Tabellenrahmen className="mt-4">
                 <table className="kompakt">
                     <thead>
                         <tr>
@@ -80,7 +81,7 @@ export default function Inhalte({
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
             {treffer.length ? null : (
                 <p className="muted">Kein Eintrag gefunden.</p>
             )}

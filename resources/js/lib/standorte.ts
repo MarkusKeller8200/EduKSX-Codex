@@ -40,7 +40,7 @@ export const KATEGORIEN: Kategorie[] = [
     {
         art: 'Sekundarstufe II / Tertiär',
         titel: 'Sekundarstufe II (Geodatensatz Kanton)',
-        farbe: 'var(--brand-neutral)',
+        farbe: '#5b6472',
         zeichen: 'II',
     },
 ];

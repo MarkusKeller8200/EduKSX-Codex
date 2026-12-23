@@ -9,6 +9,7 @@ import type {
     TraegerKarte as TraegerKarteDaten,
     TraegerKurz,
 } from '@/types/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 export function VwTraegerLink({ v }: { v: Verwaltung }) {
     const t = v.traeger;
@@ -43,7 +44,7 @@ export function AbweichungenKarte() {
                 Gemeinde die Sekundarstufe nicht selbst; ob sie trotzdem als
                 Einheitsgemeinde (EG) gelten soll, ist zu prüfen.
             </p>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table className="kompakt">
                     <thead>
                         <tr>
@@ -74,7 +75,7 @@ export function AbweichungenKarte() {
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
         </details>
     );
 }
@@ -157,7 +158,7 @@ export function TraegerKarte({
         </tr>
     );
     return (
-        <div className="tabelle-wrap">
+        <Tabellenrahmen>
             <table className="kompakt">
                 <thead>
                     <tr>
@@ -179,6 +180,6 @@ export function TraegerKarte({
                     {info.S.map((t) => zeile('Sekundar', t))}
                 </tbody>
             </table>
-        </div>
+        </Tabellenrahmen>
     );
 }

@@ -33,11 +33,14 @@ final class PasswortController extends Controller
         $data = $request->validate(['email' => ['required', 'email', 'max:190']]);
         $email = Str::lower($data['email']);
         if (User::query()->where('email', $email)->where('is_active', true)->exists()) {
-            try {
-                Password::sendResetLink(['email' => $email]);
-            } catch (Throwable $e) {
-                report($e);
-            }
+            // Nach der Antwort, damit die Dauer nicht verrät, ob es das Konto gibt
+            defer(function () use ($email): void {
+                try {
+                    Password::sendResetLink(['email' => $email]);
+                } catch (Throwable $e) {
+                    report($e);
+                }
+            });
         }
 
         // Dieselbe Antwort mit und ohne Konto

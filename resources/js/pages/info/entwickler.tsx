@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Diagramm, { type Tabelle } from '@/components/datenmodell';
 import Titel from '@/components/titel';
 import { D } from '@/lib/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 /** Schnittstelle und Einbindung: Baustein für die Website der Gemeinde, API und Datenmodell. */
 export default function Entwickler({
@@ -201,7 +202,7 @@ export default function Entwickler({
                             {t.ansicht ? ' (Ansicht)' : ''}{' '}
                             <span className="muted">{t.text}</span>
                         </summary>
-                        <div className="tabelle-wrap">
+                        <Tabellenrahmen>
                             <table className="kompakt">
                                 <thead>
                                     <tr>
@@ -237,7 +238,7 @@ export default function Entwickler({
                                     ))}
                                 </tbody>
                             </table>
-                        </div>
+                        </Tabellenrahmen>
                     </details>
                 ))}
             </section>

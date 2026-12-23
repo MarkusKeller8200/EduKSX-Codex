@@ -7,6 +7,7 @@ import { D, GEM_BEZ } from '@/lib/bestand';
 import { link, stufeText, traegerText, vwBezirk } from '@/lib/hilfen';
 import { KATEGORIEN } from '@/lib/standorte';
 import type { Anlage, Verwaltung } from '@/types/bestand';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 
 // Leaflet nur laden, wenn die Karte gebraucht wird
 const StandortKarte = lazy(() => import('@/components/standort-karte'));
@@ -219,7 +220,7 @@ function Verwaltungsliste({ verwaltungen }: { verwaltungen: Verwaltung[] }) {
     return (
         <>
             <h2>{`Schulträger und Verwaltungsstandorte (${verwaltungen.length})`}</h2>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table className="kompakt">
                     <thead>
                         <tr>
@@ -304,7 +305,7 @@ function Verwaltungsliste({ verwaltungen }: { verwaltungen: Verwaltung[] }) {
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
         </>
     );
 }
@@ -315,7 +316,7 @@ function Anlagenliste({ anlagen }: { anlagen: Anlage[] }) {
             <summary>
                 <strong>{`Schulanlagen (${anlagen.length})`}</strong>
             </summary>
-            <div className="tabelle-wrap">
+            <Tabellenrahmen>
                 <table className="kompakt">
                     <thead>
                         <tr>
@@ -364,7 +365,7 @@ function Anlagenliste({ anlagen }: { anlagen: Anlage[] }) {
                         ))}
                     </tbody>
                 </table>
-            </div>
+            </Tabellenrahmen>
         </details>
     );
 }
