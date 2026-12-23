@@ -28,7 +28,7 @@ Hand gepflegt.
 |---|---|---|---|---|---|---|---|
 | Konten für Redaktion und Administration | offen | Redaktion, Administration | Name, E-Mail, Rolle, Passwort und zweiter Faktor (nur geschützt gespeichert), Passkeys (öffentlicher Schlüssel, Name des Geräts) | `users`, `publisher_editors`, `sessions`, `auth_passkeys` | keine (nur Oberfläche) | keine | Vorschlag: 12 Monate nach der Sperre |
 | Mitteilungen bei Rechtsänderungen | offen | Verwaltung, Behörden | Rolle, E-Mail; im Versandprotokoll nur ein Hash der Adresse | `change_notification_recipients`, `change_notifications` | `listNotificationRecipients`, `setNotificationRecipients` | Redaktion der Organisation, Dienstkonten mit `codex:change_review_items.*`, E-Mail-Dienst | offen |
-| Dokumente aufnehmen | offen | Redaktion; Personen, die in einem Dokument vorkommen | Datei, Name der Datei, Konto | `intake_documents`, Dateiablage | keine | Redaktion der Organisation | Vorschlag: 30 Tage nach dem Einordnen |
+| Dokumente aufnehmen | offen | Redaktion; Personen, die in einem Dokument vorkommen | Datei, Name der Datei, Konto | `intake_documents`, Dateiablage, überwachter Ordner (wenn eingerichtet; dort räumt die Gemeinde selbst auf) | keine | Redaktion der Organisation | Vorschlag: 30 Tage nach dem Einordnen |
 | Angaben der Behörden prüfen | offen | Behörden, Verwaltung | Adresse der Organisation, PIN (Hash), eingereichte Korrekturen | `data_review_campaigns`, `data_review_invitations`, Korrekturen | keine | Redaktion | PIN bis Ende der Kampagne, sonst Vorschlag 12 Monate danach |
 | Nachvollziehbarkeit und Sicherheit | offen | Redaktion, Administration | Konto, Zeitpunkt, Vorgang | Sicherheitsprotokoll, Spalten `created_by_id`, `updated_by_id` | keine | Administration | offen |
 
