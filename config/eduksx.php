@@ -26,7 +26,7 @@ return [
         'name' => 'EduKSX-Codex',
         'operation_mode' => 'central',
         'api_versions' => ['v1'],
-        'scopes_offered' => ['codex:content_imports.read', 'codex:content_imports.write'],
+        'scopes_offered' => ['codex:content_imports.read', 'codex:content_imports.write', 'codex:change_review_items.read', 'codex:change_review_items.write'],
         'scopes_required' => [],
         'roles' => [],
         'events_emitted' => [],
@@ -100,10 +100,14 @@ return [
         'scopes' => [
             'codex:content_imports.read' => 'Lieferungen und Prüfberichte lesen',
             'codex:content_imports.write' => 'Inhalte prüfen und als Entwurf liefern',
+            'codex:change_review_items.read' => 'Empfänger der Mitteilungen lesen',
+            'codex:change_review_items.write' => 'Empfänger der Mitteilungen festlegen',
         ],
         'scope_abilities' => [
             'codex:content_imports.read' => 'administration.access',
             'codex:content_imports.write' => 'administration.access',
+            'codex:change_review_items.read' => 'administration.access',
+            'codex:change_review_items.write' => 'administration.access',
         ],
         'ability' => 'administration.access',
         'manage_all_ability' => 'administration.access',

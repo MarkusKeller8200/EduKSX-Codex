@@ -52,7 +52,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Suche, Fundstellen und MCP-Server verweisen direkt darauf.
 - **Mitteilungen bei Rechtsänderungen (#37):** Je Adresse eine gesammelte E-Mail an Werktagen, jede Änderung nur einmal.
   Ohne eigene Einstellung geht sie an die Funktionsadresse der Verwaltung. Ab Werk ausgeschaltet; die Vorschau unter
-  Administration › Betrieb zeigt, wer was erhielte.
+  Administration › Betrieb zeigt, wer was erhielte. Empfänger auch über die API (`…/notification-recipients`).
 - **Löschfristen (#39):** Täglicher Lauf für gesperrte Konten, Angaben aus «Angaben prüfen», alte Lieferungen und den
   Verlauf, mit einstellbaren Fristen. Ab Werk ausgeschaltet und mit Probelauf. Neuer Dienst «zeitplan» in Docker Compose.
 - **MCP-Server (#40):** KI-Assistenten finden, zitieren und vergleichen Erlasse über `/mcp`, mit sieben lesenden

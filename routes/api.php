@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\EmpfaengerController;
 use App\Http\Controllers\Api\ErlassController;
 use App\Http\Controllers\Api\HierarchieController;
 use App\Http\Controllers\Api\InhaltsController;
@@ -38,6 +39,8 @@ Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
         Route::get('{id}/publishers/{publisher_key}', 'publisher');
     });
     Route::get('content-exports', [InhaltsController::class, 'export'])->name('api.export');
+    Route::get('publishers/{key}/notification-recipients', [EmpfaengerController::class, 'index'])->middleware('eduksx.service-token:codex:change_review_items.read');
+    Route::put('publishers/{key}/notification-recipients', [EmpfaengerController::class, 'replace'])->middleware('eduksx.service-token:codex:change_review_items.write');
     foreach (array_keys(Ressourcen::ALL) as $resource) {
         Route::get($resource, [RessourcenController::class, 'index']);
         Route::get("{$resource}/{id}", [RessourcenController::class, 'show']);

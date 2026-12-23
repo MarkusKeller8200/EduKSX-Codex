@@ -169,4 +169,16 @@ final class SchnittstelleTest extends BestandTestCase
         }
         $this->assertStringEndsWith('#par-28', (string) $this->getJson('/api/v1/citations/resolution?citation='.urlencode('LS 412.100 § 28'))->json('data.url'));
     }
+
+    public function test_empfaenger_der_mitteilungen(): void
+    {
+        $url = '/api/v1/publishers/ps-truellikon/notification-recipients';
+        $this->getJson($url)->assertUnauthorized();
+        $token = $this->token(['codex:change_review_items.read', 'codex:change_review_items.write']);
+        $this->withToken($token)->getJson($url)->assertOk()->assertJsonCount(4, 'data')->assertJsonPath('data.0.is_active', true);
+        $this->withToken($token)->putJson($url, ['recipients' => [['recipient_role' => 'chef', 'notify_on' => 'all', 'is_active' => true]]])->assertUnprocessable();
+        $this->withToken($token)->putJson($url, ['recipients' => [['recipient_role' => 'school_board', 'email' => 'schulpflege@gemeinde.example', 'notify_on' => 'all', 'is_active' => true]]])
+            ->assertOk()->assertJsonPath('data.0.is_active', false)->assertJsonPath('data.1.email', 'schulpflege@gemeinde.example');
+        $this->withToken($this->token(['codex:change_review_items.read']))->putJson($url, ['recipients' => []])->assertForbidden();
+    }
 }

@@ -109,8 +109,8 @@
     },
     {
       "name": "change-review-items",
-      "x-displayName": "change-review-items",
-      "description": "change-review-items"
+      "x-displayName": "Rechtsänderungen",
+      "description": "Rechtsänderungen und Empfänger der Mitteilungen"
     },
     {
       "name": "overview",
@@ -4167,6 +4167,164 @@
           "$ref": "#/components/parameters/Id"
         }
       ]
+    },
+    "/api/v1/publishers/{publisher_key}/notification-recipients": {
+      "parameters": [
+        {
+          "name": "publisher_key",
+          "in": "path",
+          "required": true,
+          "description": "Schlüssel der Organisation",
+          "schema": {
+            "type": "string",
+            "title": "Herausgeber"
+          },
+          "example": "sek-buelach"
+        }
+      ],
+      "get": {
+        "tags": [
+          "change-review-items"
+        ],
+        "operationId": "listNotificationRecipients",
+        "summary": "Empfänger der Mitteilungen bei Rechtsänderungen",
+        "description": "Empfänger der Mitteilungen bei Rechtsänderungen. Braucht ein Dienstkonto mit dem Recht «codex:change_review_items.read».",
+        "security": [
+          {
+            "service_token": []
+          }
+        ],
+        "x-eduksx-ability": "codex:change_review_items.read",
+        "x-eduksx-data-classes": [
+          "internal"
+        ],
+        "x-eduksx-purpose": "Empfänger der Mitteilungen bei Rechtsänderungen",
+        "responses": {
+          "200": {
+            "description": "Liste",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NotificationRecipient"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        },
+        "x-eduksx-scopes": [
+          "codex:change_review_items.read"
+        ]
+      },
+      "put": {
+        "tags": [
+          "change-review-items"
+        ],
+        "operationId": "setNotificationRecipients",
+        "summary": "Empfänger der Mitteilungen festlegen (ersetzt die Liste)",
+        "description": "Rollen, die in der Liste fehlen, erhalten keine Mitteilung mehr. Vorgabe nach Entscheid 22.11.2026: Schulverwaltung, Schulpflege, Schulleitung, Gemeindeschreiber/in; je Organisation anpassbar. Braucht ein Dienstkonto mit dem Recht «codex:change_review_items.write».",
+        "security": [
+          {
+            "service_token": []
+          }
+        ],
+        "x-eduksx-ability": "codex:change_review_items.write",
+        "x-eduksx-data-classes": [
+          "internal"
+        ],
+        "x-eduksx-purpose": "Empfänger der Mitteilungen festlegen (ersetzt die Liste)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotificationRecipientList"
+              },
+              "example": {
+                "recipients": [
+                  {
+                    "recipient_role": "school_administration",
+                    "email": "schulverwaltung@gemeinde.example",
+                    "notify_on": "all",
+                    "is_active": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Liste",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/NotificationRecipient"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ListMeta"
+                    },
+                    "links": {
+                      "$ref": "#/components/schemas/Links"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "422": {
+            "$ref": "#/components/responses/ValidationFailed"
+          }
+        },
+        "x-eduksx-scopes": [
+          "codex:change_review_items.write"
+        ]
+      }
     }
   },
   "components": {
@@ -9235,6 +9393,83 @@
           "from_node_key",
           "to_node_key",
           "relation"
+        ]
+      },
+      "NotificationRecipient": {
+        "type": "object",
+        "title": "Empfänger",
+        "description": "Empfänger einer Mitteilung bei Rechtsänderungen",
+        "properties": {
+          "recipient_role": {
+            "type": "string",
+            "x-extensible-enum": [
+              "school_administration",
+              "school_board",
+              "school_management",
+              "municipal_clerk"
+            ],
+            "x-eduksx-labels": {
+              "school_administration": "Schulverwaltung",
+              "school_board": "Schulpflege",
+              "school_management": "Schulleitung",
+              "municipal_clerk": "Gemeindeschreiber/in"
+            },
+            "title": "Rolle",
+            "description": "Empfänger"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "E-Mail",
+            "description": "leer = Funktionsadresse"
+          },
+          "notify_on": {
+            "type": "string",
+            "x-extensible-enum": [
+              "evidence_changed",
+              "all"
+            ],
+            "x-eduksx-labels": {
+              "evidence_changed": "nur Prüfaufträge",
+              "all": "auch zur Kenntnis"
+            },
+            "title": "Anlass",
+            "description": "wann mitteilen"
+          },
+          "is_active": {
+            "type": "boolean",
+            "title": "Aktiv",
+            "description": "senden"
+          }
+        },
+        "required": [
+          "recipient_role",
+          "notify_on",
+          "is_active"
+        ]
+      },
+      "NotificationRecipientList": {
+        "type": "object",
+        "title": "Empfängerliste",
+        "description": "Alle Empfänger einer Organisation",
+        "properties": {
+          "recipients": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/NotificationRecipient"
+                }
+              ]
+            },
+            "title": "Empfänger",
+            "description": "vollständige Liste"
+          }
+        },
+        "required": [
+          "recipients"
         ]
       }
     }
