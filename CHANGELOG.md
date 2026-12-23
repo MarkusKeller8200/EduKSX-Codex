@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Konzept zusammengeführt (#68):** `docs/KONZEPT-CODEX.md` enthält jetzt auch Entscheide, Anforderungen und Prüfpunkte aus dem
+  Prototyp; neu `docs/KONZEPT-NUMMERIERUNG.md` für die Nummern der Mustersystematik.
 - **Nachführung nach dem ersten echten Lauf verbessert (#55):** Die heute gültige Fassung wird auch erkannt, wenn schon eine
   künftige bekannt ist; eine Fassung gilt am Stichtag von selbst als ersetzt. Randtitel der Zürcher Gesetzessammlung
   werden Titel der Paragrafen, Inhaltsverzeichnisse in PDF hinterlassen keine leeren Artikel.
