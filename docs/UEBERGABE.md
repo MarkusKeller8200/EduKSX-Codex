@@ -11,9 +11,9 @@ Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung 
 **Stand Code und CI**
 
 - Die Umsetzung ist seit dem 23.12.2026 mit Pull Request #33 auf `main`.
-- «Einstellungen anwenden» scheitert mit `Bad credentials`: Das Secret `BLUEPRINT_ADMIN_TOKEN` ist ungültig oder abgelaufen
-  und muss erneuert werden. Bis dahin ist `shivammathur/setup-php` nicht erlaubt und `ci` startet nicht
-  (`startup_failure`). Lokal prüfen: `composer ci:check` (rund 215 Tests).
+- «Einstellungen anwenden» läuft seit dem 23.12.2026 mit einem neuen `BLUEPRINT_ADMIN_TOKEN`, `ci` startet. Lokal prüfen:
+  `composer ci:check` (rund 215 Tests), immer auch einmal in einem Lauf: Teilläufe zeigen nicht, wenn ein Test die
+  Datenbank für die folgenden leert. Tests mit Datenbank erben darum von `BestandTestCase`.
 - Lokaler Betrieb unter Windows: `codex.cmd` (#60) und `codex-aktualisieren.cmd` (#62), siehe README. Immer nur aus einem Verzeichnis starten.
 - `VERSION` steht auf 0.1.0, ein Release gibt es noch nicht. Nur auf ausdrückliche Freigabe.
 
@@ -28,7 +28,7 @@ Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung 
 | #34 bis #44 | 0.5.0 | `_3 Beta-Test` | Eingangskorb, Text aus PDF, Muster, Mitteilungen, Passkeys, Löschfristen, MCP, Nachführung, Vorschläge, Zuordnung, Meine Daten |
 | #49 bis #55 | 0.5.0 | `_3 Beta-Test` | Suche, Stand je Prüfauftrag, ganze Sammlung auslesen, überwachter Ordner, Fehlerseiten, Fragen mit KI, Befunde aus dem echten Lauf |
 | #60 | 0.5.0 | `_3 Beta-Test` | Start unter Windows mit einem Aufruf |
-| #62 | 0.5.0 | `_2 in Arbeit` | Aktualisieren unter Windows, Container `eduksx-codex` |
+| #62 | 0.5.0 | `_3 Beta-Test` | Aktualisieren unter Windows, Container `eduksx-codex` |
 | #45 bis #48 | 0.5.0 | `triage` | E-Mail und OneDrive, Ereignisse, Muster für politische Gemeinden, schreibende API |
 
 Schliessen erst mit abgehakter Testliste.
