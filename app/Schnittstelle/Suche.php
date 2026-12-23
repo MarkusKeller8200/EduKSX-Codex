@@ -43,7 +43,7 @@ final class Suche
         }
 
         $found = new Collection;
-        for ($from = 0, $size = max(100, 2 * $limit); $from < $rows->count() && $found->count() < $limit; $from += $size, $size *= 2) {
+        for ($from = 0, $size = max(100, 2 * $limit); $from < $rows->count() && $found->count() < $limit; $from += $size, $size = min(4000, 2 * $size)) {
             $part = $rows->slice($from, $size);
             $hits = self::matching($words, $part)->keyBy('id');
             $found = $found->concat($part->map(fn (stdClass $r): ?stdClass => $hits->get($r->id))->filter());
