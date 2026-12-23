@@ -32,7 +32,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 ### Hinzugefügt
 
 - **Aktualisieren unter Windows (#62):** `codex-aktualisieren.cmd` holt den neuesten Stand, baut Codex neu und ersetzt den
-  laufenden Container; Eigene Änderungen werden nie überschrieben. Gruppe und Container heissen in Docker jetzt
+  laufenden Container. Eigene Änderungen werden nie überschrieben. Gruppe und Container heissen in Docker jetzt
   `eduksx-codex`; die Daten der früheren Gruppe «codex» werden beim ersten Start kopiert, die alten Volumes bleiben stehen.
 - **Start unter Windows (#60):** `codex.cmd` baut Codex aus dem Quellcode und startet es im lokalen Docker, mit einem Aufruf
   oder Doppelklick. Bestehende Daten und das Passwort der Datenbank bleiben erhalten.
