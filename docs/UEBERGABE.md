@@ -14,7 +14,9 @@ Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung 
 - «Einstellungen anwenden» läuft seit dem 23.12.2026 mit einem neuen `BLUEPRINT_ADMIN_TOKEN`, `ci` startet. Lokal prüfen:
   `composer ci:check` (rund 215 Tests), immer auch einmal in einem Lauf: Teilläufe zeigen nicht, wenn ein Test die
   Datenbank für die folgenden leert. Tests mit Datenbank erben darum von `BestandTestCase`.
-- Lokaler Betrieb unter Windows: `codex.cmd` (#60) und `codex-aktualisieren.cmd` (#62), siehe README. Immer nur aus einem Verzeichnis starten.
+- Lokaler Betrieb unter Windows: `codex.cmd` (#60) und `codex-aktualisieren.cmd` (#62), siehe README. Immer nur aus einem
+  Verzeichnis starten. Compose-Projekt und Container heissen `eduksx-codex`; der erste Start kopiert die Daten der früheren
+  Gruppe `codex`. Proben nur mit eigenem `COMPOSE_PROJECT_NAME`, `CODEX_CONTAINER`, `CODEX_IMAGE` und `CODEX_PORT`.
 - `VERSION` steht auf 0.1.0, ein Release gibt es noch nicht. Nur auf ausdrückliche Freigabe.
 
 **Offene Issues und ihr Status**
