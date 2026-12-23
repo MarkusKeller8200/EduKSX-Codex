@@ -51,6 +51,7 @@ const ADMIN: Seite[] = [
     ['/admin/konten', 'Konten und Rechte'],
     ['/admin/dienstkonten', 'Dienstkonten der API'],
     ['/admin/protokoll', 'Änderungsprotokoll'],
+    ['/admin/betrieb', 'Betrieb: Mitteilungen und Löschfristen'],
 ];
 
 /** Sitemap für Menschen: alle Seiten, die diese Person öffnen darf. Für Suchmaschinen gibt es /sitemap.xml. */

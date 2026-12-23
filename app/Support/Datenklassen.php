@@ -27,6 +27,9 @@ final class Datenklassen
             'internal' => 'id publisher_id recipient_role notify_on is_active created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id',
             'personal' => 'name email',
         ],
+        'change_notifications' => [
+            'internal' => 'id difference_id publisher_id recipient_hash notified_at',
+        ],
         'change_review_items' => [
             'internal' => 'id difference_id publisher_id legal_act_id hierarchy_edge_id changed_locations grade status note checked_by_id checked_at created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id',
         ],

@@ -35,4 +35,7 @@ class Eingang extends Inhalt
     protected $table = 'intake_documents';
 
     protected $casts = ['auto_filed' => 'boolean', 'undo' => 'array'];
+
+    /** Nichts davon ist öffentlich: Die Anzeige muss nicht neu aufgebaut werden. */
+    protected static function booted(): void {}
 }

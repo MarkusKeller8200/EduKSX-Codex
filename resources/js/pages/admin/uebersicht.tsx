@@ -23,7 +23,7 @@ export default function Administration({
                     persönlichen Weitergeben.
                 </p>
             )}
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Kennzahl
                     href="/admin/konten"
                     titel="Konten"
@@ -45,6 +45,12 @@ export default function Administration({
                     titel="Protokoll"
                     zahl="→"
                     unter="Sicherheit und Änderungen an Inhalten"
+                />
+                <Kennzahl
+                    href="/admin/betrieb"
+                    titel="Betrieb"
+                    zahl="→"
+                    unter="Mitteilungen und Löschfristen"
                 />
             </div>
         </div>

@@ -2,13 +2,21 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Fachlogik\Mitteilungen;
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\Loeschfristen;
 use EduKSX\Core\Mail\MailConnections;
+use EduKSX\Core\Security\SecurityLog;
+use EduKSX\Core\Settings\SettingDefinition;
+use EduKSX\Core\Settings\Settings;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use InvalidArgumentException;
 
 final class AdministrationController extends Controller
 {
@@ -24,6 +32,41 @@ final class AdministrationController extends Controller
             ],
             'mail' => MailConnections::configured(),
         ]);
+    }
+
+    /** Betrieb: Mitteilungen und Löschfristen, je mit Vorschau dessen, was der nächste Lauf täte. */
+    public function operations(Mitteilungen $notices, Loeschfristen $retention, Settings $settings): Response
+    {
+        return Inertia::render('admin/betrieb', [
+            'einstellungen' => array_map(fn (SettingDefinition $d): array => ['key' => $d->key, 'typ' => $d->type, 'name' => $d->label, 'wert' => $settings->get($d->key), 'von' => $d->min, 'bis' => $d->max, 'gesperrt' => $settings->locked($d->key)], array_values(self::own($settings))),
+            'versand' => MailConnections::configured(),
+            'mitteilungen' => array_map(fn (array $m): array => [
+                'name' => $m['name'], 'organisation' => $m['organisation'], 'ohneAdresse' => $m['ohne_adresse'],
+                'adressen' => array_map(fn (string $email, array $changes): array => ['email' => $email, 'pruefen' => count(array_filter($changes, fn (array $c): bool => ! $c['zur_kenntnis'])), 'kenntnis' => count(array_filter($changes, fn (array $c): bool => $c['zur_kenntnis']))], array_keys($m['adressen']), $m['adressen']),
+            ], $notices->pending()),
+            'loeschen' => $retention->run(true),
+        ]);
+    }
+
+    /** @return array<string, SettingDefinition> Nur die Einstellungen dieser Seite; der Core bringt weitere mit */
+    private static function own(Settings $settings): array
+    {
+        return array_filter($settings->definitions(), fn (string $key): bool => str_starts_with($key, 'mitteilungen.') || str_starts_with($key, 'loeschfristen.'), ARRAY_FILTER_USE_KEY);
+    }
+
+    public function saveOperations(Request $request, Settings $settings): RedirectResponse
+    {
+        $values = array_intersect_key((array) $request->validate(['werte' => ['required', 'array']])['werte'], self::own($settings));
+        try {
+            $changed = $settings->set($values, $request->user()?->id);
+        } catch (InvalidArgumentException $e) {
+            throw ValidationException::withMessages(['werte' => $e->getMessage()]);
+        }
+        if ($changed !== []) {
+            SecurityLog::record('settings.updated', details: ['keys' => implode(' ', $changed)]);
+        }
+
+        return back()->with('status', 'Die Einstellungen sind gespeichert.');
     }
 
     /** Sicherheitsprotokoll und Änderungen an Inhalten, neueste zuerst. */

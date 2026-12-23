@@ -5,7 +5,7 @@
 
 | Recht | Bezeichnung | Scope | Schutzklasse | `reader` | `editor` | `admin` | Super-Admin |
 | --- | --- | --- | --- | :---: | :---: | :---: | :---: |
-| `administration.access` | Administration: Konten, Dienstkonten, Protokoll | `codex:administration.admin` | privileged |  |  | ✓ | ✓ |
+| `administration.access` | Administration: Konten, Dienstkonten, Protokoll, Betrieb | `codex:administration.admin` | privileged |  |  | ✓ | ✓ |
 | `collection.read` | Rechtssammlung lesen (öffentlich) | `codex:collection.read` | normal | ✓ | ✓ | ✓ | ✓ |
 | `content.edit` | Redaktion öffnen | `codex:content.write` | normal |  | ✓ | ✓ | ✓ |
 | `publisher.edit` | Sammlung eines Herausgebers pflegen und publizieren | `codex:publisher.write` | normal |  | ✓ | ✓ | ✓ |

@@ -4,6 +4,18 @@
  * Einstellungen für eduksx/core. Nicht genannte Abschnitte gelten wie im Core (Zusammenführung auf oberster Ebene).
  */
 return [
+    /*
+    | Einstellungen der Administration (Betrieb). Was E-Mails verschickt oder löscht, ist ab Werk ausgeschaltet.
+    */
+    'settings' => ['definitions' => [
+        'mitteilungen.aktiv' => ['type' => 'bool', 'label' => 'Mitteilungen bei Rechtsänderungen verschicken', 'default' => false, 'env' => 'CODEX_MITTEILUNGEN'],
+        'loeschfristen.aktiv' => ['type' => 'bool', 'label' => 'Löschfristen täglich anwenden', 'default' => false, 'env' => 'CODEX_LOESCHFRISTEN'],
+        'loeschfristen.konten_monate' => ['type' => 'int', 'label' => 'Gesperrte Konten', 'default' => 12, 'min' => 1, 'max' => 60, 'unit' => 'Monate'],
+        'loeschfristen.angaben_monate' => ['type' => 'int', 'label' => 'Korrekturen und Adressen aus «Angaben prüfen»', 'default' => 12, 'min' => 1, 'max' => 60, 'unit' => 'Monate'],
+        'loeschfristen.importe_monate' => ['type' => 'int', 'label' => 'Inhalt alter Lieferungen', 'default' => 24, 'min' => 1, 'max' => 120, 'unit' => 'Monate'],
+        'loeschfristen.verlauf_monate' => ['type' => 'int', 'label' => 'Namen im Verlauf', 'default' => 12, 'min' => 1, 'max' => 60, 'unit' => 'Monate'],
+    ]],
+
     // Modulschlüssel aus dem Modulregister (EduKSX-Architektur docs/REGISTER-MODULE.md), nie geändert
     'module' => 'codex',
     'version' => env('EDUKSX_VERSION'),
@@ -59,7 +71,7 @@ return [
             'content.edit' => ['scope_action' => 'write', 'label' => 'Redaktion öffnen'],
             'shared_content.edit' => ['scope_action' => 'write', 'label' => 'Gemeinsame Inhalte pflegen und veröffentlichen (Konten ohne Zuteilung)'],
             'publisher.edit' => ['scope_action' => 'write', 'label' => 'Sammlung eines Herausgebers pflegen und publizieren'],
-            'administration.access' => ['scope_action' => 'admin', 'label' => 'Administration: Konten, Dienstkonten, Protokoll'],
+            'administration.access' => ['scope_action' => 'admin', 'label' => 'Administration: Konten, Dienstkonten, Protokoll, Betrieb'],
         ],
         'roles' => [
             'reader' => ['collection.read'],

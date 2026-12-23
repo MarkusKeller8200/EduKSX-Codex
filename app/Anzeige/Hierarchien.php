@@ -37,9 +37,9 @@ final class Hierarchien
                 return [
                     ...Felder::toDisplay('hierarchy_nodes', $node),
                     'ls' => $node->act_key,
-                    'text' => isset($counts[$node->legal_act_id]),
+                    'text' => isset($counts[(string) $node->legal_act_id]),
                     'versionen' => $node->legal_act_id !== null ? (int) ($counts[$node->legal_act_id] ?? 0) : null,
-                    'themen' => $topics[$node->citation] ?? [],
+                    'themen' => $topics[(string) $node->citation] ?? [],
                     // nur wo vorgesehen: die Anzeige unterscheidet «keine Beispiele gefunden» von «führt keine»
                     ...($list === [] ? [] : ['liste' => $list]),
                     ...($node->match_pattern === null ? [] : ['beispiele' => self::examples($node->match_pattern, $node->exclusion_pattern)]),

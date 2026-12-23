@@ -135,10 +135,12 @@ Route::prefix('admin')->middleware(['auth', 'zweiter-faktor', 'can:administratio
     Route::controller(AdministrationController::class)->group(function (): void {
         Route::get('/', 'index')->name('admin');
         Route::get('/protokoll', 'log')->name('admin.protokoll');
+        Route::get('/betrieb', 'operations')->name('admin.betrieb');
     });
     Route::get('/konten', [KontenController::class, 'index'])->name('admin.konten');
     Route::get('/dienstkonten', [DienstkontenController::class, 'index'])->name('admin.dienstkonten');
     Route::middleware('eduksx.step-up')->group(function (): void {
+        Route::put('/betrieb', [AdministrationController::class, 'saveOperations'])->name('admin.betrieb.speichern');
         Route::controller(KontenController::class)->prefix('konten')->group(function (): void {
             Route::post('/', 'store')->name('admin.konten.anlegen');
             Route::put('/{user}', 'update')->name('admin.konten.speichern');

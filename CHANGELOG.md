@@ -35,6 +35,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   neben dem PDF geprüft und erst nach der Freigabe öffentlich, mit Hinweis auf die massgebende Originalfassung. Neue Seite
   je kommunalem Dokument mit Fassungen und Unterschied zur Fassung davor.
 - **Eingangskorb je Sammlung (#34):** PDF, dazu Markdown gleichen Namens, oder ZIP ablegen. Codex erkennt Nummer, Titel, Daten, erlassendes Organ und passende Rubrik, verwirft Doppelte und ordnet genau Benanntes direkt ein, als Entwurf oder auf Wunsch sofort publiziert. Alles andere wartet mit Vorschlag auf Bestätigung; Entwürfe lassen sich gesammelt publizieren und Einordnungen zurücknehmen.
+- **Mitteilungen bei Rechtsänderungen (#37):** Je Adresse eine gesammelte E-Mail an Werktagen, jede Änderung nur einmal.
+  Ohne eigene Einstellung geht sie an die Funktionsadresse der Verwaltung. Ab Werk ausgeschaltet; die Vorschau unter
+  Administration › Betrieb zeigt, wer was erhielte.
+- **Löschfristen (#39):** Täglicher Lauf für gesperrte Konten, Angaben aus «Angaben prüfen», alte Lieferungen und den
+  Verlauf, mit einstellbaren Fristen. Ab Werk ausgeschaltet und mit Probelauf. Neuer Dienst «zeitplan» in Docker Compose.
 - **Mustersystematik (#36):** Vorschlag für Nummer und Name von 40 Dokumenten einer Schulgemeinde. Jede Gemeinde ordnet
   ihre Erlasse zu oder sagt, dass sie ein Dokument nicht hat; Vorschläge aus den Titeln helfen dabei. Öffentliche
   Gegenüberstellung unter `/muster`, Pflege wie bei den anderen gemeinsamen Inhalten.
