@@ -3,8 +3,8 @@
 #   CODEX_DB_PASSWORD=… docker compose -f docker/compose.yaml up -d --build
 #
 # Die Anwendung lauscht nur auf 127.0.0.1:${CODEX_PORT:-8080}; davor gehört ein Proxy mit HTTPS.
-# Der Projektname gehört zu den Namen der Volumes: nicht ändern, sonst startet Codex mit leeren Daten.
-name: codex
+# Der Projektname gehört zu den Namen der Volumes: Wer ihn ändert, muss die Daten mitnehmen (siehe codex.ps1).
+name: eduksx-codex
 
 services:
     app:

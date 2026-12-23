@@ -19,6 +19,34 @@ nutzen und auf ihrer Homepage einbinden. Später erlaubt Codex die **Gegenübers
 
 **Mandant** ist die einzelne Schul- oder politische Gemeinde (Organisation nach [Rollen](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/KONZEPT-ROLLEN.md)).
 
+### 1.1 Schulträger und Gemeindearten (Status: Erledigt, im Bestand umgesetzt)
+
+Mandant kann jeder Schulträger der Volksschule sein. Codex ordnet jede Gemeinde und jede Schulgemeinde mit einem
+Kürzel ein (Bestand `gemeindearten`, `schulstufen`; Hilfe «Abkürzungen»):
+
+| Kürzel | Bedeutung |
+| --- | --- |
+| PG | Politische Gemeinde ohne Schulaufgaben – die Volksschule führen Schulgemeinden |
+| EG, EG-P, EG-S | Einheitsgemeinde: führt die ganze Volksschule, nur die Primar- oder nur die Sekundarstufe |
+| SG-P, SG-S, SG-V | Schulgemeinde im Gebiet **einer** politischen Gemeinde, Stufe Primar, Sekundar oder Volksschule |
+| KSG-P, KSG-S, KSG-V | Kreisschulgemeinde im Gebiet **mehrerer** politischer Gemeinden (§ 3 Abs. 1 GG) |
+
+**Kreissekundarschulen (KSG-S):** Sekundarschulgemeinden als eigenständige Gemeinde, die das Gebiet mehrerer
+politischer Gemeinden umfassen. Stand 06.12.2026 sind es **25** (Mitglieder nach der Schulträgerkarte des
+Gemeindeamts, Stand 22.11.2026): Affoltern a. A.-Aeugst a. A., Bonstetten, Hausen a. A., Knonau-Maschwanden-Mettmenstetten,
+Obfelden-Ottenbach (Bezirk Affoltern); Birmensdorf-Aesch, Weiningen (Dietikon); Dübendorf-Schwerzenbach,
+Nänikon-Greifensee (Uster); Elgg, Rickenbach, Seuzach, Turbenthal-Wildberg (Winterthur); Andelfingen, Kreis Uhwiesen,
+Kreis Marthalen, Ossingen-Truttikon (Andelfingen); Bülach, Embrach (Bülach); Dielsdorf, Niederhasli-Niederglatt,
+Unteres Furttal, Regensdorf-Buchs-Dällikon, Rümlang-Oberglatt, Stadel (Dielsdorf).
+
+Nicht dazu gehören Sekundarschulgemeinden für nur eine politische Gemeinde (SG-S: Wädenswil, Uster, Wila),
+Volksschulgemeinden über mehrere Gemeinden (KSG-V) und Zweckverbände (Kilchberg-Rüschlikon, Erlenbach-Herrliberg):
+Ein Zweckverband ist keine Gemeinde und erscheint nicht als Schulgemeinde.
+
+**Anschreiben (Status: Offen):** Für das Anschreiben aller 25 Kreissekundarschulen liegt eine Kontaktliste aus dem
+Schulverzeichnis der Bildungsdirektion vor (Funktionsadressen, keine Personendaten). Eine Kampagne «Angaben prüfen»
+nur für eine Auswahl von Schulträgern ist als #70 vorgeschlagen, auffällige Adressen stehen in #71.
+
 **Nichtziele:** keine Unterschriften (→ `sign`), keine allgemeine Dokumentablage (→ `intranet`), keine
 Vernehmlassungs- oder Genehmigungsabläufe (→ `flow`).
 
@@ -175,7 +203,7 @@ und Publikation wird protokolliert und lässt sich zurücknehmen.
 | CX22 | Maschinelle Vorschläge der Normenhierarchie | öffentlich erst nach Bestätigung; vorher sieht sie nur die Redaktion | BESCHLOSSEN 24.12.2026 (Kachel); Anpassung Offen ([#67](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/67)) |
 | CX23 | Dokumenttyp A/B/C | bleibt Vorschlag «zu prüfen» bis zur fachlichen Abnahme | BESCHLOSSEN 22.11.2026 |
 | CX24 | Rechtsänderungen | geänderte Belegstelle ergibt einen Prüfauftrag, andere Änderungen gehen zur Kenntnis; Empfänger je Organisation einstellbar | BESCHLOSSEN 22.11.2026 |
-| CX25 | Gemeindearten | PG, EG, EG-P, EG-S, SG und KSG mit Stufe; Sekundarschule Bülach ist eine Kreissekundarschule (KSG-S) | BESCHLOSSEN 22.11.2026 |
+| CX25 | Gemeindearten | PG, EG, EG-P, EG-S, SG und KSG mit Stufe; Sekundarschule Bülach ist eine Kreissekundarschule (KSG-S); Liste in §1.1 | BESCHLOSSEN 22.11.2026 |
 | CX26 | Beta mit den Verwaltungen | jede Verwaltung erhält beim offiziellen Beta-Release einmalig einen PIN und kann ihre Angaben richtigstellen | BESCHLOSSEN 22.11.2026 |
 | CX27 | Privatschulen | ausgeblendet, werden voraussichtlich später entfernt | BESCHLOSSEN 22.11.2026 |
 | CX28 | Fragen mit KI | nur mit dem eigenen Schlüssel der Person, kein Schlüssel der Plattform; Fragen werden nicht gespeichert | BESCHLOSSEN 23.12.2026; Anbieter in den USA OFFEN |
@@ -317,5 +345,6 @@ einzelner Erlasse über die API (schreibende API, [#48](https://github.com/Marku
 - 26.11.2026: Angelegt (MarkusKeller8200/EduKSX-Architektur#119) mit den Vorgaben von Markus Keller; CX1–CX8 im Chat entschieden.
 - 26.11.2026: §6 Aufnahme und Pflege der Dokumente (MarkusKeller8200/EduKSX-Architektur#121); CX9–CX16 im Chat entschieden.
 - 26.11.2026: Aus EduKSX-Architektur ins Repo EduKSX-Codex verschoben.
+- 24.12.2026: §1.1 Schulträger und Gemeindearten mit den 25 Kreissekundarschulen ergänzt (Chat vom 06.12.2026, #69).
 - 24.12.2026: Mit Pflichtenheft, Konzept «Versionen» und Entscheiden des Prototyps zusammengeführt (CX17–CX30, §9 bis §12); CX21 und
   CX22 per Kachel entschieden.

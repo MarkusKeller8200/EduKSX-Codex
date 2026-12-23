@@ -14,7 +14,9 @@ Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung 
 - «Einstellungen anwenden» läuft seit dem 23.12.2026 mit einem neuen `BLUEPRINT_ADMIN_TOKEN`, `ci` startet. Lokal prüfen:
   `composer ci:check` (rund 215 Tests), immer auch einmal in einem Lauf: Teilläufe zeigen nicht, wenn ein Test die
   Datenbank für die folgenden leert. Tests mit Datenbank erben darum von `BestandTestCase`.
-- Lokaler Betrieb unter Windows: `codex.cmd` (#60) und `codex-aktualisieren.cmd` (#62), siehe README. Immer nur aus einem Verzeichnis starten.
+- Lokaler Betrieb unter Windows: `codex.cmd` (#60) und `codex-aktualisieren.cmd` (#62), siehe README. Immer nur aus einem
+  Verzeichnis starten. Compose-Projekt und Container heissen `eduksx-codex`; der erste Start kopiert die Daten der früheren
+  Gruppe `codex`. Proben nur mit eigenem `COMPOSE_PROJECT_NAME`, `CODEX_CONTAINER`, `CODEX_IMAGE` und `CODEX_PORT`.
 - `VERSION` steht auf 0.1.0, ein Release gibt es noch nicht. Nur auf ausdrückliche Freigabe.
 
 **Offene Issues und ihr Status**
@@ -32,6 +34,8 @@ Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung 
 | #45 bis #48 | 0.5.0 | `triage` | E-Mail und OneDrive, Ereignisse, Muster für politische Gemeinden, schreibende API |
 | #66, #67 | – | `triage` | dreistellige Nummern der Mustersystematik, Vorschläge erst nach Bestätigung |
 | #68 | – | `_2 in Arbeit` | Konzept mit den Unterlagen des Prototyps zusammengeführt |
+| #69 | 0.5.0 | `_2 in Arbeit` | Konzept: Gemeindearten und Kreissekundarschulen |
+| #70, #71 | 0.5.0 | `triage` | Kampagne für eine Auswahl von Schulträgern, Funktionsadressen der Kreissekundarschulen prüfen |
 
 Schliessen erst mit abgehakter Testliste.
 
@@ -81,6 +85,14 @@ Schliessen erst mit abgehakter Testliste.
 
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-24 – Abgleich Chat «Kreissekundarschulen» (06.12.2026)
+
+- Ergebnis des Chats ins Konzept übernommen: §1.1 «Schulträger und Gemeindearten» mit den 25 Kreissekundarschulen (#69).
+  Bestand und Hilfe stimmten bereits (25 KSG-S); keine Abweichung zum Code.
+- Die Korrektur «25 statt 12 KSG-S» in der Übergabe von EduKSX-Prototyp ist dort mit PR #126 gemergt.
+- Offen als Issue (`triage`, 0.5.0): Kampagne «Angaben prüfen» für eine Auswahl, z. B. nur KSG-S (#70); auffällige
+  Funktionsadressen von fünf Kreissekundarschulen (#71). Zweck des Anschreibens noch festzulegen (#70).
 
 ### Sitzung 2026-12-23, Abend – Aufnahme, Muster und Betrieb
 
