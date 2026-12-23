@@ -312,6 +312,9 @@
     }
     select,
     input[type='text'],
+    input[type='email'],
+    input[type='url'],
+    input[type='password'],
     input[type='number'],
     input[type='date'],
     textarea {
@@ -1675,6 +1678,50 @@
     }
     .leaflet-container {
         font: inherit;
+    }
+
+    /* Formulare: Konto, Administration, Redaktion */
+    main.schmal,
+    .schmal {
+        max-width: 26rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+    main.breit {
+        width: 100%;
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 1.5rem 1rem;
+    }
+    .formular {
+        display: grid;
+        gap: 0.9rem;
+        max-width: 44rem;
+    }
+    .formular
+        input:not(
+            [type='checkbox'],
+            [type='radio'],
+            [type='file'],
+            [type='number'],
+            [type='date']
+        ),
+    .formular select {
+        width: 100%;
+    }
+    .formular .zeile {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+        gap: 0.9rem;
+    }
+    .feld [aria-invalid='true'] {
+        border-color: var(--destructive);
+    }
+    .haken {
+        display: flex;
+        gap: 0.5rem;
+        align-items: baseline;
+        font-size: 0.9rem;
     }
 
     /* Beta: Angaben prüfen */

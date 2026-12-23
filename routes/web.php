@@ -1,5 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\AdministrationController;
+use App\Http\Controllers\Admin\DienstkontenController;
+use App\Http\Controllers\Admin\KontenController;
+use App\Http\Controllers\Auth\AnmeldungController;
+use App\Http\Controllers\Auth\KontoController;
+use App\Http\Controllers\Auth\PasswortController;
 use App\Http\Controllers\CspReportController;
 use App\Http\Controllers\DatenController;
 use App\Http\Controllers\EinbettungController;
@@ -69,6 +75,60 @@ Route::controller(DatenController::class)->group(function (): void {
 Route::get('/demo/{org}', [NachbauController::class, 'show'])->name('nachbau');
 Route::get('/demo/{org}/iframe', [NachbauController::class, 'iframe'])->name('nachbau.iframe');
 Route::get('/vorschau/{dokument}', VorschauController::class)->middleware('throttle:pdf')->name('vorschau');
+
+// Anmeldung und eigenes Konto (CX2): keine Selbstregistrierung
+Route::middleware(['guest', 'throttle:anmeldung'])->group(function (): void {
+    Route::controller(AnmeldungController::class)->group(function (): void {
+        Route::get('/anmelden', 'create')->name('login')->withoutMiddleware('throttle:anmeldung');
+        Route::post('/anmelden', 'store')->name('anmelden');
+        Route::get('/anmelden/code', 'code')->name('anmelden.code')->withoutMiddleware('throttle:anmeldung');
+        Route::post('/anmelden/code', 'verify')->name('anmelden.pruefen');
+    });
+    Route::controller(PasswortController::class)->group(function (): void {
+        Route::get('/passwort-vergessen', 'request')->name('passwort.vergessen');
+        Route::post('/passwort-vergessen', 'send')->name('passwort.senden');
+    });
+});
+// Einladung und neues Passwort gehen auch, wenn im selben Browser jemand angemeldet ist
+Route::controller(PasswortController::class)->middleware('throttle:anmeldung')->group(function (): void {
+    Route::get('/passwort-setzen/{token}', 'edit')->name('passwort.setzen');
+    Route::post('/passwort-setzen', 'update')->name('passwort.speichern');
+});
+Route::middleware('auth')->group(function (): void {
+    Route::post('/abmelden', [AnmeldungController::class, 'destroy'])->name('abmelden');
+    Route::controller(KontoController::class)->prefix('konto')->group(function (): void {
+        Route::get('/', 'show')->name('konto');
+        Route::put('/', 'update')->name('konto.speichern');
+        Route::put('/passwort', 'password')->name('konto.passwort');
+        Route::get('/zwei-faktor', 'secondFactor')->name('konto.zwei-faktor');
+        Route::post('/zwei-faktor', 'confirmSecondFactor')->name('konto.zwei-faktor.bestaetigen');
+        Route::post('/zwei-faktor/codes', 'renewCodes')->name('konto.zwei-faktor.codes');
+    });
+});
+
+// Administration (MV1): Recht, zweiter Faktor und für heikle Schritte eine frische Bestätigung
+Route::prefix('admin')->middleware(['auth', 'zweiter-faktor', 'can:administration.access'])->group(function (): void {
+    Route::controller(AdministrationController::class)->group(function (): void {
+        Route::get('/', 'index')->name('admin');
+        Route::get('/protokoll', 'log')->name('admin.protokoll');
+    });
+    Route::get('/konten', [KontenController::class, 'index'])->name('admin.konten');
+    Route::get('/dienstkonten', [DienstkontenController::class, 'index'])->name('admin.dienstkonten');
+    Route::middleware('eduksx.step-up')->group(function (): void {
+        Route::controller(KontenController::class)->prefix('konten')->group(function (): void {
+            Route::post('/', 'store')->name('admin.konten.anlegen');
+            Route::put('/{user}', 'update')->name('admin.konten.speichern');
+            Route::post('/{user}/einladung', 'invite')->name('admin.konten.einladen');
+            Route::delete('/{user}/zwei-faktor', 'resetSecondFactor')->name('admin.konten.zwei-faktor');
+        });
+        Route::controller(DienstkontenController::class)->prefix('dienstkonten')->group(function (): void {
+            Route::post('/', 'store')->name('admin.dienstkonten.anlegen');
+            Route::put('/{account}', 'status')->name('admin.dienstkonten.status');
+            Route::post('/{account}/schluessel', 'token')->name('admin.dienstkonten.schluessel');
+            Route::delete('/schluessel/{token}', 'revoke')->name('admin.dienstkonten.widerrufen');
+        });
+    });
+});
 
 // Einbettung auf fremden Websites (CX3): ohne Sitzung und Cookies
 Route::controller(EinbettungController::class)->prefix('embed')->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, AddQueuedCookiesToResponse::class, EncryptCookies::class, PreventRequestForgery::class, SessionTimeout::class, EnsureAccountActive::class, HandleInertiaRequests::class, NoStoreWhenAuthenticated::class])->group(function (): void {

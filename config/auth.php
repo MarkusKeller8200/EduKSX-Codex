@@ -99,6 +99,13 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
+        // Einladung neuer Konten: drei Tage gültig
+        'einladungen' => [
+            'provider' => 'users',
+            'table' => 'invitation_tokens',
+            'expire' => 60 * 24 * 3,
+            'throttle' => 0,
+        ],
     ],
 
     /*

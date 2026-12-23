@@ -9,10 +9,12 @@ use App\Support\Datenklassen;
 use Carbon\CarbonImmutable;
 use EduKSX\Core\Auth\PasswordRules;
 use EduKSX\Core\Http\SearchIndex;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Events\ConnectionEstablished;
 use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Http\Request;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
@@ -46,6 +48,11 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('content.edit-shared', fn (User $user): bool => $user->mayEditShared() && $user->hasTwoFactor());
         Gate::define('publisher.edit', fn (User $user, string $publisherId): bool => $user->hasTwoFactor() && $user->mayEditPublisher($publisherId));
         Gate::define('administration.access', fn (User $user): bool => $user->isAdmin() && $user->hasTwoFactor());
+
+        ResetPassword::toMailUsing(fn (User $user, string $token): MailMessage => (new MailMessage)->subject('EduKSX-Codex: Passwort zurücksetzen')->greeting('Guten Tag')
+            ->line('Für dieses Konto wurde ein neues Passwort verlangt. Der Link gilt 60 Minuten.')
+            ->action('Neues Passwort setzen', route('passwort.setzen', ['token' => $token, 'email' => $user->email]))
+            ->line('Haben Sie das nicht verlangt, ist nichts zu tun.')->salutation('EduKSX-Codex'));
 
         $ip = fn (Request $request): string => hash('xxh128', (string) config('app.key').$request->ip());
         RateLimiter::for('anmeldung', fn (Request $request) => Limit::perMinute(10)->by('anmeldung:'.$ip($request)));

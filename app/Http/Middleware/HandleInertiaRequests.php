@@ -42,7 +42,7 @@ class HandleInertiaRequests extends Middleware
                 'datenlizenz' => config('codex.data_license'),
             ],
             'karte' => ['kacheln' => (string) config('codex.map_tiles')],
-            'flash' => ['status' => fn () => $request->session()->get('status')],
+            'flash' => ['status' => fn () => $request->hasSession() ? $request->session()->get('status') : null],
         ];
     }
 }

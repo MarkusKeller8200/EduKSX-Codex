@@ -17,7 +17,7 @@ class RequireTwoFactor
                 abort(403, 'Zweiter Faktor nicht eingerichtet.');
             }
 
-            return redirect('/konto/zweiter-faktor')->with('status', 'Bitte zuerst den zweiten Faktor einrichten.');
+            return redirect('/konto/zwei-faktor')->with('status', 'Bitte zuerst den zweiten Faktor einrichten.');
         }
 
         return $next($request);

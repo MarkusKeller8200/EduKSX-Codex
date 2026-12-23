@@ -1,0 +1,156 @@
+import { Head, Link, useForm } from '@inertiajs/react';
+import { Badge, Fakten, Kopf } from '@/components/bausteine';
+import { Feld } from '@/components/formular';
+import NeuesPasswort from '@/components/neues-passwort';
+
+export default function Konto({
+    konto,
+    sammlungen,
+}: {
+    konto: { name: string; email: string; rolle: string; zweiFaktor: boolean };
+    sammlungen: string[];
+}) {
+    const name = useForm({ name: konto.name });
+    const passwort = useForm({
+        current_password: '',
+        password: '',
+        password_confirmation: '',
+    });
+    return (
+        <div className="mx-auto max-w-3xl p-6">
+            <Head title="Konto" />
+            <Kopf
+                titel="Konto"
+                aktionen={
+                    <Link
+                        href="/abmelden"
+                        method="post"
+                        as="button"
+                        className="btn"
+                    >
+                        Abmelden
+                    </Link>
+                }
+            />
+            <section className="karte">
+                <Fakten
+                    paare={[
+                        ['E-Mail', konto.email],
+                        ['Rolle', konto.rolle],
+                        [
+                            'Zweiter Faktor',
+                            <>
+                                {konto.zweiFaktor ? (
+                                    <Badge
+                                        cls="erfolg"
+                                        sym="✓"
+                                        text="eingerichtet"
+                                    />
+                                ) : (
+                                    <Badge
+                                        cls="warnung"
+                                        sym="!"
+                                        text="nicht eingerichtet"
+                                    />
+                                )}{' '}
+                                <Link href="/konto/zwei-faktor">
+                                    {konto.zweiFaktor
+                                        ? 'verwalten'
+                                        : 'einrichten'}
+                                </Link>
+                            </>,
+                        ],
+                        ...(sammlungen.length
+                            ? [
+                                  [
+                                      'Zugeteilte Sammlungen',
+                                      sammlungen.join(', '),
+                                  ] as [string, string],
+                              ]
+                            : []),
+                    ]}
+                />
+            </section>
+            <section className="karte">
+                <h2>Name</h2>
+                <form
+                    className="formular"
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        name.put('/konto', { preserveScroll: true });
+                    }}
+                >
+                    <Feld name="Name" fehler={name.errors.name}>
+                        {(m) => (
+                            <input
+                                {...m}
+                                type="text"
+                                autoComplete="name"
+                                value={name.data.name}
+                                onChange={(e) =>
+                                    name.setData('name', e.target.value)
+                                }
+                            />
+                        )}
+                    </Feld>
+                    <div>
+                        <button
+                            type="submit"
+                            className="btn"
+                            disabled={name.processing}
+                        >
+                            Speichern
+                        </button>
+                    </div>
+                </form>
+            </section>
+            <section className="karte">
+                <h2>Passwort ändern</h2>
+                <form
+                    className="formular"
+                    onSubmit={(e) => {
+                        e.preventDefault();
+                        passwort.put('/konto/passwort', {
+                            preserveScroll: true,
+                            onFinish: () => passwort.reset(),
+                        });
+                    }}
+                >
+                    <Feld
+                        name="Aktuelles Passwort"
+                        fehler={passwort.errors.current_password}
+                    >
+                        {(m) => (
+                            <input
+                                {...m}
+                                type="password"
+                                autoComplete="current-password"
+                                value={passwort.data.current_password}
+                                onChange={(e) =>
+                                    passwort.setData(
+                                        'current_password',
+                                        e.target.value,
+                                    )
+                                }
+                            />
+                        )}
+                    </Feld>
+                    <NeuesPasswort
+                        werte={passwort.data}
+                        fehler={passwort.errors}
+                        setzen={(feld, wert) => passwort.setData(feld, wert)}
+                    />
+                    <div>
+                        <button
+                            type="submit"
+                            className="btn"
+                            disabled={passwort.processing}
+                        >
+                            Passwort ändern
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    );
+}

@@ -37,9 +37,14 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 <span className="muted small hidden desk:inline">
                     Systematische Rechtssammlungen
                 </span>
-                {auth.can.edit || auth.can.administration ? (
-                    <Link className="btn klein" href="/admin">
+                {auth.can.edit ? (
+                    <Link className="btn klein" href="/redaktion">
                         Redaktion
+                    </Link>
+                ) : null}
+                {auth.can.administration ? (
+                    <Link className="btn klein" href="/admin">
+                        Administration
                     </Link>
                 ) : null}
                 <Link

@@ -51,6 +51,19 @@ return [
         'step_up_minutes' => 10,
     ],
 
+    // Heikle Schritte der Administration nur mit frischer Bestätigung (KONZEPT-ADMIN AD8)
+    'step_up' => [
+        'routes' => true,
+        'path' => 'bestaetigen',
+        'middleware' => ['web', 'auth', 'zweiter-faktor'],
+        'view' => 'bestaetigen',
+        'home' => '/admin',
+        'own_factor' => false,
+    ],
+
+    // E-Mail nur über die Umgebung (MAIL_*); ohne Versand zeigt die Administration Links zum Weitergeben
+    'mail' => ['environment' => true, 'routes' => false],
+
     // Dienstkonten: nur Import als Entwurf; veröffentlicht wird immer durch einen Menschen (CDX-F-23)
     'service_accounts' => [
         'scopes' => [
