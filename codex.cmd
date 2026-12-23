@@ -5,5 +5,5 @@ rem In Klammern, weil sich diese Datei beim Aktualisieren selbst aendern kann
 (
     powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0codex.ps1" %*
     if "%~1"=="" pause
-    exit /b
+    call exit /b %%errorlevel%%
 )
