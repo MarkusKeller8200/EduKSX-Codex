@@ -48,6 +48,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   als Entwurf übernehmen, ablehnen und zurückholen.
 - **Zuordnung von Hand (#43):** Wer eine Sammlung pflegt, ordnet Dokumente in der Struktur-Matrix und im Pflichtkatalog
   selbst zu, wenn das Suchmuster sie nicht erkennt.
+- **Link auf einzelne Bestimmungen (#23):** Jeder Paragraf und Artikel hat eine eigene Adresse (`…#par-28`, `…#art-12a`);
+  Suche, Fundstellen und MCP-Server verweisen direkt darauf.
 - **Mitteilungen bei Rechtsänderungen (#37):** Je Adresse eine gesammelte E-Mail an Werktagen, jede Änderung nur einmal.
   Ohne eigene Einstellung geht sie an die Funktionsadresse der Verwaltung. Ab Werk ausgeschaltet; die Vorschau unter
   Administration › Betrieb zeigt, wer was erhielte.

@@ -134,6 +134,12 @@ final class Textstelle
         return $out;
     }
 
+    /** Anker einer Bestimmung in der Textansicht, z. B. «par-28a»; Gegenstück: anker() in resources/js/lib/textfassung.ts */
+    public static function anchor(?string $location): ?string
+    {
+        return preg_match('/^(?:(§) (\d+)(?: ([a-z]+))?\.?|Art\. (\d+)([a-z]*))/u', (string) $location, $m) !== 1 ? null : ($m[1] === '§' ? 'par-'.$m[2].($m[3] ?? '') : 'art-'.$m[4].$m[5]);
+    }
+
     /** Zeichen ohne Leerraum, Trennstriche und Fussnoten, sortiert: gleich bei reinen Umbrüchen der PDF-Umwandlung. */
     public static function signature(string $text): string
     {

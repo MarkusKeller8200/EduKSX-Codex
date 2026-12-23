@@ -1699,6 +1699,22 @@
         border-radius: 50%;
         border: 1px solid var(--border);
     }
+    .textfassung [id] {
+        scroll-margin-top: 6rem;
+    }
+    .tb-anker {
+        margin-left: 0.4rem;
+        color: var(--muted-foreground);
+        text-decoration: none;
+        opacity: 0;
+    }
+    .tb:hover > .tb-anker,
+    .tb-anker:focus-visible {
+        opacity: 1;
+    }
+    .tb:target {
+        background: var(--info-soft);
+    }
     .leaflet-container {
         font: inherit;
     }

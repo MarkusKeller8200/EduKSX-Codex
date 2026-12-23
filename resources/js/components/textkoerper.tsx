@@ -1,5 +1,6 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type ReactNode, useEffect } from 'react';
 import {
+    anker,
     type Blockart,
     blockArt,
     blockText,
@@ -20,6 +21,14 @@ export default function Textkoerper({
 }) {
     const { bloecke, fussnoten } = zerlegen(daten.text);
     const aenderungen = markieren ? (daten.delta?.aenderungen ?? []) : [];
+
+    // Sprung auf eine Stelle (#par-28, #fn-3), sobald der Text da ist
+    useEffect(() => {
+        const ziel = window.location.hash.slice(1);
+        if (ziel) {
+            document.getElementById(ziel)?.scrollIntoView();
+        }
+    }, []);
 
     return (
         <div className="textfassung">
@@ -52,6 +61,7 @@ function absaetze(
         }
     }
     const out: ReactNode[] = [];
+    const vergeben = new Set<string>();
     let letzter: number | null = null;
     let gezeigt: number | null = null;
     const kontext = () => {
@@ -83,8 +93,16 @@ function absaetze(
         }
         const art = blockArt(bloecke[i]);
         const c = mark.get(i);
+        let id: string | null = null;
         if (art === 'h3') {
             letzter = i;
+            // Anhänge zählen oft neu; der Anker gehört der ersten Stelle
+            id = anker(blockText(bloecke[i]));
+            if (id && vergeben.has(id)) {
+                id = null;
+            } else if (id) {
+                vergeben.add(id);
+            }
         }
         if (nur && !c) {
             continue;
@@ -94,14 +112,14 @@ function absaetze(
         }
         if (c?.op === '~') {
             out.push(
-                <Block key={i} art={art} zusatz="geaendert">
+                <Block key={i} art={art} zusatz="geaendert" id={id}>
                     <Markiert teile={c.teile} />
                 </Block>,
             );
             continue;
         }
         out.push(
-            <Block key={i} art={art} zusatz={c ? 'neu' : undefined}>
+            <Block key={i} art={art} zusatz={c ? 'neu' : undefined} id={id}>
                 {c ? <span className="sr-only">Neu: </span> : null}
                 <MitFussnoten text={blockText(bloecke[i])} />
             </Block>,
@@ -125,16 +143,30 @@ const ELEMENT = {
 function Block({
     art,
     zusatz,
+    id,
     children,
 }: {
     art: Blockart;
     zusatz?: string;
+    id?: string | null;
     children: ReactNode;
 }) {
     const Element = ELEMENT[art];
     return (
-        <Element className={`tb tb-${art}${zusatz ? ` ${zusatz}` : ''}`}>
+        <Element
+            id={id ?? undefined}
+            className={`tb tb-${art}${zusatz ? ` ${zusatz}` : ''}`}
+        >
             {children}
+            {id ? (
+                <a
+                    className="tb-anker"
+                    href={`#${id}`}
+                    aria-label="Link auf diese Bestimmung"
+                >
+                    #
+                </a>
+            ) : null}
         </Element>
     );
 }

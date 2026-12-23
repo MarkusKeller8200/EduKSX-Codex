@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Fachlogik\Textstelle;
 use App\Models\Inhaltsaenderung;
 use App\Models\User;
 use App\Pflege\Freigabe;
@@ -159,5 +160,13 @@ final class SchnittstelleTest extends BestandTestCase
         $service = app(ServiceAccounts::class);
 
         return $service->createToken($admin, $service->create($admin, 'Recherche', 'Test', $scopes), 'Test', 30)['plain'];
+    }
+
+    public function test_anker_je_bestimmung(): void
+    {
+        foreach (['§ 28.' => 'par-28', '§ 28 a. Titel' => 'par-28a', 'Art. 12bis' => 'art-12bis', 'Art. 1' => 'art-1', 'Ingress' => null] as $location => $anchor) {
+            $this->assertSame($anchor, Textstelle::anchor($location));
+        }
+        $this->assertStringEndsWith('#par-28', (string) $this->getJson('/api/v1/citations/resolution?citation='.urlencode('LS 412.100 § 28'))->json('data.url'));
     }
 }

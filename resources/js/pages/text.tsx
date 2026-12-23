@@ -1,5 +1,5 @@
 import { Link, router } from '@inertiajs/react';
-import { Suspense, use, useEffect, useState } from 'react';
+import { Suspense, use, useState } from 'react';
 import { Badge, Extern, Kopf, ThemenLinks } from '@/components/bausteine';
 import Textkoerper from '@/components/textkoerper';
 import Titel from '@/components/titel';
@@ -180,14 +180,6 @@ function Textfassung({
     nur: boolean;
 }) {
     const daten = use(textLaden(ls, nachtrag));
-
-    // Sprung auf eine Stelle (#fn-3), sobald der Text da ist
-    useEffect(() => {
-        const ziel = window.location.hash.slice(1);
-        if (ziel) {
-            document.getElementById(ziel)?.scrollIntoView();
-        }
-    }, []);
 
     if (!daten) {
         return (

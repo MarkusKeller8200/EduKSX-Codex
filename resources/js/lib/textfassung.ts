@@ -58,3 +58,11 @@ export function blockArt(block: string): Blockart {
 export function blockText(block: string): string {
     return block.replace(/^(### |## |# |- )/, '').replace(/^\*(.*)\*$/, '$1');
 }
+
+/** Anker einer Bestimmung: «§ 28 a. Titel» → par-28a, «Art. 12bis» → art-12bis. Gegenstück: Textstelle::anchor(). */
+export function anker(titel: string): string | null {
+    const m =
+        /^(§) (\d+)(?: ([a-z]+))?\./.exec(titel) ??
+        /^(Art\.) (\d+)([a-z]*)/.exec(titel);
+    return m ? `${m[1] === '§' ? 'par' : 'art'}-${m[2]}${m[3] ?? ''}` : null;
+}

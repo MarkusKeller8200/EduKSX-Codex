@@ -108,7 +108,7 @@ final class ErlassController
 
         return ETag::publicJson($request, ['data' => [
             'legal_act_id' => $act->id, 'title' => $act->title, 'publisher_name' => $act->publisher, 'version_label' => $version?->label, 'location' => $location, 'excerpt' => $text,
-            'type' => 'legal_act', 'url' => self::page($act->act_key, $version),
+            'type' => 'legal_act', 'url' => self::page($act->act_key, $version, $location),
         ]]);
     }
 
@@ -143,13 +143,16 @@ final class ErlassController
         return $value;
     }
 
-    private static function page(?string $key, ?stdClass $version): ?string
+    /** Seite mit dem Text, möglichst gleich bei der Stelle; sonst das Original. */
+    private static function page(?string $key, ?stdClass $version, ?string $location): ?string
     {
+        $anchor = Textstelle::anchor($location);
+        $anchor = $anchor === null ? '' : "#{$anchor}";
         if ($version?->paragraph_count === null && $version?->text_markdown !== null) {
-            return route('dokument', ['dokument' => $key]);
+            return route('dokument', ['dokument' => $key]).$anchor;
         }
 
-        return $version?->paragraph_count === null ? ($version->file_url ?? $version->source_url ?? null) : route('text', ['ls' => $key, 'nachtrag' => $version->supplement_number]);
+        return $version?->paragraph_count === null ? ($version->file_url ?? $version->source_url ?? null) : route('text', ['ls' => $key, 'nachtrag' => $version->supplement_number]).$anchor;
     }
 
     /**
@@ -174,7 +177,7 @@ final class ErlassController
 
         return [
             'legal_act_id' => $row->id, 'title' => $row->title, 'publisher_name' => $row->publisher, 'version_label' => $row->label, 'location' => $location, 'excerpt' => $excerpt,
-            'type' => $row->citation === null ? 'document' : 'legal_act', 'url' => self::page($row->act_key, $row),
+            'type' => $row->citation === null ? 'document' : 'legal_act', 'url' => self::page($row->act_key, $row, $location),
         ];
     }
 
