@@ -13,7 +13,7 @@ Stand: **2026-12-23 (spät abends)** – noch kein Release; die ganze Umsetzung 
 - Branch `claude/project-thread-74qie5`, Pull Request #33. `main` enthält die Umsetzung noch nicht.
 - Der Workflow `ci` startet erst nach dem Merge: `shivammathur/setup-php` ist in den Actions-Einstellungen noch nicht
   erlaubt. Die Freigabe steht in `.github/blueprint.toml`; «Einstellungen anwenden» setzt sie, sobald sie auf `main` ist.
-  Bis dahin lokal prüfen: `composer ci:check` (rund 210 Tests).
+  Bis dahin lokal prüfen: `composer ci:check` (rund 215 Tests).
 - `VERSION` steht auf 0.1.0, ein Release gibt es noch nicht. Nur auf ausdrückliche Freigabe.
 
 **Offene Issues und ihr Status**
