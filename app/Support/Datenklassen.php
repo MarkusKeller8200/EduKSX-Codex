@@ -89,7 +89,7 @@ final class Datenklassen
             'public' => 'legal_act_id topic_id',
         ],
         'legal_acts' => [
-            'public' => 'publisher_id section_id act_key title original_title abbreviation citation order_number act_type source_class document_class document_class_reviewed issuer publication_place bindingness has_full_text is_verified position',
+            'public' => 'publisher_id section_id act_key title original_title abbreviation citation order_number act_type source_class document_class document_class_reviewed issuer publication_place bindingness has_full_text is_verified position template_entry_id',
             'internal' => 'id created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id extra',
         ],
         'legal_areas' => [
@@ -180,6 +180,14 @@ final class Datenklassen
         'source_classes' => [
             'public' => 'code title intake',
             'internal' => 'id',
+        ],
+        'template_entries' => [
+            'public' => 'entry_key number title area_number area_title act_type document_class document_key match_pattern exclusion_pattern remark position content_status reviewed_at published_at',
+            'internal' => 'id content_import_id reviewed_by_id created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id',
+        ],
+        'template_exclusions' => [
+            'public' => 'publisher_id template_entry_id decided_at',
+            'internal' => 'id decided_by_id',
         ],
         'topics' => [
             'public' => 'topic_key title topic_group position',

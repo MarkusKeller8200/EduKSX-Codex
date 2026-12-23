@@ -83,6 +83,9 @@ export default function Sammlung(p: Eigenschaften) {
                     <a className="btn" href={`/org/${p.sammlung.key}`}>
                         Öffentliche Ansicht
                     </a>{' '}
+                    <Link className="btn" href={`${adresse}/muster`}>
+                        Mustersystematik
+                    </Link>{' '}
                     <button
                         type="button"
                         className="btn"

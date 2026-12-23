@@ -9,6 +9,7 @@ use App\Anzeige\Recht;
 use App\Anzeige\Verzeichnis;
 use App\Anzeige\Wegweiser;
 use App\Fachlogik\Rechtsaenderung;
+use App\Sammlung\Muster;
 use Illuminate\Support\Facades\Cache;
 use InvalidArgumentException;
 
@@ -41,6 +42,7 @@ final class Bereiche
     public static function flush(): void
     {
         self::$loaded = [];
+        Muster::forget();
         Cache::forever(self::REVISION, bin2hex(random_bytes(6)));
     }
 
@@ -61,6 +63,7 @@ final class Bereiche
             'pflichtkatalog' => Matrix::catalogue(),
             'matrix' => Matrix::all(),
             'elternwegweiser' => Wegweiser::topics('parents'),
+            'muster' => Muster::comparison(),
             'praxisthemen' => Wegweiser::topics('school_leaders'),
             'monitoring' => app(Rechtsaenderung::class)->all(),
             // Zusammengestellt für die Oberfläche (resources/js/lib/bestand.ts)

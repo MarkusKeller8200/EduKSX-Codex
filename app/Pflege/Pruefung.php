@@ -44,6 +44,7 @@ final class Pruefung
             'norm_hierarchies' => $this->hierarchy($entry),
             'parent_guide_topics' => $this->topic($entry, $hierarchies),
             'mandatory_documents' => $this->mandatory($entry),
+            'template_entries' => $this->template($entry),
             default => $this->basis($entry),
         };
         $levels = array_column($this->messages, 0);
@@ -159,6 +160,26 @@ final class Pruefung
         }
         $this->pattern($d);
         $this->address($d['source_url'] ?? null);
+    }
+
+    /** @param  array<string, mixed>  $e */
+    private function template(array $e): void
+    {
+        $this->required($e, ['entry_key', 'number', 'title', 'area_number', 'area_title']);
+        $this->key($e['entry_key'] ?? '');
+        if (! isset(Format::ACT_TYPES[$e['act_type'] ?? 'municipal_act'])) {
+            $this->error("Art «{$e['act_type']}» gibt es nicht");
+        }
+        if (! in_array($e['document_class'] ?? 'A', Format::DOCUMENT_CLASSES, true)) {
+            $this->error("Dokumenttyp «{$e['document_class']}», erlaubt sind A, A/B, B und C");
+        }
+        if (isset($e['document_key']) && DB::table('mandatory_documents')->where('document_key', $e['document_key'])->doesntExist()) {
+            $this->error("Eintrag «{$e['document_key']}» gibt es im Pflichtkatalog nicht");
+        }
+        if (DB::table('template_entries')->where('number', $e['number'] ?? '')->where('entry_key', '<>', $e['entry_key'] ?? '')->whereNull('deleted_at')->exists()) {
+            $this->error("Die Nummer {$e['number']} ist schon vergeben");
+        }
+        $this->pattern($e);
     }
 
     /** @param  array<string, mixed>  $b */

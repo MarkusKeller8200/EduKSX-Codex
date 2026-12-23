@@ -38,6 +38,7 @@ final class Paket
             'norm_hierarchies' => self::hierarchies($key),
             'parent_guide_topics' => self::topics($key),
             'mandatory_documents' => self::mandatory($key),
+            'template_entries' => self::templates($key),
             default => self::bases($key),
         };
 
@@ -103,6 +104,12 @@ final class Paket
         return array_values(self::rows('mandatory_documents', 'document_key', $key)
             ->map(fn (stdClass $d): array => [...(array) $d, 'category_number' => $categories[$d->category_id]->number, 'category_title' => $categories[$d->category_id]->title])
             ->sortBy(fn (array $d): array => [$d['category_number'], $d['position']])->all());
+    }
+
+    /** @return list<array<string, mixed>> */
+    private static function templates(?string $key): array
+    {
+        return array_values(self::rows('template_entries', 'entry_key', $key)->map(fn (stdClass $e): array => (array) $e)->sortBy(['area_number', 'position'])->all());
     }
 
     /** @return list<array<string, mixed>> */

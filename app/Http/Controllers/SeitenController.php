@@ -60,6 +60,12 @@ class SeitenController extends Controller
         return $this->page('aenderungen', ['monitoring'], ['org' => $org === 'alle' ? null : $org, 'monate' => $monate === null ? 24 : (int) $monate, 'pruefung' => Pruefstand::reviews()]);
     }
 
+    /** Mustersystematik und Gegenüberstellung der Sammlungen, die damit arbeiten (CX5, CX8) */
+    public function muster(): Response
+    {
+        return $this->page('muster', ['pflichtkatalog'], ['muster' => Bereiche::get('muster')]);
+    }
+
     public function praxis(?string $org = null): Response
     {
         self::publisher($org);

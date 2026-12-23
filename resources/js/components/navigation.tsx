@@ -132,6 +132,12 @@ export default function Navigation({ pfad }: { pfad: string }) {
                 )}
                 {haupt('matrix', 'Struktur-Matrix')}
                 {haupt('pflicht', 'Pflichtkatalog Schulgemeinde', z.pflicht)}
+                {haupt(
+                    'muster',
+                    'Mustersystematik',
+                    undefined,
+                    'Vorschlag für Nummer und Name der Dokumente, mit Gegenüberstellung',
+                )}
                 {haupt('grundlagen', 'Leitfaden Rechtssammlung (Gemeindeamt)')}
                 {haupt('entwickler', 'Schnittstelle & Einbindung')}
                 <li className="gruppe" aria-hidden="true">

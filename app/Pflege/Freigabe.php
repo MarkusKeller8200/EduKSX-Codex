@@ -6,6 +6,7 @@ use App\Bestand\Felder;
 use App\Bestand\Importer;
 use App\Models\Elternthema;
 use App\Models\Inhaltsaenderung;
+use App\Models\Mustereintrag;
 use App\Models\Normenhierarchie;
 use App\Models\Pflichtdokument;
 use App\Models\Rechtsgrundlage;
@@ -40,6 +41,7 @@ final class Freigabe
                     'norm_hierarchies' => $this->hierarchy($payload, $item, $user, $note),
                     'parent_guide_topics' => $this->topic($payload, $item, $user),
                     'mandatory_documents' => $this->mandatory($payload, $item, $user),
+                    'template_entries' => $this->template($payload, $item, $user),
                     default => $this->basis($payload, $item, $user),
                 };
             }
@@ -88,12 +90,13 @@ final class Freigabe
         }
     }
 
-    private function find(string $list, string $key): Normenhierarchie|Elternthema|Pflichtdokument|Rechtsgrundlage|null
+    private function find(string $list, string $key): Normenhierarchie|Elternthema|Pflichtdokument|Rechtsgrundlage|Mustereintrag|null
     {
         $class = match ($list) {
             'norm_hierarchies' => Normenhierarchie::class,
             'parent_guide_topics' => Elternthema::class,
             'mandatory_documents' => Pflichtdokument::class,
+            'template_entries' => Mustereintrag::class,
             default => Rechtsgrundlage::class,
         };
 
@@ -255,6 +258,15 @@ final class Freigabe
             $values['position'] = (int) DB::table('mandatory_documents')->where('category_id', $category)->max('position') + 1;
         }
         $this->save($old instanceof Pflichtdokument ? $old : null, new Pflichtdokument, $values, $item, $user);
+    }
+
+    /** @param  array<string, mixed>  $e */
+    private function template(array $e, Inhaltsaenderung $item, User $user): void
+    {
+        $old = $this->find('template_entries', $e['entry_key']);
+        $values = array_replace(array_fill_keys(array_keys(Format::FIELDS['template_entries']), null), $e);
+        $values['position'] ??= (int) DB::table('template_entries')->where('area_number', $e['area_number'])->max('position') + 1;
+        $this->save($old instanceof Mustereintrag ? $old : null, new Mustereintrag, $values, $item, $user);
     }
 
     /** @param  array<string, mixed>  $b */

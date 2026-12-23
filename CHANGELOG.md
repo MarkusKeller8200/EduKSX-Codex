@@ -34,6 +34,9 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - **Text aus PDF (#35):** Codex liest den Text eines Erlasses mit Gliederung, Absätzen und Fussnoten aus dem PDF. Er wird
   neben dem PDF geprüft und erst nach der Freigabe öffentlich, mit Hinweis auf die massgebende Originalfassung. Neue Seite
   je kommunalem Dokument mit Fassungen und Unterschied zur Fassung davor.
+- **Mustersystematik (#36):** Vorschlag für Nummer und Name von 40 Dokumenten einer Schulgemeinde. Jede Gemeinde ordnet
+  ihre Erlasse zu oder sagt, dass sie ein Dokument nicht hat; Vorschläge aus den Titeln helfen dabei. Öffentliche
+  Gegenüberstellung unter `/muster`, Pflege wie bei den anderen gemeinsamen Inhalten.
 - **Redaktion (#31):** Import und Freigabe, Pflege der gemeinsamen Inhalte, eigene Sammlung mit Entwurf, Publikation
   und Aufhebung, eigenes CSS mit Prüfung.
 - **Angaben prüfen (#32):** Kampagnen mit einmaligem PIN per E-Mail oder Brief, Korrekturen mit Entscheid.

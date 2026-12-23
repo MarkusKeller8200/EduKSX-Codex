@@ -66,6 +66,9 @@ final class Tabellen
         foreach ($bundle['legal_bases'] ?? [] as $basis) {
             $add('rechtsgrundlagen', $basis);
         }
+        foreach ($bundle['template_entries'] ?? [] as $entry) {
+            $add('muster', $entry);
+        }
         foreach ($bundle['delete_keys'] ?? [] as $list => $keys) {
             foreach ($keys as $key) {
                 $add('loeschen', ['content_type' => $list, 'content_key' => $key]);
@@ -128,6 +131,7 @@ final class Tabellen
         $bundle['parent_guide_topics'] = array_values($topics);
         $bundle['mandatory_documents'] = $sheets['pflichtdokumente'] ?? [];
         $bundle['legal_bases'] = $sheets['rechtsgrundlagen'] ?? [];
+        $bundle['template_entries'] = $sheets['muster'] ?? [];
         foreach ($sheets['loeschen'] ?? [] as $row) {
             $bundle['delete_keys'][(string) $row['content_type']][] = $row['content_key'];
         }

@@ -42,7 +42,7 @@ final class InhalteController extends Controller
 
         return Inertia::render('redaktion/inhalt', [
             'liste' => $liste, 'name' => Format::TYPES[$liste]['label'], 'schluesselfeld' => Format::TYPES[$liste]['key'], 'eintrag' => (object) $entry, 'neu' => $entry === [],
-            'felder' => Format::FIELDS, 'werte' => ['relation_type' => Format::RELATION_TYPES, 'document_class' => array_combine(Format::DOCUMENT_CLASSES, ['A', 'A/B', 'B', 'C', 'keiner', 'unklar']), 'audience' => ['parents' => 'Eltern', 'school_leaders' => 'Schulleitung']],
+            'felder' => Format::FIELDS, 'werte' => ['act_type' => Format::ACT_TYPES, 'relation_type' => Format::RELATION_TYPES, 'document_class' => array_combine(Format::DOCUMENT_CLASSES, ['A', 'A/B', 'B', 'C', 'keiner', 'unklar']), 'audience' => ['parents' => 'Eltern', 'school_leaders' => 'Schulleitung']],
         ]);
     }
 

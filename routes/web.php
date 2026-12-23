@@ -18,6 +18,7 @@ use App\Http\Controllers\PruefstandController;
 use App\Http\Controllers\Redaktion\ImportController;
 use App\Http\Controllers\Redaktion\InhalteController;
 use App\Http\Controllers\Redaktion\KampagnenController;
+use App\Http\Controllers\Redaktion\MusterController;
 use App\Http\Controllers\Redaktion\SammlungController;
 use App\Http\Controllers\Redaktion\StartController;
 use App\Http\Controllers\Redaktion\TextController;
@@ -58,6 +59,7 @@ Route::controller(SeitenController::class)->group(function (): void {
     Route::get('/matrix/{auswahl?}', 'matrix')->name('matrix');
     Route::get('/pflicht/{org?}', 'pflicht')->name('pflicht');
     Route::get('/grundlagen', 'grundlagen')->name('grundlagen');
+    Route::get('/muster', 'muster')->name('muster');
 });
 
 // Informationen und Unterlagen (Fusszeile)
@@ -186,6 +188,13 @@ Route::prefix('redaktion')->middleware(['auth', 'zweiter-faktor', 'can:content.e
             Route::put('/erlasse/{id}/fassungen/{version}/publizieren', 'publish')->name('fassung.publizieren');
             Route::delete('/erlasse/{id}/fassungen/{version}', 'destroyVersion')->name('fassung.loeschen');
         });
+    });
+    Route::controller(MusterController::class)->prefix('sammlungen/{org}/muster')->whereUuid('entry')->group(function (): void {
+        Route::get('/', 'show')->name('muster');
+        Route::post('/vorschlaege', 'assignAll')->name('muster.vorschlaege');
+        Route::put('/{entry}', 'assign')->name('muster.zuordnen');
+        Route::put('/{entry}/fehlt', 'exclude')->name('muster.fehlt');
+        Route::delete('/{entry}', 'reopen')->name('muster.oeffnen');
     });
     Route::controller(TextController::class)->prefix('sammlungen/{org}/erlasse/{id}/fassungen/{version}/text')->whereUuid(['id', 'version'])->group(function (): void {
         Route::get('/', 'show')->name('text');

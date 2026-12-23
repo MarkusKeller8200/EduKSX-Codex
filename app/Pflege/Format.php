@@ -16,6 +16,7 @@ final class Format
         'parent_guide_topics' => ['type' => 'parent_guide_topic', 'key' => 'topic_key', 'label' => 'Elternwegweiser und Praxisthemen'],
         'mandatory_documents' => ['type' => 'mandatory_document', 'key' => 'document_key', 'label' => 'Pflichtkatalog'],
         'legal_bases' => ['type' => 'legal_basis', 'key' => 'number', 'label' => 'Rechtsgrundlagen'],
+        'template_entries' => ['type' => 'template_entry', 'key' => 'entry_key', 'label' => 'Mustersystematik'],
     ];
 
     /** Felder je Liste; i = ganze Zahl, a = Textliste, Name = Unterliste, sonst Text */
@@ -44,6 +45,10 @@ final class Format
         'legal_bases' => [
             'number' => 'i', 'legal_area_number' => 'i', 'citation' => 's', 'title' => 's', 'location' => 's', 'relevance' => 's', 'source_url' => 's',
         ],
+        'template_entries' => [
+            'entry_key' => 's', 'number' => 's', 'title' => 's', 'area_number' => 'i', 'area_title' => 's', 'act_type' => 's', 'document_class' => 's', 'document_key' => 's',
+            'match_pattern' => 's', 'exclusion_pattern' => 's', 'remark' => 's', 'position' => 'i',
+        ],
     ];
 
     /** Angaben zur Lieferung bzw. vom Server berechnet: erlaubt, aber kein Teil des Vergleichs */
@@ -53,6 +58,8 @@ final class Format
         'basis' => 'Grundlage', 'implementation' => 'Vollzug', 'subsidiary' => 'subsidiär', 'reference' => 'verweist auf',
         'not_applicable' => 'nicht direkt anwendbar', 'suggestion' => 'Vorschlag',
     ];
+
+    public const ACT_TYPES = ['municipal_act' => 'Gemeindeerlass', 'authority_act' => 'Behördenerlass', 'contract' => 'Vertrag', 'zoning_plan' => 'Raumplan', 'non_legislative' => 'nicht rechtsetzend'];
 
     public const DOCUMENT_CLASSES = ['A', 'A/B', 'B', 'C', 'none', 'unclear'];
 
@@ -69,6 +76,7 @@ final class Format
         'hinweise' => ['topic_key', 'title', 'publisher_name', 'url', 'note', 'retrieved_at'],
         'pflichtdokumente' => ['document_key', 'category_number', 'category_title', 'document', 'obligation', 'intake', 'document_class', 'source', 'source_url', 'match_pattern', 'uncertain_pattern', 'exclusion_pattern', 'remark'],
         'rechtsgrundlagen' => ['number', 'legal_area_number', 'citation', 'title', 'location', 'relevance', 'source_url'],
+        'muster' => ['entry_key', 'number', 'title', 'area_number', 'area_title', 'act_type', 'document_class', 'document_key', 'match_pattern', 'exclusion_pattern', 'remark', 'position'],
         'loeschen' => ['content_type', 'content_key'],
     ];
 

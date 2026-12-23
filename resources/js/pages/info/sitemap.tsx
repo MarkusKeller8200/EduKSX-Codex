@@ -24,6 +24,7 @@ const SAMMLUNGEN: Seite[] = [
     ['/angaben-pruefen', 'Angaben prüfen (Beta, PIN)'],
     ['/matrix', 'Struktur-Matrix'],
     ['/pflicht', 'Pflichtkatalog Schulgemeinde'],
+    ['/muster', 'Mustersystematik'],
     ['/grundlagen', 'Leitfaden Rechtssammlung'],
 ];
 const INFORMATION: Seite[] = [

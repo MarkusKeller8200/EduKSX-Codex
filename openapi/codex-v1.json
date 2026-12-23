@@ -537,7 +537,7 @@
             "name": "parts",
             "in": "query",
             "required": false,
-            "description": "kommagetrennt: norm_hierarchies, parent_guide_topics, mandatory_documents, legal_bases",
+            "description": "kommagetrennt: norm_hierarchies, parent_guide_topics, mandatory_documents, legal_bases, template_entries",
             "example": "norm_hierarchies,legal_bases",
             "schema": {
               "type": "string",
@@ -7452,13 +7452,23 @@
             "description": "Markdown"
           },
           "text_origin": {
-            "type": ["string", "null"],
-            "enum": ["publisher", "generated", null],
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "publisher",
+              "generated",
+              null
+            ],
             "title": "Herkunft des Textes",
             "description": "publisher = von der Gemeinde geliefert; generated = aus dem PDF ausgelesen und von der Redaktion freigegeben; leer = aus der amtlichen Fassung aufbereitet"
           },
           "authoritative_url": {
-            "type": ["string", "null"],
+            "type": [
+              "string",
+              "null"
+            ],
             "title": "Massgebende Fassung",
             "description": "Adresse der publizierten Originalfassung; sie geht dem Text vor"
           },
@@ -8466,6 +8476,103 @@
           "title"
         ]
       },
+      "TemplateEntry": {
+        "type": "object",
+        "title": "Mustereintrag",
+        "description": "Eintrag der Mustersystematik: vorgeschlagene Nummer und Name eines Dokuments",
+        "properties": {
+          "entry_key": {
+            "type": "string",
+            "title": "Schlüssel",
+            "description": "z. B. «m1»"
+          },
+          "number": {
+            "type": "string",
+            "title": "Nummer",
+            "description": "z. B. «1.01»"
+          },
+          "title": {
+            "type": "string",
+            "title": "Titel",
+            "description": "vorgeschlagene Bezeichnung"
+          },
+          "area_number": {
+            "type": "integer",
+            "format": "int32",
+            "title": "Sachgebiet (Nummer)",
+            "description": "nach dem Leitfaden zur Rechtssammlung"
+          },
+          "area_title": {
+            "type": "string",
+            "title": "Sachgebiet",
+            "description": "z. B. «Schulbetrieb»"
+          },
+          "act_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Art",
+            "description": "Erlassart"
+          },
+          "document_class": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Dokumenttyp",
+            "description": "A, A/B, B oder C"
+          },
+          "document_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Pflichtkatalog",
+            "description": "Schlüssel des passenden Eintrags, z. B. «p1»"
+          },
+          "match_pattern": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Suchmuster",
+            "description": "regulärer Ausdruck; leer = jener des Pflichtkatalogs"
+          },
+          "exclusion_pattern": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Ausschlussmuster",
+            "description": "Treffer, die nicht passen"
+          },
+          "remark": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Bemerkung",
+            "description": "Freitext"
+          },
+          "position": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "title": "Reihenfolge",
+            "description": "innerhalb des Sachgebiets"
+          }
+        },
+        "required": [
+          "entry_key",
+          "number",
+          "title",
+          "area_number",
+          "area_title"
+        ]
+      },
       "ContentBundle": {
         "type": "object",
         "title": "Inhaltspaket",
@@ -8550,6 +8657,18 @@
             "title": "Rechtsgrundlagen",
             "description": "je Eintrag"
           },
+          "template_entries": {
+            "type": "array",
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/TemplateEntry"
+                }
+              ]
+            },
+            "title": "Mustersystematik",
+            "description": "je Eintrag"
+          },
           "delete_keys": {
             "type": [
               "object",
@@ -8578,7 +8697,8 @@
               "parent_guide_topic",
               "mandatory_document",
               "legal_basis",
-              "publication_source"
+              "publication_source",
+              "template_entry"
             ],
             "x-eduksx-labels": {
               "norm_hierarchy": "Normenhierarchie",
@@ -8587,7 +8707,8 @@
               "parent_guide_topic": "Elternwegweiser",
               "mandatory_document": "Pflichtdokument",
               "legal_basis": "Rechtsgrundlage",
-              "publication_source": "Publikationsquelle"
+              "publication_source": "Publikationsquelle",
+              "template_entry": "Mustereintrag"
             },
             "title": "Inhaltsart",
             "description": "Tabelle"

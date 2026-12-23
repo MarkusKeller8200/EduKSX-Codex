@@ -1,0 +1,122 @@
+import { Link } from '@inertiajs/react';
+import { Badge, Kopf, StufeBadge } from '@/components/bausteine';
+import Titel from '@/components/titel';
+import { link } from '@/lib/hilfen';
+
+type Zelle = { vid: string; titel: string; nummer: string | null }[];
+type Muster = {
+    bereiche: {
+        titel: string;
+        eintraege: {
+            id: string;
+            nummer: string;
+            titel: string;
+            stufe: string | null;
+            bemerkung: string | null;
+            zellen: Record<string, Zelle>;
+        }[];
+    }[];
+    organisationen: { id: string; kurz: string; entschieden: number }[];
+};
+
+/** Mustersystematik: vorgeschlagene Nummern und Namen, daneben die Sammlungen, die damit arbeiten. */
+export default function MusterSeite({ muster }: { muster: Muster }) {
+    const orgs = muster.organisationen;
+    const anzahl = muster.bereiche.reduce((n, b) => n + b.eintraege.length, 0);
+    return (
+        <>
+            <Titel>Mustersystematik</Titel>
+            <Kopf
+                titel="Mustersystematik"
+                unter={`Vorschlag für Nummer und Name von ${anzahl} Dokumenten einer Schulgemeinde. Die Nutzung ist freiwillig, eigene Nummern und Bezeichnungen bleiben möglich.`}
+            />
+            <p className="meldung warnung">
+                <strong>Vorschlag, zu prüfen. </strong>
+                Sachgebiete nach dem Leitfaden zum Aufbau einer systematischen
+                Rechtssammlung (Anhang 2), Dokumente nach dem{' '}
+                <Link href={link('pflicht')}>Pflichtkatalog</Link>.
+            </p>
+            {orgs.length ? (
+                <p className="small">
+                    «Kein Erlass» heisst: Die Gemeinde hat dieses Dokument
+                    nicht. «–» heisst: noch nicht entschieden.
+                </p>
+            ) : (
+                <p className="meldung info">
+                    Noch arbeitet keine Sammlung mit dem Muster. Sobald eine
+                    Gemeinde ihre Erlasse zuordnet, steht sie hier daneben.
+                </p>
+            )}
+            {muster.bereiche.map((b) => (
+                <section key={b.titel} className="karte">
+                    <h2>{b.titel}</h2>
+                    <div className="tabelle-wrap">
+                        <table className="kompakt">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Nummer</th>
+                                    <th scope="col">Dokument</th>
+                                    <th scope="col">Einstufung</th>
+                                    {orgs.map((o) => (
+                                        <th key={o.id} scope="col">
+                                            <Link href={link('org', o.id)}>
+                                                {o.kurz}
+                                            </Link>
+                                        </th>
+                                    ))}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {b.eintraege.map((e) => (
+                                    <tr key={e.id}>
+                                        <td className="nowrap">{e.nummer}</td>
+                                        <th scope="row">
+                                            {e.titel}
+                                            {e.bemerkung ? (
+                                                <div className="small muted font-normal">
+                                                    {e.bemerkung}
+                                                </div>
+                                            ) : null}
+                                        </th>
+                                        <td>
+                                            {e.stufe ? (
+                                                <StufeBadge st={e.stufe} />
+                                            ) : null}
+                                        </td>
+                                        {orgs.map((o) => (
+                                            <td key={o.id}>
+                                                <Inhalt
+                                                    zelle={e.zellen[o.id]}
+                                                />
+                                            </td>
+                                        ))}
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            ))}
+        </>
+    );
+}
+
+function Inhalt({ zelle }: { zelle: Zelle | undefined }) {
+    if (!zelle) {
+        return (
+            <span className="muted" title="noch nicht entschieden">
+                –<span className="sr-only"> noch nicht entschieden</span>
+            </span>
+        );
+    }
+    if (!zelle.length) {
+        return <Badge cls="neutral" sym="○" text="kein Erlass" />;
+    }
+    return zelle.map((d) => (
+        <div key={d.vid}>
+            <Link href={link('dokument', d.vid)}>
+                {[d.nummer, d.titel].filter(Boolean).join(' ')}
+            </Link>
+        </div>
+    ));
+}
