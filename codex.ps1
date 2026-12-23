@@ -4,6 +4,7 @@
 
 .DESCRIPTION
     .\codex.cmd                baut das Image aus diesem Verzeichnis, startet Codex und öffnet den Browser
+    .\codex.cmd aktualisieren  holt zuerst den neuesten Stand von main, dann wie oben
     .\codex.cmd status         zeigt die laufenden Dienste
     .\codex.cmd protokoll      zeigt das Protokoll der Anwendung (beenden mit Ctrl+C)
     .\codex.cmd konto          legt ein Konto an, fragt nach E-Mail, Name und Rolle
@@ -14,7 +15,7 @@
 #>
 param(
     [Parameter(Position = 0)]
-    [ValidateSet('start', 'status', 'protokoll', 'konto', 'stopp')]
+    [ValidateSet('start', 'aktualisieren', 'status', 'protokoll', 'konto', 'stopp')]
     [string] $Aktion = 'start',
 
     # Browser nach dem Start nicht öffnen
@@ -36,6 +37,29 @@ function Stop-WithMessage([string] $Text) {
 function Invoke-Compose {
     # --env-file: sonst liest Compose auch eine .env der Entwicklung im Hauptverzeichnis
     & docker compose --project-name $project --env-file $envFile --file $composeFile @args
+}
+
+# Neuesten Stand von main holen; eigene Änderungen werden nie überschrieben
+function Update-Source {
+    if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
+        Stop-WithMessage 'Git ist nicht installiert: https://git-scm.com/download/win'
+    }
+    $changes = @(& git -C $PSScriptRoot status --porcelain --untracked-files=no)
+    if ($LASTEXITCODE -ne 0) { Stop-WithMessage "Kein Git-Verzeichnis: $PSScriptRoot" }
+    if ($changes.Count -gt 0) {
+        Stop-WithMessage ("Es gibt eigene Änderungen, darum wurde nichts geholt:`n" + ($changes -join "`n"))
+    }
+
+    # Das Repository ist öffentlich: über https lesen, auch wenn als Quelle SSH eingetragen ist
+    $source = (& git -C $PSScriptRoot remote get-url origin) -replace '^git@github\.com:', 'https://github.com/'
+    & git -C $PSScriptRoot fetch $source '+refs/heads/main:refs/remotes/origin/main'
+    if ($LASTEXITCODE -ne 0) { Stop-WithMessage 'Der neueste Stand liess sich nicht holen, siehe Meldung oben.' }
+    & git -C $PSScriptRoot switch main
+    if ($LASTEXITCODE -ne 0) { Stop-WithMessage 'Der Wechsel auf main ist gescheitert, siehe Meldung oben.' }
+    & git -C $PSScriptRoot merge --ff-only refs/remotes/origin/main
+    if ($LASTEXITCODE -ne 0) {
+        Stop-WithMessage 'main enthält eigene Commits und liess sich nicht aktualisieren, siehe Meldung oben.'
+    }
 }
 
 # Passwort bereitstellen: vorhandene Datei, bisheriges Verzeichnis oder neu
@@ -78,6 +102,13 @@ if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
 & docker version --format '{{ .Server.Version }}' | Out-Null
 if ($LASTEXITCODE -ne 0) {
     Stop-WithMessage 'Docker läuft nicht. Bitte Docker Desktop starten und den Befehl wiederholen.'
+}
+
+if ($Aktion -eq 'aktualisieren') {
+    Update-Source
+    # Ab hier gilt das eben geholte Skript
+    & $PSCommandPath start -OhneBrowser:$OhneBrowser
+    exit $LASTEXITCODE
 }
 
 if ($Aktion -eq 'start') {
