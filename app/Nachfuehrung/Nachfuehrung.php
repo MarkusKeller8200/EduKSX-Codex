@@ -49,8 +49,12 @@ final class Nachfuehrung
             try {
                 $source = $isFederal ? $this->fedlex : $this->zhlex;
                 foreach ($this->unknown($act, $isFederal ? ($versions[$act->id] ?? []) : $this->zhlex->versions($act)) as $version) {
+                    $values = $source->fetch($version);
+                    if ($values['valid_from'] > now()->toDateString()) {
+                        continue;   // künftige Nachträge erst, wenn sie gelten
+                    }
                     if (! $dry) {
-                        $this->store($act, $source->fetch($version));
+                        $this->store($act, $values);
                     }
                     $result['neu'][] = "{$act->getAttribute('citation')} {$act->title}: ".($isFederal ? 'Stand '.Felder::displayDate($version['ab'] ?? null) : "Nachtrag {$version['nummer']}");
                 }

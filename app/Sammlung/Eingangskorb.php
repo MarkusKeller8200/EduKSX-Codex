@@ -60,7 +60,12 @@ final class Eingangskorb
         if (! $sure) {
             return $result('vorschlag', $item->legal_act_id !== null ? "Vorschlag: neue Fassung, {$item->reason}." : "Vorschlag: neuer Erlass «{$item->title}». ".ucfirst((string) $item->reason).'.');
         }
-        $this->file($item, false, true, $userId);
+        try {
+            $this->file($item, false, true, $userId);
+        } catch (ValidationException $e) {
+            // z. B. ähnlicher Erlass vorhanden: wartet auf die Redaktion, die übrigen Dateien laufen weiter
+            return $result('vorschlag', "Noch nicht eingeordnet: {$e->getMessage()}");
+        }
         if ($publisher->getAttribute('intake_mode') === 'publish') {
             try {
                 $this->publish($item);

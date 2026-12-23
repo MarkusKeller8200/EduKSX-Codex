@@ -86,6 +86,10 @@ final class NachfuehrungTest extends BestandTestCase
             "www.zh.ch{$path}135.html" => Http::response($page('135', '01.11.2026')),
             'www.notes.zh.ch/*' => Http::response((string) file_get_contents(base_path('tests/Fixtures/reglement.pdf'))),
         ]);
+        // vor dem Publikationsdatum noch kein Vorschlag, sonst gälte der Nachtrag zu früh
+        $this->travelTo('2026-10-31 09:00:00');
+        $this->assertSame([], app(Nachfuehrung::class)->run(false, ['LS 412.107'])['neu']);
+        $this->travelTo('2026-12-23 09:00:00');
         app(Nachfuehrung::class)->run(false, ['LS 412.107']);
         $draft = Nachfuehrung::pending()->sole();
         $this->assertSame(['Nachtrag 135', '2026-11-01', null, 5], [$draft->label, $draft->valid_from, $draft->text_markdown, $draft->getAttribute('page_count')]);

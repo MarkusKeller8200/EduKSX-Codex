@@ -9,6 +9,7 @@ use App\Models\Publisher;
 use App\Models\Rubrik;
 use App\Models\User;
 use App\Sammlung\Erlasse;
+use App\Sammlung\Muster;
 use App\Sammlung\PdfText;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -97,6 +98,18 @@ final class EingangskorbTest extends BestandTestCase
             $this->upload($name, $this->pdf("j{$i}"))->assertJsonPath('dateien.0.ergebnis', 'vorschlag');
         }
         $this->assertSame($act->id, Eingang::query()->where('file_name', 'like', 'T%')->sole()->legal_act_id);
+    }
+
+    /** Zwei Erlasse gleichen Titels: Es ist offen, welcher gemeint ist. Die Datei wartet, das Hochladen bricht nicht ab. */
+    public function test_mehrdeutige_benennung_wartet_statt_abzubrechen(): void
+    {
+        $section = Rubrik::query()->where('publisher_id', $this->publisher->id)->firstOrFail();
+        $title = (string) Muster::entries()->first(fn ($m): bool => ! Erlass::query()->where('publisher_id', $this->publisher->id)->where('title', 'ilike', "%{$m->title}%")->exists())?->title;
+        foreach ([1, 2] as $n) {
+            app(Erlasse::class)->create($this->publisher, ['title' => $title, 'order_number' => null, 'section_id' => $section->id, 'act_type' => 'non_legislative', 'document_class' => 'B', 'issuer' => null], ['label' => "erfasst {$n}"], true, true, null);
+        }
+        $this->upload("{$title}.pdf", $this->pdf('m'))->assertOk()->assertJsonPath('dateien.0.ergebnis', 'vorschlag');
+        $this->assertSame('pending', Eingang::query()->sole()->status);
     }
 
     public function test_zip_mit_markdown_doppelten_und_fremden_dateien(): void
