@@ -11,6 +11,7 @@ use EduKSX\Core\Auth\PasswordRules;
 use EduKSX\Core\Http\SearchIndex;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Connection;
 use Illuminate\Database\Events\ConnectionEstablished;
 use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Http\Request;
@@ -34,7 +35,8 @@ class AppServiceProvider extends ServiceProvider
         // Schema «codex» anlegen, falls es fehlt (DB-Standard E2); auch für schon offene Verbindungen
         Event::listen(fn (ConnectionEstablished $event) => PostgresSchema::ensureFor($event->connection));
         foreach (DB::getConnections() as $connection) {
-            PostgresSchema::ensureFor($connection);
+            // erst mit der ersten Abfrage: Sonst entstünde hier eine Verbindung, auch beim Bau des Images ohne Datenbank
+            $connection->beforeExecuting(fn (string $sql, array $bindings, Connection $db) => PostgresSchema::ensureFor($db));
         }
 
         // Kopfzeile erst nach den Kopfzeilen von eduksx/core vervollständigen

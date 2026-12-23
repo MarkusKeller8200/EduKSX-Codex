@@ -8,7 +8,8 @@ mkdir -p storage/app/private/erlasse storage/app/public storage/framework/cache/
     storage/framework/sessions storage/framework/views storage/logs
 
 # Geheimnisse aus Dateien: NAME_FILE=/pfad setzt NAME auf den Inhalt der Datei. Der Wert erscheint nie in der Ausgabe.
-for name in $(env | sed -n 's/^\([A-Z0-9_]*\)_FILE=.*/\1/p' | grep -vx COMPOSE); do
+# Nur Namen der Anwendung: SSL_CERT_FILE oder COMPOSE_FILE meinen etwas anderes.
+for name in $(env | sed -n -E 's/^((APP|DB|MAIL|CODEX|EDUKSX)_[A-Z0-9_]*)_FILE=.*/\1/p'); do
     file="$(printenv "${name}_FILE")"
     if [ -r "$file" ]; then
         value="$(cat "$file")"

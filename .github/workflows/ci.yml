@@ -117,28 +117,6 @@ jobs:
         if: failure()
         run: .github/scripts/report-failure.sh /tmp/ci-output.txt 'CI-Prüfung fehlgeschlagen'
 
-  image:
-    # Das Image wird gebaut und gestartet, aber nicht veröffentlicht: Betrieb und Registry sind noch nicht entschieden.
-    if: ${{ !github.event.pull_request.draft }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    env:
-      CODEX_DB_PASSWORD: codex # nur für diesen Lauf
-    steps:
-      - name: Quellcode
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Image bauen
-        run: docker compose -f docker/compose.yaml build
-
-      - name: Image starten und prüfen
-        run: |
-          docker compose -f docker/compose.yaml up -d --wait --wait-timeout 240 || { docker compose -f docker/compose.yaml logs; exit 1; }
-          curl -sSf http://127.0.0.1:8080/health
-          curl -sSf -o /dev/null http://127.0.0.1:8080/
-
   core-version:
     # Hinweis, keine Sperre: gesperrte Version von eduksx/core mit dem neuesten Core-Tag vergleichen
     runs-on: ubuntu-latest

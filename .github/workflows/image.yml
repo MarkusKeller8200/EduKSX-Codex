@@ -1,0 +1,37 @@
+name: image
+
+# Image bauen und mit PostgreSQL starten, aber nicht veröffentlichen: Betrieb und Registry sind noch nicht entschieden.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CODEX_DB_PASSWORD: codex # nur für diesen Lauf
+    steps:
+      - name: Quellcode
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Image bauen
+        run: docker compose -f docker/compose.yaml build
+
+      - name: Image starten und prüfen
+        run: |
+          docker compose -f docker/compose.yaml up -d --wait --wait-timeout 240 || { docker compose -f docker/compose.yaml logs; exit 1; }
+          curl -sSf http://127.0.0.1:8080/health
+          curl -sSf -o /dev/null http://127.0.0.1:8080/
