@@ -24,16 +24,27 @@ Aktuelle Version: siehe [VERSION](VERSION) und [CHANGELOG.md](CHANGELOG.md). Bis
 
 ## Lokal starten
 
-Mit Docker, ohne weitere Werkzeuge:
+Unter Windows mit Docker Desktop, ohne weitere Werkzeuge:
+
+```powershell
+.\codex.cmd             # baut das Image, startet Codex und öffnet den Browser; ebenso nach jedem git pull
+.\codex.cmd konto       # erstes Konto anlegen
+.\codex.cmd status      # laufende Dienste; auch: protokoll, stopp
+```
+
+Das Skript erzeugt beim ersten Mal ein Passwort für die Datenbank in `docker/.env` (nicht im Repository, bitte aufbewahren).
+Lief Codex bisher aus einem anderen Verzeichnis, übernimmt es dessen Passwort, und die Daten bleiben erhalten. Danach nur
+noch aus einem Verzeichnis starten.
+
+Unter macOS und Linux:
 
 ```bash
 CODEX_DB_PASSWORD=ein-passwort docker compose -f docker/compose.yaml up -d --build
 docker compose -f docker/compose.yaml exec app php artisan codex:konto admin@schule.example "Vorname Name" --rolle=admin
 ```
 
-In PowerShell zuerst `$env:CODEX_DB_PASSWORD = "ein-passwort"` setzen. Die Anwendung läuft danach auf
-<http://localhost:8080>. Der zweite Befehl gibt einen Link aus, mit dem Sie das Passwort setzen; beim ersten Anmelden
-richten Sie den zweiten Faktor ein.
+Die Anwendung läuft danach auf <http://localhost:8080>. Das Anlegen des Kontos gibt einen Link aus, mit dem Sie das
+Passwort setzen; beim ersten Anmelden richten Sie den zweiten Faktor ein.
 
 Für die Entwicklung mit PHP 8.5, Composer, Node.js 26 und PostgreSQL 18:
 

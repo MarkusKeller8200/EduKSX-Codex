@@ -1,7 +1,7 @@
 # EduKSX-Codex – Projektstand
 
 > Stand 2026-12-23 (22:00): Der Prototyp «Rechtssammlung» ist als Anwendung umgesetzt (Meilensteine 0.1.0 bis 0.4.0), dazu
-> Aufnahme, Muster und Betrieb (0.5.0). Alles liegt als Pull Request #33 zur Prüfung bereit. Als Nächstes folgen Merge, Beta-Test und das erste Release.
+> Aufnahme, Muster und Betrieb (0.5.0). Alles ist seit dem 23.12.2026 auf `main` (#33). Als Nächstes folgen Beta-Test und das erste Release.
 
 ## Umgesetzt
 
