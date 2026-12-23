@@ -3,10 +3,12 @@
 #   CODEX_DB_PASSWORD=… docker compose -f docker/compose.yaml up -d --build
 #
 # Die Anwendung lauscht nur auf 127.0.0.1:${CODEX_PORT:-8080}; davor gehört ein Proxy mit HTTPS.
+# Der Projektname gehört zu den Namen der Volumes: nicht ändern, sonst startet Codex mit leeren Daten.
 name: codex
 
 services:
     app:
+        container_name: ${CODEX_CONTAINER:-eduksx-codex}
         build:
             context: ..
         image: ${CODEX_IMAGE:-eduksx-codex:lokal}
@@ -30,6 +32,7 @@ services:
 
     # Geplante Aufgaben: Mitteilungen, Löschfristen, Aufräumen der Protokolle
     zeitplan:
+        container_name: ${CODEX_CONTAINER:-eduksx-codex}-zeitplan
         image: ${CODEX_IMAGE:-eduksx-codex:lokal}
         restart: unless-stopped
         depends_on:
@@ -63,6 +66,7 @@ services:
             disable: true
 
     db:
+        container_name: ${CODEX_CONTAINER:-eduksx-codex}-db
         image: postgres:18
         restart: unless-stopped
         environment:
