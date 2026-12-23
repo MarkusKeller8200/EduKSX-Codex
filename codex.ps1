@@ -12,6 +12,9 @@
 
     Das Passwort der Datenbank steht in docker\.env. Fehlt die Datei, übernimmt das Skript sie aus dem Verzeichnis,
     aus dem Codex bisher gestartet wurde. Gibt es noch keine Daten, erzeugt es ein neues Passwort.
+
+    Codex lief früher in Docker als Gruppe «codex». Der erste Start kopiert deren Daten in die Gruppe «eduksx-codex»
+    und entfernt die alten Container. Die alten Volumes bleiben unverändert als Sicherung stehen.
 #>
 param(
     [Parameter(Position = 0)]
@@ -27,7 +30,10 @@ $ErrorActionPreference = 'Continue'
 
 $composeFile = Join-Path $PSScriptRoot 'docker/compose.yaml'
 $envFile = Join-Path $PSScriptRoot 'docker/.env'
-$project = if ($env:COMPOSE_PROJECT_NAME) { $env:COMPOSE_PROJECT_NAME } else { 'codex' }
+$project = if ($env:COMPOSE_PROJECT_NAME) { $env:COMPOSE_PROJECT_NAME } else { 'eduksx-codex' }
+
+# Früherer Name der Gruppe. Mit eigenem Projektnamen (Proben) nur auf ausdrückliche Angabe, sonst träfe es das echte Codex.
+$formerProject = if ($env:CODEX_BISHER) { $env:CODEX_BISHER } elseif ($project -eq 'eduksx-codex') { 'codex' }
 
 function Stop-WithMessage([string] $Text) {
     Write-Host $Text -ForegroundColor Red
@@ -37,6 +43,84 @@ function Stop-WithMessage([string] $Text) {
 function Invoke-Compose {
     # --env-file: sonst liest Compose auch eine .env der Entwicklung im Hauptverzeichnis
     & docker compose --project-name $project --env-file $envFile --file $composeFile @args
+}
+
+function Get-ProjectContainer([string] $Name, [switch] $Running) {
+    if (-not $Name) { return }
+    $filter = @('--quiet', '--filter', "label=com.docker.compose.project=$Name")
+    if (-not $Running) { $filter += '--all' }
+    & docker ps @filter
+    if ($LASTEXITCODE -ne 0) { Stop-WithMessage 'Docker gibt keine Auskunft über die Container.' }
+}
+
+function Get-VolumeName {
+    & docker volume ls --quiet
+    if ($LASTEXITCODE -ne 0) { Stop-WithMessage 'Docker gibt keine Auskunft über die vorhandenen Daten.' }
+}
+
+# Daten der früheren Gruppe einmalig in die neue kopieren und die alten Container ablösen.
+# Die alten Volumes werden nur gelesen. Gelingt etwas nicht, läuft die frühere Gruppe weiter.
+function Move-FormerProject {
+    if (-not $formerProject) { return }
+
+    # Das Hilfsvolume gibt es nur während des Kopierens: Steht es noch da, wurde der letzte Versuch abgebrochen
+    $marker = "${project}_umzug"
+    $volumes = @(Get-VolumeName)
+    $interrupted = $volumes -contains $marker
+    $containers = @(Get-ProjectContainer $formerProject)
+
+    if ($volumes -contains "${project}_codex-datenbank" -and -not $interrupted) {
+        if (@(Get-ProjectContainer $formerProject -Running).Count -gt 0) {
+            Stop-WithMessage ("Daneben läuft noch die frühere Gruppe «$formerProject». Bitte in Docker Desktop anhalten " +
+                'und den Befehl wiederholen.')
+        }
+        return
+    }
+    if ($volumes -notcontains "${formerProject}_codex-datenbank") { return }
+
+    Write-Host "Daten der Gruppe «$formerProject» nach «$project» kopieren …"
+    $names = @('codex-storage', 'codex-eingang', 'codex-datenbank' |
+            Where-Object { $volumes -contains "${formerProject}_$_" })
+    $running = @(Get-ProjectContainer $formerProject -Running)
+    $moved = $false
+    try {
+        & docker volume create $marker | Out-Null
+        if ($LASTEXITCODE -ne 0) { return }
+        if ($running.Count -gt 0) {
+            # PostgreSQL braucht Zeit, um sauber zu schliessen
+            & docker stop -t 60 @running | Out-Null
+            if ($LASTEXITCODE -ne 0) { return }
+        }
+        foreach ($name in $names) {
+            $target = "${project}_$name"
+            if ($volumes -contains $target) {
+                # unvollständig, aus dem abgebrochenen Versuch
+                & docker volume rm $target | Out-Null
+                if ($LASTEXITCODE -ne 0) { return }
+            }
+            & docker volume create --label "com.docker.compose.project=$project" `
+                --label "com.docker.compose.volume=$name" $target | Out-Null
+            if ($LASTEXITCODE -ne 0) { return }
+            & docker run --rm --network none --entrypoint cp --volume "${formerProject}_${name}:/alt:ro" `
+                --volume "${target}:/neu" postgres:18 --archive /alt/. /neu/
+            if ($LASTEXITCODE -ne 0) { return }
+        }
+        & docker volume rm $marker | Out-Null
+        if ($LASTEXITCODE -ne 0) { return }
+        $moved = $true
+    } finally {
+        if (-not $moved) {
+            if ($running.Count -gt 0) { & docker start @running | Out-Null }
+            Stop-WithMessage ("Die Daten liessen sich nicht kopieren, siehe Meldung oben. " +
+                "Die Gruppe «$formerProject» und ihre Daten sind unverändert.")
+        }
+    }
+
+    if ($containers.Count -gt 0) { & docker rm @containers | Out-Null }
+    if (@(& docker network ls --quiet --filter "name=^${formerProject}_default$").Count -gt 0) {
+        & docker network rm "${formerProject}_default" | Out-Null
+    }
+    Write-Host "Die bisherigen Daten bleiben als Sicherung stehen: Volumes ${formerProject}_…"
 }
 
 # Neuesten Stand von main holen; eigene Änderungen werden nie überschrieben
@@ -66,7 +150,7 @@ function Update-Source {
 function Initialize-EnvFile {
     if (Test-Path -LiteralPath $envFile) { return }
 
-    $containers = @(& docker ps --all --quiet --filter "label=com.docker.compose.project=$project")
+    $containers = @(Get-ProjectContainer $project) + @(Get-ProjectContainer $formerProject)
     foreach ($container in $containers) {
         # Alle Labels lesen: Anführungszeichen im Format gehen unter Windows PowerShell 5.1 verloren
         $labels = (& docker inspect --format '{{ json .Config.Labels }}' $container) | ConvertFrom-Json
@@ -79,11 +163,11 @@ function Initialize-EnvFile {
         }
     }
 
-    $volume = "${project}_codex-datenbank"
-    $volumes = @(& docker volume ls --quiet)
-    if ($LASTEXITCODE -ne 0) { Stop-WithMessage 'Docker gibt keine Auskunft über die vorhandenen Daten.' }
-    if ($containers.Count -gt 0 -or $volumes -contains $volume) {
-        Stop-WithMessage ("Es gibt bereits Daten ($volume), aber kein Passwort dazu.`n" +
+    $volumes = @(Get-VolumeName | Where-Object {
+            $_ -eq "${project}_codex-datenbank" -or ($formerProject -and $_ -eq "${formerProject}_codex-datenbank")
+        })
+    if ($containers.Count -gt 0 -or $volumes.Count -gt 0) {
+        Stop-WithMessage ("Es gibt bereits Daten ($($volumes -join ', ')), aber kein Passwort dazu.`n" +
             "Bitte die bisherige Datei docker\.env nach $envFile kopieren und den Befehl wiederholen.")
     }
 
@@ -123,6 +207,8 @@ switch ($Aktion) {
         Write-Host 'Image bauen (beim ersten Mal einige Minuten) …'
         Invoke-Compose build
         if ($LASTEXITCODE -ne 0) { Stop-WithMessage 'Das Image liess sich nicht bauen, siehe Meldung oben.' }
+
+        Move-FormerProject
 
         Write-Host 'Codex starten …'
         Invoke-Compose up --detach --wait

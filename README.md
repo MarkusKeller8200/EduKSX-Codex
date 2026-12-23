@@ -33,7 +33,8 @@ Unter Windows mit Docker Desktop, ohne weitere Werkzeuge:
 .\codex.cmd status             # laufende Dienste; auch: protokoll, stopp
 ```
 
-Beide Dateien lassen sich auch doppelklicken. Der Container heisst `eduksx-codex`.
+Beide Dateien lassen sich auch doppelklicken. In Docker Desktop heissen Gruppe und Container `eduksx-codex`. Lief Codex
+noch als Gruppe «codex», kopiert das Skript deren Daten beim ersten Start und lässt die alten Volumes als Sicherung stehen.
 
 Das Skript erzeugt beim ersten Mal ein Passwort für die Datenbank in `docker/.env` (nicht im Repository, bitte aufbewahren).
 Lief Codex bisher aus einem anderen Verzeichnis, übernimmt es dessen Passwort, und die Daten bleiben erhalten. Danach nur
