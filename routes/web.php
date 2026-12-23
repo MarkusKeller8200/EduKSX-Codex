@@ -15,6 +15,7 @@ use App\Http\Controllers\EinbettungController;
 use App\Http\Controllers\InfoController;
 use App\Http\Controllers\NachbauController;
 use App\Http\Controllers\PruefstandController;
+use App\Http\Controllers\Redaktion\EingangController;
 use App\Http\Controllers\Redaktion\ImportController;
 use App\Http\Controllers\Redaktion\InhalteController;
 use App\Http\Controllers\Redaktion\KampagnenController;
@@ -188,6 +189,17 @@ Route::prefix('redaktion')->middleware(['auth', 'zweiter-faktor', 'can:content.e
             Route::put('/erlasse/{id}/fassungen/{version}/publizieren', 'publish')->name('fassung.publizieren');
             Route::delete('/erlasse/{id}/fassungen/{version}', 'destroyVersion')->name('fassung.loeschen');
         });
+    });
+    Route::controller(EingangController::class)->prefix('sammlungen/{org}/eingang')->whereUuid('id')->group(function (): void {
+        Route::get('/', 'show')->name('eingang');
+        Route::post('/', 'store')->name('eingang.aufnehmen');
+        Route::put('/einstellung', 'settings')->name('eingang.einstellung');
+        Route::put('/freigeben', 'publishAll')->name('eingang.freigeben');
+        Route::put('/{id}', 'file')->name('eingang.einordnen');
+        Route::put('/{id}/publizieren', 'publish')->name('eingang.publizieren');
+        Route::put('/{id}/zuruecknehmen', 'undo')->name('eingang.zuruecknehmen');
+        Route::delete('/{id}', 'destroy')->name('eingang.verwerfen');
+        Route::get('/{id}/pdf', 'pdf')->name('eingang.pdf');
     });
     Route::controller(MusterController::class)->prefix('sammlungen/{org}/muster')->whereUuid('entry')->group(function (): void {
         Route::get('/', 'show')->name('muster');

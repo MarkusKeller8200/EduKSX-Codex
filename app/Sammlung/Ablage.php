@@ -19,17 +19,24 @@ final class Ablage
     /** @return array{file_type: string, file_size: int, file_sha256: string, storage_reference: string} */
     public static function store(UploadedFile $file): array
     {
-        $path = (string) $file->getRealPath();
-        if (file_get_contents($path, length: 5) !== '%PDF-') {
+        $content = (string) $file->get();
+        if (! str_starts_with($content, '%PDF-')) {
             throw ValidationException::withMessages(['datei' => 'Die Datei ist kein PDF.']);
         }
-        $hash = (string) hash_file('sha256', $path);
+
+        return self::put($content);
+    }
+
+    /** @return array{file_type: string, file_size: int, file_sha256: string, storage_reference: string} */
+    public static function put(string $content): array
+    {
+        $hash = hash('sha256', $content);
         $name = substr($hash, 0, 2)."/{$hash}.pdf";
         if (! Storage::disk(self::DISK)->exists($name)) {
-            Storage::disk(self::DISK)->putFileAs(dirname($name), $file, basename($name));
+            Storage::disk(self::DISK)->put($name, $content);
         }
 
-        return ['file_type' => 'PDF', 'file_size' => (int) $file->getSize(), 'file_sha256' => $hash, 'storage_reference' => $name];
+        return ['file_type' => 'PDF', 'file_size' => strlen($content), 'file_sha256' => $hash, 'storage_reference' => $name];
     }
 
     public static function read(string $reference): ?string

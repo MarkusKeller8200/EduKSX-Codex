@@ -44,6 +44,8 @@ type Eigenschaften = {
     klassen: Auswahl;
     stufen: Auswahl;
     hinweise: string[];
+    /** Dokumente im Eingangskorb, die auf einen Entscheid warten */
+    eingang: number;
 };
 
 const FARBE: Record<string, [Ton, string]> = {
@@ -83,6 +85,10 @@ export default function Sammlung(p: Eigenschaften) {
                     <a className="btn" href={`/org/${p.sammlung.key}`}>
                         Öffentliche Ansicht
                     </a>{' '}
+                    <Link className="btn" href={`${adresse}/eingang`}>
+                        Eingangskorb
+                        {p.eingang ? ` (${p.eingang})` : ''}
+                    </Link>{' '}
                     <Link className="btn" href={`${adresse}/muster`}>
                         Mustersystematik
                     </Link>{' '}

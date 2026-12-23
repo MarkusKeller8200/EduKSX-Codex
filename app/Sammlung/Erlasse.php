@@ -136,20 +136,31 @@ final class Erlasse
     /** Dieselbe Datei zweimal in einer Sammlung ist immer ein Versehen (CX14). */
     private function assertNew(Publisher $publisher, ?string $hash): void
     {
-        $title = $hash === null ? null : DB::table('act_versions')->join('legal_acts', 'legal_acts.id', '=', 'legal_act_id')->where('publisher_id', $publisher->id)
-            ->whereNull('legal_acts.deleted_at')->where('file_sha256', $hash)->value('title');
+        $title = $hash === null ? null : $this->holder($publisher, $hash);
         if ($title !== null) {
             throw ValidationException::withMessages(['datei' => "Genau diese Datei gehört schon zu «{$title}»."]);
         }
     }
 
+    /** Titel des Erlasses, zu dem genau diese Datei schon gehört */
+    public function holder(Publisher $publisher, string $hash): ?string
+    {
+        return DB::table('act_versions')->join('legal_acts', 'legal_acts.id', '=', 'legal_act_id')->where('publisher_id', $publisher->id)
+            ->whereNull('legal_acts.deleted_at')->where('file_sha256', $hash)->value('title');
+    }
+
+    /** Titel ohne Jahrzahlen, Daten und Satzzeichen, zum Vergleichen */
+    public static function core(string $title): string
+    {
+        return trim((string) preg_replace('/[^a-z]+/', ' ', (string) preg_replace('/\b(vom|stand|fassung|version|v)\b/', ' ', Titelsuche::normalize($title))));
+    }
+
     /** Gleicher Titel, wenn man Jahrzahlen, Daten und Satzzeichen weglässt */
     private function similar(Publisher $publisher, string $title): ?Erlass
     {
-        $core = fn (string $t): string => trim((string) preg_replace('/[^a-z]+/', ' ', (string) preg_replace('/\b(vom|stand|fassung|version|v)\b/', ' ', Titelsuche::normalize($t))));
-        $wanted = $core($title);
+        $wanted = self::core($title);
 
-        return $wanted === '' ? null : Erlass::query()->where('publisher_id', $publisher->id)->whereNull('deleted_at')->get()->first(fn (Erlass $a): bool => $core($a->title) === $wanted);
+        return $wanted === '' ? null : Erlass::query()->where('publisher_id', $publisher->id)->whereNull('deleted_at')->get()->first(fn (Erlass $a): bool => self::core($a->title) === $wanted);
     }
 
     private function key(Publisher $publisher, string $title): string

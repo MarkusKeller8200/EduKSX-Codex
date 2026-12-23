@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Redaktion;
 
 use App\Bestand\Felder;
 use App\Http\Controllers\Controller;
+use App\Models\Eingang;
 use App\Models\Erlass;
 use App\Models\Fassung;
 use App\Models\Publisher;
@@ -27,12 +28,12 @@ final class SammlungController extends Controller
     use GehoertZurSammlung;
 
     /** Dokumentarten kommunaler Sammlungen (act_type) */
-    private const TYPES = [
+    public const TYPES = [
         'municipal_act' => 'Gemeindeerlass', 'authority_act' => 'Behördenerlass', 'contract' => 'Vertrag', 'zoning_plan' => 'Raumplan',
         'non_legislative' => 'nicht rechtsetzend', 'not_in_collection' => 'gehört nicht in die Rechtssammlung', 'unclear' => 'unklar',
     ];
 
-    private const CLASSES = ['A' => 'A – Rechtserlass', 'A/B' => 'A/B', 'B' => 'B – verbindliches Führungsdokument', 'C' => 'C – ergänzendes Dokument', 'none' => 'keiner', 'unclear' => 'unklar'];
+    public const CLASSES = ['A' => 'A – Rechtserlass', 'A/B' => 'A/B', 'B' => 'B – verbindliches Führungsdokument', 'C' => 'C – ergänzendes Dokument', 'none' => 'keiner', 'unclear' => 'unklar'];
 
     public function __construct(private readonly Erlasse $acts) {}
 
@@ -54,6 +55,7 @@ final class SammlungController extends Controller
                     'pdf' => $v->storage_reference !== null || str_starts_with((string) $v->file_url, 'https://'),
                 ])->values()->all(),
             ])->all(),
+            'eingang' => Eingang::query()->where('publisher_id', $publisher->id)->where('status', 'pending')->count(),
             'arten' => self::TYPES, 'klassen' => self::CLASSES, 'stufen' => Fassung::STATUSES,
             'hinweise' => EigenesCss::warnings((string) $publisher->getAttribute('embed_css')),
         ]);

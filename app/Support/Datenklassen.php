@@ -80,6 +80,9 @@ final class Datenklassen
             'public' => 'norm_hierarchy_id node_key level_index legal_act_id citation title act_kind note external_url match_pattern exclusion_pattern position',
             'internal' => 'id extra',
         ],
+        'intake_documents' => [
+            'internal' => 'id publisher_id file_name file_size file_sha256 storage_reference source status auto_filed reason title order_number section_id act_type document_class valid_from resolved_on issuer template_entry_id legal_act_id act_version_id text_markdown text_draft page_count undo created_at created_by_id updated_at decided_at decided_by_id',
+        ],
         'invitation_tokens' => [
             'internal' => 'created_at',
             'personal' => 'email',
@@ -156,7 +159,7 @@ final class Datenklassen
         ],
         'publishers' => [
             'public' => 'owner_platform_id publisher_key level authority publisher_type name short_name district municipality_id school_community_id seat website_url legal_collection_url menu_path other_entries structure_note numbering_note is_embeddable has_pdf_preview appearance captured_on position embed_css',
-            'internal' => 'id text_notice created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id extra',
+            'internal' => 'id text_notice intake_mode created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id extra',
         ],
         'reference_data' => [
             'public' => 'data_key value',
