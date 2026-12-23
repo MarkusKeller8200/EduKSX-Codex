@@ -12,7 +12,7 @@ return [
         'name' => 'EduKSX-Codex',
         'operation_mode' => 'central',
         'api_versions' => ['v1'],
-        'scopes_offered' => [],
+        'scopes_offered' => ['codex:content_imports.read', 'codex:content_imports.write'],
         'scopes_required' => [],
         'roles' => [],
         'events_emitted' => [],
@@ -47,6 +47,22 @@ return [
     'auth' => [
         'local' => true,
         'login_path' => '/anmelden',
+        'admin_paths' => ['admin', 'admin/*'],
+        'step_up_minutes' => 10,
+    ],
+
+    // Dienstkonten: nur Import als Entwurf; veröffentlicht wird immer durch einen Menschen (CDX-F-23)
+    'service_accounts' => [
+        'scopes' => [
+            'codex:content_imports.read' => 'Lieferungen und Prüfberichte lesen',
+            'codex:content_imports.write' => 'Inhalte prüfen und als Entwurf liefern',
+        ],
+        'scope_abilities' => [
+            'codex:content_imports.read' => 'administration.access',
+            'codex:content_imports.write' => 'administration.access',
+        ],
+        'ability' => 'administration.access',
+        'manage_all_ability' => 'administration.access',
     ],
 
     // Suchmaschinen: nur in der Produktion, nur diese Seiten und nur mit CODEX_SUCHMASCHINEN=true (AppServiceProvider)

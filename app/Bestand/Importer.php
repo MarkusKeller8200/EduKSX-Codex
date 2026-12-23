@@ -513,7 +513,7 @@ final class Importer
                         throw new RuntimeException("Hinweis in «{$key}» hat unbekannte Angaben: {$row['extra']}");
                     }
                     unset($row['extra']);
-                    $this->add('guide_topic_notes', ['id' => self::id('guide_topic_notes', "{$key}:{$n}"), 'parent_guide_topic_id' => $id, 'position' => $n, ...$row]);
+                    $this->add('guide_topic_notes', ['id' => self::id('guide_topic_notes', "{$key}:{$n}"), 'parent_guide_topic_id' => $id, 'position' => $n, 'retrieved_at' => $spec['notes'][$n]['retrieved_at'] ?? null, ...$row]);
                 }
             }
         }

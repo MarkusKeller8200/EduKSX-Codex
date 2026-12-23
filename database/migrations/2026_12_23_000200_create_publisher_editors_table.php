@@ -14,6 +14,7 @@ return new class extends Migration
             $t->foreignUuid('publisher_id')->constrained('publishers')->cascadeOnDelete();
             $t->timestampTz('created_at')->useCurrent();
             $t->primary(['user_id', 'publisher_id']);
+            $t->index('publisher_id');
         });
     }
 

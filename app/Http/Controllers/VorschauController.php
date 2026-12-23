@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Middleware\ContentSecurityPolicy;
 use App\Support\Bereiche;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
@@ -47,6 +48,7 @@ class VorschauController extends Controller
         return response($body, 200, [
             'Content-Type' => 'application/pdf', 'Content-Disposition' => 'inline; filename="'.$dokument.'.pdf"',
             'Cache-Control' => 'public, max-age=3600', 'X-Content-Type-Options' => 'nosniff',
+            ContentSecurityPolicy::EMBEDDABLE => '1',
         ]);
     }
 
@@ -69,6 +71,6 @@ class VorschauController extends Controller
 
     private function unavailable(string $url): Response
     {
-        return response()->view('vorschau-nicht-moeglich', ['url' => $url], 502);
+        return response()->view('vorschau-nicht-moeglich', ['url' => $url], 502, [ContentSecurityPolicy::EMBEDDABLE => '1']);
     }
 }

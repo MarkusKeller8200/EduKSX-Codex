@@ -37,3 +37,24 @@ COMMENT ON TABLE reference_data IS 'Stammangaben der Anzeige (Leitfaden, Eckwert
 COMMENT ON COLUMN reference_data.data_key IS 'Schlüssel – z. B. «leitfaden»';
 COMMENT ON COLUMN reference_data.value IS 'Wert – JSON';
 COMMENT ON COLUMN reference_data.updated_at IS 'Geändert am – Zeitpunkt der letzten Änderung (UTC)';
+
+-- Entwurf und Freigabe: die Änderung bleibt beim Importlauf, bis ein Mensch sie freigibt (CDX-F-23)
+ALTER TABLE content_import_items ADD COLUMN payload json;
+ALTER TABLE content_import_items ADD COLUMN publication_status text NOT NULL DEFAULT 'none' CHECK (publication_status IN ('none','draft','published','rejected'));
+ALTER TABLE content_import_items ADD COLUMN decided_at timestamptz;
+ALTER TABLE content_import_items ADD COLUMN decided_by_id uuid;
+CREATE INDEX content_import_items_publication_status_index ON content_import_items (publication_status);
+COMMENT ON COLUMN content_import_items.payload IS 'Inhalt – vollständiger neuer Stand im Importformat';
+COMMENT ON COLUMN content_import_items.publication_status IS 'Freigabe – none=keine Änderung bzw. Probelauf; draft=Entwurf; published=veröffentlicht; rejected=abgelehnt';
+COMMENT ON COLUMN content_import_items.decided_at IS 'Entschieden am – Freigabe oder Ablehnung';
+COMMENT ON COLUMN content_import_items.decided_by_id IS 'Entschieden von – Redaktion (ohne Constraint)';
+
+ALTER TABLE publishers ADD COLUMN embed_css text;
+COMMENT ON COLUMN publishers.embed_css IS 'Eigenes CSS – nur für die Einbettung auf der Website der Gemeinde (CX4), beim Speichern geprüft';
+
+-- Jeder Fremdschlüssel mit Index (DB-Standard E5)
+CREATE INDEX legal_act_topics_topic_id_idx ON legal_act_topics (topic_id);
+CREATE INDEX matrix_cell_acts_legal_act_id_idx ON matrix_cell_acts (legal_act_id);
+CREATE INDEX parent_guide_documents_legal_act_id_idx ON parent_guide_documents (legal_act_id);
+CREATE INDEX parent_guide_topic_hierarchies_norm_hierarchy_id_idx ON parent_guide_topic_hierarchies (norm_hierarchy_id);
+CREATE INDEX school_community_members_municipality_id_idx ON school_community_members (municipality_id);

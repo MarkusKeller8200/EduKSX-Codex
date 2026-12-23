@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Database\PostgresSchema;
 use App\Http\Middleware\ContentSecurityPolicy;
 use App\Models\User;
+use App\Support\Datenklassen;
 use Carbon\CarbonImmutable;
 use EduKSX\Core\Auth\PasswordRules;
 use EduKSX\Core\Http\SearchIndex;
@@ -37,6 +38,8 @@ class AppServiceProvider extends ServiceProvider
         // Kopfzeile erst nach den Kopfzeilen von eduksx/core vervollständigen
         Event::listen(fn (RequestHandled $event) => ContentSecurityPolicy::finalize($event->response));
         SearchIndex::when(fn (): bool => (bool) config('codex.search_engines'));
+
+        Datenklassen::register();
 
         // Rechte (CX2, MV1): geprüft wird immer auf dem Server
         Gate::define('content.edit', fn (User $user): bool => $user->isEditor() && $user->hasTwoFactor());

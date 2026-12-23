@@ -2,12 +2,22 @@
 
 use App\Http\Controllers\CspReportController;
 use App\Http\Controllers\DatenController;
+use App\Http\Controllers\EinbettungController;
 use App\Http\Controllers\InfoController;
 use App\Http\Controllers\NachbauController;
 use App\Http\Controllers\PruefstandController;
 use App\Http\Controllers\SeitenController;
 use App\Http\Controllers\VorschauController;
+use App\Http\Middleware\EnsureAccountActive;
+use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\NoStoreWhenAuthenticated;
+use EduKSX\Core\Http\Middleware\SessionTimeout;
+use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
+use Illuminate\Cookie\Middleware\EncryptCookies;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Route;
+use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 // Rechtssammlung: öffentlich lesbar (CX2)
 Route::controller(SeitenController::class)->group(function (): void {
@@ -59,6 +69,13 @@ Route::controller(DatenController::class)->group(function (): void {
 Route::get('/demo/{org}', [NachbauController::class, 'show'])->name('nachbau');
 Route::get('/demo/{org}/iframe', [NachbauController::class, 'iframe'])->name('nachbau.iframe');
 Route::get('/vorschau/{dokument}', VorschauController::class)->middleware('throttle:pdf')->name('vorschau');
+
+// Einbettung auf fremden Websites (CX3): ohne Sitzung und Cookies
+Route::controller(EinbettungController::class)->prefix('embed')->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, AddQueuedCookiesToResponse::class, EncryptCookies::class, PreventRequestForgery::class, SessionTimeout::class, EnsureAccountActive::class, HandleInertiaRequests::class, NoStoreWhenAuthenticated::class])->group(function (): void {
+    Route::get('/v1/codex.js', 'component')->name('einbettung.baustein');
+    Route::get('/v1/rahmen.js', 'frameScript')->name('einbettung.rahmen');
+    Route::get('/{org}', 'show')->name('einbettung');
+});
 
 // Kleine Angaben der Redaktion direkt in den Ansichten; der Controller prüft das Recht je Organisation
 Route::controller(PruefstandController::class)->prefix('redaktion')->middleware(['auth', 'can:content.edit'])->name('redaktion.')->group(function (): void {
