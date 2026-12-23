@@ -8,6 +8,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Blueprint 0.16.0 übernommen:** Skripte und Workflows aktualisiert, tägliche Prüfung der Abhängigkeiten, Skill
+  `github-ablauf`, Dependabot für Composer, npm und Docker.
 - **Blueprint 0.11.0 übernommen (#11):** Skripte und Workflow auf den finalen Stand gebracht (u. a. Prüfsummen der
   Blueprint-Dateien in `.github/blueprint/DATEIEN`, Schema-Prüfung der Konfiguration, Updates nur aus Releases);
   Renovate für das interne Paket `eduksx/core` (`renovate.json`); `docs/GITHUB-ABLAUF.md` nach Vorlage nachgeführt.
@@ -19,5 +21,17 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Grundgerüst und Bestand (#19, #20, #21):** Laravel 13 mit PHP 8.5, Inertia, React und PostgreSQL; Datenmodell im
+  Schema `codex` und Übernahme des Bestands aus dem Prototyp mit `php artisan codex:bestand`.
+- **Öffentliche Ansichten (#22 bis #27):** alle Ansichten des Prototyps, darunter Übersicht, Rechtssammlungen,
+  Rechtsgrundlagen, Normenhierarchien, Textfassungen, Rechtsänderungen, Elternwegweiser, Praxisthemen, Karten,
+  Struktur-Matrix, Pflichtkatalog, Leitfaden sowie Einbettung und Nachbau.
+- **Schnittstelle (#28, #29):** öffentliche API `/api/v1` mit OpenAPI-Beschreibung, Lieferungen über Dienstkonten als
+  Entwurf, Austausch als JSON, CSV und Excel.
+- **Anmeldung und Administration (#30):** Konten mit zweitem Faktor, Dienstkonten und Sicherheitsprotokoll.
+- **Redaktion (#31):** Import und Freigabe, Pflege der gemeinsamen Inhalte, eigene Sammlung mit Entwurf, Publikation
+  und Aufhebung, eigenes CSS mit Prüfung.
+- **Angaben prüfen (#32):** Kampagnen mit einmaligem PIN per E-Mail oder Brief, Korrekturen mit Entscheid.
+- **Betrieb (#19):** `Dockerfile` und `docker/compose.yaml` mit PostgreSQL, Workflows `ci` und `image`.
 - **Konzept Codex (#4):** `docs/KONZEPT-CODEX.md` mit CX1–CX16 (Öffentlichkeit, Anmeldung, Einbindung bei Gemeinden,
   eigenes CSS, Mustersystematik, Aufnahme und Pflege der Dokumente), aus EduKSX-Architektur hierher verschoben.

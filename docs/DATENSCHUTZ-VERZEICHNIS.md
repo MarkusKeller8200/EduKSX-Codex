@@ -4,20 +4,20 @@ Vorlage aus EduKSX-Architektur ([Modulvorlage](https://github.com/MarkusKeller82
 `docs/DATENSCHUTZ-VERZEICHNIS.md` im Modul. Grundlage: DB-Standard B7–B9, API-Standard C9. Arbeitshilfe, keine
 Rechtsberatung. Nur erfundene Beispiele, keine echten Personen- oder Organisationsnamen.
 
-Stand: JJJJ-MM-TT · Modulversion: X.Y.Z · Verantwortlich (Modul): … · Geprüft durch Fachperson: … am …
+Stand: 2026-12-23 · Modulversion: 0.1.0 · Verantwortlich (Modul): offen · Geprüft durch Fachperson: **noch nicht geprüft**
 
 ## 1. Angaben zum Modul
 
 | Feld | Inhalt |
 |---|---|
-| Modul (Schlüssel, Marketingname) | |
-| Betriebsart | zentral / isoliert |
+| Modul (Schlüssel, Marketingname) | `codex`, EduKSX-Codex |
+| Betriebsart | zentral |
 | Verantwortliche (Datenherrschaft) | die Schule bzw. Gemeinde als öffentliches Organ; Plattform als Auftragsbearbeiterin |
-| Auftragsbearbeitungsvertrag | Verweis, Datum |
+| Auftragsbearbeitungsvertrag | offen |
 | Anwendbares Recht | IDG ZH / DSG / DSGVO (strengstes gilt, DB B7) |
-| Höchste Datenklasse | öffentlich / intern / vertraulich / besonders schützenswert |
-| Folgenabschätzung nötig? | ja / nein – Begründung (DB B10) |
-| Datenort | Hosting, Sicherungen, Protokolle: Schweiz (Anbieter, Standort) |
+| Höchste Datenklasse | vertraulich (Konten, PIN); die Rechtssammlung ist öffentlich |
+| Folgenabschätzung nötig? | offen, zu entscheiden durch Projektverantwortliche:r |
+| Datenort | offen, Anbieter noch nicht bestimmt |
 
 ## 2. Bearbeitungen
 
@@ -26,31 +26,37 @@ Hand gepflegt.
 
 | Zweck | Rechtsgrundlage / Auftrag | Betroffene | Datenkategorien (Klassen) | Tabellen | Operationen (`operationId`) | Empfänger (Scopes, Module, Dritte) | Löschfrist |
 |---|---|---|---|---|---|---|---|
-| | | Lehrpersonen / Schüler:innen / Eltern / Verwaltung | | | | | |
+| Konten für Redaktion und Administration | offen | Redaktion, Administration | Name, E-Mail, Rolle, Passwort und zweiter Faktor (nur geschützt gespeichert) | `users`, `publisher_editors`, `sessions` | keine (nur Oberfläche) | keine | offen |
+| Empfänger der Prüfliste je Organisation | offen | Verwaltung, Behörden | Rolle, E-Mail | `change_notification_recipients` | keine | nur Redaktion der Organisation | offen |
+| Angaben der Behörden prüfen | offen | Behörden, Verwaltung | Adresse der Organisation, PIN (Hash), eingereichte Korrekturen | `data_review_campaigns`, `data_review_invitations`, Korrekturen | keine | Redaktion | PIN bis Ende der Kampagne, sonst offen |
+| Nachvollziehbarkeit und Sicherheit | offen | Redaktion, Administration | Konto, Zeitpunkt, Vorgang | Sicherheitsprotokoll, Spalten `created_by_id`, `updated_by_id` | keine | Administration | offen |
 
 ## 3. Bekanntgaben und Unterauftragnehmer
 
 | Empfänger | Zweck | Daten | Ort | Grundlage / Vertrag |
 |---|---|---|---|---|
-| EduKSX-Ident | Anmeldung, Konten | Kennung, Name, E-Mail, Rollen | Schweiz | Plattform S1 |
+| swisstopo (geo.admin.ch) | Kartenbild | IP-Adresse der Besucher:innen, direkt vom Browser | Schweiz | öffentlicher Dienst |
+| E-Mail-Dienst | Einladungen, Passwort | E-Mail-Adresse, Inhalt der Nachricht | offen | offen |
+| EduKSX-Ident | Anmeldung (noch nicht angebunden) | keine | – | – |
 
 ## 4. Technische und organisatorische Massnahmen
 
-- Mandantentrennung (DB B1), Datenklassen je Feld (DB B2), Löschregister (DB B3)
-- Zugriff nur über Ident mit Rechten je Objekt; zweiter Faktor für privilegierte Rechte (API C1, C2)
-- Protokolle: Änderungen (DB A7), Lesezugriffe auf «besonders schützenswert» (DB B11), Aufbewahrung …
-- Sicherung und Wiederherstellung mit RPO … / RTO … (DB C2)
-- Kopien für Entwicklung und Test nur anonymisiert (DB B12)
+- Datenklasse je Feld (DB B2), geprüft im Konformitätstest; Rechte je Herausgeber
+- Zweiter Faktor für Redaktion und Administration, frische Bestätigung für heikle Schritte
+- Sicherheitsprotokoll ohne Klartext von E-Mail-Adressen; Aufbewahrung offen
+- PIN nur als Hash gespeichert, Sperre nach fünf Fehlversuchen, Adresse und PIN in getrennten Nachrichten
+- Tests nur mit erfundenen Konten (`.example`)
+- **Noch nicht umgesetzt:** Löschregister (DB B3), Sicherung und Wiederherstellung (DB C2), Anbindung an EduKSX-Ident
 
 ## 5. Rechte der Betroffenen
 
 | Recht | Umsetzung im Modul |
 |---|---|
-| Auskunft, Datenherausgabe | `GET /api/v1/me/data-export` bzw. «Meine Daten» (DB B8, API C9) |
-| Berichtigung | |
-| Löschung | über `ident.user.deleted` (S4) und Löschregister |
-| Einschränkung | `is_processing_restricted` (DB B13) |
+| Auskunft, Datenherausgabe | von Hand durch die Administration; ein Export («Meine Daten», DB B8) fehlt noch |
+| Berichtigung | Name im eigenen Konto, E-Mail durch die Administration |
+| Löschung | Konto sperren durch die Administration; Löschen nach Frist fehlt noch |
+| Einschränkung | noch nicht umgesetzt (DB B13) |
 
 ## 6. Verlauf
 
-- JJJJ-MM-TT: angelegt.
+- 2026-12-23: angelegt, aus dem Code ausgefüllt.

@@ -6,6 +6,8 @@ Für das ISMS der Schule (Leitfaden Informationssicherheit in Volksschulen) nach
 [AUFTRAGSBEARBEITUNG-ZH.md](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/vorlagen/AUFTRAGSBEARBEITUNG-ZH.md).
 Arbeitshilfe, keine Rechtsberatung; geprüft durch eine Fachperson (#22).
 
+> **Noch nicht ausgefüllt.** Ob und in welchem Umfang das Dokument nötig ist, entscheidet Projektverantwortliche:r; ausfüllen und prüfen muss es eine Fachperson.
+
 Stand: JJJJ-MM-TT · Modulversion: X.Y.Z · Höchste Stufe Kanton ZH: [öffentlich / intern / vertraulich] · Verantwortlich: …
 
 | Anforderung | Erfüllt durch das Modul | Erfüllt durch den Betrieb | Aufgabe der Schule |

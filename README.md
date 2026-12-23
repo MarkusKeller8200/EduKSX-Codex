@@ -1,14 +1,60 @@
 # EduKSX-Codex
 
-EduKSX – Schul-IT-Plattform (Laravel).
+Systematische Rechtssammlungen der Gemeinden und Schulgemeinden im Kanton Zürich: erfasst, verglichen, mit Bundes- und
+Kantonsrecht verknüpft und auf der eigenen Website einbindbar. Lesen ist öffentlich, Redaktion und Administration
+brauchen ein Konto mit zweitem Faktor. Massgeblich bleibt immer die amtliche Publikation.
 
 Aktuelle Version: siehe [VERSION](VERSION) und [CHANGELOG.md](CHANGELOG.md). Bis 1.0 gilt das Projekt als Prototyp.
+
+## Was es kann
+
+- **Rechtssammlungen** von Gemeinden und Schulgemeinden mit Prüfung gegen den kantonalen Leitfaden, Struktur-Matrix und
+  Pflichtkatalog
+- **Rechtsgrundlagen, Normenhierarchien und Textfassungen** mit Unterschieden, Rechtsänderungen und Prüfliste
+- **Elternwegweiser und Praxisthemen**, Karte der Schulstandorte und Schulträger
+- **Redaktion**: eigene Sammlung mit Entwurf und Publikation, eigenes CSS, Import (JSON, CSV, Excel) mit Freigabe
+- **Angaben prüfen** durch Behörden mit einmaligem PIN, per E-Mail oder Brief
+- **Einbindung** als JavaScript-Baustein, iFrame oder über die öffentliche API (`/api/docs`)
+
+## Lokal starten
+
+Mit Docker, ohne weitere Werkzeuge:
+
+```bash
+CODEX_DB_PASSWORD=ein-passwort docker compose -f docker/compose.yaml up -d --build
+docker compose -f docker/compose.yaml exec app php artisan codex:konto admin@schule.example "Vorname Name" --rolle=admin
+```
+
+In PowerShell zuerst `$env:CODEX_DB_PASSWORD = "ein-passwort"` setzen. Die Anwendung läuft danach auf
+<http://localhost:8080>. Der zweite Befehl gibt einen Link aus, mit dem Sie das Passwort setzen; beim ersten Anmelden
+richten Sie den zweiten Faktor ein.
+
+Für die Entwicklung mit PHP 8.5, Composer, Node.js 26 und PostgreSQL 18:
+
+```bash
+createdb codex && createdb codex_test   # Zugang siehe .env.example
+composer setup                          # Pakete, .env, Datenbank mit Bestand, Oberfläche
+composer dev                            # Server und Vite
+composer ci:check                       # Stil, Typen und Tests
+```
+
+## Betrieb
+
+| Thema | Umsetzung |
+| --- | --- |
+| Datenbank | PostgreSQL, alle Tabellen im Schema `codex`; Migrationen laufen beim Start des Containers |
+| Bestand | `php artisan codex:bestand` übernimmt `database/bestand` nur in eine leere Datenbank |
+| Dateien | hochgeladene PDF in `storage/app/private/erlasse` (Volume sichern), Pfad änderbar mit `CODEX_ABLAGE` |
+| Adresse | `APP_URL`; hochgeladene PDF speichern ihre vollständige Adresse, vor dem ersten Hochladen also richtig setzen |
+| E-Mail | `MAIL_*`; ohne Versand zeigt die Administration Links zum Weitergeben |
+| Suchmaschinen | `CODEX_SUCHMASCHINEN=true` nur auf der öffentlichen Instanz |
+| Zustand | `/health`, `/up` und `/.well-known/eduksx-module.json` |
 
 ## Konzept
 
 Eigenschaften, Einbindung bei Gemeinden, Mustersystematik sowie Aufnahme und Pflege der Dokumente:
-[docs/KONZEPT-CODEX.md](docs/KONZEPT-CODEX.md). Plattformweite Vorgaben stehen in
-[EduKSX-Architektur](https://github.com/MarkusKeller8200/EduKSX-Architektur).
+[docs/KONZEPT-CODEX.md](docs/KONZEPT-CODEX.md). Umsetzungsstand: [docs/PROJEKTSTAND.md](docs/PROJEKTSTAND.md).
+Plattformweite Vorgaben stehen in [EduKSX-Architektur](https://github.com/MarkusKeller8200/EduKSX-Architektur).
 
 ## Mitmachen
 

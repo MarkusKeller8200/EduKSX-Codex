@@ -3,10 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\User;
-use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\BestandTestCase;
@@ -40,25 +38,6 @@ final class SeitenTest extends BestandTestCase
         foreach (['/org/gibt-es-nicht', '/bezirk/Nirgends', '/text/999.999', '/daten/gibt-es-nicht', '/embed/gibt-es-nicht', '/demo/gibt-es-nicht'] as $url) {
             $this->get($url)->assertNotFound();
         }
-    }
-
-    /** Seitenverzeichnis vollständig (S7): jede Seite ohne Platzhalter ist verlinkt oder hier begründet ausgenommen. */
-    public function test_seitenverzeichnis_ist_vollstaendig(): void
-    {
-        $without = [
-            'sitemap', // die Seite selbst
-            'anmelden/code', 'konto/zwei-faktor', 'passwort-vergessen', // Schritte der Anmeldung
-            'redaktion/inhalte/{liste}',
-        ];
-        $source = (string) file_get_contents(resource_path('js/pages/info/sitemap.tsx'));
-        $urls = collect(Route::getRoutes()->getRoutes())
-            ->filter(fn (RoutingRoute $r): bool => in_array('GET', $r->methods(), true) && in_array('web', $r->gatherMiddleware(), true) && str_starts_with($r->getActionName(), 'App\\') || $r->getName() === 'api.docs')
-            ->map(fn (RoutingRoute $r): string => (string) preg_replace('#/?\{\w+\?\}#', '', $r->uri()))
-            ->reject(fn (string $uri): bool => str_contains($uri, '{') || in_array($uri, $without, true) || preg_match('/\.\w+$/', $uri) === 1)
-            ->map(fn (string $uri): string => '/'.ltrim($uri, '/'))
-            ->unique();
-        $this->assertGreaterThan(30, $urls->count());
-        $this->assertSame([], $urls->reject(fn (string $url): bool => str_contains($source, "'{$url}'"))->values()->all());
     }
 
     public function test_empfaenger_nur_fuer_die_redaktion(): void

@@ -19,6 +19,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 **Status: OFFEN**
 
+Stand der Umsetzung (2026-12-23), Einzelheiten im [Verzeichnis der Bearbeitungen](DATENSCHUTZ-VERZEICHNIS.md):
+Konten der Redaktion, Empfänger der Prüfliste, Einladungen und Korrekturen zu Angaben der Behörden. Die Rechtssammlung
+selbst ist öffentlich. Alles liegt in PostgreSQL und im Dateispeicher der Instanz; E-Mail geht über den Dienst in `MAIL_*`.
+
 - Welche Personendaten werden erhoben, von wem, zu welchem Zweck?
 - Wo werden sie gespeichert (Server, Region, Anbieter) und wohin fliessen sie (Schnittstellen, Exporte, E-Mail)?
 - Skizze oder Tabelle: Quelle → Verarbeitung → Ablage → Empfänger.
@@ -26,6 +30,9 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 ## 2. Aufbewahrung und Löschung
 
 **Status: OFFEN**
+
+Stand der Umsetzung: Ein PIN verfällt mit dem Ende der Kampagne. **Noch nicht umgesetzt** ist das automatische Löschen
+von abgeschlossenen Einladungen, Korrekturen, gesperrten Konten und Protokollen; die Fristen sind zuerst festzulegen.
 
 - Aufbewahrungsfrist je Datenart (gesetzliche Grundlage bzw. Archivpflicht).
 - Wer löscht wann und wie (automatisch, von Hand)? Wie werden Löschungen nachgewiesen?
@@ -35,6 +42,10 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 **Status: OFFEN**
 
+Stand der Umsetzung: Rollen `reader`, `editor`, `admin` nach [ROLLEN-RECHTE.md](ROLLEN-RECHTE.md), Zuteilung je
+Herausgeber, zweiter Faktor für Redaktion und Administration, frische Bestätigung für heikle Schritte, Sperre nach
+Fehlversuchen, Sicherheitsprotokoll. Notfallzugriff und regelmässige Kontrolle der Konten sind offen.
+
 - Rollen und Rechte: wer sieht und ändert welche Daten?
 - Anmeldung, Mehrfaktor, Protokollierung der Zugriffe.
 - Administratorzugänge und Notfallzugriff.
@@ -42,6 +53,11 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 ## 4. Drittanbieter und KI-Dienste
 
 **Status: OFFEN**
+
+Stand der Umsetzung: Karten laden Kacheln direkt von `wmts.geo.admin.ch` (swisstopo erhält die IP-Adresse der
+Besucher:innen). Die PDF-Vorschau ruft die Website der Gemeinde vom Server ab, ohne Angaben zur Person. «Original und
+Nachbau» zeigt die Website der Gemeinde im Rahmen. Schriften liegen auf der eigenen Instanz. Die Anwendung ruft keinen
+KI-Dienst auf. Hosting und E-Mail-Dienst sind noch zu bestimmen.
 
 - Welche externen Dienste (Hosting, E-Mail, Analyse, Bibliotheken mit Netzwerkzugriff) erhalten Daten?
 - KI-Dienste: Werden Personendaten an KI-Dienste übermittelt? Wenn ja, mit welcher Rechtsgrundlage und welchem Vertrag
@@ -52,12 +68,16 @@ Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 **Status: OFFEN**
 
+Stand der Umsetzung: keine. Zu sichern sind die Datenbank und das Volume `codex-storage` (PDF und `APP_KEY`).
+
 - Was wird wie oft gesichert, wo liegen die Sicherungen, wie lange werden sie aufbewahrt?
 - Sind Sicherungen verschlüsselt? Wann wurde die Wiederherstellung zuletzt getestet?
 
 ## 6. Rechte der betroffenen Personen
 
 **Status: OFFEN**
+
+Stand der Umsetzung: Hinweise unter `/datenschutz`; Auskunft und Löschung gehen von Hand über die Administration.
 
 - Auskunft, Berichtigung, Löschung: Ablauf und zuständige Stelle.
 - Information der betroffenen Personen (Datenschutzerklärung bzw. Hinweis in der Anwendung).

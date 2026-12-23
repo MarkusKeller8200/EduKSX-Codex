@@ -1,31 +1,44 @@
 # Übergabe an einen neuen Chat – EduKSX-Codex
 
-Stand: **JJJJ-MM-TT (hh:mm)** – ein Satz zum Stand (letztes Release, laufender Meilenstein, was im Beta-Test ist).
+Stand: **2026-12-23 (19:00)** – noch kein Release; die ganze Umsetzung liegt im Pull Request #33 (Entwurf).
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen.
 
-## Start nächster Chat (Übergabe JJJJ-MM-TT, hh:mm)
+## Start nächster Chat (Übergabe 2026-12-23, 19:00)
 
 **Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → passende KONZEPT-*.md.
 
 **Stand Code und CI**
 
-- `main` = `abc1234` (kurz, was der letzte Commit war). Arbeitsbaum sauber? CI auf `main` grün?
-- Letztes Release **v0.1.0** (Datum). Release in Arbeit? Nächstes nur auf ausdrückliche Freigabe.
-- Prüfen: `composer ci:check` (Anzahl Tests, Dauer); weitere Prüfungen mit Befehl.
+- Branch `claude/project-thread-74qie5`, Pull Request #33. `main` enthält die Umsetzung noch nicht.
+- Der Workflow `ci` startet erst nach dem Merge: `shivammathur/setup-php` ist in den Actions-Einstellungen noch nicht
+  erlaubt. Die Freigabe steht in `.github/blueprint.toml`; «Einstellungen anwenden» setzt sie, sobald sie auf `main` ist.
+  Bis dahin lokal prüfen: `composer ci:check` (129 Tests).
+- `VERSION` steht auf 0.1.0, ein Release gibt es noch nicht. Nur auf ausdrückliche Freigabe.
 
 **Offene Issues und ihr Status**
 
-| Issue | Meilenstein   | Status         | Inhalt / Testliste                                               |
-| ----- | ------------- | -------------- | ---------------------------------------------------------------- |
-| #1    | 0.2.0 – Thema | `_3 Beta-Test` | was zu testen ist                                                |
-| #2    | Funktionen    | `_1 bereit`    | **nicht umgesetzt** – erst auf Wort von Projektverantwortliche:r |
+| Issue | Meilenstein | Status | Inhalt |
+| --- | --- | --- | --- |
+| #19 bis #21 | 0.1.0 | `_2 in Arbeit` | Grundgerüst, Datenmodell, Bestand |
+| #22 bis #27 | 0.2.0 | `_2 in Arbeit` | öffentliche Ansichten |
+| #28, #29 | 0.3.0 | `_2 in Arbeit` | API, Entwicklerseiten |
+| #30 bis #32 | 0.4.0 | `_2 in Arbeit` | Anmeldung, Redaktion, Angaben prüfen |
 
-Schliessen erst nach «getestet ok» bzw. abgehakter Testliste.
+Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgehakter Testliste.
+
+**Zu entscheiden durch Projektverantwortliche:r**
+
+- Pull Requests #15 und #18 (Blueprint 0.11.1 und 0.15.0) sind durch Blueprint 0.16.0 in #33 überholt und können zu.
+- `renovate.json` und der Abschnitt `[renovate]` werden nicht mehr gebraucht; gelöscht wird nur nach Rückfrage.
 
 **Hinweise für die Arbeit**
 
-- Werkzeuge, Testdaten, Stolpersteine (z. B. Cache, Zugänge, was nur von Hand geht).
+- Erstes Konto: `php artisan codex:konto {email} {name} --rolle=admin`; Konten ohne Zuteilung pflegen alle Sammlungen.
+- Tests brauchen die Datenbank `codex_test`; die Tests laden den Bestand einmal je Lauf.
+- `extra` (jsonb) überschreibt Spalten in der Anzeige. Wird eine Spalte bearbeitet, den Schlüssel aus `extra` entfernen.
+- Adressen hochgeladener PDF sind vollständig gespeichert. Ein Wechsel von `APP_URL` verlangt eine Anpassung der Daten.
+- Mit `eduksx.mail.environment` läuft der Versand nur über `MAIL_*`; die Tabelle der Mailverbindungen gibt es nicht.
 
 **Arbeitsregeln** (siehe AGENTS.md)
 
@@ -39,11 +52,17 @@ Schliessen erst nach «getestet ok» bzw. abgehakter Testliste.
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
-### Sitzung JJJJ-MM-TT (hh:mm–) – Thema
+### Sitzung 2026-12-23 – Umsetzung nach Prototyp
 
-- …
+- Meilensteine 0.1.0 bis 0.4.0 umgesetzt (#19 bis #32), Blueprint 0.16.0 übernommen, Image und Compose vorbereitet.
+- Vor dem Release offen: Beta-Test durch Projektverantwortliche:r, Datenschutzpunkte in [DATENSCHUTZ.md](DATENSCHUTZ.md).
 
 ## Entscheide
 
 Beschlüsse mit Datum, damit sie nicht erneut diskutiert werden («Entscheid JJJJ-MM-TT: …»). Dauerhafte Regeln
 gehören zusätzlich in AGENTS.md.
+
+- **2026-12-23, Auftrag Projektverantwortliche:r:** Codex vollständig nach dem Prototyp umsetzen, Aufbau wie Glossary.
+- **2026-12-23, bei der Umsetzung gewählt, noch zu bestätigen:** PostgreSQL in allen Umgebungen (kein SQLite);
+  Lieferungen über die API werden immer Entwürfe; PIN aus 4 Zeichen Kennung und 8 geheimen Zeichen, Sperre nach fünf
+  Fehlversuchen, Adresse und PIN nie in derselben Nachricht.

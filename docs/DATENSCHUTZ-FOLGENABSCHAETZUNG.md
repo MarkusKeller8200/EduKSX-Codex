@@ -6,6 +6,8 @@ Vorlage aus EduKSX-Architektur ([Modulvorlage](https://github.com/MarkusKeller82
 Zürich gilt **zusätzlich** die Vorlage des Kantons; bei besonderen Risiken legt der Kunde das Vorhaben der bzw. dem
 Datenschutzbeauftragten zur **Vorabkontrolle** vor. Arbeitshilfe, keine Rechtsberatung; nur erfundene Beispiele.
 
+> **Noch nicht ausgefüllt.** Ob und in welchem Umfang das Dokument nötig ist, entscheidet Projektverantwortliche:r; ausfüllen und prüfen muss es eine Fachperson.
+
 Stand: JJJJ-MM-TT · Modulversion: X.Y.Z · Erstellt von: … · Geprüft durch Fachperson: … am …
 
 ## 1. Vorhaben
