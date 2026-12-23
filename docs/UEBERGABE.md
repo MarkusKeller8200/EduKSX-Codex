@@ -30,6 +30,7 @@ Mit dem Merge wechseln sie selbst auf `_3 Beta-Test`. Schliessen erst mit abgeha
 **Zu entscheiden durch Projektverantwortliche:r**
 
 - Pull Requests #15 und #18 (Blueprint 0.11.1 und 0.15.0) sind durch Blueprint 0.16.0 in #33 überholt und können zu.
+- `.github/blueprint/__pycache__` ist eingecheckt, obwohl es nur erzeugte Dateien enthält; ebenfalls erst nach Rückfrage löschen.
 - `renovate.json` und der Abschnitt `[renovate]` werden nicht mehr gebraucht; gelöscht wird nur nach Rückfrage.
 
 **Hinweise für die Arbeit**
