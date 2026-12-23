@@ -46,6 +46,25 @@ final class TextAusPdfTest extends BestandTestCase
         $this->assertNull(PdfText::extract("%PDF-1.4\nkaputt"));
     }
 
+    /** Eine kleine Datei mit sehr vielen Seiten darf weder Speicher noch Zeit aufbrauchen */
+    public function test_riesige_pdf_werden_abgebrochen(): void
+    {
+        $stream = (string) gzcompress(str_repeat("BT /F1 10 Tf 50 700 Td (Eine Zeile) Tj ET\n", 40));
+        $objects = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Count 3000/Kids['.implode(' ', array_map(fn (int $i): string => "{$i} 0 R", range(5, 3004))).']>>', '<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>',
+            '<</Length '.strlen($stream)."/Filter/FlateDecode>>stream\n{$stream}\nendstream", ...array_fill(0, 3000, '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 3 0 R>>>>>>')];
+        $pdf = "%PDF-1.4\n";
+        $offsets = '';
+        foreach ($objects as $i => $object) {
+            $offsets .= sprintf("%010d 00000 n \n", strlen($pdf));
+            $pdf .= ($i + 1)." 0 obj\n{$object}\nendobj\n";
+        }
+        $size = count($objects) + 1;
+        $pdf .= "xref\n0 {$size}\n0000000000 65535 f \n{$offsets}trailer<</Size {$size}/Root 1 0 R>>\nstartxref\n".strrpos($pdf, 'endobj')."\n%%EOF";
+        $before = memory_get_usage();
+        $this->assertNull(PdfText::extract($pdf));
+        $this->assertLessThan(30_000_000, memory_get_usage() - $before);
+    }
+
     public function test_fussnoten_im_leitfaden(): void
     {
         $text = PdfText::extract((string) file_get_contents(public_path('quellen/leitfaden_systematische_rechtssammlung.pdf')))['markdown'] ?? '';

@@ -273,3 +273,6 @@ Route::controller(PruefstandController::class)->prefix('redaktion')->middleware(
 });
 
 Route::post('/csp-bericht', CspReportController::class)->middleware('throttle:csp-bericht')->name('csp-bericht');
+
+// Unbekannte Adressen laufen durch die Middleware «web», damit die Fehlerseite in der Anwendung erscheint
+Route::fallback(fn () => abort(404));

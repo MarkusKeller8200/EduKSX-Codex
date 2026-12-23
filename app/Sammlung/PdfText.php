@@ -16,10 +16,17 @@ final class PdfText
 {
     private const SECONDS = 40;
 
+    private const MEMORY = 512 * 1024 * 1024;
+
     /** Weniger Zeichen je Seite: vermutlich ein Scan */
     private const SCAN = 80;
 
-    private const MAX_BYTES = 80_000_000;
+    /** Grenzen gegen Dateien, die ausgepackt riesig werden; eine Rechtssammlung liegt weit darunter */
+    private const MAX_PAGES = 1000;
+
+    private const MAX_LINES = 100_000;
+
+    private const MAX_PAGE_BYTES = 8_000_000;
 
     private const RAISED = ['0' => '⁰', '1' => '¹', '2' => '²', '3' => '³', '4' => '⁴', '5' => '⁵', '6' => '⁶', '7' => '⁷', '8' => '⁸', '9' => '⁹'];
 
@@ -42,17 +49,39 @@ final class PdfText
         if ($binary === null) {
             return null;
         }
-        $process = new Process([$binary, '-enc', 'UTF-8', '-bbox-layout', '-', '-'], input: $pdf, timeout: self::SECONDS);
+        // Speichergrenze für das Programm; prlimit gehört zu jedem Debian
+        $limit = (new ExecutableFinder)->find('prlimit');
+        $process = new Process([...($limit === null ? [] : [$limit, '--as='.self::MEMORY]), $binary, '-enc', 'UTF-8', '-bbox-layout', '-', '-'], input: $pdf, timeout: self::SECONDS);
+        $process->disableOutput();
+        $pages = [];
+        $lines = 0;
+        $buffer = '';
         try {
-            $process->run();
+            // Seite um Seite lesen, damit nie die ganze Ausgabe im Speicher liegt
+            $process->run(function (string $type, string $chunk) use (&$pages, &$lines, &$buffer, $process): void {
+                if ($type !== Process::OUT || $lines > self::MAX_LINES) {
+                    return;
+                }
+                $from = max(0, strlen($buffer) - 7);
+                $buffer .= $chunk;
+                while (($end = strpos($buffer, '</page>', $from)) !== false) {
+                    $page = substr($buffer, 0, $end);
+                    $pages[] = $found = self::page($page);
+                    $lines = mb_check_encoding($page, 'UTF-8') ? $lines + count($found) : PHP_INT_MAX;
+                    $buffer = substr($buffer, $end + 7);
+                    $from = 0;
+                }
+                if (strlen($buffer) > self::MAX_PAGE_BYTES || $lines > self::MAX_LINES || count($pages) > self::MAX_PAGES) {
+                    $lines = PHP_INT_MAX;   // was noch kommt, bleibt ungelesen
+                    $process->signal(9);
+                }
+            });
         } catch (ProcessTimedOutException) {
             return null;
         }
-        $raw = $process->getOutput();
-        if (! $process->isSuccessful() || strlen($raw) > self::MAX_BYTES || ! mb_check_encoding($raw, 'UTF-8')) {
+        if (! $process->isSuccessful()) {
             return null;
         }
-        $pages = self::pages($raw);
         $count = max(1, count($pages));
         $chars = array_sum(array_map(fn (array $page): int => array_sum(array_map(fn (array $l): int => mb_strlen($l['text']), $page)), $pages));
 
@@ -60,36 +89,32 @@ final class PdfText
     }
 
     /**
-     * Zeilen je Seite in Lesereihenfolge mit Lage und Schrifthöhe.
+     * Zeilen einer Seite in Lesereihenfolge mit Lage und Schrifthöhe.
      *
-     * @return list<list<Zeile>>
+     * @return list<Zeile>
      */
-    private static function pages(string $xhtml): array
+    private static function page(string $page): array
     {
-        $pages = [];
-        foreach (array_slice(explode('<page ', $xhtml), 1) as $page) {
-            $lines = [];
-            preg_match_all('~<line xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="[\d.-]+" yMax="([\d.-]+)">(.*?)</line>~s', $page, $found, PREG_SET_ORDER);
-            foreach ($found as [, $left, $top, $bottom, $inner]) {
-                preg_match_all('~<word [^>]*yMin="([\d.-]+)"[^>]*yMax="([\d.-]+)"[^>]*>(.*?)</word>~s', $inner, $words, PREG_SET_ORDER);
-                $words = array_map(fn (array $w): array => ['h' => (float) $w[2] - (float) $w[1], 't' => trim(str_replace(["\u{AD}", "\0"], '', html_entity_decode($w[3], ENT_QUOTES | ENT_XML1, 'UTF-8')))], $words);
-                $words = array_values(array_filter($words, fn (array $w): bool => $w['t'] !== ''));
-                if ($words === []) {
-                    continue;
-                }
-                $height = max(array_column($words, 'h'));
-                // Hochgestellte Zahlen sind kleiner als der Text: am Anfang die Absatznummer, sonst eine Fussnote
-                foreach ($words as $i => $word) {
-                    if (count($words) > 1 && $word['h'] < 0.85 * $height && preg_match('/^(\d{1,2})([.,;:]?)$/', $word['t'], $m) === 1) {
-                        $words[$i]['t'] = $i === 0 ? strtr($m[1], self::RAISED) : "\u{1}[^{$m[1]}]{$m[2]}";
-                    }
-                }
-                $lines[] = ['text' => trim((string) preg_replace(['/\s*\x{1}/u', '/(?<=\])\s+(?=[.,;:])/u', '/\s+/u'], ['', '', ' '], implode(' ', array_column($words, 't')))), 'left' => (float) $left, 'top' => (float) $top, 'bottom' => (float) $bottom, 'height' => $height];
+        $lines = [];
+        preg_match_all('~<line xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="[\d.-]+" yMax="([\d.-]+)">(.*?)</line>~s', $page, $found, PREG_SET_ORDER);
+        foreach ($found as [, $left, $top, $bottom, $inner]) {
+            preg_match_all('~<word [^>]*yMin="([\d.-]+)"[^>]*yMax="([\d.-]+)"[^>]*>(.*?)</word>~s', $inner, $words, PREG_SET_ORDER);
+            $words = array_map(fn (array $w): array => ['h' => (float) $w[2] - (float) $w[1], 't' => trim(str_replace(["\u{AD}", "\0"], '', html_entity_decode($w[3], ENT_QUOTES | ENT_XML1, 'UTF-8')))], $words);
+            $words = array_values(array_filter($words, fn (array $w): bool => $w['t'] !== ''));
+            if ($words === []) {
+                continue;
             }
-            $pages[] = self::withLabels($lines);
+            $height = max(array_column($words, 'h'));
+            // Hochgestellte Zahlen sind kleiner als der Text: am Anfang die Absatznummer, sonst eine Fussnote
+            foreach ($words as $i => $word) {
+                if (count($words) > 1 && $word['h'] < 0.85 * $height && preg_match('/^(\d{1,2})([.,;:]?)$/', $word['t'], $m) === 1) {
+                    $words[$i]['t'] = $i === 0 ? strtr($m[1], self::RAISED) : "\u{1}[^{$m[1]}]{$m[2]}";
+                }
+            }
+            $lines[] = ['text' => trim((string) preg_replace(['/\s*\x{1}/u', '/(?<=\])\s+(?=[.,;:])/u', '/\s+/u'], ['', '', ' '], implode(' ', array_column($words, 't')))), 'left' => (float) $left, 'top' => (float) $top, 'bottom' => (float) $bottom, 'height' => $height];
         }
 
-        return $pages;
+        return self::withLabels($lines);
     }
 
     /**
@@ -172,7 +197,7 @@ final class PdfText
             $heading = 0.0;
             $changed = abs($height - $before) > 1;
             $before = $height;
-            $ended = $text === '' || $gap === true || ($large && $changed) || preg_match('/[.:;!?»)]$/u', $text) === 1;
+            $ended = $text === '' || $gap === true || ($large && $changed) || preg_match('/[.:;!?»)]$/u', self::tail($text)) === 1;
             if (preg_match(self::ARTICLE, $line, $m) === 1 && ($ended || $large) && self::startsArticle($m[4] ?? '')) {
                 $blocks = self::closed($blocks, $text);
                 $text = '';
@@ -354,7 +379,7 @@ final class PdfText
         if ($text === '') {
             return $line;
         }
-        if (preg_match('/\p{L}[-\x{2010}\x{2011}]$/u', $text) === 1) {
+        if (preg_match('/\p{L}[-\x{2010}\x{2011}]$/u', self::tail($text)) === 1) {
             if (preg_match(self::JOINERS, $line) === 1) {
                 return "{$text} {$line}";
             }
@@ -363,5 +388,11 @@ final class PdfText
         }
 
         return "{$text} {$line}";
+    }
+
+    /** Letzte Zeichen; der ganze Absatz müsste sonst für jede Zeile neu gelesen werden. */
+    private static function tail(string $text): string
+    {
+        return mb_strcut($text, max(0, strlen($text) - 12));
     }
 }

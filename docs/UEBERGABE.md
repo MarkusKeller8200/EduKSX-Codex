@@ -75,6 +75,8 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
   künftige Nachträge des Kantons werden erst ab ihrem Publikationsdatum vorgeschlagen (#41).
 - Abgleich mit dem Pflichtenheft: Es fehlten die Suche auf der Oberfläche (CDX-F-07) und die fünf Zustände je Prüfauftrag
   (CDX-F-28); beides ergänzt (#49, #50). Dazu der überwachte Ordner (#52) und das Auslesen einer ganzen Sammlung (#51).
+- Letzte Prüfrunde vom 23.12.: Redaktion mit jeder Rolle im Browser durchgespielt, Update vom ersten Docker-Stand mit eigenen
+  Daten ohne Verlust geprüft, Grenzen für PDF und ZIP, eigene Fehlerseiten (#53). In #45 bis #48 steht, welche Angaben fehlen.
 - Durchsicht aller Seiten mit axe (WCAG 2.1 AA), hell und dunkel, PC und Handy: Tabellen mit der Tastatur erreichbar,
   Farben im dunklen Modus, kein seitliches Überlaufen, Dialoge wieder in der Mitte.
 - Suche mit 11 000 Fassungen gemessen und beschleunigt; Lieferung mit 10 000 Einträgen in 13 s geprüft (CDX-NF-08).

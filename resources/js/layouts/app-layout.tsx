@@ -19,7 +19,8 @@ import { type Bereich, D, laden } from '@/lib/bestand';
 
 /** Rahmen aller Seiten: Kopf, Menü nach Bezirk, Inhalt und Fuss mit den Pflichtlinks. */
 export default function AppLayout({ children }: { children: ReactNode }) {
-    const { appVersion, auth, bereiche, flash, links, stand } = usePage().props;
+    const { appVersion, auth, bereiche, errors, flash, links, stand } =
+        usePage().props;
     const [schema, setSchema] = useColorScheme();
     const pfad = usePage().url.split('?')[0];
 
@@ -66,6 +67,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                     Seiten sind keine offiziellen Seiten; Downloads führen zu
                     den Originaldokumenten.
                 </div>
+            ) : null}
+            {errors.sitzung ? (
+                <Banner variant="warning">{errors.sitzung}</Banner>
             ) : null}
             {flash.status ? (
                 <Banner variant="success">{flash.status}</Banner>

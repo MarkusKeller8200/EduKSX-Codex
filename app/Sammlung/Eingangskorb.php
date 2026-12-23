@@ -19,6 +19,9 @@ final class Eingangskorb
 
     private const MAX_UNPACKED = 300 * 1024 * 1024;
 
+    /** So lange darf ein ZIP dauern */
+    private const ZIP_SECONDS = 240;
+
     public function __construct(private readonly Erlasse $acts) {}
 
     /**
@@ -116,7 +119,13 @@ final class Eingangskorb
                 };
             }
             $read = fn (int $i, int $max): string => (string) $zip->getFromIndex($i, $max + 1);
+            $until = microtime(true) + self::ZIP_SECONDS;
             foreach ($files as $i => $name) {
+                if (microtime(true) > $until) {
+                    $out[] = ['name' => $name, 'ergebnis' => 'abgelehnt', 'text' => 'Das ZIP braucht zu lange. Bitte diese Datei nochmals hochladen.'];
+
+                    continue;
+                }
                 $text = $texts[mb_strtolower(Erkennung::baseName($name))] ?? null;
                 $out[] = $this->take($publisher, $name, $read($i, Ablage::MAX_KILOBYTES * 1024), $text === null ? null : $read($text, 2 * 1024 * 1024), 'zip', $userId);
             }

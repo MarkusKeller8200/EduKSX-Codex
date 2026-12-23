@@ -17,6 +17,7 @@
 | Vorschläge der Normenhierarchien, Zuordnung von Hand | bereit zum Test | 0.5.0 | #42, #43 |
 | Suche, Stand je Prüfauftrag | bereit zum Test | 0.5.0 | #49, #50 |
 | Überwachter Ordner, Texte einer ganzen Sammlung | bereit zum Test | 0.5.0 | #52, #51 |
+| Eigene Fehlerseiten | bereit zum Test | 0.5.0 | #53 |
 
 Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature/ParitaetTest.php`.
 
@@ -43,4 +44,4 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 - **Datenbank:** PostgreSQL in allen Umgebungen, Schema `codex`, SQL in `database/schema`, Bestand in `database/bestand`.
 - **Neue Spalte:** immer auch in `app/Support/Datenklassen.php` eintragen, sonst scheitert der Konformitätstest.
 - **Rechte:** [ROLLEN-RECHTE.md](ROLLEN-RECHTE.md), erzeugt mit `php artisan eduksx:rollen-rechte`.
-- **Prüfen:** `composer ci:check` (178 Tests, rund eine Minute)
+- **Prüfen:** `composer ci:check` (184 Tests, rund eine Minute)

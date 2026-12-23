@@ -152,6 +152,7 @@ final class EingangskorbTest extends BestandTestCase
             $this->artisan('codex:eingang')->assertSuccessful();
             $item = Eingang::query()->sole();
             $this->assertSame(['folder', '# Konzept', null], [$item->getAttribute('source'), $item->text_markdown, $item->getAttribute('created_by_id')]);
+            $this->assertSame([], File::files("{$own}/in-arbeit"));
             $left = collect(File::allFiles($root))->map(fn ($f): string => $f->getRelativePathname())->sort()->values()->all();
             $this->assertSame(['gibt-es-nicht/a.pdf', 'ps-truellikon/abgelehnt/falsch.pdf', 'ps-truellikon/abgelehnt/kaputt.zip', 'ps-truellikon/erledigt/Konzept Mittagstisch Musterwil.md', 'ps-truellikon/erledigt/Konzept Mittagstisch Musterwil.pdf', 'ps-truellikon/frisch.pdf', 'ps-truellikon/notiz.txt'], $left);
             $this->artisan('codex:eingang')->assertSuccessful();

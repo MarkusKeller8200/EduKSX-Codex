@@ -17,6 +17,9 @@ final class Eingangsordner
 
     public const REJECTED = 'abgelehnt';
 
+    /** Während der Verarbeitung; bricht sie ab, hält die Datei die übrigen nicht auf */
+    private const BUSY = 'in-arbeit';
+
     /** Jüngere Dateien werden vielleicht noch geschrieben */
     private const SETTLED = 60;
 
@@ -33,6 +36,12 @@ final class Eingangsordner
             $folder = "{$root}/{$publisher->publisher_key}";
             if (! is_dir($folder) || is_link($folder)) {
                 continue;
+            }
+            foreach (is_dir("{$folder}/".self::BUSY) ? File::files("{$folder}/".self::BUSY) : [] as $left) {
+                if ($left->getCTime() < time() - 3600) {
+                    self::move($left->getPathname(), "{$folder}/".self::REJECTED);
+                    $out[] = ['sammlung' => $publisher->publisher_key, 'name' => $left->getFilename(), 'ergebnis' => 'abgelehnt', 'text' => 'Die Verarbeitung ist abgebrochen.'];
+                }
             }
             foreach ($this->files($folder) as $file) {
                 foreach ($this->take($publisher, $file) as $result) {
@@ -57,34 +66,37 @@ final class Eingangsordner
     private function take(Publisher $publisher, SplFileInfo $file): array
     {
         $name = $file->getFilename();
-        $text = null;
         $rejected = fn (string $why): array => [['name' => $name, 'ergebnis' => 'abgelehnt', 'text' => $why]];
         if (! is_writable($file->getPath())) {
             // Ohne Verschieben käme dieselbe Datei bei jedem Lauf wieder
             return $rejected('Der Ordner ist für Codex schreibgeschützt.');
         }
-        if (strtolower($file->getExtension()) === 'zip') {
+        $home = $file->getPath();
+        $stem = "{$home}/".$file->getBasename(".{$file->getExtension()}").'.md';
+        $zip = strtolower($file->getExtension()) === 'zip';
+        $text = ! $zip && is_file($stem) && ! is_link($stem) && filesize($stem) <= 2 * 1024 * 1024 ? self::move($stem, "{$home}/".self::BUSY) : null;
+        $path = self::move($file->getPathname(), "{$home}/".self::BUSY);
+        if ($zip) {
             try {
-                $results = $this->inbox->takeZip($publisher, $file->getPathname(), null);
+                $results = $this->inbox->takeZip($publisher, $path, null);
             } catch (ValidationException $e) {
                 $results = $rejected($e->getMessage());
             }
-        } elseif ($file->getSize() > Ablage::MAX_KILOBYTES * 1024) {
+        } elseif (filesize($path) > Ablage::MAX_KILOBYTES * 1024) {
             $results = $rejected('Die Datei ist grösser als 25 MB.');
         } else {
-            $text = array_find([$file->getPath().'/'.$file->getBasename(".{$file->getExtension()}").'.md'], fn (string $p): bool => is_file($p) && ! is_link($p) && filesize($p) <= 2 * 1024 * 1024);
-            $results = [$this->inbox->take($publisher, $name, (string) file_get_contents($file->getPathname()), $text === null ? null : (string) file_get_contents($text), 'folder', null)];
+            $results = [$this->inbox->take($publisher, $name, (string) file_get_contents($path), $text === null ? null : (string) file_get_contents($text), 'folder', null)];
         }
         $target = array_all($results, fn (array $r): bool => $r['ergebnis'] === 'abgelehnt') ? self::REJECTED : self::DONE;
-        foreach (array_filter([$file->getPathname(), $text]) as $path) {
-            self::move($path, $file->getPath()."/{$target}");
+        foreach (array_filter([$path, $text]) as $done) {
+            self::move($done, "{$home}/{$target}");
         }
 
         return $results;
     }
 
-    /** Verschieben statt löschen; gleiche Namen erhalten einen Zeitstempel. */
-    private static function move(string $path, string $folder): void
+    /** Verschieben statt löschen, liefert den neuen Pfad; gleiche Namen erhalten einen Zeitstempel. */
+    private static function move(string $path, string $folder): string
     {
         File::ensureDirectoryExists($folder);
         $target = $folder.'/'.basename($path);
@@ -92,5 +104,7 @@ final class Eingangsordner
             $target = $folder.'/'.now()->format('Ymd-His').' '.basename($path);
         }
         rename($path, $target);
+
+        return $target;
     }
 }

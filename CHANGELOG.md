@@ -11,6 +11,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 - **Bedienung und Sicherheit nachgebessert (#22, #30):** Breite Tabellen sind mit der Tastatur erreichbar, Fehlerfarben im
   dunklen Modus gut lesbar, keine Seite läuft auf dem Handy über den Rand. «Passwort vergessen» verrät auch über die
   Antwortzeit nicht, ob es ein Konto gibt; die PDF-Vorschau prüft auch IPv6-Adressen und Weiterleitungen.
+- **Grenzen für grosse Dateien (#34, #35, #52):** Sehr grosse oder präparierte PDF und ZIP werden nach festen Grenzen
+  abgebrochen statt den Server auszulasten; eine Datei, an der die Verarbeitung scheitert, hält den überwachten Ordner nicht auf.
 - **Suche schneller bei vielen Fassungen (#28):** Index für Wortteile und Lesen in der Reihenfolge der Ausgabe; mit 11 000
   Fassungen 0,1 bis 0,3 s statt rund 2 s, bei langen Wörtern ohne Treffer bis 1,7 s.
 - **Blueprint 0.16.0 übernommen:** Skripte und Workflows aktualisiert, tägliche Prüfung der Abhängigkeiten, Skill
@@ -26,6 +28,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Hinzugefügt
 
+- **Eigene Fehlerseiten (#53):** «Kein Zugriff», «Seite nicht gefunden» und Serverfehler auf Deutsch, mit Links und
+  Fehlernummer; läuft ein Formular ab, bleiben die Eingaben stehen.
 - **Suche (#49):** eigene Seite für die Suche in Titeln und Texten, mit Filter nach Ebene, Organisation, Thema und Stichtag.
   Eine Fundstelle wie «LS 412.100 § 28» führt direkt zur Bestimmung.
 - **Stand je Prüfauftrag (#50):** offen, keine Anpassung nötig, Anpassung nötig, angepasst oder nicht relevant, dazu eine
