@@ -53,7 +53,7 @@ final class Zhlex
             return $values;
         }
         $pdf = Abruf::get("https://www.notes.zh.ch/appl/zhlex_r.nsf/WebView/{$m[1]}/\$File/{$m[2]}");
-        $read = str_starts_with($pdf, '%PDF-') ? PdfText::extract($pdf) : null;
+        $read = str_starts_with($pdf, '%PDF-') ? PdfText::extract($pdf, sideTitles: true) : null;
 
         return $read === null ? $values : [...$values, 'file_sha256' => hash('sha256', $pdf), 'page_count' => $read['seiten'], 'text_draft' => $read['scan'] ? null : $read['markdown']];
     }

@@ -45,6 +45,7 @@ class VorschauController extends Controller
     {
         $row = DB::table('act_versions')->join('legal_acts', 'legal_acts.id', '=', 'legal_act_id')->where('act_key', $key)->whereNull('legal_acts.deleted_at')->whereNotNull('storage_reference')
             ->when(is_string($version) && Str::isUuid($version), fn ($q) => $q->where('act_versions.id', $version), fn ($q) => $q->where('act_versions.status', 'current'))
+            ->orderByRaw('coalesce(act_versions.valid_from <= current_date, true) desc, act_versions.valid_from desc nulls last')
             ->first(['storage_reference', 'act_versions.status', 'publisher_id']);
         if ($row === null) {
             return null;

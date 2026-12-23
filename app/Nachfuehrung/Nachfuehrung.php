@@ -9,6 +9,7 @@ use App\Models\Erlass;
 use App\Models\Fassung;
 use App\Support\Bereiche;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -92,16 +93,24 @@ final class Nachfuehrung
             foreach ($before->where('status', 'current')->values() as $old) {
                 $next = $before->first(fn (Fassung $f): bool => $f->valid_from > $old->valid_from) ?? $version;
                 $extra = Felder::json($old->getRawOriginal('extra'));
-                if (($extra['text']['in_kraft_bis'] ?? null) === '') {
-                    unset($extra['text']['in_kraft_bis']);
-                }
-                // Bestand: «in Kraft bis» nennt den Tag, ab dem die nächste Fassung gilt
-                $old->update(['status' => 'superseded', 'valid_until' => $old->valid_until ?? $next->valid_from, 'extra' => self::json($extra)]);
+                unset($extra['text']['in_kraft_bis']);
+                // Bestand: «in Kraft bis» nennt den Tag, ab dem die nächste Fassung gilt; eine frühere als die bisher bekannte geht vor
+                $old->update(['status' => 'superseded', 'valid_until' => $old->valid_until === null ? $next->valid_from : min($old->valid_until, $next->valid_from), 'extra' => self::json($extra)]);
             }
             $extra = Felder::json($version->getRawOriginal('extra'));
             unset($extra['nachfuehrung']);
             $later = Fassung::query()->where('legal_act_id', $act->id)->where('valid_from', '>', $version->valid_from)->where('status', '<>', 'draft')->min('valid_from');
-            $version->fill(['status' => $later === null ? 'current' : 'superseded', 'valid_until' => $later, 'text_draft' => null, 'extra' => self::json($extra)])->save();
+            $version->fill(['status' => $later === null || $later > now()->toDateString() ? 'current' : 'superseded', 'valid_until' => $later, 'text_draft' => null]);
+            // Als künftige Fassung schon ohne Text erfasst: Sie behält ihre Kennung und bekommt Text und Angaben
+            $announced = Fassung::query()->where('legal_act_id', $act->id)->where('valid_from', $version->valid_from)->where('status', '<>', 'draft')->whereNull('text_markdown')->first();
+            if ($announced !== null) {
+                $announced->fill(Arr::except($version->getAttributes(), ['id', 'position', 'extra']))->fill(['extra' => self::json([...Felder::json($announced->getRawOriginal('extra')), ...$extra])]);
+                $version->delete();
+                $version = $announced;
+            } else {
+                $version->fill(['extra' => self::json($extra)]);
+            }
+            $version->save();
             if ($version->text_markdown !== null) {
                 $act->update(['has_full_text' => true]);
                 $this->difference($before->whereNotNull('text_markdown')->last(), $version);
@@ -121,8 +130,18 @@ final class Nachfuehrung
         $version->update(['extra' => self::json($extra), 'text_markdown' => null, 'text_draft' => null]);
     }
 
+    /** Fassungen, deren Nachfolgerin heute gilt, sind ersetzt; täglich, unabhängig vom Schalter der Nachführung. */
+    public static function rollOver(): void
+    {
+        $changed = Fassung::query()->where('status', 'current')->where('valid_until', '<=', now()->toDateString())->whereHas('act', fn (Builder $q) => $q->whereNotNull('citation'))->update(['status' => 'superseded']);
+        if ($changed > 0) {
+            Bereiche::flush();
+        }
+    }
+
     /**
-     * Nur Fassungen nach der neuesten bekannten: Ältere fehlen im Bestand absichtlich (Auswahl der Textfassungen).
+     * Nur Fassungen nach der neuesten bekannten, die schon gilt: Ältere fehlen im Bestand absichtlich (Auswahl der
+     * Textfassungen). Eine Fassung ohne Text nach der letzten mit Text ist nur angekündigt; ihr Text wird noch geholt.
      *
      * @template T of array{nummer: string}
      *
@@ -131,9 +150,20 @@ final class Nachfuehrung
      */
     private function unknown(Erlass $act, array $versions): array
     {
-        $known = Fassung::query()->where('legal_act_id', $act->id)->get(['supplement_number', 'label', 'source_url'])
-            ->map(fn (Fassung $f): int => (int) ($f->getAttribute('supplement_number') ?? preg_replace('/\D+/', '', (string) preg_replace('/^Stand (\d\d)\.(\d\d)\.(\d{4})$/', '$3$2$1', $f->label))))->max() ?? 0;
-        $new = array_values(array_filter($versions, fn (array $v): bool => (int) $v['nummer'] > $known));
+        $today = now()->toDateString();
+        $known = [];
+        $limit = 0;
+        $stored = Fassung::query()->where('legal_act_id', $act->id)->get(['supplement_number', 'label', 'valid_from', 'status', DB::raw('text_markdown is not null as has_text')]);
+        $latest = $stored->where('has_text', true)->max('valid_from');
+        foreach ($stored as $f) {
+            $number = (int) ($f->getAttribute('supplement_number') ?? preg_replace('/\D+/', '', (string) preg_replace('/^Stand (\d\d)\.(\d\d)\.(\d{4})$/', '$3$2$1', $f->label)));
+            $announced = $f->status !== 'draft' && ! $f->getAttribute('has_text') && $latest !== null && $f->valid_from > $latest;
+            if (! $announced) {
+                $known[$number] = true;
+                $limit = $f->valid_from === null || $f->valid_from <= $today ? max($limit, $number) : $limit;
+            }
+        }
+        $new = array_values(array_filter($versions, fn (array $v): bool => (int) $v['nummer'] > $limit && ! isset($known[(int) $v['nummer']])));
         usort($new, fn (array $a, array $b): int => $a['nummer'] <=> $b['nummer']);
 
         return $new;

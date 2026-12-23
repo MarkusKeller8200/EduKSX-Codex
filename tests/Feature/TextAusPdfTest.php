@@ -46,6 +46,25 @@ final class TextAusPdfTest extends BestandTestCase
         $this->assertNull(PdfText::extract("%PDF-1.4\nkaputt"));
     }
 
+    /** Satz der Zürcher Gesetzessammlung (#55): Titel der Paragrafen klein in einer Spalte neben dem Text */
+    public function test_randtitel_werden_titel_der_paragrafen(): void
+    {
+        $text = PdfText::extract((string) file_get_contents(base_path('tests/Fixtures/zhlex.pdf')), sideTitles: true)['markdown'] ?? '';
+        $this->assertStringStartsWith("# Musterschulgesetz (MSG)\n\n(vom 7. Februar 2025)[^1]", $text);
+        foreach (["### § 1. Gegenstand, Geltungsbereich\n\n¹ Dieses Gesetz regelt", "\n\n² Das Gesetz gilt", "### § 2. Bildungs- und Erziehungsaufgaben\n\nDie Volksschule erzieht zu einem Verhalten, das sich an christlichen", "### § 3 a. Personendaten a. Im Allgemeinen[^2]\n\n", "### § 4. b. Meldepflichten\n\nBei einem"] as $expected) {
+            $this->assertStringContainsString($expected, $text);
+        }
+        $this->assertStringNotContainsString('135', $text);
+        $this->assertSame(1, substr_count($text, 'Musterschulgesetz'));
+    }
+
+    public function test_inhaltsverzeichnis_hinterlaesst_keine_leeren_artikel(): void
+    {
+        $text = PdfText::extract((string) file_get_contents(base_path('tests/Fixtures/inhaltsverzeichnis.pdf')))['markdown'] ?? '';
+        $this->assertStringStartsWith("# REGLEMENT\n\nSchulgemeinde Musterwil\n\n## A. Allgemeines\n\n### Art. 1 Zweck\n\nDieses Reglement", $text);
+        $this->assertSame([3, 1, 1], [substr_count($text, '### Art. '), substr_count($text, 'I. Organisation'), substr_count($text, '2.1. Schulleitung')]);
+    }
+
     /** Eine kleine Datei mit sehr vielen Seiten darf weder Speicher noch Zeit aufbrauchen */
     public function test_riesige_pdf_werden_abgebrochen(): void
     {

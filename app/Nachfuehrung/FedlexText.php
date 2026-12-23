@@ -157,7 +157,7 @@ final class FedlexText
         if ($note !== null) {
             return '[^'.trim((string) $note->textContent).']';
         }
-        $text = trim((string) $element->textContent);
+        $text = mb_trim((string) $element->textContent);   // auch geschütztes Leerzeichen
 
         return ctype_digit($text) ? strtr($text, self::RAISED) : $text;
     }

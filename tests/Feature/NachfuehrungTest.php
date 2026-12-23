@@ -64,6 +64,42 @@ final class NachfuehrungTest extends BestandTestCase
         $this->put("/redaktion/nachfuehrung/{$draft->id}")->assertNotFound();
     }
 
+    /** Befund aus dem ersten echten Lauf (#55): Eine bekannte künftige Fassung verdeckte die heute gültige. */
+    public function test_gueltige_fassung_trotz_bekannter_kuenftiger(): void
+    {
+        $updates = app(Nachfuehrung::class);
+        $act = Erlass::query()->where('citation', 'SR 101')->sole();
+        $row = fn (string $label): Fassung => Fassung::query()->where('legal_act_id', $act->id)->where('label', "Stand {$label}")->sole();
+        $future = $row('01.01.2029');
+        $this->assertNull($future->text_markdown);
+        $this->fedlex(['20240303', '20260308', '20290101'], 'cc/1999/404');
+        $updates->run(false, ['SR 101']);
+        $draft = Nachfuehrung::pending()->sole();
+        $this->assertSame('2026-03-08', $draft->valid_from);
+        $updates->accept($draft, false, null);
+        $this->assertSame(['current', '2029-01-01'], [$draft->refresh()->status, $draft->valid_until]);
+        $this->assertSame(['superseded', '2026-03-08'], [$row('03.03.2024')->status, $row('03.03.2024')->valid_until]);
+        $this->assertSame([], $updates->run(false, ['SR 101'])['neu']);
+
+        // Die künftige gilt: Die bisherige ist ersetzt, der Text kommt nach und die Fassung behält ihre Kennung
+        $this->travelTo('2029-01-02 09:00:00');
+        Nachfuehrung::rollOver();
+        $this->assertSame('superseded', $draft->refresh()->status);
+        $updates->run(false, ['SR 101']);
+        $updates->accept(Nachfuehrung::pending()->sole(), false, null);
+        $future = $row('01.01.2029');   // genau eine
+        $this->assertSame(['current', null, '20290101'], [$future->status, $future->valid_until, $future->getAttribute('supplement_number')]);
+        $this->assertNotNull($future->text_markdown);
+        $this->assertSame([], $updates->run(false, ['SR 101'])['neu']);
+    }
+
+    public function test_geschuetztes_leerzeichen_in_der_absatznummer(): void
+    {
+        $html = str_replace('<sup>2</sup>', "<sup>2\u{A0}</sup>", (string) file_get_contents(base_path('tests/Fixtures/fedlex.html.txt')), $count);
+        $this->assertGreaterThan(0, $count);
+        $this->assertSame((string) file_get_contents(base_path('tests/Fixtures/fedlex.md.txt')), FedlexText::markdown($html)['markdown'] ?? null);
+    }
+
     public function test_abgelehntes_kommt_nicht_wieder(): void
     {
         $this->fedlex(['20261101']);
@@ -116,9 +152,9 @@ final class NachfuehrungTest extends BestandTestCase
     }
 
     /** @param  list<string>  $dates */
-    private function fedlex(array $dates): void
+    private function fedlex(array $dates, string $path = 'cc/2003/667'): void
     {
-        $rows = array_map(fn (string $d): array => ['act' => ['value' => 'https://fedlex.data.admin.ch/eli/cc/2003/667'], 'date' => ['value' => implode('-', [substr($d, 0, 4), substr($d, 4, 2), substr($d, 6)])], 'url' => ['value' => "https://fedlex.data.admin.ch/filestore/{$d}.html"]], $dates);
+        $rows = array_map(fn (string $d): array => ['act' => ['value' => "https://fedlex.data.admin.ch/eli/{$path}"], 'date' => ['value' => implode('-', [substr($d, 0, 4), substr($d, 4, 2), substr($d, 6)])], 'url' => ['value' => "https://fedlex.data.admin.ch/filestore/{$d}.html"]], $dates);
         Http::fake([
             'fedlex.data.admin.ch/sparqlendpoint*' => Http::response(['results' => ['bindings' => $rows]]),
             'fedlex.data.admin.ch/filestore/*' => Http::response((string) file_get_contents(base_path('tests/Fixtures/fedlex.html.txt'))),

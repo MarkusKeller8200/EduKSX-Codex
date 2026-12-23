@@ -39,7 +39,7 @@ export default function Text({
     const [nur, setNur] = useState(false);
     const geltung = !akt.in_kraft_bis
         ? 'geltend'
-        : fed && idx === f.length - 1
+        : fed && idx === f.length - 1 && kuenftig(akt.in_kraft_bis)
           ? `geltend, nächste Fassung ab ${akt.in_kraft_bis}`
           : `in Kraft bis ${akt.in_kraft_bis}`;
 
@@ -189,4 +189,10 @@ function Textfassung({
         );
     }
     return <Textkoerper daten={daten} markieren={markieren} nur={nur} />;
+}
+
+/** Tag im Format TT.MM.JJJJ liegt nach heute. */
+function kuenftig(tag: string): boolean {
+    const [t, m, j] = tag.split('.').map(Number);
+    return new Date(j, m - 1, t) > new Date();
 }
