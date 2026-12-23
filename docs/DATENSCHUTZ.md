@@ -80,6 +80,9 @@ für deren Anbieter ist die Person verantwortlich, die den Assistenten verwendet
   (Auftragsbearbeitung, Datenstandort, keine Nutzung zum Training)?
 - Verträge und Auftragsbearbeitungen sind festgehalten (Ablageort).
 
+Abrufe durch den Server (#41): Die Nachführung fragt `fedlex.data.admin.ch`, `www.zh.ch` und `www.notes.zh.ch` nach
+neuen Fassungen. Übertragen werden nur Fundstellen von Bundes- und Kantonsrecht, keine Personendaten. (Status: Im Test)
+
 ## 5. Backups und Wiederherstellung
 
 **Status: OFFEN**

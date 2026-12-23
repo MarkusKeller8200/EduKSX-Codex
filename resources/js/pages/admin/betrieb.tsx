@@ -181,6 +181,15 @@ export default function Betrieb({
                     </div>
                 </section>
                 <section className="karte">
+                    <h2>Bundes- und Kantonsrecht</h2>
+                    <p className="small muted">
+                        Montags um 4.30 Uhr. Neue Fassungen liegen danach als
+                        Entwurf in der Redaktion und werden erst mit der
+                        Freigabe öffentlich.
+                    </p>
+                    <div className="my-3">{schalter('nachfuehrung.aktiv')}</div>
+                </section>
+                <section className="karte">
                     <h2>Schnittstelle für KI-Assistenten</h2>
                     <p className="small muted">
                         Assistenten fragen damit Erlasse ab, mit denselben

@@ -9,13 +9,20 @@ export default function Start({
     sammlungen,
     entwuerfe,
     korrekturen,
+    fassungen,
     traeger,
 }: {
     gemeinsam: boolean;
     teile: Record<string, string>;
-    sammlungen: { key: string; name: string; entwuerfe: number }[];
+    sammlungen: {
+        key: string;
+        name: string;
+        entwuerfe: number;
+        eingang: number;
+    }[];
     entwuerfe: number;
     korrekturen: number;
+    fassungen: number;
     traeger: { key: string; name: string }[];
 }) {
     const form = useForm({ traeger: '', website: '' });
@@ -23,7 +30,7 @@ export default function Start({
         <RedaktionSeite titel="Redaktion" zurueck={null}>
             {gemeinsam ? (
                 <>
-                    <div className="grid gap-4 md:grid-cols-2">
+                    <div className="grid gap-4 md:grid-cols-3">
                         <Kennzahl
                             href="/redaktion/importe"
                             titel="Import und Freigabe"
@@ -35,6 +42,12 @@ export default function Start({
                             titel="Prüfung der Angaben"
                             zahl={korrekturen}
                             unter="offene Korrekturen der Verwaltungen"
+                        />
+                        <Kennzahl
+                            href="/redaktion/nachfuehrung"
+                            titel="Bundes- und Kantonsrecht"
+                            zahl={fassungen}
+                            unter="neue Fassungen zur Freigabe"
                         />
                     </div>
                     <section className="karte mt-4">
@@ -69,6 +82,14 @@ export default function Start({
                                             : `${s.entwuerfe} Entwürfe`
                                     }
                                 />
+                            ) : null}{' '}
+                            {s.eingang ? (
+                                <Link
+                                    className="small"
+                                    href={`/redaktion/sammlungen/${s.key}/eingang`}
+                                >
+                                    {`${s.eingang} im Eingangskorb`}
+                                </Link>
                             ) : null}
                         </li>
                     ))}

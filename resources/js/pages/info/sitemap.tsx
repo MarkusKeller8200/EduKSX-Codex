@@ -45,6 +45,7 @@ const VERWALTUNG: Seite[] = [
     ['/redaktion', 'Redaktion: Inhalte'],
     ['/redaktion/importe', 'Import und Export'],
     ['/redaktion/angaben', 'Prüfung der Angaben (PIN)'],
+    ['/redaktion/nachfuehrung', 'Bundes- und Kantonsrecht: neue Fassungen'],
 ];
 const ADMIN: Seite[] = [
     ['/admin', 'Administration'],

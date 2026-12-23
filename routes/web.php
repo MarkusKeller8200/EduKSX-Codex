@@ -20,6 +20,7 @@ use App\Http\Controllers\Redaktion\ImportController;
 use App\Http\Controllers\Redaktion\InhalteController;
 use App\Http\Controllers\Redaktion\KampagnenController;
 use App\Http\Controllers\Redaktion\MusterController;
+use App\Http\Controllers\Redaktion\NachfuehrungController;
 use App\Http\Controllers\Redaktion\SammlungController;
 use App\Http\Controllers\Redaktion\StartController;
 use App\Http\Controllers\Redaktion\TextController;
@@ -202,6 +203,12 @@ Route::prefix('redaktion')->middleware(['auth', 'zweiter-faktor', 'can:content.e
         Route::put('/{id}/zuruecknehmen', 'undo')->name('eingang.zuruecknehmen');
         Route::delete('/{id}', 'destroy')->name('eingang.verwerfen');
         Route::get('/{id}/pdf', 'pdf')->name('eingang.pdf');
+    });
+    Route::controller(NachfuehrungController::class)->prefix('nachfuehrung')->middleware('can:shared_content.edit')->whereUuid('id')->group(function (): void {
+        Route::get('/', 'index')->name('nachfuehrung');
+        Route::get('/{id}', 'show')->name('nachfuehrung.fassung');
+        Route::put('/{id}', 'accept')->name('nachfuehrung.freigeben');
+        Route::delete('/{id}', 'reject')->name('nachfuehrung.ablehnen');
     });
     Route::controller(MusterController::class)->prefix('sammlungen/{org}/muster')->whereUuid('entry')->group(function (): void {
         Route::get('/', 'show')->name('muster');

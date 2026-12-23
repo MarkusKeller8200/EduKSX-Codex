@@ -1,0 +1,46 @@
+# Bundesgesetz über die Beispiele
+
+Die Bundesversammlung, gestützt auf Artikel 95 der Bundesverfassung[^1], beschliesst:
+
+(Beispielgesetz, BspG)
+
+## 1. Kapitel: Allgemeines
+
+### Art. 1 Zweck
+
+Dieses Gesetz regelt Beispiele.
+
+### Art. 2[^2] Geltung
+
+¹ Es gilt für:
+
+- a. Schulen;
+
+- b. Gemeinden mit eigener Schule: 1. gross, 2. klein.
+
+² Flächen in m² zählen[^3].
+
+1bis Eingefügter Absatz.
+
+## 2. Kapitel: Tabellen
+
+## 1. Abschnitt
+
+### Art. 3
+
+| Stufe | Anzahl |
+| Primar | 25 Kinder |
+
+Vor der Liste
+
+- – Punkt
+
+danach
+
+In einem Kasten
+
+---
+
+[^1]: SR 101
+[^2]: Fassung gemäss Ziff. I des BG vom 2. Febr. 2024, in Kraft seit 1. Nov. 2026 (AS 2026 1).
+[^3]: Eingefügt durch Ziff. I.

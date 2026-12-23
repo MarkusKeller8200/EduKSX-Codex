@@ -9,6 +9,7 @@ return [
     */
     'settings' => ['definitions' => [
         'mcp.aktiv' => ['type' => 'bool', 'label' => 'MCP-Server für KI-Assistenten (nur lesen, öffentliche Daten)', 'default' => true, 'env' => 'CODEX_MCP'],
+        'nachfuehrung.aktiv' => ['type' => 'bool', 'label' => 'Fedlex und ZH-Lex wöchentlich auf neue Fassungen prüfen', 'default' => true, 'env' => 'CODEX_NACHFUEHRUNG'],
         'mitteilungen.aktiv' => ['type' => 'bool', 'label' => 'Mitteilungen bei Rechtsänderungen verschicken', 'default' => false, 'env' => 'CODEX_MITTEILUNGEN'],
         'loeschfristen.aktiv' => ['type' => 'bool', 'label' => 'Löschfristen täglich anwenden', 'default' => false, 'env' => 'CODEX_LOESCHFRISTEN'],
         'loeschfristen.konten_monate' => ['type' => 'int', 'label' => 'Gesperrte Konten', 'default' => 12, 'min' => 1, 'max' => 60, 'unit' => 'Monate'],

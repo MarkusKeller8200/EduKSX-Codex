@@ -51,7 +51,7 @@ final class AdministrationController extends Controller
     /** @return array<string, SettingDefinition> Nur die Einstellungen dieser Seite; der Core bringt weitere mit */
     private static function own(Settings $settings): array
     {
-        return array_filter($settings->definitions(), fn (string $key): bool => str_starts_with($key, 'mcp.') || str_starts_with($key, 'mitteilungen.') || str_starts_with($key, 'loeschfristen.'), ARRAY_FILTER_USE_KEY);
+        return array_filter($settings->definitions(), fn (string $key): bool => in_array(strstr($key, '.', true), ['mcp', 'nachfuehrung', 'mitteilungen', 'loeschfristen'], true), ARRAY_FILTER_USE_KEY);
     }
 
     public function saveOperations(Request $request, Settings $settings): RedirectResponse

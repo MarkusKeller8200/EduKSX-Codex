@@ -16,6 +16,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string|null $file_url
  * @property string|null $file_sha256
  * @property string|null $storage_reference
+ * @property string|null $text_markdown
+ * @property string|null $text_draft
  */
 class Fassung extends Inhalt
 {
