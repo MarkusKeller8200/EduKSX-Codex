@@ -1,3 +1,4 @@
+import { Button } from '@eduksx/ui';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { Feld } from '@/components/formular';
 import { MitPasskeyAnmelden } from '@/components/passkeys';
@@ -55,13 +56,13 @@ export default function Anmelden({
                         />
                     )}
                 </Feld>
-                <button
+                <Button
                     type="submit"
-                    className="btn primaer"
+
                     disabled={form.processing}
                 >
                     Anmelden
-                </button>
+                </Button>
                 {passwortVergessen ? (
                     <Link href="/passwort-vergessen">Passwort vergessen?</Link>
                 ) : (

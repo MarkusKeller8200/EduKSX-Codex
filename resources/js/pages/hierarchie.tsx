@@ -1,3 +1,4 @@
+import { Button } from '@eduksx/ui';
 import { Link, router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { Badge, Kopf } from '@/components/bausteine';
@@ -243,22 +244,20 @@ function Abgleich({
             ) : null}
             {V.length && redigieren ? (
                 <p className="my-3 flex flex-wrap gap-2">
-                    <button
-                        type="button"
-                        className="btn"
+                    <Button
+                        variant="outline"
                         disabled={laeuft || !wahl.length}
                         onClick={() => entscheiden('uebernehmen', wahl)}
                     >
                         {`Gewählte als Entwurf übernehmen (${wahl.length})`}
-                    </button>
-                    <button
-                        type="button"
-                        className="btn"
+                    </Button>
+                    <Button
+                        variant="outline"
                         disabled={laeuft || !wahl.length}
                         onClick={() => entscheiden('ablehnen', wahl)}
                     >
                         Gewählte ablehnen
-                    </button>
+                    </Button>
                 </p>
             ) : null}
             {abgelehnt.length ? (
@@ -268,16 +267,16 @@ function Abgleich({
                         {abgelehnt.map((v) => (
                             <li key={paar(v)}>
                                 {`${titel(v.von)} mit ${titel(v.nach)} `}
-                                <button
-                                    type="button"
-                                    className="btn klein"
+                                <Button
+                                    variant="outline"
+                                    size="sm"
                                     disabled={laeuft}
                                     onClick={() =>
                                         entscheiden('zurueckholen', [paar(v)])
                                     }
                                 >
                                     Zurückholen
-                                </button>
+                                </Button>
                             </li>
                         ))}
                     </ul>

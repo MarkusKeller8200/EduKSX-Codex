@@ -1,3 +1,4 @@
+import { Alert } from '@eduksx/ui';
 import { Link } from '@inertiajs/react';
 import { Fragment, useState } from 'react';
 import {
@@ -7,6 +8,7 @@ import {
     Kopf,
     ThemenLinks,
 } from '@/components/bausteine';
+import { knopf } from '@/components/knopf';
 import Titel from '@/components/titel';
 import { VersionKnopf } from '@/components/versionen';
 import { D } from '@/lib/bestand';
@@ -53,11 +55,11 @@ export default function Rechtsgrundlagen() {
                 unter={`Gesetze, Verordnungen und Beschlüsse für die Volksschule im Kanton Zürich, je Sachbereich von Bund über Kanton und Bildungsrat bis zur Gemeinde. Stand der Recherche ${R.stand}.`}
                 aktionen={
                     <>
-                        <Link className="btn" href={link('herkunft')}>
+                        <Link className={knopf()} href={link('herkunft')}>
                             Publikationsquellen
                         </Link>
                         <a
-                            className="btn"
+                            className={knopf()}
                             href="https://github.com/MarkusKeller8200/EduKSX-Prototyp/blob/main/prototypen/rechtssammlung/quellen/rechtsgrundlagen_schulen_zh.md"
                             target="_blank"
                             rel="noopener"
@@ -142,7 +144,7 @@ export default function Rechtsgrundlagen() {
                     </li>
                 </ul>
             </details>
-            <p className="meldung warnung">
+            <Alert variant="warning" className="mb-4">
                 <strong>
                     Ausgangsliste, noch nicht juristisch validiert.{' '}
                 </strong>
@@ -152,7 +154,7 @@ export default function Rechtsgrundlagen() {
                 (Ordnungsnummer) bzw. Fedlex auf die aktuelle Fassung;
                 «(allgemein)» heisst: die Quelle in der Ausgangsliste zeigt nur
                 auf eine allgemeine Seite.
-            </p>
+            </Alert>
             <div className="filterzeile">
                 <input
                     type="search"
@@ -346,7 +348,7 @@ function Eintrag({ e }: { e: Rechtsgrundlage }) {
                 {text ? (
                     <>
                         <Link
-                            className="btn klein"
+                            className={knopf('outline', 'sm')}
                             href={link('text', ls, letzteFassung(ls))}
                         >{`Text${text.voll ? ' & Änderungen' : ''}`}</Link>
                         <br />

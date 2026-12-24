@@ -1,4 +1,5 @@
-import { Extern, Kopf } from '@/components/bausteine';
+import { Alert } from '@eduksx/ui';
+import { Badge, Extern, Kopf } from '@/components/bausteine';
 import Themenliste from '@/components/themenliste';
 import Titel from '@/components/titel';
 import { D, ORG } from '@/lib/bestand';
@@ -14,14 +15,14 @@ export default function Praxis({ org: id }: { org: string | null }) {
                 titel={`Praxisthemen für Schulleitungen${org ? ` · ${org.kurz}` : ''}`}
                 unter="Häufige Fragen aus dem Schulalltag – mit den massgebenden Rechtsstellen, den Normenhierarchien, den Regelungen der Gemeinde und Hinweisen kantonaler Stellen."
             />
-            <p className="meldung info">
+            <Alert className="mb-4">
                 <strong>Rechtsstellen und Hinweise getrennt: </strong>
                 Verbindlich sind die Rechtsstellen (Bund, Kanton). Die Hinweise
                 kantonaler Stellen (Volksschulamt, Datenschutzbeauftragte,
                 Fachstellen) sind ergänzende Quellen der Klasse C –
                 Erläuterungen und Hilfsmittel, keine Rechtsgrundlage. Massgebend
                 ist die verlinkte Originalquelle.
-            </p>
+            </Alert>
             <Themenliste
                 seite="praxis"
                 org={org}
@@ -46,12 +47,12 @@ function Hinweise({ hinweise }: { hinweise: Praxisthema['hinweise'] }) {
                 {hinweise.map((x) => (
                     <li key={x.url}>
                         <Extern url={x.url} text={`${x.titel} ↗`} />{' '}
-                        <span
-                            className="badge neutral"
+                        <Badge
+                            cls="neutral"
+                            sym="C"
+                            text="Klasse C"
                             title="Ergänzende Quelle (Klasse C) – keine Rechtsgrundlage"
-                        >
-                            Klasse C
-                        </span>
+                        />
                         <div className="small muted">{x.herausgeber}</div>
                         <div className="small">{x.text}</div>
                     </li>

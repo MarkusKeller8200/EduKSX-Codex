@@ -1,3 +1,4 @@
+import { Button } from '@eduksx/ui';
 import { Link } from '@inertiajs/react';
 import { type ReactNode, useState } from 'react';
 import { Badge, Extern, Fakten } from '@/components/bausteine';
@@ -40,16 +41,17 @@ export function VersionKnopf({
     }
     return (
         <>
-            <button
-                type="button"
-                className="btn klein versionen"
+            <Button
+                variant="outline"
+                size="sm"
+                className="mt-1 tabular-nums"
                 title="Historik anzeigen"
                 aria-label={`${n} Versionen von ${titel} – Historik anzeigen`}
                 onClick={() => setOffen(true)}
             >
                 <span aria-hidden="true">⟲ </span>
                 {n}
-            </button>
+            </Button>
             {offen ? (
                 <Fenster
                     titel={titel}

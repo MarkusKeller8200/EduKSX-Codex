@@ -1,3 +1,4 @@
+import { Alert, Button } from '@eduksx/ui';
 import { Link, router } from '@inertiajs/react';
 import { type FormEvent, Fragment, type ReactNode, useState } from 'react';
 import { Kopf } from '@/components/bausteine';
@@ -86,9 +87,9 @@ export default function Suche({
                         value={text}
                         onChange={(e) => setText(e.target.value)}
                     />
-                    <button className="btn" type="submit" disabled={laedt}>
+                    <Button variant="outline" type="submit" disabled={laedt}>
                         {laedt ? 'Sucht …' : 'Suchen'}
-                    </button>
+                    </Button>
                 </div>
                 <div className="filterzeile">
                     <select
@@ -174,10 +175,10 @@ function Ergebnis({
                       : `${treffer.length ? anzahl(treffer.length, 'Treffer', 'Treffer') : 'Keine Treffer'}${stand}`}
             </h2>
             {ist_fundstelle && !fundstelle ? (
-                <p className="meldung info">
+                <Alert className="mb-4">
                     Diese Fundstelle ist in Codex nicht erfasst oder galt am
                     Stichtag nicht. Gesucht wurde darum im Text.
-                </p>
+                </Alert>
             ) : null}
             {fundstelle ? <Karte t={fundstelle} woerter={[]} /> : null}
             {treffer.map((t) => (

@@ -1,3 +1,4 @@
+import { Button } from '@eduksx/ui';
 import { Head, router, useForm } from '@inertiajs/react';
 import { Badge, Kopf } from '@/components/bausteine';
 import { Einmalig, Feld } from '@/components/formular';
@@ -36,7 +37,7 @@ export default function Dienstkonten({
         scopes: Object.keys(rechte),
     });
     return (
-        <div className="mx-auto max-w-6xl p-6">
+        <div className="stapel">
             <Head title="Dienstkonten" />
             <Kopf
                 titel="Dienstkonten"
@@ -91,9 +92,9 @@ export default function Dienstkonten({
                                             <td>{s.zuletzt ?? 'nie'}</td>
                                             <td>
                                                 {s.gueltig ? (
-                                                    <button
-                                                        type="button"
-                                                        className="btn klein gefahr"
+                                                    <Button
+                                                        variant="destructive"
+                                                        size="sm"
                                                         onClick={() =>
                                                             router.delete(
                                                                 `/admin/dienstkonten/schluessel/${s.id}`,
@@ -104,7 +105,7 @@ export default function Dienstkonten({
                                                         }
                                                     >
                                                         Widerrufen
-                                                    </button>
+                                                    </Button>
                                                 ) : (
                                                     'ungültig'
                                                 )}
@@ -118,9 +119,9 @@ export default function Dienstkonten({
                     {k.aktiv ? (
                         <Schluessel konto={k} maxTage={maxTage} />
                     ) : null}
-                    <button
-                        type="button"
-                        className="btn klein"
+                    <Button
+                        variant="outline"
+                        size="sm"
                         onClick={() =>
                             router.put(
                                 `/admin/dienstkonten/${k.id}`,
@@ -130,7 +131,7 @@ export default function Dienstkonten({
                         }
                     >
                         {k.aktiv ? 'Sperren' : 'Entsperren'}
-                    </button>
+                    </Button>
                 </section>
             ))}
             <section className="karte">
@@ -198,13 +199,13 @@ export default function Dienstkonten({
                         ) : null}
                     </fieldset>
                     <div>
-                        <button
+                        <Button
                             type="submit"
-                            className="btn primaer"
+
                             disabled={form.processing}
                         >
                             Anlegen
-                        </button>
+                        </Button>
                     </div>
                 </form>
             </section>
@@ -256,9 +257,9 @@ function Schluessel({
                     />
                 )}
             </Feld>
-            <button type="submit" className="btn" disabled={form.processing}>
+            <Button type="submit" variant="outline" disabled={form.processing}>
                 Schlüssel ausstellen
-            </button>
+            </Button>
         </form>
     );
 }

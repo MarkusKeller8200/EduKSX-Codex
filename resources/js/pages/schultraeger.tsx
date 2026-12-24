@@ -1,6 +1,7 @@
 import { Link, router } from '@inertiajs/react';
 import { useMemo, useState } from 'react';
 import { Extern, Kopf } from '@/components/bausteine';
+import { knopf } from '@/components/knopf';
 import Titel from '@/components/titel';
 import { D } from '@/lib/bestand';
 import { link } from '@/lib/hilfen';
@@ -90,7 +91,7 @@ export default function Schultraeger({
                 titel="Schulträgerkarte"
                 unter="Wo Schulgemeinden und wo politische Gemeinden die Aufgaben der Volksschule erfüllen – Darstellung nach der Schulträgerkarte des Gemeindeamts."
                 aktionen={
-                    <Link className="btn" href={link('standorte')}>
+                    <Link className={knopf()} href={link('standorte')}>
                         Schulstandorte (Karte)
                     </Link>
                 }
@@ -408,7 +409,7 @@ function Auswahltabelle({ traeger }: { traeger: Traeger[] }) {
                                 <td>
                                     {ort ? (
                                         <Link
-                                            className="btn klein"
+                                            className={knopf('outline', 'sm')}
                                             href={link('standorte', ort)}
                                         >
                                             Standorte

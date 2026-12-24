@@ -1,3 +1,4 @@
+import { Button } from '@eduksx/ui';
 import { router } from '@inertiajs/react';
 import { useState } from 'react';
 import { Feld } from '@/components/formular';
@@ -83,17 +84,16 @@ export default function Inhalt({
                     )}
                 </Feld>
                 <div>
-                    <button
+                    <Button
                         type="submit"
-                        className="btn primaer"
+
                         disabled={laeuft}
                     >
                         Als Entwurf speichern
-                    </button>{' '}
+                    </Button>{' '}
                     {neu ? null : (
-                        <button
-                            type="button"
-                            className="btn gefahr"
+                        <Button
+                            variant="destructive"
                             disabled={laeuft}
                             onClick={() =>
                                 router.delete(adresse, {
@@ -107,7 +107,7 @@ export default function Inhalt({
                             }
                         >
                             Zum Löschen vormerken
-                        </button>
+                        </Button>
                     )}
                 </div>
             </form>
@@ -242,27 +242,28 @@ function Unterliste({
                             }
                         />
                         <div>
-                            <button
-                                type="button"
-                                className="btn klein"
+                            <Button
+                                variant="outline"
+                                size="sm"
                                 aria-label={`${ueberschrift(e) || 'Neuer Eintrag'} entfernen`}
                                 onClick={() =>
                                     aendern(eintraege.filter((_, j) => j !== i))
                                 }
                             >
                                 Entfernen
-                            </button>
+                            </Button>
                         </div>
                     </div>
                 </details>
             ))}
-            <button
-                type="button"
-                className="btn klein mt-2"
+            <Button
+                variant="outline"
+                size="sm"
+                className="mt-2"
                 onClick={() => aendern([...eintraege, {}])}
             >
                 Hinzufügen
-            </button>
+            </Button>
         </fieldset>
     );
 }

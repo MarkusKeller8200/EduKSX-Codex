@@ -1,3 +1,4 @@
+import { Alert, Button } from '@eduksx/ui';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { Kopf } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
@@ -55,7 +56,7 @@ export default function Betrieb({
     };
     const mails = mitteilungen.reduce((n, m) => n + m.adressen.length, 0);
     return (
-        <div className="mx-auto max-w-6xl p-6">
+        <div className="stapel">
             <Head title="Betrieb" />
             <Link href="/admin">← Administration</Link>
             <Kopf
@@ -77,10 +78,10 @@ export default function Betrieb({
                         Seite Rechtsänderungen ein.
                     </p>
                     {versand ? null : (
-                        <p className="meldung warnung">
+                        <Alert variant="warning" className="mb-4">
                             Der E-Mail-Versand ist nicht eingerichtet. Bis dahin
                             wird nichts verschickt.
-                        </p>
+                        </Alert>
                     )}
                     <div className="my-3">{schalter('mitteilungen.aktiv')}</div>
                     <details>
@@ -214,13 +215,13 @@ export default function Betrieb({
                         {form.errors.werte}
                     </p>
                 ) : null}
-                <button
+                <Button
                     type="submit"
-                    className="btn primaer mt-4"
+                    className="mt-4"
                     disabled={form.processing}
                 >
                     Speichern
-                </button>
+                </Button>
             </form>
         </div>
     );

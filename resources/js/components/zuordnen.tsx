@@ -1,3 +1,4 @@
+import { Button } from '@eduksx/ui';
 import { router } from '@inertiajs/react';
 import { useState } from 'react';
 import Fenster from '@/components/fenster';
@@ -50,14 +51,15 @@ export default function Zuordnen({
 
     return (
         <>
-            <button
-                type="button"
-                className="btn klein mt-1"
+            <Button
+                variant="outline"
+                size="sm"
+                className="mt-1"
                 aria-label={`${o.kurz}: Dokument zuordnen`}
                 onClick={() => void oeffnen()}
             >
                 Zuordnen
-            </button>
+            </Button>
             {fehler && !stand ? (
                 <p className="small fehlertext" role="alert">
                     {fehler}
@@ -137,9 +139,7 @@ export default function Zuordnen({
                         </p>
                     ) : null}
                     <div className="mt-3 flex flex-wrap gap-2">
-                        <button
-                            type="button"
-                            className="btn primaer"
+                        <Button
                             disabled={laeuft || !gewaehlt.length}
                             onClick={() =>
                                 router.put(
@@ -153,10 +153,9 @@ export default function Zuordnen({
                             }
                         >
                             Zuordnen
-                        </button>
-                        <button
-                            type="button"
-                            className="btn"
+                        </Button>
+                        <Button
+                            variant="outline"
                             disabled={laeuft}
                             onClick={() =>
                                 router.put(
@@ -167,16 +166,15 @@ export default function Zuordnen({
                             }
                         >
                             Fehlt in der Sammlung
-                        </button>
+                        </Button>
                         {stand.hand && stand.katalog ? (
-                            <button
-                                type="button"
-                                className="btn"
+                            <Button
+                                variant="outline"
                                 disabled={laeuft}
                                 onClick={() => router.delete(adresse, optionen)}
                             >
                                 Wieder automatisch
-                            </button>
+                            </Button>
                         ) : null}
                     </div>
                 </Fenster>

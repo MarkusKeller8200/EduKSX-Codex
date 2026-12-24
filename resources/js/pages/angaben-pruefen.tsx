@@ -1,3 +1,4 @@
+import { Alert, Button } from '@eduksx/ui';
 import { router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import { Kopf } from '@/components/bausteine';
@@ -39,9 +40,9 @@ export default function AngabenPruefen({
                 unter="Zum offiziellen Beta-Release erhält jede Schulverwaltung einen einmaligen PIN an ihre Funktionsadresse und kann die Angaben ihres Schulträgers bestätigen oder korrigieren."
             />
             {abschluss ? (
-                <p className="meldung erfolg" role="status">
+                <Alert variant="success" className="mb-4" role="status">
                     {abschluss}
-                </p>
+                </Alert>
             ) : null}
             {traeger ? (
                 <Formular key={traeger.name} t={traeger} />
@@ -116,13 +117,13 @@ function Eingabe() {
                     )}
                 </Feld>
                 <div>
-                    <button
+                    <Button
                         type="submit"
-                        className="btn primaer"
+
                         disabled={form.processing || !form.data.pin.trim()}
                     >
                         PIN einlösen
-                    </button>
+                    </Button>
                 </div>
             </form>
         </section>
@@ -162,10 +163,10 @@ function Formular({ t }: { t: Traeger }) {
         >
             <h2>{`${t.name} (${t.art})`}</h2>
             {t.verwaltungen.length ? null : (
-                <p className="meldung warnung">
+                <Alert variant="warning" className="mb-4">
                     Im Schulverzeichnis steht keine Verwaltung. Bitte unten
                     unter Bemerkung angeben.
-                </p>
+                </Alert>
             )}
             {t.verwaltungen.map((v, i) => (
                 <fieldset className="karte grid gap-3" key={v.id}>
@@ -334,28 +335,26 @@ function Formular({ t }: { t: Traeger }) {
             </Feld>
             <Fehlermeldung felder={['alles_stimmt', 'pin']} />
             <div>
-                <button
-                    type="button"
-                    className="btn"
+                <Button
+                    variant="outline"
                     disabled={form.processing || geaendert}
                     onClick={() => senden(true)}
                 >
                     Alles stimmt – bestätigen
-                </button>{' '}
-                <button
+                </Button>{' '}
+                <Button
                     type="submit"
-                    className="btn primaer"
+
                     disabled={form.processing || !geaendert}
                 >
                     Korrekturen einreichen
-                </button>{' '}
-                <button
-                    type="button"
-                    className="btn"
+                </Button>{' '}
+                <Button
+                    variant="outline"
                     onClick={() => router.delete('/angaben-pruefen')}
                 >
                     Später weitermachen
-                </button>
+                </Button>
             </div>
         </form>
     );

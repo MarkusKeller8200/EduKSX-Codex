@@ -1,7 +1,9 @@
+import { Alert, Button } from '@eduksx/ui';
 import { Link, router, useForm } from '@inertiajs/react';
 import { type FormEvent, useState } from 'react';
 import { Badge, type Ton } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
+import { knopf } from '@/components/knopf';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
 
 type Rubrik = {
@@ -82,31 +84,28 @@ export default function Sammlung(p: Eigenschaften) {
             unter="Rubriken, Erlasse und Fassungen dieser Rechtssammlung"
             aktionen={
                 <>
-                    <a className="btn" href={`/org/${p.sammlung.key}`}>
+                    <a className={knopf()} href={`/org/${p.sammlung.key}`}>
                         Öffentliche Ansicht
                     </a>{' '}
-                    <Link className="btn" href={`${adresse}/eingang`}>
+                    <Link className={knopf()} href={`${adresse}/eingang`}>
                         Eingangskorb
                         {p.eingang ? ` (${p.eingang})` : ''}
                     </Link>{' '}
-                    <Link className="btn" href={`${adresse}/muster`}>
+                    <Link className={knopf()} href={`${adresse}/muster`}>
                         Mustersystematik
                     </Link>{' '}
-                    <button
-                        type="button"
-                        className="btn"
+                    <Button
+                        variant="outline"
                         onClick={() => setOffen('rubrik')}
                     >
                         Rubrik anlegen
-                    </button>{' '}
-                    <button
-                        type="button"
-                        className="btn primaer"
+                    </Button>{' '}
+                    <Button
                         disabled={!reihe.length}
                         onClick={() => setOffen('erlass')}
                     >
                         Erlass anlegen
-                    </button>
+                    </Button>
                 </>
             }
         >
@@ -118,10 +117,10 @@ export default function Sammlung(p: Eigenschaften) {
                 <ErlassFormular {...teile} fertig={zu} />
             ) : null}
             {reihe.length ? null : (
-                <p className="meldung info">
+                <Alert className="mb-4">
                     Die Sammlung ist noch leer. Bitte zuerst eine Rubrik
                     anlegen.
-                </p>
+                </Alert>
             )}
             {reihe.map((r) => (
                 <RubrikBlock key={r.id} {...teile} r={r} />
@@ -164,30 +163,30 @@ function RubrikBlock({
                 <h2 className="mr-auto">{name}</h2>
                 {r ? (
                     <>
-                        <button
-                            type="button"
-                            className="btn klein"
+                        <Button
+                            variant="outline"
+                            size="sm"
                             aria-label={`${name} nach oben`}
                             onClick={() => bewegen(-1)}
                         >
                             ↑
-                        </button>
-                        <button
-                            type="button"
-                            className="btn klein"
+                        </Button>
+                        <Button
+                            variant="outline"
+                            size="sm"
                             aria-label={`${name} nach unten`}
                             onClick={() => bewegen(1)}
                         >
                             ↓
-                        </button>
-                        <button
-                            type="button"
-                            className="btn klein"
+                        </Button>
+                        <Button
+                            variant="outline"
+                            size="sm"
                             aria-label={`Rubrik ${name} bearbeiten`}
                             onClick={() => t.setOffen(r.id)}
                         >
                             Bearbeiten
-                        </button>
+                        </Button>
                     </>
                 ) : null}
             </div>
@@ -275,20 +274,19 @@ function RubrikFormular({
                 )}
             </Feld>
             <div>
-                <button
+                <Button
                     type="submit"
-                    className="btn primaer"
+
                     disabled={form.processing}
                 >
                     Speichern
-                </button>{' '}
-                <button type="button" className="btn" onClick={fertig}>
+                </Button>{' '}
+                <Button variant="outline" onClick={fertig}>
                     Abbrechen
-                </button>{' '}
+                </Button>{' '}
                 {rubrik ? (
-                    <button
-                        type="button"
-                        className="btn gefahr"
+                    <Button
+                        variant="destructive"
                         onClick={() =>
                             router.delete(
                                 `${adresse}/rubriken/${rubrik.id}`,
@@ -297,7 +295,7 @@ function RubrikFormular({
                         }
                     >
                         Leere Rubrik löschen
-                    </button>
+                    </Button>
                 ) : null}
             </div>
         </form>
@@ -431,7 +429,7 @@ function ErlassFormular({
                 />
             )}
             {fehler.aehnlich ? (
-                <div className="meldung warnung" role="alert">
+                <Alert variant="warning" className="mb-4" role="alert">
                     <p>{fehler.aehnlich}</p>
                     <label className="haken">
                         <input
@@ -443,7 +441,7 @@ function ErlassFormular({
                         />
                         Es ist ein anderer Erlass, bitte trotzdem anlegen
                     </label>
-                </div>
+                </Alert>
             ) : null}
             <Speichern
                 entwurf={!erlass}
@@ -555,26 +553,21 @@ function Speichern({
 }) {
     return (
         <div>
-            <button
+            <Button
                 type="submit"
-                className={`btn ${entwurf ? '' : 'primaer'}`}
+                variant={entwurf ? 'outline' : 'default'}
                 disabled={laeuft}
             >
                 {entwurf ? 'Als Entwurf speichern' : 'Speichern'}
-            </button>{' '}
+            </Button>{' '}
             {entwurf ? (
-                <button
-                    type="button"
-                    className="btn primaer"
-                    disabled={laeuft}
-                    onClick={publizieren}
-                >
+                <Button disabled={laeuft} onClick={publizieren}>
                     Publizieren
-                </button>
+                </Button>
             ) : null}{' '}
-            <button type="button" className="btn" onClick={abbrechen}>
+            <Button variant="outline" onClick={abbrechen}>
                 Abbrechen
-            </button>
+            </Button>
         </div>
     );
 }
@@ -605,15 +598,15 @@ function ErlassBlock({ e, ...t }: Teile & { e: Erlass }) {
     const adresse = `${t.adresse}/erlasse/${e.id}`;
     const nurEntwurf = e.fassungen.every((f) => f.status === 'draft');
     const gilt = e.fassungen.some((f) => f.status === 'current');
-    const knopf = (was: string, text: string) => (
-        <button
-            type="button"
-            className="btn klein"
+    const schalter = (was: string, text: string) => (
+        <Button
+            variant="outline"
+            size="sm"
             aria-label={`${e.title}: ${text}`}
             onClick={() => t.setOffen(`${was}:${e.id}`)}
         >
             {text}
-        </button>
+        </Button>
     );
     return (
         <details className="py-2" open={t.offen?.endsWith(e.id) || undefined}>
@@ -629,20 +622,20 @@ function ErlassBlock({ e, ...t }: Teile & { e: Erlass }) {
             </summary>
             <div className="grid gap-3 py-3 pl-4">
                 <div className="flex flex-wrap gap-2">
-                    {knopf('bearbeiten', 'Bearbeiten')}
-                    {knopf('fassung', 'Neue Fassung')}
-                    {gilt ? knopf('aufheben', 'Aufheben') : null}
+                    {schalter('bearbeiten', 'Bearbeiten')}
+                    {schalter('fassung', 'Neue Fassung')}
+                    {gilt ? schalter('aufheben', 'Aufheben') : null}
                     {nurEntwurf ? (
-                        <button
-                            type="button"
-                            className="btn klein gefahr"
+                        <Button
+                            variant="destructive"
+                            size="sm"
                             aria-label={`Entwurf ${e.title} löschen`}
                             onClick={() =>
                                 router.delete(adresse, { preserveScroll: true })
                             }
                         >
                             Entwurf löschen
-                        </button>
+                        </Button>
                     ) : null}
                 </div>
                 {t.offen === `bearbeiten:${e.id}` ? (
@@ -676,7 +669,7 @@ function ErlassBlock({ e, ...t }: Teile & { e: Erlass }) {
                             {f.text === 'ja' ? ', mit Textfassung' : ''}{' '}
                             {f.text ? (
                                 <Link
-                                    className="btn klein"
+                                    className={knopf('outline', 'sm')}
                                     aria-label={`${e.title}, ${f.label}: ${f.text === 'ja' ? 'Text bearbeiten' : 'Text prüfen'}`}
                                     href={`${adresse}/fassungen/${f.id}/text`}
                                 >
@@ -685,9 +678,9 @@ function ErlassBlock({ e, ...t }: Teile & { e: Erlass }) {
                                         : 'Text prüfen'}
                                 </Link>
                             ) : f.pdf ? (
-                                <button
-                                    type="button"
-                                    className="btn klein"
+                                <Button
+                                    variant="outline"
+                                    size="sm"
                                     aria-label={`${e.title}, ${f.label}: Text aus PDF erstellen`}
                                     onClick={() =>
                                         router.post(
@@ -698,13 +691,12 @@ function ErlassBlock({ e, ...t }: Teile & { e: Erlass }) {
                                     }
                                 >
                                     Text aus PDF erstellen
-                                </button>
+                                </Button>
                             ) : null}{' '}
                             {f.status === 'draft' ? (
                                 <>
-                                    <button
-                                        type="button"
-                                        className="btn klein primaer"
+                                    <Button
+                                        size="sm"
                                         aria-label={`${e.title}, ${f.label} publizieren`}
                                         onClick={() =>
                                             router.put(
@@ -715,11 +707,11 @@ function ErlassBlock({ e, ...t }: Teile & { e: Erlass }) {
                                         }
                                     >
                                         Publizieren
-                                    </button>{' '}
+                                    </Button>{' '}
                                     {e.fassungen.length > 1 ? (
-                                        <button
-                                            type="button"
-                                            className="btn klein"
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
                                             aria-label={`${e.title}, Entwurf ${f.label} löschen`}
                                             onClick={() =>
                                                 router.delete(
@@ -729,7 +721,7 @@ function ErlassBlock({ e, ...t }: Teile & { e: Erlass }) {
                                             }
                                         >
                                             Löschen
-                                        </button>
+                                        </Button>
                                     ) : null}
                                 </>
                             ) : null}
@@ -826,16 +818,16 @@ function Aufheben({
                 )}
             </Feld>
             <div>
-                <button
+                <Button
                     type="submit"
-                    className="btn gefahr"
+                    variant="destructive"
                     disabled={form.processing}
                 >
                     Aufheben
-                </button>{' '}
-                <button type="button" className="btn" onClick={fertig}>
+                </Button>{' '}
+                <Button variant="outline" onClick={fertig}>
                     Abbrechen
-                </button>
+                </Button>
             </div>
         </form>
     );
@@ -881,7 +873,7 @@ function Css({
                     )}
                 </Feld>
                 {hinweise.length ? (
-                    <div className="meldung warnung" role="status">
+                    <Alert variant="warning" className="mb-4" role="status">
                         <p>
                             Schwer lesbar für Menschen mit eingeschränktem
                             Sehvermögen:
@@ -891,16 +883,16 @@ function Css({
                                 <li key={h}>{h}</li>
                             ))}
                         </ul>
-                    </div>
+                    </Alert>
                 ) : null}
                 <div>
-                    <button
+                    <Button
                         type="submit"
-                        className="btn primaer"
+
                         disabled={form.processing}
                     >
                         CSS speichern
-                    </button>
+                    </Button>
                 </div>
             </form>
         </details>

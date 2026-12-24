@@ -1,12 +1,15 @@
+import { Alert } from '@eduksx/ui';
 import { Link, router } from '@inertiajs/react';
 import { useReducer } from 'react';
 import {
+    Badge,
     Extern,
     Kopf,
     StufeBadge,
     TypBadge,
     TypLegende,
 } from '@/components/bausteine';
+import { knopf } from '@/components/knopf';
 import OrgWahl from '@/components/org-wahl';
 import {
     pflichtStand,
@@ -47,7 +50,7 @@ export default function Pflicht({
                 titel={`Pflichtkatalog Schulgemeinde${org ? ` · ${org.kurz}` : ''}`}
                 unter="Welche Dokumente gehören in die systematische Rechtssammlung einer Zürcher Schulgemeinde? Einstufung Pflicht / bedingte Pflicht / optional und Abgleich mit den erfassten Rechtssammlungen."
             />
-            <p className="meldung warnung">
+            <Alert variant="warning" className="mb-4">
                 <strong>{`Status: ${PK.status}. `}</strong>
                 {`Quelle: ${PK.quelle} – `}
                 <Extern
@@ -55,7 +58,7 @@ export default function Pflicht({
                     text="Recherche ansehen ↗"
                 />
                 .
-            </p>
+            </Alert>
             <section className="karte">
                 <h2>Grundlage</h2>
                 <p>
@@ -110,13 +113,13 @@ export default function Pflicht({
                 ) : null}
             </div>
             {org ? (
-                <p className="meldung info">
+                <Alert className="mb-4">
                     <strong>Keine Relevanz: </strong>
                     {`Bei Dokumenten, die bei ${org.name} nicht vorhanden sind, setzt die Redaktion «keine Relevanz» – mit Grund (gibt es nicht, muss nicht geregelt werden, anderswo geregelt). Solche Einträge zählen nicht zur Vollständigkeit.`}
                     {pflegen
                         ? ''
                         : ' Zum Erfassen als Redaktion dieser Organisation anmelden.'}
-                </p>
+                </Alert>
             ) : null}
             <TypLegende />
             <Vollstaendigkeit pflegen={pflegen} />
@@ -238,12 +241,12 @@ function BeiOrganisation({ o, e }: { o: Organisation; e: Katalogeintrag }) {
     const zelle = D.matrix.zellen[e.id]?.[o.id];
     const [zeichen, ton, wort] = SYM[zelle?.status ?? 'nein'];
     return (
-        <span
-            className={`badge ${ton}`}
+        <Badge
+            cls={ton}
+            sym={zeichen}
+            text={wort}
             title={zelle?.docs.map((d) => d.titel).join('; ') || wort}
-        >
-            <span aria-hidden="true">{zeichen}</span> {wort}
-        </span>
+        />
     );
 }
 
@@ -305,13 +308,13 @@ function Vollstaendigkeit({ pflegen }: { pflegen: boolean }) {
                                     </td>
                                     <td className="nowrap">
                                         <Link
-                                            className="btn klein"
+                                            className={knopf('outline', 'sm')}
                                             href={link('pflicht', o.id)}
                                         >
                                             {pflegen ? 'Erfassen' : 'Katalog'}
                                         </Link>{' '}
                                         <Link
-                                            className="btn klein"
+                                            className={knopf('outline', 'sm')}
                                             href={link('matrix', o.id)}
                                         >
                                             Matrix

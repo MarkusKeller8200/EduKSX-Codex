@@ -1,3 +1,4 @@
+import { Alert } from '@eduksx/ui';
 import Titel from '@/components/titel';
 import { Link } from '@inertiajs/react';
 import { Status, Extern, Kopf } from '@/components/bausteine';
@@ -83,10 +84,10 @@ export default function Bezirk({ bezirk: b }: { bezirk: string }) {
             {sgIn(b).length ? (
                 <SgTabelle liste={sgIn(b)} />
             ) : (
-                <p className="meldung info">
+                <Alert className="mb-4">
                     Im Bezirk gibt es keine Schulgemeinden – alle politischen
                     Gemeinden sind Einheitsgemeinden.
-                </p>
+                </Alert>
             )}
             {eschulen(b).length ? (
                 <>

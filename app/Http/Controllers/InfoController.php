@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Support\AppVersion;
 use App\Support\Datenmodell;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Str;
 use Inertia\Response;
@@ -39,6 +40,15 @@ class InfoController extends Controller
     public function versionen(): Response
     {
         return $this->page('info/versionen', [], ['versionen' => AppVersion::changelog()]);
+    }
+
+    /** Laufende Version; offene Seiten fragen sie ab und weisen auf eine neue hin (KONZEPT-DESIGN DS30). */
+    public function version(): JsonResponse
+    {
+        $info = AppVersion::info();
+
+        return response()->json(['version' => $info['version'], 'stage' => $info['stufe'], 'build' => $info['build']])
+            ->header('Cache-Control', 'no-store');
     }
 
     public function sitemap(): Response

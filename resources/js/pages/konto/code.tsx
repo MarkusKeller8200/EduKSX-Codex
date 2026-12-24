@@ -1,3 +1,4 @@
+import { Button } from '@eduksx/ui';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { Feld } from '@/components/formular';
 
@@ -38,13 +39,13 @@ export default function Code({ konto }: { konto: string }) {
                         />
                     )}
                 </Feld>
-                <button
+                <Button
                     type="submit"
-                    className="btn primaer"
+
                     disabled={form.processing}
                 >
                     Weiter
-                </button>
+                </Button>
                 <Link href="/anmelden">Mit einem anderen Konto anmelden</Link>
             </form>
         </div>

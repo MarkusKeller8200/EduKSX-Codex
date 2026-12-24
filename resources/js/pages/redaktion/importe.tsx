@@ -1,6 +1,8 @@
+import { Button } from '@eduksx/ui';
 import { Link, useForm } from '@inertiajs/react';
 import { Badge } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
+import { knopf } from '@/components/knopf';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
 import Tabellenrahmen from '@/components/tabellenrahmen';
 
@@ -118,13 +120,13 @@ export default function Importe({
                             )}
                         </Feld>
                         <div>
-                            <button
+                            <Button
                                 type="submit"
-                                className="btn primaer"
+
                                 disabled={form.processing || !form.data.datei}
                             >
                                 Zur Probe einlesen
-                            </button>
+                            </Button>
                         </div>
                     </form>
                 </section>
@@ -138,7 +140,7 @@ export default function Importe({
                         {['xlsx', 'csv', 'json'].map((f) => (
                             <a
                                 key={f}
-                                className="btn mr-2"
+                                className={knopf('outline', 'default', 'mr-2')}
                                 href={`/api/v1/content-exports?format=${f}`}
                                 download={`codex-inhalte.${f === 'csv' ? 'zip' : f}`}
                             >
@@ -192,12 +194,18 @@ export default function Importe({
             )}
             <p>
                 {importe.prev_page_url ? (
-                    <Link className="btn klein" href={importe.prev_page_url}>
+                    <Link
+                        className={knopf('outline', 'sm')}
+                        href={importe.prev_page_url}
+                    >
                         Neuere
                     </Link>
                 ) : null}{' '}
                 {importe.next_page_url ? (
-                    <Link className="btn klein" href={importe.next_page_url}>
+                    <Link
+                        className={knopf('outline', 'sm')}
+                        href={importe.next_page_url}
+                    >
                         Ältere
                     </Link>
                 ) : null}

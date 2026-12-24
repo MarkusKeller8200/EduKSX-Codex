@@ -1,6 +1,8 @@
+import { Alert, Button } from '@eduksx/ui';
 import { Link } from '@inertiajs/react';
 import { Fragment, useState } from 'react';
 import { Badge, Extern, Kopf, TypBadge } from '@/components/bausteine';
+import { knopf } from '@/components/knopf';
 import PdfVorschau from '@/components/pdf-vorschau';
 import Titel from '@/components/titel';
 import { VersionKnopf } from '@/components/versionen';
@@ -56,7 +58,7 @@ export default function RubrikSeite({
                 titel={n.titel}
                 unter={`${umfang} Dokumente`}
                 aktionen={
-                    <Link className="btn" href={link('org', o.id)}>
+                    <Link className={knopf()} href={link('org', o.id)}>
                         ← Struktur
                     </Link>
                 }
@@ -66,9 +68,9 @@ export default function RubrikSeite({
                 <Abschnitt key={i} k={k} ebene={2} />
             ))}
             {umfang ? null : (
-                <p className="meldung info">
+                <Alert className="mb-4">
                     Diese Rubrik ist in der Original-Rechtssammlung leer.
-                </p>
+                </Alert>
             )}
         </>
     );
@@ -117,17 +119,20 @@ function Dokumente({ dokumente }: { dokumente: Dokument[] }) {
                                 {d.url ? (
                                     <>
                                         <Extern url={d.url} text={d.titel} />{' '}
-                                        <button
-                                            type="button"
-                                            className="btn klein"
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
                                             aria-label={`Vorschau ${d.titel}`}
                                             onClick={() => setVorschau(d)}
                                         >
                                             Vorschau
-                                        </button>{' '}
+                                        </Button>{' '}
                                         {d.text ? (
                                             <Link
-                                                className="btn klein"
+                                                className={knopf(
+                                                    'outline',
+                                                    'sm',
+                                                )}
                                                 aria-label={`Text ${d.titel}`}
                                                 href={link('dokument', d.vid)}
                                             >

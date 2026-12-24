@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { useState } from 'react';
+import { knopf } from '@/components/knopf';
 import { RedaktionSeite } from '@/components/redaktion';
 import Tabellenrahmen from '@/components/tabellenrahmen';
 
@@ -27,7 +28,7 @@ export default function Inhalte({
             unter={`${eintraege.length} Einträge`}
             aktionen={
                 <Link
-                    className="btn primaer"
+                    className={knopf('default')}
                     href={`/redaktion/inhalte/${liste}/eintrag`}
                 >
                     Neuer Eintrag
@@ -38,7 +39,11 @@ export default function Inhalte({
                 {Object.entries(teile).map(([l, t]) => (
                     <Link
                         key={l}
-                        className={`btn klein mr-2 mb-2 ${l === liste ? 'primaer' : ''}`}
+                        className={knopf(
+                            l === liste ? 'default' : 'outline',
+                            'sm',
+                            'mr-2 mb-2',
+                        )}
                         aria-current={l === liste ? 'page' : undefined}
                         href={`/redaktion/inhalte/${l}`}
                     >

@@ -1,6 +1,8 @@
+import { Button } from '@eduksx/ui';
 import { Head, Link, router, useForm } from '@inertiajs/react';
 import { Badge, Fakten, Kopf } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
+import { knopf } from '@/components/knopf';
 import NeuesPasswort from '@/components/neues-passwort';
 import { type Passkey, PasskeyVerwaltung } from '@/components/passkeys';
 
@@ -24,7 +26,7 @@ export default function Konto({
         password_confirmation: '',
     });
     return (
-        <div className="mx-auto max-w-3xl p-6">
+        <div className="stapel">
             <Head title="Konto" />
             <Kopf
                 titel="Konto"
@@ -33,7 +35,7 @@ export default function Konto({
                         href="/abmelden"
                         method="post"
                         as="button"
-                        className="btn"
+                        className={knopf()}
                     >
                         Abmelden
                     </Link>
@@ -102,13 +104,13 @@ export default function Konto({
                         )}
                     </Feld>
                     <div>
-                        <button
+                        <Button
                             type="submit"
-                            className="btn"
+                            variant="outline"
                             disabled={name.processing}
                         >
                             Speichern
-                        </button>
+                        </Button>
                     </div>
                 </form>
             </section>
@@ -149,13 +151,13 @@ export default function Konto({
                         setzen={(feld, wert) => passwort.setData(feld, wert)}
                     />
                     <div>
-                        <button
+                        <Button
                             type="submit"
-                            className="btn"
+                            variant="outline"
                             disabled={passwort.processing}
                         >
                             Passwort ändern
-                        </button>
+                        </Button>
                     </div>
                 </form>
             </section>
@@ -165,9 +167,8 @@ export default function Konto({
                     <p>
                         {`${ki.name}, endet auf ${ki.ende}. Er ist verschlüsselt gespeichert und bleibt es, bis Sie ihn entfernen.`}
                     </p>
-                    <button
-                        type="button"
-                        className="btn"
+                    <Button
+                        variant="outline"
                         onClick={() =>
                             router.delete('/ki/schluessel', {
                                 preserveScroll: true,
@@ -175,7 +176,7 @@ export default function Konto({
                         }
                     >
                         Schlüssel entfernen
-                    </button>
+                    </Button>
                 </section>
             ) : null}
             <section className="karte">
@@ -184,7 +185,7 @@ export default function Konto({
                     Alles, was Codex zu Ihrem Konto gespeichert hat, als
                     JSON-Datei. Passwort und Schlüssel sind nicht enthalten.
                 </p>
-                <a className="btn" href="/konto/meine-daten" download>
+                <a className={knopf()} href="/konto/meine-daten" download>
                     Herunterladen
                 </a>
             </section>

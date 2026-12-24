@@ -1,3 +1,5 @@
+import { Alert } from '@eduksx/ui';
+import { knopf } from '@/components/knopf';
 import Titel from '@/components/titel';
 import { Link } from '@inertiajs/react';
 import { Kopf, Fakten } from '@/components/bausteine';
@@ -16,14 +18,14 @@ export default function Schulgemeinde({ name }: { name: string }) {
                 unter={`${s.typ} · Bezirk ${s.bezirk} · Sitz ${s.sitz}`}
                 aktionen={
                     <Link
-                        className="btn"
+                        className={knopf()}
                         href={link('bezirk', s.bezirk)}
                     >{`← Bezirk ${s.bezirk}`}</Link>
                 }
             />
-            <p className="meldung info">
+            <Alert className="mb-4">
                 Die Rechtssammlung dieser Schulgemeinde ist noch nicht erfasst.
-            </p>
+            </Alert>
             <Fakten
                 paare={[
                     [
@@ -66,7 +68,7 @@ export default function Schulgemeinde({ name }: { name: string }) {
                 ]}
             />
             <p>
-                <Link className="btn" href={link('standorte', s.name)}>
+                <Link className={knopf()} href={link('standorte', s.name)}>
                     Standorte auf der Karte
                 </Link>
             </p>

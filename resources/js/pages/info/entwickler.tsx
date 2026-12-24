@@ -1,6 +1,8 @@
+import { Button } from '@eduksx/ui';
 import { usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import Diagramm, { type Tabelle } from '@/components/datenmodell';
+import { knopf } from '@/components/knopf';
 import Titel from '@/components/titel';
 import { D } from '@/lib/bestand';
 import Tabellenrahmen from '@/components/tabellenrahmen';
@@ -76,9 +78,7 @@ export default function Entwickler({
                     {code}
                 </pre>
                 <p>
-                    <button
-                        type="button"
-                        className="btn primaer"
+                    <Button
                         onClick={() =>
                             void navigator.clipboard
                                 .writeText(code)
@@ -86,9 +86,9 @@ export default function Entwickler({
                         }
                     >
                         Code kopieren
-                    </button>{' '}
+                    </Button>{' '}
                     <a
-                        className="btn"
+                        className={knopf()}
                         href={`/embed/${encodeURIComponent(org)}`}
                         target="_blank"
                         rel="noopener"
@@ -96,7 +96,7 @@ export default function Entwickler({
                         Vorschau ↗
                     </a>{' '}
                     <a
-                        className="btn"
+                        className={knopf()}
                         href={`/demo/${encodeURIComponent(org)}/iframe`}
                         target="_blank"
                         rel="noopener"
@@ -134,20 +134,20 @@ export default function Entwickler({
                     eines Dienstkontos aus der Verwaltung.
                 </p>
                 <p>
-                    <a className="btn primaer" href="/api/docs">
+                    <a className={knopf('default')} href="/api/docs">
                         Dokumentation öffnen
                     </a>{' '}
-                    <a className="btn" href="/api/openapi.json">
+                    <a className={knopf()} href="/api/openapi.json">
                         OpenAPI (JSON)
                     </a>{' '}
                     <a
-                        className="btn"
+                        className={knopf()}
                         href="/api/v1/content-exports?format=json"
                     >
                         Inhalte (JSON)
                     </a>{' '}
                     <a
-                        className="btn"
+                        className={knopf()}
                         href="/api/v1/content-exports?format=xlsx"
                     >
                         Inhalte (Excel)
@@ -177,7 +177,10 @@ export default function Entwickler({
                     {tabellen.filter((t) => !t.ansicht).length} Tabellen und{' '}
                     {tabellen.filter((t) => t.ansicht).length} Ansichten,
                     gelesen aus der laufenden Datenbank.{' '}
-                    <a className="btn klein" href="/entwickler/datenmodell.sql">
+                    <a
+                        className={knopf('outline', 'sm')}
+                        href="/entwickler/datenmodell.sql"
+                    >
                         SQL herunterladen
                     </a>{' '}
                     <a href={links.quellcode}>Quellcode dieser Version ↗</a>

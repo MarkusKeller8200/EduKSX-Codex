@@ -1,6 +1,8 @@
+import { Alert, Button } from '@eduksx/ui';
 import { Link } from '@inertiajs/react';
 import { useState } from 'react';
 import { Extern, Kopf, LfBadge } from '@/components/bausteine';
+import { knopf } from '@/components/knopf';
 import PdfVorschau from '@/components/pdf-vorschau';
 import Titel from '@/components/titel';
 import { D } from '@/lib/bestand';
@@ -37,14 +39,17 @@ export default function Grundlagen() {
                 unter={`${L.titel} · ${L.herausgeber}`}
                 aktionen={
                     <>
-                        <button
-                            type="button"
-                            className="btn"
+                        <Button
+                            variant="outline"
                             onClick={() => setVorschau(true)}
                         >
                             Leitfaden ansehen
-                        </button>{' '}
-                        <a className="btn" href={`/${L.ablage_docx}`} download>
+                        </Button>{' '}
+                        <a
+                            className={knopf()}
+                            href={`/${L.ablage_docx}`}
+                            download
+                        >
                             Original (Word) herunterladen
                         </a>
                     </>
@@ -58,7 +63,7 @@ export default function Grundlagen() {
                     onSchliessen={() => setVorschau(false)}
                 />
             ) : null}
-            <p className="meldung info">
+            <Alert className="mb-4">
                 Der Leitfaden ist hier abgelegt (unverändertes Original von
                 zh.ch, dazu ein PDF für die Vorschau). Quelle:{' '}
                 <Extern
@@ -66,7 +71,7 @@ export default function Grundlagen() {
                     text="zh.ch › Gemeindeorganisation › Systematische Rechtssammlung"
                 />
                 .
-            </p>
+            </Alert>
             <h2>Rechtsgrundlagen</h2>
             <ul>
                 {L.rechtsgrundlagen.map((r) => (

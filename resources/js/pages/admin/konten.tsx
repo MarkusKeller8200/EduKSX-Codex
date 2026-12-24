@@ -1,7 +1,9 @@
+import { Button } from '@eduksx/ui';
 import { Head, router, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 import { Badge, Kopf } from '@/components/bausteine';
 import { Einmalig, Feld } from '@/components/formular';
+import { knopf } from '@/components/knopf';
 import Tabellenrahmen from '@/components/tabellenrahmen';
 
 type Konto = {
@@ -30,19 +32,15 @@ export default function Konten({
     const [offen, setOffen] = useState<string | null>(null);
     const konto = konten.find((k) => k.id === offen);
     return (
-        <div className="mx-auto max-w-6xl p-6">
+        <div className="stapel">
             <Head title="Konten" />
             <Kopf
                 titel="Konten"
                 unter="Lesen braucht kein Konto. Redaktion und Administration brauchen einen zweiten Faktor."
                 aktionen={
-                    <button
-                        type="button"
-                        className="btn primaer"
-                        onClick={() => setOffen('neu')}
-                    >
+                    <Button onClick={() => setOffen('neu')}>
                         Konto anlegen
-                    </button>
+                    </Button>
                 }
             />
             {link ? (
@@ -114,14 +112,14 @@ export default function Konten({
                                 </td>
                                 <td>{k.zuletzt ?? 'nie'}</td>
                                 <td>
-                                    <button
-                                        type="button"
-                                        className="btn klein"
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
                                         aria-label={`${k.name} bearbeiten`}
                                         onClick={() => setOffen(k.id)}
                                     >
                                         Bearbeiten
-                                    </button>
+                                    </Button>
                                 </td>
                             </tr>
                         ))}
@@ -256,20 +254,19 @@ function Formular({
                     </label>
                 ) : null}
                 <div className="aktionen">
-                    <button
+                    <Button
                         type="submit"
-                        className="btn primaer"
+
                         disabled={form.processing}
                     >
                         {konto ? 'Speichern' : 'Anlegen und einladen'}
-                    </button>{' '}
-                    <button type="button" className="btn" onClick={fertig}>
+                    </Button>{' '}
+                    <Button variant="outline" onClick={fertig}>
                         Abbrechen
-                    </button>{' '}
+                    </Button>{' '}
                     {konto?.is_active ? (
-                        <button
-                            type="button"
-                            className="btn"
+                        <Button
+                            variant="outline"
                             onClick={() =>
                                 router.post(
                                     `/admin/konten/${konto.id}/einladung`,
@@ -279,11 +276,11 @@ function Formular({
                             }
                         >
                             Neuen Passwort-Link ausstellen
-                        </button>
+                        </Button>
                     ) : null}{' '}
                     {konto ? (
                         <a
-                            className="btn"
+                            className={knopf()}
                             href={`/admin/konten/${konto.id}/daten`}
                             download
                         >
@@ -291,9 +288,8 @@ function Formular({
                         </a>
                     ) : null}{' '}
                     {konto?.zweiFaktor ? (
-                        <button
-                            type="button"
-                            className="btn gefahr"
+                        <Button
+                            variant="destructive"
                             onClick={() =>
                                 router.delete(
                                     `/admin/konten/${konto.id}/zwei-faktor`,
@@ -302,7 +298,7 @@ function Formular({
                             }
                         >
                             Zweiten Faktor zurücksetzen
-                        </button>
+                        </Button>
                     ) : null}
                 </div>
             </form>
