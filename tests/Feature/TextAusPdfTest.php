@@ -102,6 +102,25 @@ final class TextAusPdfTest extends BestandTestCase
         $this->assertStringContainsString("- Sämtliche Schulgemeinden\n\n- Zweckverbände", $text);
     }
 
+    /** Begriffsliste, Tabelle, lose Verweiszahl (#81); Spaltensatz bleibt Fliesstext */
+    public function test_tabellen_und_begriffslisten(): void
+    {
+        $pdf = (string) file_get_contents(base_path('tests/Fixtures/tabellen.pdf'));
+        foreach ([false, true] as $sideTitles) {
+            $text = PdfText::extract($pdf, $sideTitles)['markdown'] ?? '';
+            foreach (["- Regelklasse: Klasse, in der die Schülerinnen und Schüler einer Stufe gemeinsam unterrichtet werden, auch wenn sie mehrere Jahrgänge umfasst.\n\n- Förderplan: schriftliche",
+                "\n\n| Anlage | Einheimische | Auswärtige |\n| Turnhalle | 20.00 | 45.00 |\n| Singsaal | 15.00 | 30.00 |\n| Schulküche | 25.00 | 50.00 |\n\n### § 3. Zuständigkeit",
+                'Ausführungsbestimmungen[^1] und regelt', "Eingang behandelt.\n\nDie Schulleitung führt ein Verzeichnis der Anlagen und veröffentlicht", '[^1]: Fassung gemäss Beschluss'] as $expected) {
+                $this->assertStringContainsString($expected, $text);
+            }
+        }
+        // Echter Leitfaden: saubere Tabelle mit drei Spalten; jene mit Aufzählungen in den Zellen bleibt, wie sie ist
+        $text = PdfText::extract((string) file_get_contents(public_path('quellen/leitfaden_systematische_rechtssammlung.pdf')))['markdown'] ?? '';
+        $this->assertStringContainsString("\n| Bau- und Zonenordnung[^15] | Geschäftsreglement der Baukommission |  |\n", $text);
+        $this->assertStringContainsString("\n| Polizeiverordnung |  | Sicherheitskonzept für Veranstaltungen |\n", $text);
+        $this->assertStringContainsString("\n\n- Statuten von Zweckverbänden\n\n", $text);
+    }
+
     /** Ersterfassung (#51): alle Dokumente einer Sammlung, nur Entwürfe, ein Fehler hält die übrigen nicht auf */
     public function test_texte_einer_ganzen_sammlung(): void
     {
@@ -187,6 +206,15 @@ final class TextAusPdfTest extends BestandTestCase
             $this->assertStringContainsString($expected, $draft);
         }
         $this->assertNull($version->text_markdown);
+
+        // Auf Verlangen auch ohne Scan (#81); scheitert das, bleibt der Entwurf
+        $normal = (string) file_get_contents(base_path('tests/Fixtures/tabellen.pdf'));
+        $this->assertFalse(PdfText::extractOrRecognize($normal, 60)['erkannt'] ?? true);
+        $this->assertStringContainsString('Turnhalle', PdfText::extractOrRecognize($normal, 60, true)['markdown'] ?? '');
+        $this->post($url, ['texterkennung' => true])->assertSessionHasNoErrors();
+        config()->set('codex.texterkennung', 'aus');
+        $this->from('/redaktion')->post($url, ['texterkennung' => true])->assertSessionHasErrors('text');
+        $this->assertNotNull($version->refresh()->text_draft);
         $this->get('/dokument/'.rawurlencode($act->act_key))->assertInertia(fn (AssertableInertia $p) => $p->where('text', null));
     }
 

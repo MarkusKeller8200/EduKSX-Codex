@@ -23,6 +23,7 @@ export default function TextPruefen(p: {
     stand: keyof typeof STAND;
     rahmen: string;
     original: string | null;
+    texterkennung: boolean;
 }) {
     const zurueck = `/redaktion/sammlungen/${p.sammlung}`;
     const adresse = `${zurueck}/erlasse/${p.erlass.id}/fassungen/${p.fassung.id}/text`;
@@ -34,6 +35,15 @@ export default function TextPruefen(p: {
         form.transform((d) => ({ ...d, freigeben }));
         form.put(adresse, { preserveScroll: true });
     };
+    const auslesen = (texterkennung: boolean) =>
+        router.post(
+            adresse,
+            { texterkennung },
+            {
+                onSuccess: (seite) =>
+                    form.setData('text', String(seite.props.text)),
+            },
+        );
     return (
         <RedaktionSeite
             titel={`Text prüfen: ${p.erlass.title}`}
@@ -49,22 +59,20 @@ export default function TextPruefen(p: {
                         frage={p.stand === 'entwurf' ? 'Neu auslesen?' : null}
                         erklaerung="Ihre Korrekturen am Entwurf gehen verloren."
                         ja="Neu auslesen"
-                        onJa={() =>
-                            router.post(
-                                adresse,
-                                {},
-                                {
-                                    onSuccess: (seite) =>
-                                        form.setData(
-                                            'text',
-                                            String(seite.props.text),
-                                        ),
-                                },
-                            )
-                        }
+                        onJa={() => auslesen(false)}
                     >
                         Neu aus PDF auslesen
                     </KnopfMitRueckfrage>{' '}
+                    {p.texterkennung ? (
+                        <KnopfMitRueckfrage
+                            frage="Mit Texterkennung neu lesen?"
+                            erklaerung="Nur nötig, wenn im Text Ziffern oder Zeichen fehlen. Dauert bis 90 Sekunden; Ihre Korrekturen am Entwurf gehen verloren."
+                            ja="Neu lesen"
+                            onJa={() => auslesen(true)}
+                        >
+                            Mit Texterkennung lesen
+                        </KnopfMitRueckfrage>
+                    ) : null}{' '}
                     {p.stand === 'ohne' ? null : (
                         <KnopfMitRueckfrage
                             variant="destructive"
@@ -97,8 +105,8 @@ export default function TextPruefen(p: {
             <Alert className="mb-4">
                 Massgebend bleibt das PDF. Bitte Titel, Nummern der Artikel und
                 Absätze sowie Tabellen vergleichen. Titel beginnen mit «##»,
-                Artikel mit «###», Aufzählungen mit «-». Zwischen zwei Absätzen
-                steht eine Leerzeile.
+                Artikel mit «###», Aufzählungen mit «-», Tabellenzeilen mit «|».
+                Zwischen zwei Absätzen steht eine Leerzeile.
             </Alert>
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
                 <iframe

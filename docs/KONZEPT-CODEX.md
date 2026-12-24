@@ -45,7 +45,7 @@ Ein Zweckverband ist keine Gemeinde und erscheint nicht als Schulgemeinde.
 
 **Anschreiben (Status: Offen):** Für das Anschreiben aller 25 Kreissekundarschulen liegt eine Kontaktliste aus dem
 Schulverzeichnis der Bildungsdirektion vor (Funktionsadressen, keine Personendaten). Eine Kampagne «Angaben prüfen»
-für eine Auswahl von Schulträgern gibt es (Im Test, #70); Zweck und Text des Anschreibens sind offen, auffällige Adressen stehen in #71.
+für eine Auswahl von Schulträgern gibt es (Im Test, #70); Zweck und Text des Anschreibens sind offen (#99), auffällige Adressen stehen in #71.
 
 **Nichtziele:** keine Unterschriften (→ `sign`), keine allgemeine Dokumentablage (→ `intranet`), keine
 Vernehmlassungs- oder Genehmigungsabläufe (→ `flow`).

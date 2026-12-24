@@ -55,6 +55,19 @@ export function blockArt(block: string): Blockart {
     return /^\*.*\*$/.test(block) ? 'rand' : 'p';
 }
 
+/** Zellen einer Tabelle («| a | b |» je Zeile); null, wenn der Absatz keine Tabelle ist. */
+export function tabelle(block: string): string[][] | null {
+    const zeilen = block.trim().split('\n');
+    return zeilen.every((z) => /^\| .* \|$/.test(z))
+        ? zeilen.map((z) =>
+              z
+                  .slice(1, -1)
+                  .split(' | ')
+                  .map((t) => t.trim()),
+          )
+        : null;
+}
+
 export function blockText(block: string): string {
     return block.replace(/^(### |## |# |- )/, '').replace(/^\*(.*)\*$/, '$1');
 }

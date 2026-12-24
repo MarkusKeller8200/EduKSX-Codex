@@ -10,7 +10,7 @@ use Symfony\Component\Process\Process;
  * Text aus einem PDF als gegliedertes Markdown (#35, CX9). Läuft mit poppler auf dem eigenen Server, kein Dienst von
  * aussen. Das Ergebnis ist ein Vorschlag: Ein Mensch prüft und gibt ihn frei (CX11).
  *
- * @phpstan-type Zeile array{text: string, left: float, top: float, bottom: float, height: float}
+ * @phpstan-type Zeile array{text: string, left: float, right: float, top: float, bottom: float, height: float}
  * @phpstan-type Wort array{text: string, left: float, top: float, bottom: float, height: float, right: float}
  */
 final class PdfText
@@ -106,12 +106,13 @@ final class PdfText
      * Wie extract(), bei einem Scan mit Texterkennung (#90). Das dauert einige Sekunden je Seite, darum nur auf Verlangen.
      *
      * @param  int  $seconds  so lange darf die Texterkennung dauern
+     * @param  bool  $always  auch ohne Scan, z. B. wenn dem Text im PDF Ziffern fehlen (#81)
      * @return array{markdown: string, seiten: int, scan: bool, erkannt: bool}|null null = nicht lesbar
      */
-    public static function extractOrRecognize(string $pdf, int $seconds): ?array
+    public static function extractOrRecognize(string $pdf, int $seconds, bool $always = false): ?array
     {
         $read = self::extract($pdf);
-        if ($read === null || ! $read['scan']) {
+        if ($read === null || ! $read['scan'] && ! $always) {
             return $read === null ? null : [...$read, 'erkannt' => false];
         }
         $pages = Texterkennung::read($pdf, $read['seiten'], $seconds);
@@ -147,11 +148,47 @@ final class PdfText
             }
         }
         if ($sideTitles) {
-            $rows = array_values(array_filter($rows, fn (array $row): bool => preg_match(self::FRAME, implode(' ', array_column($row, 'text'))) !== 1));
+            // Nur am Rand der Seite: «20.00» in einer Tabelle sieht aus wie eine Ordnungsnummer
+            $tops = array_map(fn (array $row): float => $row[0]['top'], $rows);
+            [$first, $last] = [min([INF, ...$tops]), max([0.0, ...$tops])];
+            $rows = array_values(array_filter($rows, fn (array $row): bool => preg_match(self::FRAME, implode(' ', array_column($row, 'text'))) !== 1
+                || $row[0]['top'] > $first + 2 * $row[0]['height'] && $row[0]['top'] < $last - 2 * $row[0]['height']));
         }
+        $rows = self::withMarks($rows);
         [$rows, $titles] = $sideTitles && $rows !== [] ? self::sideColumn($rows, $known) : [$rows, []];
 
-        return self::withSideTitles(self::withLabels(array_map(self::line(...), $rows)), $titles);
+        return self::withSideTitles(PdfTabelle::merge(self::withLabels(array_map(self::line(...), $rows)), array_merge(...array_map(self::cells(...), $rows))), $titles);
+    }
+
+    /**
+     * Hochgestellte Zahlen, die poppler als eigene Zeile liefert, an das Wort davor setzen (#81); links vom Text sind es Absatznummern.
+     *
+     * @param  list<non-empty-list<Wort>>  $rows
+     * @return list<non-empty-list<Wort>>
+     */
+    private static function withMarks(array $rows): array
+    {
+        foreach ($rows as $i => $mark) {
+            if (count($mark) > 1 || preg_match('/^\d{1,2}[.,;:]?$/', $mark[0]['text']) !== 1) {
+                continue;
+            }
+            $mark = $mark[0];
+            foreach ($rows as $k => $row) {
+                if ($k === $i) {
+                    continue;
+                }
+                $at = array_find_key($row, fn (array $w): bool => $mark['height'] < 0.85 * $w['height'] && $mark['bottom'] < $w['bottom'] - 0.1 * $w['height'] && $mark['bottom'] > $w['top'] + 0.2 * $w['height']
+                    && $mark['top'] > $w['top'] - 0.5 * $w['height'] && $mark['left'] > $w['right'] - 1 && $mark['left'] < $w['right'] + 0.25 * $w['height']);
+                if ($at !== null) {
+                    array_splice($rows[$k], $at + 1, 0, [$mark]);
+                    unset($rows[$i]);
+
+                    break;
+                }
+            }
+        }
+
+        return array_values($rows);
     }
 
     /**
@@ -183,7 +220,28 @@ final class PdfText
 
         // gesperrt gesetzt: «R E G L E M E N T»
         return ['text' => preg_match('/^(?:\p{Lu} ){4,}\p{Lu}$/u', $text) === 1 ? str_replace(' ', '', $text) : $text,
-            'left' => min(array_column($words, 'left')), 'top' => min(array_column($words, 'top')), 'bottom' => max(array_column($words, 'bottom')), 'height' => $height];
+            'left' => min(array_column($words, 'left')), 'right' => max(array_column($words, 'right')), 'top' => min(array_column($words, 'top')), 'bottom' => max(array_column($words, 'bottom')), 'height' => $height];
+    }
+
+    /**
+     * Teile einer Zeile, die weit auseinander stehen: poppler fasst schmale Spalten einer Tabelle oft zusammen.
+     *
+     * @param  non-empty-list<Wort>  $words
+     * @return list<Zeile>
+     */
+    private static function cells(array $words): array
+    {
+        $parts = [[$words[0]]];
+        foreach (array_slice($words, 1) as $i => $word) {
+            $last = count($parts) - 1;
+            if (1.5 * $word['height'] < $word['left'] - $words[$i]['right'] && preg_match(self::LABEL, implode(' ', array_column($parts[$last], 'text'))) !== 1) {
+                $parts[] = [$word];
+            } else {
+                $parts[$last][] = $word;
+            }
+        }
+
+        return array_map(self::line(...), $parts);
     }
 
     /**
@@ -357,6 +415,14 @@ final class PdfText
         $heading = 0.0;   // Schrifthöhe des Titels, der gerade über mehrere Zeilen läuft
         $untitled = false;   // Artikel ohne Titel auf derselben Zeile
         foreach (self::spaced($pages, $body) as ['text' => $line, 'height' => $height, 'gap' => $gap, 'tight' => $tight]) {
+            if (str_starts_with($line, PdfTabelle::MARK)) {
+                $blocks = [...self::closed($blocks, $text), ...array_slice(explode(PdfTabelle::MARK, $line), 1)];
+                $text = '';
+                $heading = 0.0;
+                $untitled = false;
+
+                continue;
+            }
             $item = $sections !== null && str_contains($line, "\u{3}");
             $line = str_replace("\u{3}", '', $line);
             // «§ 3.[^21] …», «D.[^56] Titel»: Die Fussnote der Nummer kommt hinter den Titel
@@ -506,7 +572,7 @@ final class PdfText
             $listed = fn (array $line): bool => count($leaders) >= 3 && (preg_match(self::LABEL, $line['text']) === 1 || preg_match('/^(?:Inhalt(?:sverzeichnis)?|Seiten?)$/iu', $line['text']) === 1
                 || array_any($leaders, fn (array $l): bool => min($l['bottom'], $line['bottom']) - max($l['top'], $line['top']) > 0.5 * min($l['height'], $line['height'])));
             $out[] = array_values(array_filter($page, function (array $line, int $i) use ($edge, $count, $shape, $limit, $p, $title, $listed): bool {
-                if ($title !== null && preg_match(self::FRAME, $line['text']) === 1) {
+                if ($title !== null && isset($edge[$p][$i]) && preg_match(self::FRAME, $line['text']) === 1) {
                     return false;
                 }
                 $margin = isset($edge[$p][$i]) && ! ($title !== null && $p === 0 && $line['height'] > $title) && preg_match(self::ARTICLE, $line['text']) !== 1
@@ -579,7 +645,7 @@ final class PdfText
             || preg_match('/^(?:Reglement|Verordnung|Gemeindeordnung|Geschäftsordnung|Statuten|Schulordnung|Gebührentarif|Konzept|Leitbild|Weisung|Richtlinie)\p{L}*(?:\s+[^.;:]*)?$/u', $line) === 1 && mb_strlen($line) <= 80;
     }
 
-    private static function join(string $text, string $line): string
+    public static function join(string $text, string $line): string
     {
         if ($text === '') {
             return $line;

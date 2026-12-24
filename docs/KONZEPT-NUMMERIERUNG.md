@@ -12,8 +12,8 @@ Für die Gemeinden bleibt das Muster freiwillig (CX5 bis CX7): Eigene Nummern un
 | Nummern auf das neue Schema umstellen; der Schlüssel `entry_key` und die Zuordnungen der Gemeinden bleiben | Im Test |
 | Führungsdokumente (Typ B) sind heute nummeriert, erhalten nach diesem Konzept aber keine Nummer. Vorschlag: Der Eintrag bleibt ohne Nummer in der Liste | Im Test |
 | 14 Dokumente aus «Ergänzung» ins Muster aufnehmen | Im Test |
-| Dieselben 14 Dokumente in den Pflichtkatalog aufnehmen: `database/data/pflichtkatalog-ergaenzung.json` in der Redaktion unter Importe einlesen und freigeben | Offen |
-| Fünf Nummern des Plans (110.1.1, 120.1.1, 150.1, 300.1.1, 510.1) stehen für Dokumente, die weder im Muster noch in der Ergänzung vorkommen; sie bleiben reserviert | Offen |
+| Dieselben 14 Dokumente in den Pflichtkatalog aufnehmen: `database/data/pflichtkatalog-ergaenzung.json` in der Redaktion unter Importe einlesen und freigeben (#98) | Offen |
+| Fünf Nummern des Plans (110.1.1, 120.1.1, 150.1, 300.1.1, 510.1) stehen für Dokumente, die weder im Muster noch in der Ergänzung vorkommen; sie bleiben reserviert (#98) | Offen |
 
 ## Kurzfassung
 
