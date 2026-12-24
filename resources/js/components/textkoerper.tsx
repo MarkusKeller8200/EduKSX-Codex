@@ -1,9 +1,11 @@
 import { Fragment, type ReactNode, useEffect } from 'react';
+import Tabellenrahmen from '@/components/tabellenrahmen';
 import {
     anker,
     type Blockart,
     blockArt,
     blockText,
+    tabelle,
     type Textaenderung,
     type Textdaten,
     zerlegen,
@@ -118,6 +120,11 @@ function absaetze(
             );
             continue;
         }
+        const zellen = c ? null : tabelle(bloecke[i]);
+        if (zellen) {
+            out.push(<Texttabelle key={i} zeilen={zellen} />);
+            continue;
+        }
         out.push(
             <Block key={i} art={art} zusatz={c ? 'neu' : undefined} id={id}>
                 {c ? <span className="sr-only">Neu: </span> : null}
@@ -168,6 +175,27 @@ function Block({
                 </a>
             ) : null}
         </Element>
+    );
+}
+
+/** Tabelle aus dem Text; welche Zeile der Kopf ist, sagt das PDF nicht. */
+function Texttabelle({ zeilen }: { zeilen: string[][] }) {
+    return (
+        <Tabellenrahmen className="my-3">
+            <table>
+                <tbody>
+                    {zeilen.map((zeile, z) => (
+                        <tr key={z}>
+                            {zeile.map((zelle, s) => (
+                                <td key={s}>
+                                    <MitFussnoten text={zelle} />
+                                </td>
+                            ))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </Tabellenrahmen>
     );
 }
 

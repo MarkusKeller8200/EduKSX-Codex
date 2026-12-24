@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Sammlung\Erlasse;
 use App\Sammlung\Original;
 use App\Sammlung\PdfText;
+use App\Sammlung\Texterkennung;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -38,11 +39,12 @@ final class TextController extends Controller
             },
             'rahmen' => route('vorschau', ['dokument' => $act->act_key, 'fassung' => $row->id], false),
             'original' => $row->file_url,
+            'texterkennung' => Texterkennung::available(),
         ]);
     }
 
     /** Vorschlag aus dem PDF; ein schon freigegebener Text bleibt bis zur neuen Freigabe stehen. */
-    public function extract(string $org, string $id, string $version): RedirectResponse
+    public function extract(Request $request, string $org, string $id, string $version): RedirectResponse
     {
         $row = $this->findVersion($org, $id, $version);
         if (! PdfText::available()) {
@@ -52,7 +54,11 @@ final class TextController extends Controller
         if ($pdf === null) {
             throw ValidationException::withMessages(['text' => 'Das PDF ist gerade nicht erreichbar. Bitte später nochmals versuchen oder das PDF als neue Fassung hochladen.']);
         }
-        $result = PdfText::extractOrRecognize($pdf, self::SECONDS);
+        $always = $request->boolean('texterkennung');
+        $result = PdfText::extractOrRecognize($pdf, self::SECONDS, $always);
+        if ($always && $result !== null && ! $result['erkannt']) {
+            throw ValidationException::withMessages(['text' => 'Die Texterkennung hat nichts Brauchbares gefunden oder zu lange gebraucht. Der bisherige Text bleibt.']);
+        }
         if ($result === null || $result['markdown'] === '' || $result['scan']) {
             throw ValidationException::withMessages(['text' => $result === null
                 ? 'Der Text liess sich nicht auslesen, vermutlich ist das PDF geschützt oder beschädigt.'
@@ -61,7 +67,7 @@ final class TextController extends Controller
         $row->update(['text_draft' => $result['markdown'], 'page_count' => $result['seiten']]);
 
         return redirect()->route('redaktion.text', [$org, $id, $version])->with('status', $result['erkannt']
-            ? 'Das PDF ist ein Scan, der Text stammt aus der Texterkennung. Bitte Wort für Wort mit dem PDF vergleichen, vor allem Zahlen, Daten und Paragrafen.'
+            ? ($always ? '' : 'Das PDF ist ein Scan. ').'Der Text stammt aus der Texterkennung. Bitte Wort für Wort mit dem PDF vergleichen, vor allem Zahlen, Daten und Paragrafen.'
             : 'Der Text ist ausgelesen. Bitte mit dem PDF vergleichen und dann freigeben.');
     }
 

@@ -15,6 +15,8 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Text aus PDF (#81):** Begriffslisten in zwei Spalten werden zur Aufzählung «Begriff: Erklärung», einfache Tabellen bleiben
+  Tabellen, lose Verweiszahlen werden Fussnoten. Fehlen im Text eines PDF Ziffern, kann die Redaktion es mit Texterkennung lesen.
 - **Mustersystematik mit dreistelligen Nummern (#66):** «120.1 Personalverordnung» statt «1.09», gegliedert nach Gruppen.
   Führungsdokumente stehen ohne Nummer am Schluss, 14 Dokumente aus der Ergänzung sind neu. Zuordnungen der Gemeinden bleiben.
 - **Vorschläge der Normenhierarchie nur noch für die Redaktion (#67):** Öffentliche Seiten, Daten und Schnittstellen zeigen eine
