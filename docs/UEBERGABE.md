@@ -99,7 +99,7 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
   GUIDELINE von EduKSX-UI), Inhalte und Menüpunkte bleiben wie im Prototyp. Umgesetzt: #93 (Rahmen), #94 (Bausteine).
 - Abweichungen, zu bestätigen: Der Baum mit Bezirken und Gemeinden ist ein eigener Baustein unter `SideNav`, weil er mehr als drei
   Ebenen, Zähler und eine Suche hat (DS31). Auf Bildschirmen unter 480 px Höhe steht die Fusszeile am Ende der Seite statt fest unten.
-- Mit axe geprüft (hell, dunkel, Kontrast, Handy, Tablet), auch Redaktion und Administration. Offen: Kartenbilder.
+- Mit axe geprüft (hell, dunkel, Kontrast, Handy, Tablet), auch Redaktion und Administration. Kartenbilder auf dem lokalen Codex geprüft; die Karte lag über der Fusszeile, behoben.
 - Beobachtung für EduKSX-UI: Das Blau der Wortmarke hat auf Weiss 4,46:1 statt 4,5:1 (Logo, von WCAG ausgenommen).
 
 ### Sitzung 2026-12-24 – Prüfung der Umsetzung

@@ -37,6 +37,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Behoben
 
+- **Karte der Schulstandorte (#93):** Die Karte liegt beim Scrollen nicht mehr über der Fusszeile und der Kopfzeile.
 - **Schulgemeinden ohne erfasste Rechtssammlung (#86):** Ihre Seiten zeigten «Fehler 500», jetzt erscheint der Steckbrief.
 - **Schrift (#87):** Die mitgelieferte Schrift Inter wird verwendet, auch wenn sie auf dem Gerät nicht installiert ist.
 

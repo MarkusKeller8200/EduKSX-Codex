@@ -1384,6 +1384,8 @@
 
     /* Karte Schulstandorte */
     .karte-map {
+        /* Leaflet stapelt bis z-index 1000; die Karte bleibt so unter Kopf- und Fusszeile */
+        isolation: isolate;
         width: 100%;
         border: 1px solid var(--border);
         border-radius: 8px;
