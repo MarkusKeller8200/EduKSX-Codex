@@ -34,6 +34,22 @@ final class SeitenTest extends BestandTestCase
         $this->get($url)->assertOk()->assertInertia(fn (AssertableInertia $p) => $p->component($component));
     }
 
+    /** Jede Schulgemeinde lässt sich öffnen; mit erfasster Sammlung führt die Adresse zur Organisation (#86) */
+    public function test_alle_schulgemeinden(): void
+    {
+        $communities = Bereiche::get('schulgemeinden');
+        $this->assertCount(60, $communities);
+        foreach ($communities as $community) {
+            $response = $this->get('/sg/'.rawurlencode($community['name']));
+            if (isset($community['org'])) {
+                $response->assertRedirect('/org/'.$community['org']);
+            } else {
+                $response->assertOk()->assertInertia(fn (AssertableInertia $p) => $p->component('schulgemeinde')->where('name', $community['name']));
+            }
+        }
+        $this->get('/sg/Gibt-es-nicht')->assertNotFound();
+    }
+
     public function test_unbekannte_adressen(): void
     {
         foreach (['/org/gibt-es-nicht', '/bezirk/Nirgends', '/text/999.999', '/daten/gibt-es-nicht', '/embed/gibt-es-nicht', '/demo/gibt-es-nicht'] as $url) {

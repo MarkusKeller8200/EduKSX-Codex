@@ -12,7 +12,7 @@ Stand: **2026-12-24** – noch kein Release; die ganze Umsetzung ist mit #33 auf
 
 - Die Umsetzung ist seit dem 23.12.2026 mit Pull Request #33 auf `main`.
 - «Einstellungen anwenden» läuft seit dem 23.12.2026 mit einem neuen `BLUEPRINT_ADMIN_TOKEN`, `ci` startet. Lokal prüfen:
-  `composer ci:check` (rund 215 Tests), immer auch einmal in einem Lauf: Teilläufe zeigen nicht, wenn ein Test die
+  `composer ci:check` (215 Tests, davon 2 übersprungen), immer auch einmal in einem Lauf: Teilläufe zeigen nicht, wenn ein Test die
   Datenbank für die folgenden leert. Tests mit Datenbank erben darum von `BestandTestCase`.
 - Lokaler Betrieb unter Windows: `codex.cmd` (#60) und `codex-aktualisieren.cmd` (#62), siehe README. Immer nur aus einem
   Verzeichnis starten. Compose-Projekt und Container heissen `eduksx-codex`; der erste Start kopiert die Daten der früheren
@@ -23,6 +23,9 @@ Stand: **2026-12-24** – noch kein Release; die ganze Umsetzung ist mit #33 auf
 
 | Issue | Meilenstein | Status | Inhalt |
 | --- | --- | --- | --- |
+| #3 | Verbesserungen | `triage` | Abgleich mit EduKSX-Architektur 0.4.0; beschreibt den Stand vor dem Laravel-Gerüst, neu zu beurteilen |
+| #6, #11 | Verbesserungen | `_3 Beta-Test` | Blueprint 0.11.0-beta.1 und 0.11.0; auf `main` ist inzwischen 0.16.0 |
+| #8, #9 | – | `triage` | Datenschutz-Folgenabschätzung bzw. Vorabkontrolle, Konformität mit dem Blueprint |
 | #19 bis #21 | 0.1.0 | `_3 Beta-Test` | Grundgerüst, Datenmodell, Bestand |
 | #22 bis #27 | 0.2.0 | `_3 Beta-Test` | öffentliche Ansichten |
 | #28, #29 | 0.3.0 | `_3 Beta-Test` | API, Einbindung |
@@ -32,15 +35,19 @@ Stand: **2026-12-24** – noch kein Release; die ganze Umsetzung ist mit #33 auf
 | #60 | 0.5.0 | `_3 Beta-Test` | Start unter Windows mit einem Aufruf |
 | #62 | 0.5.0 | `_3 Beta-Test` | Aktualisieren unter Windows, Container `eduksx-codex` |
 | #45 bis #48 | 0.5.0 | `triage` | E-Mail und OneDrive, Ereignisse, Muster für politische Gemeinden, schreibende API |
-| #66, #67 | – | `triage` | dreistellige Nummern der Mustersystematik, Vorschläge erst nach Bestätigung |
-| #68 | – | `_2 in Arbeit` | Konzept mit den Unterlagen des Prototyps zusammengeführt |
-| #69 | 0.5.0 | `_2 in Arbeit` | Konzept: Gemeindearten und Kreissekundarschulen |
+| #66, #67 | Funktionen, Verbesserungen | `triage` | dreistellige Nummern der Mustersystematik, Vorschläge erst nach Bestätigung |
+| #68 | Verbesserungen | `_3 Beta-Test` | Konzept mit den Unterlagen des Prototyps zusammengeführt |
+| #69 | 0.5.0 | `_3 Beta-Test` | Konzept: Gemeindearten und Kreissekundarschulen |
+| #74 | – | `_3 Beta-Test` | Konzept: Rahmen der Anwendung nachgetragen |
 | #70, #71 | 0.5.0 | `triage` | Kampagne für eine Auswahl von Schulträgern, Funktionsadressen der Kreissekundarschulen prüfen |
 | #76, #77 | 0.5.0 | `triage` | Fragen mit KI: mit echten Anbietern prüfen; Anbieter festlegen und ins Konzept aufnehmen |
 | #78 bis #80 | 0.5.0 | `triage` | E-Mail echt prüfen und Mitteilungen einschalten, Löschfristen, Nutzungsbedingungen von Fedlex und ZH-Lex |
 | #81, #82 | 0.5.0 | `triage` | Rest beim Text aus PDF; `zeitplan` sauber beenden, Protokollzeile bei `konto` |
 | #83, #84 | 0.5.0 | `triage` | Repository aufräumen (`__pycache__`, Renovate, #15 und #18); lokale Umstellung abschliessen, Sicherungen entfernen |
-| #59 | – | `triage` | Meldung von CodeQL, als Fehlalarm beurteilt |
+| #59 | 0.1.0 | `triage` | Meldung von CodeQL, als Fehlalarm beurteilt |
+| #56 | – | ohne Status-Label | Fremdkomponenten: Änderungen prüfen (automatisch angelegt) |
+| #86 bis #88 | 0.5.0 | `_2 in Arbeit`, nach dem Merge `_3 Beta-Test` | Schulgemeinden mit Fehler 500, Schrift Inter, Abgleich der Dokumente |
+| #89 bis #91 | 0.5.0 | `triage` | Ident, Entra ID und Google; Texterkennung für Scans; Hosting, Registry und Sicherung |
 
 Schliessen erst mit abgehakter Testliste.
 
@@ -85,6 +92,15 @@ Schliessen erst mit abgehakter Testliste.
 
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-24 – Prüfung der Umsetzung
+
+- Auftrag: Oberfläche, Zugang zum ersten Konto, Konzept, Meilensteine und Issues sowie die Integration von Core prüfen.
+- Oberfläche gegen den Prototyp verglichen: 55 von 60 Schulgemeinden zeigten Fehler 500 (#86), die mitgelieferte Schrift
+  wurde nicht verwendet (#87). Beides behoben; ein Test ruft jetzt alle Schulgemeinden ab.
+- Übergabe und Projektstand mit GitHub abgeglichen (#88), fehlende Issues #89 bis #91 angelegt.
+- Entscheid 24.12.2026 (Kachel): Das erste Konto erhält weiterhin einen Einmal-Link über `codex.cmd konto`, keine Datei.
+- Nicht geprüft: Bereiche hinter der Anmeldung, Handy-Ansicht, Kartenbilder.
 
 ### Sitzung 2026-12-24 – Merge, lokaler Betrieb und Abschluss des Threads «EduKSX-Codex nach Prototyp umsetzen»
 

@@ -2,7 +2,9 @@
  * Aufbau und Bausteine der Rechtssammlung nach dem Prototyp (EduKSX-Prototyp, prototypen/rechtssammlung/assets).
  * Farben nur über die Werte aus @eduksx/ui; in der Ebene «components», damit Klassen von Tailwind Vorrang haben.
  */
+/* Mitgelieferte Schrift: überschreibt «Inter» aus tokens.css, das nur auf Geräten mit installiertem Inter wirkt (#87) */
 :root {
+    --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
     --shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 1px 3px rgb(15 23 42 / 0.08);
     --violet-soft: #f1ecf8;
     --violet-text: #5b3a8f;
