@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Anzeige\Hierarchien;
 use App\Fachlogik\Pruefstand;
 use App\Models\Normenhierarchie;
 use App\Support\Bereiche;
@@ -38,9 +39,13 @@ class SeitenController extends Controller
         abort_if($thema !== null && ! in_array($thema, $topics, true), 404);
         self::publisher($org);
 
+        $thema ??= $topics[0] ?? '';
+        $editor = Gate::allows('shared_content.edit');
+
         return $this->page('hierarchie', ['hierarchien', 'texte'], [
-            'thema' => $thema ??= $topics[0] ?? '', 'org' => $org,
-            'abgelehnt' => Gate::allows('shared_content.edit') ? Normenhierarchie::query()->where('hierarchy_key', $thema)->first()?->rejected() ?? [] : [],
+            'thema' => $thema, 'org' => $org,
+            'vorschlaege' => $editor ? Hierarchien::suggestions($thema) : [],
+            'abgelehnt' => $editor ? Normenhierarchie::query()->where('hierarchy_key', $thema)->first()?->rejected() ?? [] : [],
         ]);
     }
 

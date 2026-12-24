@@ -6,6 +6,7 @@ use App\Konten\Einladung;
 use App\Models\User;
 use EduKSX\Core\Security\SecurityLog;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 
@@ -28,6 +29,10 @@ class KontoCommand extends Command
             return self::FAILURE;
         }
         $user = User::query()->create([...$data, 'password' => Str::random(60)]);
+        // Der Eintrag steht im Sicherheitsprotokoll der Datenbank; seine Kopie auf stderr stünde hier nur zwischen Meldung und Link (#82)
+        if (Log::getDefaultDriver() === 'stderr') {
+            Log::setDefaultDriver('null');
+        }
         SecurityLog::record('account.created', details: ['account' => $user->id, 'role' => $user->role, 'via' => 'console']);
         $this->info('Konto angelegt. Mit diesem Link das Passwort setzen, er gilt drei Tage:');
         $this->line($invitation->link($user));

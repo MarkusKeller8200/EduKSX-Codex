@@ -430,6 +430,16 @@ export interface Kante {
     weitere_belege?: Beleg[];
 }
 
+/** Maschineller Vorschlag; kommt nur für die Redaktion mit der Seite (CX22). */
+export interface Kantenvorschlag {
+    von: string;
+    nach: string;
+    art: string;
+    stelle: string;
+    verweise: number;
+    text: string;
+}
+
 export interface Hierarchie {
     id: string;
     titel: string;
@@ -439,14 +449,6 @@ export interface Hierarchie {
     knoten: Knoten[];
     kanten: Kante[];
     hinweis: string;
-    vorschlaege: {
-        von: string;
-        nach: string;
-        art: string;
-        stelle: string;
-        verweise: number;
-        text: string;
-    }[];
     fehlende_erlasse: {
         von: string;
         ziel: string;

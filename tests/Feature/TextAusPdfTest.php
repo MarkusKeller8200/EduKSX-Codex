@@ -8,6 +8,7 @@ use App\Models\Publisher;
 use App\Models\Rubrik;
 use App\Models\User;
 use App\Sammlung\PdfText;
+use App\Sammlung\Texterkennung;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
@@ -146,6 +147,47 @@ final class TextAusPdfTest extends BestandTestCase
         $other->publishers()->attach(Publisher::query()->where('publisher_key', 'pg-meilen')->value('id'));
         $this->actingAs($other)->get($url)->assertForbidden();
         $this->actingAs($other)->put($url, ['text' => 'x', 'freigeben' => true])->assertForbidden();
+    }
+
+    /** Texterkennung (#90): Überschrift grösser als die Grundschrift, unsichere Einzelzeichen fallen weg; braucht kein Tesseract */
+    public function test_ergebnis_der_texterkennung_wird_wie_ein_pdf_gelesen(): void
+    {
+        $word = fn (int $x, string $text, int $sure = 95): string => "<span class='ocrx_word' id='w' title='bbox {$x} 0 ".($x + 90)." 40; x_wconf {$sure}'>{$text}</span>";
+        $line = fn (int $y, int $size, string $words): string => "<span class='ocr_line' title=\"bbox 300 {$y} 2000 ".($y + 50)."; baseline 0 0; x_size {$size}; x_descenders 9\">{$words}</span>";
+        $pages = Texterkennung::layout([$line(300, 80, $word(300, 'Reglement')).$line(500, 41, $word(300, 'Gilt').$word(400, 'f&uuml;r').$word(500, '|', 5)).$line(560, 47, $word(300, 'alle').$word(400, 'Schulen.')), '']);
+        $this->assertCount(2, $pages);
+        preg_match_all('~yMin="([\d.]+)" xMax="[\d.]+" yMax="([\d.]+)">([^<]*)~', $pages[0], $found, PREG_SET_ORDER);
+        $this->assertSame(['Reglement', 'Gilt', 'f&uuml;r', 'alle', 'Schulen.'], array_column($found, 3));
+        $sizes = array_map(fn (array $w): float => round((float) $w[2] - (float) $w[1], 1), $found);
+        $this->assertGreaterThan($sizes[1] * 1.5, $sizes[0]);
+        $this->assertEqualsWithDelta($sizes[1], $sizes[4], 0.11);
+        $this->assertSame([''], Texterkennung::layout(['']));
+    }
+
+    /** Zwei erfundene Seiten als Bild: Entwurf mit Gliederung und Hinweis, öffentlich erst nach der Freigabe */
+    public function test_scan_mit_texterkennung(): void
+    {
+        $pdf = (string) file_get_contents(base_path('tests/Fixtures/scan.pdf'));
+        $this->assertTrue(PdfText::extract($pdf)['scan'] ?? false);
+        config()->set('codex.texterkennung', 'aus');
+        $this->assertFalse(Texterkennung::available());
+        $this->assertSame([true, false], array_values(array_intersect_key(PdfText::extractOrRecognize($pdf, 60) ?? [], ['scan' => 0, 'erkannt' => 0])));
+        config()->set('codex.texterkennung', 'tesseract');
+        if (! Texterkennung::available()) {
+            $this->markTestSkipped('tesseract fehlt.');
+        }
+        $this->assertNull(Texterkennung::read($pdf, 201, 60));
+        $this->assertNull(Texterkennung::read($pdf, 2, 0));
+
+        [$act, $version] = $this->uploaded($pdf);
+        $url = self::URL."/{$act->id}/fassungen/{$version->id}/text";
+        $this->post($url)->assertSessionHasNoErrors()->assertRedirect($url);
+        $draft = (string) $version->refresh()->text_draft;
+        foreach (['### Art. 5 Bestimmung Nummer 5', '- a) die Hausordnung;', '- b) die Gebühren gemäss Anhang.', 'Die Schulpflege regelt die Benützung'] as $expected) {
+            $this->assertStringContainsString($expected, $draft);
+        }
+        $this->assertNull($version->text_markdown);
+        $this->get('/dokument/'.rawurlencode($act->act_key))->assertInertia(fn (AssertableInertia $p) => $p->where('text', null));
     }
 
     public function test_unterschied_zur_fassung_davor(): void

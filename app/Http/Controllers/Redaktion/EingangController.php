@@ -51,7 +51,7 @@ final class EingangController extends Controller
             ])->all(),
             'rubriken' => Rubrik::query()->where('publisher_id', $publisher->id)->orderBy('position')->get(['id', 'parent_id', 'number', 'title'])->toArray(),
             'erlasse' => Erlass::query()->where('publisher_id', $publisher->id)->whereNull('deleted_at')->orderBy('title')->get()->map(fn (Erlass $a): array => ['id' => $a->id, 'titel' => trim("{$a->getAttribute('order_number')} {$a->title}")])->all(),
-            'muster' => Muster::entries()->map(fn ($m): array => ['id' => $m->id, 'titel' => "{$m->number} {$m->title}"])->all(),
+            'muster' => Muster::entries()->map(fn ($m): array => ['id' => $m->id, 'titel' => Muster::label($m)])->all(),
             'arten' => SammlungController::TYPES, 'klassen' => SammlungController::CLASSES,
         ]);
     }

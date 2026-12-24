@@ -60,6 +60,16 @@ final class Hierarchien
     }
 
     /**
+     * Maschinelle Vorschläge eines Themas, nur für die Redaktion (CX22, CDX-P-06).
+     *
+     * @return list<array{von: string, nach: string, art: string, stelle: string, verweise: int, text: string}>
+     */
+    public static function suggestions(string $key): array
+    {
+        return array_find(Bereiche::get('hierarchien_redaktion'), fn (array $h): bool => $h['id'] === $key)['vorschlaege'] ?? [];
+    }
+
+    /**
      * Themen je Fundstelle: in welchen Hierarchien kommt ein Erlass vor.
      *
      * @return array<string, list<array{string, string}>>

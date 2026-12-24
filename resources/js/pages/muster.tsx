@@ -1,5 +1,6 @@
 import { Alert } from '@eduksx/ui';
 import { Link } from '@inertiajs/react';
+import { Fragment } from 'react';
 import { Badge, Kopf, StufeBadge } from '@/components/bausteine';
 import Titel from '@/components/titel';
 import { link } from '@/lib/hilfen';
@@ -11,7 +12,8 @@ type Muster = {
         titel: string;
         eintraege: {
             id: string;
-            nummer: string;
+            nummer: string | null;
+            gruppe: string;
             titel: string;
             stufe: string | null;
             bemerkung: string | null;
@@ -36,7 +38,9 @@ export default function MusterSeite({ muster }: { muster: Muster }) {
                 <strong>Vorschlag, zu prüfen. </strong>
                 Sachgebiete nach dem Leitfaden zum Aufbau einer systematischen
                 Rechtssammlung (Anhang 2), Dokumente nach dem{' '}
-                <Link href={link('pflicht')}>Pflichtkatalog</Link>.
+                <Link href={link('pflicht')}>Pflichtkatalog</Link>. Nummern
+                erhalten nur Erlasse; Führungsdokumente wie das Schulprogramm
+                stehen ohne Nummer am Schluss des Sachgebiets.
             </Alert>
             {orgs.length ? (
                 <p className="small">
@@ -69,30 +73,54 @@ export default function MusterSeite({ muster }: { muster: Muster }) {
                                 </tr>
                             </thead>
                             <tbody>
-                                {b.eintraege.map((e) => (
-                                    <tr key={e.id}>
-                                        <td className="nowrap">{e.nummer}</td>
-                                        <th scope="row">
-                                            {e.titel}
-                                            {e.bemerkung ? (
-                                                <div className="small muted font-normal">
-                                                    {e.bemerkung}
-                                                </div>
-                                            ) : null}
-                                        </th>
-                                        <td>
-                                            {e.stufe ? (
-                                                <StufeBadge st={e.stufe} />
-                                            ) : null}
-                                        </td>
-                                        {orgs.map((o) => (
-                                            <td key={o.id}>
-                                                <Inhalt
-                                                    zelle={e.zellen[o.id]}
-                                                />
+                                {b.eintraege.map((e, i) => (
+                                    <Fragment key={e.id}>
+                                        {e.gruppe !==
+                                        b.eintraege[i - 1]?.gruppe ? (
+                                            <tr>
+                                                <th
+                                                    scope="colgroup"
+                                                    colSpan={3 + orgs.length}
+                                                    className="text-left"
+                                                >
+                                                    {e.gruppe}
+                                                </th>
+                                            </tr>
+                                        ) : null}
+                                        <tr>
+                                            <td className="nowrap">
+                                                {e.nummer ?? (
+                                                    <span className="muted">
+                                                        –
+                                                        <span className="sr-only">
+                                                            {' '}
+                                                            ohne Nummer
+                                                        </span>
+                                                    </span>
+                                                )}
                                             </td>
-                                        ))}
-                                    </tr>
+                                            <th scope="row">
+                                                {e.titel}
+                                                {e.bemerkung ? (
+                                                    <div className="small muted font-normal">
+                                                        {e.bemerkung}
+                                                    </div>
+                                                ) : null}
+                                            </th>
+                                            <td>
+                                                {e.stufe ? (
+                                                    <StufeBadge st={e.stufe} />
+                                                ) : null}
+                                            </td>
+                                            {orgs.map((o) => (
+                                                <td key={o.id}>
+                                                    <Inhalt
+                                                        zelle={e.zellen[o.id]}
+                                                    />
+                                                </td>
+                                            ))}
+                                        </tr>
+                                    </Fragment>
                                 ))}
                             </tbody>
                         </table>

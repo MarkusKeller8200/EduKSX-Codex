@@ -19,6 +19,8 @@
 | Überwachter Ordner, Texte einer ganzen Sammlung | bereit zum Test | 0.5.0 | #52, #51 |
 | Fragen mit KI und eigenem Schlüssel | bereit zum Test, Anbieter nur nachgestellt geprüft | 0.5.0 | #54 |
 | Eigene Fehlerseiten | bereit zum Test | 0.5.0 | #53 |
+| Texterkennung für Scans, Auswahl der Schulträger in «Angaben prüfen», dreistellige Mustersystematik, Vorschläge nur für die Redaktion | bereit zum Test | 0.5.0 | #90, #70, #66, #67 |
+| Lokaler Betrieb: Zeitplan stoppt sauber, `codex:konto` ohne Protokollzeile | bereit zum Test, Stoppen am laufenden Container noch zu prüfen | 0.5.0 | #82 |
 | Oberfläche nach KONZEPT-DESIGN der Plattform: Rahmen und Bausteine aus `@eduksx/ui` | bereit zum Test | 0.5.0 | #93, #94 |
 
 Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature/ParitaetTest.php`.
@@ -31,9 +33,9 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 | Ereignisse an andere Module (#46) | Offen, zuerst in `eduksx/core` |
 | Mustersystematik für politische Gemeinden (#47) | Offen, fachlicher Vorschlag fehlt |
 | Schreibende API für einzelne Datensätze (#48) | Offen, Bedarf zu klären |
-| Kampagne «Angaben prüfen» für eine Auswahl von Schulträgern, z. B. die 25 Kreissekundarschulen (#70) | Offen, wartet auf Freigabe |
+| Anschreiben der 25 Kreissekundarschulen: Zweck und Text (#70); die Auswahl in der Kampagne ist umgesetzt | Offen, zu entscheiden |
 | Funktionsadressen von fünf Kreissekundarschulen prüfen (#71) | Offen, wartet auf Freigabe |
-| Texterkennung für gescannte PDF (#90) | Offen, Scans werden erkannt und gemeldet |
+| Die 14 ergänzten Dokumente in den Pflichtkatalog übernehmen (#66): `database/data/pflichtkatalog-ergaenzung.json` unter Redaktion › Import und Export einlesen und freigeben | Offen |
 | Anbindung an EduKSX-Ident, Entra ID und Google (CX2, #89) | Offen |
 | Hosting, Registry für das Image, Sicherung und Wiederherstellung (#91) | Offen |
 | Von aussen zu prüfen: Fedlex, ZH-Lex, swisstopo und PDF der Gemeinden | Erledigt 🟢 (23.12.2026, #55) |
@@ -51,4 +53,4 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 - **Datenbank:** PostgreSQL in allen Umgebungen, Schema `codex`, SQL in `database/schema`, Bestand in `database/bestand`.
 - **Neue Spalte:** immer auch in `app/Support/Datenklassen.php` eintragen, sonst scheitert der Konformitätstest.
 - **Rechte:** [ROLLEN-RECHTE.md](ROLLEN-RECHTE.md), erzeugt mit `php artisan eduksx:rollen-rechte`.
-- **Prüfen:** `composer ci:check` (216 Tests, davon 2 übersprungen, rund eine Minute)
+- **Prüfen:** `composer ci:check` (227 Tests, davon 2 übersprungen, rund eine Minute)

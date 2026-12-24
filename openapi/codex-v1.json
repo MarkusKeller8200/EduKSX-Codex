@@ -2744,11 +2744,15 @@
         ],
         "operationId": "listEdgeSuggestions",
         "summary": "Maschinelle Verbindungsvorschläge",
-        "x-eduksx-ability": "public",
-        "description": "Maschinelle Verbindungsvorschläge.",
-        "security": [],
+        "x-eduksx-ability": "codex:content_imports.read",
+        "description": "Maschinelle Verbindungsvorschläge. Sie sind bis zur Bestätigung durch die Redaktion nicht öffentlich (CX22). Braucht ein Dienstkonto mit dem Recht «codex:content_imports.read».",
+        "security": [
+          {
+            "service_token": []
+          }
+        ],
         "x-eduksx-data-classes": [
-          "public"
+          "internal"
         ],
         "x-eduksx-purpose": "Maschinelle Verbindungsvorschläge",
         "responses": {
@@ -2779,6 +2783,12 @@
                 }
               }
             }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthenticated"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
@@ -8645,9 +8655,12 @@
             "description": "z. B. «m1»"
           },
           "number": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "title": "Nummer",
-            "description": "z. B. «1.01»"
+            "description": "Dreistellig mit Laufnummer, z. B. «120.1»; leer bei Führungsdokumenten, die nicht in die Rechtssammlung gehören"
           },
           "title": {
             "type": "string",
@@ -8725,7 +8738,6 @@
         },
         "required": [
           "entry_key",
-          "number",
           "title",
           "area_number",
           "area_title"

@@ -8,11 +8,17 @@ import OrgWahl from '@/components/org-wahl';
 import Titel from '@/components/titel';
 import { D, ORG } from '@/lib/bestand';
 import { letzteFassung, link } from '@/lib/hilfen';
-import type { Hierarchie } from '@/types/bestand';
+import type { Hierarchie, Kantenvorschlag } from '@/types/bestand';
 import Tabellenrahmen from '@/components/tabellenrahmen';
 
 type Paar = { von: string; nach: string };
-type Eigenschaften = { thema: string; org: string | null; abgelehnt: Paar[] };
+type Eigenschaften = {
+    thema: string;
+    org: string | null;
+    vorschlaege: Kantenvorschlag[];
+    abgelehnt: Paar[];
+};
+const KEINE: Kantenvorschlag[] = [];
 
 /** Normenhierarchie eines Themas, wahlweise mit den Dokumenten einer Organisation. */
 export default function HierarchieSeite(props: Eigenschaften) {
@@ -20,7 +26,7 @@ export default function HierarchieSeite(props: Eigenschaften) {
     return <Thema key={`${props.thema}|${props.org}`} {...props} />;
 }
 
-function Thema({ thema, org: id, abgelehnt }: Eigenschaften) {
+function Thema({ thema, org: id, vorschlaege, abgelehnt }: Eigenschaften) {
     const [gewaehlt, setGewaehlt] = useState<string | null>(null);
     const [mitVorschlaegen, setMitVorschlaegen] = useState(false);
     const H = D.hierarchien.find((x) => x.id === thema);
@@ -68,7 +74,7 @@ function Thema({ thema, org: id, abgelehnt }: Eigenschaften) {
                 <HierarchieGrafik
                     H={H}
                     org={org}
-                    mitVorschlaegen={mitVorschlaegen}
+                    vorschlaege={mitVorschlaegen ? vorschlaege : KEINE}
                     gewaehlt={gewaehlt}
                     onWahl={setGewaehlt}
                 />
@@ -76,6 +82,7 @@ function Thema({ thema, org: id, abgelehnt }: Eigenschaften) {
             </div>
             <Abgleich
                 H={H}
+                vorschlaege={vorschlaege}
                 abgelehnt={abgelehnt}
                 mitVorschlaegen={mitVorschlaegen}
                 onVorschlaege={setMitVorschlaegen}
@@ -121,11 +128,13 @@ function Themenwahl({ H, org }: { H: Hierarchie; org: string | null }) {
 
 function Abgleich({
     H,
+    vorschlaege: V,
     abgelehnt,
     mitVorschlaegen,
     onVorschlaege,
 }: {
     H: Hierarchie;
+    vorschlaege: Kantenvorschlag[];
     abgelehnt: Paar[];
     mitVorschlaegen: boolean;
     onVorschlaege: (an: boolean) => void;
@@ -133,7 +142,6 @@ function Abgleich({
     const zahl = (status: string) =>
         H.kanten.filter((k) => k.status === status).length;
     const titel = (id: string) => H.knoten.find((k) => k.id === id)?.titel;
-    const V = H.vorschlaege;
     const redigieren = usePage().props.auth.can.editShared;
     const [wahl, setWahl] = useState<string[]>([]);
     const [laeuft, setLaeuft] = useState(false);
@@ -158,7 +166,10 @@ function Abgleich({
                 Aus den Textfassungen ausgelesen: Ingress («gestützt auf …») als
                 Grundlage, § 1 bzw. Art. 1 mit «Vollzug» als Vollzug, Fussnoten
                 als Verweise. Massgebend bleiben die von Hand gesetzten
-                Verbindungen; Vorschläge sind zu prüfen.
+                Verbindungen.
+                {redigieren
+                    ? ' Vorschläge sind zu prüfen und erst nach der Bestätigung öffentlich.'
+                    : null}
             </p>
             <p>
                 <Badge
@@ -185,9 +196,9 @@ function Abgleich({
                         />
                         {` ${V.length}${V.length === 1 ? ' Vorschlag' : ' Vorschläge'} in der Grafik zeigen (orange gestrichelt)`}
                     </label>
-                ) : (
+                ) : redigieren ? (
                     <span className="small muted">keine Vorschläge</span>
-                )}
+                ) : null}
             </p>
             {V.length ? (
                 <Tabellenrahmen>

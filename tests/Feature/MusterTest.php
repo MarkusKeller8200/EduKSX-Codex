@@ -6,6 +6,7 @@ use App\Models\Erlass;
 use App\Models\Inhaltsaenderung;
 use App\Models\Publisher;
 use App\Models\User;
+use App\Pflege\Pruefung;
 use App\Sammlung\Muster;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia;
@@ -32,7 +33,7 @@ final class MusterTest extends BestandTestCase
         $this->assertSame([$entry, $title], [$act->refresh()->getAttribute('template_entry_id'), $act->title]);
         $this->get('/muster')->assertInertia(fn (AssertableInertia $p) => $p->component('muster')->where('muster.organisationen.0.id', 'ps-truellikon')->where('muster.bereiche.0.eintraege.0.zellen.ps-truellikon.0.titel', $title));
         $this->put(self::URL."/{$entry}", ['erlass' => $act->id, 'uebernehmen' => true])->assertSessionHasNoErrors();
-        $this->assertSame(['Gemeindeordnung', '1.01'], [$act->refresh()->title, $act->getAttribute('order_number')]);
+        $this->assertSame(['Gemeindeordnung', '100.1'], [$act->refresh()->title, $act->getAttribute('order_number')]);
         $this->get('/muster')->assertInertia(fn (AssertableInertia $p) => $p->where('muster.bereiche.0.eintraege.0.zellen.ps-truellikon.0.titel', 'Gemeindeordnung'));
         $this->put(self::URL."/{$entry}/fehlt")->assertConflict();
         $this->delete(self::URL."/{$entry}")->assertRedirect();
@@ -45,7 +46,7 @@ final class MusterTest extends BestandTestCase
         $this->put(self::URL."/{$entry}/fehlt")->assertRedirect();
         $this->put(self::URL."/{$entry}/fehlt")->assertRedirect();
         $this->get('/muster')->assertInertia(fn (AssertableInertia $p) => $p->where('muster.organisationen.0.entschieden', 1)->where('muster.bereiche.0.eintraege.1.zellen.ps-truellikon', [])->missing('muster.bereiche.0.eintraege.2.zellen.ps-truellikon'));
-        $this->get(self::URL)->assertInertia(fn (AssertableInertia $p) => $p->component('redaktion/muster')->has('eintraege', 40)->where('eintraege.1.stand', 'fehlt')->where('eintraege.2.stand', 'offen'));
+        $this->get(self::URL)->assertInertia(fn (AssertableInertia $p) => $p->component('redaktion/muster')->has('eintraege', 54)->where('eintraege.1.stand', 'fehlt')->where('eintraege.2.stand', 'offen'));
     }
 
     public function test_eindeutige_vorschlaege_uebernehmen(): void
@@ -60,15 +61,55 @@ final class MusterTest extends BestandTestCase
     {
         $act = $this->act();
         $this->put(self::URL.'/'.$this->entry('m1'), ['erlass' => $act->id]);
-        $base = ['entry_key' => 'm1', 'number' => '1.00', 'title' => 'Gemeindeordnung', 'area_number' => 1, 'area_title' => 'Gemeinde – Behörden – Verwaltung', 'document_key' => 'p1', 'position' => 1];
-        foreach ([$base, [...$base, 'entry_key' => 'neu', 'number' => '1.99', 'title' => 'Neues Muster', 'document_key' => 'p2']] as $entry) {
+        $base = ['entry_key' => 'm1', 'number' => '100.0', 'title' => 'Gemeindeordnung', 'area_number' => 1, 'area_title' => 'Gemeinde – Behörden – Verwaltung', 'document_key' => 'p1', 'position' => 1];
+        foreach ([$base, [...$base, 'entry_key' => 'neu', 'number' => '100.99', 'title' => 'Neues Muster', 'document_key' => 'p2', 'position' => 60]] as $entry) {
             $this->post('/redaktion/inhalte/template_entries/eintrag', ['eintrag' => $entry])->assertSessionHasNoErrors();
             $item = Inhaltsaenderung::query()->where('publication_status', 'draft')->firstOrFail();
             $this->post("/redaktion/importe/{$item->content_import_id}/entscheid", ['entscheid' => 'veroeffentlichen', 'eintraege' => [$item->id]])->assertSessionHasNoErrors();
         }
         $this->assertNotNull($act->refresh()->getAttribute('template_entry_id'));
-        $this->get(self::URL)->assertInertia(fn (AssertableInertia $p) => $p->has('eintraege', 41)->where('eintraege.0.nummer', '1.00')->where('eintraege.0.stand', 'zugeordnet'));
-        $this->post('/redaktion/inhalte/template_entries/eintrag', ['eintrag' => [...$base, 'entry_key' => 'doppelt', 'number' => '1.99']])->assertSessionHasErrors('eintrag');
+        $this->get(self::URL)->assertInertia(fn (AssertableInertia $p) => $p->has('eintraege', 55)->where('eintraege.0.nummer', '100.0')->where('eintraege.0.stand', 'zugeordnet'));
+        $this->post('/redaktion/inhalte/template_entries/eintrag', ['eintrag' => [...$base, 'entry_key' => 'doppelt', 'number' => '100.99']])->assertSessionHasErrors('eintrag');
+    }
+
+    public function test_dreistellige_nummern_und_fuehrungsdokumente_ohne_nummer(): void
+    {
+        $numbers = Muster::entries()->pluck('number', 'entry_key');
+        $this->assertSame(['120.1', '400.1.1', '310.1', null], [$numbers['m9'], $numbers['m29'], $numbers['m47'], $numbers['m17']]);
+        $this->assertSame(8, $numbers->filter(fn (?string $n): bool => $n === null)->count());
+        $this->assertSame([], $numbers->filter()->reject(fn (string $n): bool => preg_match('/^\d{3}(\.\d+){1,2}$/', $n) === 1)->all());
+        $this->assertSame(['120 Personalrecht', 'Ohne Nummer: Führungsdokumente ausserhalb der Rechtssammlung'], [Muster::group('120.1'), Muster::group(null)]);
+
+        // Nummer und Titel übernehmen lässt die eigene Nummer stehen, wenn das Muster keine hat
+        $act = $this->act();
+        $act->update(['order_number' => '7.7']);
+        $this->put(self::URL.'/'.$this->entry('m17'), ['erlass' => $act->id, 'uebernehmen' => true])->assertSessionHasNoErrors();
+        $this->assertSame(['Schulprogramm', '7.7'], [$act->refresh()->title, $act->getAttribute('order_number')]);
+    }
+
+    public function test_umstellung_laesst_zuordnung_und_geaenderte_eintraege_stehen(): void
+    {
+        $migration = require database_path('migrations/2026_12_24_220000_three_digit_template_numbers.php');
+        $act = $this->act();
+        $this->put(self::URL.'/'.$this->entry('m9'), ['erlass' => $act->id])->assertSessionHasNoErrors();
+        $migration->down();
+        $this->assertSame([40, '1.09'], [DB::table('template_entries')->count(), DB::table('template_entries')->where('entry_key', 'm9')->value('number')]);
+        DB::table('template_entries')->where('entry_key', 'm10')->update(['number' => '1.77', 'lock_version' => 2]);
+        $migration->up();
+        $this->assertSame(['120.1', '1.77', 54], [DB::table('template_entries')->where('id', $act->refresh()->getAttribute('template_entry_id'))->value('number'), DB::table('template_entries')->where('entry_key', 'm10')->value('number'), DB::table('template_entries')->count()]);
+    }
+
+    public function test_ergaenzung_des_pflichtkatalogs_ist_eine_gueltige_lieferung(): void
+    {
+        $bundle = json_decode((string) file_get_contents(database_path('data/pflichtkatalog-ergaenzung.json')), true, flags: JSON_THROW_ON_ERROR);
+        $check = new Pruefung;
+        foreach ($bundle['mandatory_documents'] as $entry) {
+            $this->assertSame(['outcome' => 'ok', 'messages' => []], $check->check('mandatory_documents', $entry), $entry['document_key']);
+        }
+        // jedes neue Muster erkennt den eigenen Titel und keinen anderen
+        foreach (Muster::entries()->filter(fn (object $e): bool => (int) substr($e->entry_key, 1) > 40) as $entry) {
+            $this->assertSame($entry->entry_key, Muster::similar($entry->title)->entry_key ?? null, $entry->title);
+        }
     }
 
     public function test_nur_eigene_sammlung(): void
@@ -89,8 +130,11 @@ final class MusterTest extends BestandTestCase
     /** @return iterable<string, array{string, string|null}> */
     public static function names(): iterable
     {
-        yield 'Nummer und Titel' => ['1.01 Gemeindeordnung.pdf', 'm1'];
-        yield 'Unterstrich und Datum' => ['1.01_Gemeindeordnung_2024-03-12.pdf', 'm1'];
+        yield 'Nummer und Titel' => ['100.1 Gemeindeordnung.pdf', 'm1'];
+        yield 'Unterstrich und Datum' => ['100.1_Gemeindeordnung_2024-03-12.pdf', 'm1'];
+        yield 'Dateiname nach Konzept' => ['120.1_2022-08-01_Personalverordnung.pdf', 'm9'];
+        yield 'ohne Nummer im Muster' => ['Schulprogramm.pdf', 'm17'];
+        yield 'frühere Nummer' => ['1.01 Gemeindeordnung.pdf', null];
         yield 'nur Titel' => ['Gemeindeordnung', 'm1'];
         yield 'Stand' => ['Spesenreglement (Stand 01.01.2025).pdf', 'm15'];
         yield 'Umlaut' => ['Benützungsreglement Turnhallen.PDF', 'm26'];

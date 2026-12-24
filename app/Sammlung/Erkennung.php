@@ -52,7 +52,7 @@ final class Erkennung
                     'nummer' => "Nummer {$number} gehört zu «{$act->title}»", 'muster' => "entspricht dem Muster und damit «{$act->title}»",
                     'titel' => "gleicher Titel wie «{$act->title}»", default => "ähnlicher Titel wie «{$act->title}»",
                 },
-                $exact => "entspricht dem Muster «{$entry?->number} {$entry?->title}»",
+                $exact => 'entspricht dem Muster «'.Muster::label($entry).'»',
                 default => $section === null ? 'Rubrik bitte wählen' : 'Rubrik nach ähnlichen Erlassen vorgeschlagen',
             },
             'title' => $act !== null ? $act->title : ($exact && $entry !== null ? $entry->title : $title),

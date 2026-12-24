@@ -14,7 +14,9 @@ type Kampagne = {
     ends_on: string;
     status: string;
     statustext: string;
+    auswahl: string | null;
 };
+type Traeger = { art: string; bezirk: string };
 type Einladung = {
     id: string;
     name: string;
@@ -49,6 +51,7 @@ const datum = (iso: string) => iso.split('-').reverse().join('.');
 
 export default function Angaben({
     kampagnen,
+    traeger,
     gewaehlt,
     einladungen,
     korrekturen,
@@ -56,6 +59,7 @@ export default function Angaben({
     schub,
 }: {
     kampagnen: Kampagne[];
+    traeger: Traeger[];
     gewaehlt: string | null;
     einladungen: Einladung[];
     korrekturen: Korrektur[];
@@ -98,13 +102,13 @@ export default function Angaben({
                     ))}
                 </nav>
             ) : null}
-            {laeuft ? null : <NeueKampagne />}
+            {laeuft ? null : <NeueKampagne traeger={traeger} />}
             {k ? (
                 <>
                     <section className="karte">
                         <h2>{k.name}</h2>
                         <p>
-                            {`${datum(k.starts_on)} bis ${datum(k.ends_on)}, ${k.statustext}. ${einladungen.length} Schulträger, ${anzahl('confirmed')} bestätigt, ${anzahl('corrected')} mit Korrekturen, ${anzahl('sent', 'redeemed')} ausstehend, ${vorbereitet.length} noch nicht eingeladen.`}
+                            {`${datum(k.starts_on)} bis ${datum(k.ends_on)}, ${k.statustext}. Auswahl: ${k.auswahl ?? 'alle Schulträger'}. ${einladungen.length} Schulträger, ${anzahl('confirmed')} bestätigt, ${anzahl('corrected')} mit Korrekturen, ${anzahl('sent', 'redeemed')} ausstehend, ${vorbereitet.length} noch nicht eingeladen.`}
                         </p>
                         {versand ? null : (
                             <Alert className="mb-4">
@@ -269,14 +273,62 @@ function Drucken({
     );
 }
 
-function NeueKampagne() {
+/** Mehrfachauswahl mit Anzahl je Wert */
+function Auswahl({
+    titel,
+    werte,
+    gewaehlt,
+    onWahl,
+}: {
+    titel: string;
+    werte: string[];
+    gewaehlt: string[];
+    onWahl: (werte: string[]) => void;
+}) {
+    const zahl = Map.groupBy(werte, (w) => w);
+    return (
+        <fieldset>
+            <legend>{titel}</legend>
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
+                {[...zahl.keys()]
+                    .sort((a, b) => a.localeCompare(b, 'de-CH'))
+                    .map((w) => (
+                        <label key={w} className="haken">
+                            <input
+                                type="checkbox"
+                                checked={gewaehlt.includes(w)}
+                                onChange={(e) =>
+                                    onWahl(
+                                        e.target.checked
+                                            ? [...gewaehlt, w]
+                                            : gewaehlt.filter((x) => x !== w),
+                                    )
+                                }
+                            />
+                            {`${w} (${zahl.get(w)?.length})`}
+                        </label>
+                    ))}
+            </div>
+        </fieldset>
+    );
+}
+
+function NeueKampagne({ traeger }: { traeger: Traeger[] }) {
     const heute = new Date();
     const spaeter = new Date(heute.getTime() + 42 * 86400000);
     const form = useForm({
         name: 'Angaben prüfen',
         starts_on: heute.toISOString().slice(0, 10),
         ends_on: spaeter.toISOString().slice(0, 10),
+        arten: [] as string[],
+        bezirke: [] as string[],
     });
+    const { arten, bezirke } = form.data;
+    const passt = (liste: string[], wert: string) =>
+        !liste.length || liste.includes(wert);
+    const anzahl = traeger.filter(
+        (t) => passt(arten, t.art) && passt(bezirke, t.bezirk),
+    ).length;
     return (
         <section className="karte">
             <h2>Neue Kampagne</h2>
@@ -334,11 +386,32 @@ function NeueKampagne() {
                         )}
                     </Feld>
                 </div>
+                <Auswahl
+                    titel="Gemeindeart"
+                    werte={traeger.map((t) => t.art)}
+                    gewaehlt={arten}
+                    onWahl={(w) => form.setData('arten', w)}
+                />
+                <p className="small muted">
+                    EG Einheitsgemeinde, SG Schulgemeinde, KSG
+                    Kreisschulgemeinde; P Primarstufe, S Sekundarstufe, V ganze
+                    Volksschule
+                </p>
+                <Auswahl
+                    titel="Bezirk"
+                    werte={traeger.map((t) => t.bezirk)}
+                    gewaehlt={bezirke}
+                    onWahl={(w) => form.setData('bezirke', w)}
+                />
+                <p aria-live="polite">
+                    {`${anzahl} von ${traeger.length} Schulträgern. Ohne Auswahl gehen die Einladungen an alle.`}
+                </p>
+                <Fehlermeldung felder={['arten', 'bezirke']} />
                 <div>
                     <Button
                         type="submit"
 
-                        disabled={form.processing}
+                        disabled={form.processing || !anzahl}
                     >
                         Kampagne anlegen
                     </Button>

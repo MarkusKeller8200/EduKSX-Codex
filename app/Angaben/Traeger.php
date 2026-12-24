@@ -34,6 +34,25 @@ final class Traeger
             ->sortBy(fn (self $t): string => str($t->name())->ascii('de')->lower()->toString())->values();
     }
 
+    /**
+     * Auswahl nach Gemeindeart und Bezirk (#70); innerhalb einer Liste genügt ein Treffer, leere Listen schränken nicht ein.
+     *
+     * @param  array{kinds?: list<string>, districts?: list<string>}|null  $selection
+     * @return Collection<int, self>
+     */
+    public static function selected(?array $selection): Collection
+    {
+        $kinds = $selection['kinds'] ?? [];
+        $districts = $selection['districts'] ?? [];
+
+        return self::all()->filter(fn (self $t): bool => ($kinds === [] || in_array($t->kind(), $kinds, true)) && ($districts === [] || in_array($t->district(), $districts, true)))->values();
+    }
+
+    public function district(): string
+    {
+        return $this->row->district;
+    }
+
     public function isCommunity(): bool
     {
         return $this->table === 'school_communities';

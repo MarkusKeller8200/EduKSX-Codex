@@ -15,6 +15,7 @@ use EduKSX\Core\Mail\MailConnections;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -29,7 +30,9 @@ final class KampagnenController extends Controller
         $chosen = $campaigns->firstWhere('id', $request->query('kampagne')) ?? $campaigns->first();
 
         return Inertia::render('redaktion/angaben', [
-            'kampagnen' => $campaigns->map(fn (Kampagne $k): array => [...$k->only(['id', 'name', 'starts_on', 'ends_on', 'status']), 'statustext' => Kampagne::STATUSES[$k->status]])->all(),
+            'kampagnen' => $campaigns->map(fn (Kampagne $k): array => [...$k->only(['id', 'name', 'starts_on', 'ends_on', 'status']), 'statustext' => Kampagne::STATUSES[$k->status], 'auswahl' => $k->selectionText()])->all(),
+            // je Schulträger Gemeindeart und Bezirk, für die Auswahl beim Anlegen (#70)
+            'traeger' => Traeger::all()->map(fn (Traeger $t): array => ['art' => $t->kind(), 'bezirk' => $t->district()])->all(),
             'gewaehlt' => $chosen?->id,
             'einladungen' => $chosen === null ? [] : $this->rows($chosen),
             'korrekturen' => $chosen === null ? [] : $this->corrections($chosen),
@@ -39,11 +42,18 @@ final class KampagnenController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        $data = $request->validate(['name' => ['required', 'string', 'max:120'], 'starts_on' => ['required', 'date_format:Y-m-d'], 'ends_on' => ['required', 'date_format:Y-m-d', 'after:today', 'after_or_equal:starts_on']]);
+        $data = $request->validate(['name' => ['required', 'string', 'max:120'], 'starts_on' => ['required', 'date_format:Y-m-d'], 'ends_on' => ['required', 'date_format:Y-m-d', 'after:today', 'after_or_equal:starts_on'],
+            'arten' => ['array'], 'arten.*' => ['string', Rule::in(Traeger::all()->map(fn (Traeger $t): string => $t->kind())->unique()->all())],
+            'bezirke' => ['array'], 'bezirke.*' => ['string', Rule::in(Traeger::all()->map(fn (Traeger $t): string => $t->district())->unique()->all())]]);
+        $selection = ['kinds' => array_values(array_unique($data['arten'] ?? [])), 'districts' => array_values(array_unique($data['bezirke'] ?? []))];
+        $selection = $selection['kinds'] === [] && $selection['districts'] === [] ? null : $selection;
+        if (Traeger::selected($selection)->isEmpty()) {
+            throw ValidationException::withMessages(['arten' => 'Zu dieser Auswahl gibt es keinen Schulträger.']);
+        }
         if (Kampagne::query()->whereNull('deleted_at')->where('status', '<>', 'closed')->exists()) {
             throw ValidationException::withMessages(['name' => 'Es läuft schon eine Kampagne. Bitte sie zuerst abschliessen.']);
         }
-        $campaign = Kampagne::query()->create([...$data, 'status' => 'draft', 'created_by_id' => $request->user()?->id]);
+        $campaign = Kampagne::query()->create(['name' => $data['name'], 'starts_on' => $data['starts_on'], 'ends_on' => $data['ends_on'], 'selection' => $selection, 'status' => 'draft', 'created_by_id' => $request->user()?->id]);
         $count = Versand::prepare($campaign);
 
         return redirect()->route('redaktion.angaben', ['kampagne' => $campaign->id])->with('status', "Die Kampagne ist angelegt, {$count} Einladungen sind vorbereitet. Verschickt ist noch nichts.");

@@ -165,7 +165,7 @@ final class Pruefung
     /** @param  array<string, mixed>  $e */
     private function template(array $e): void
     {
-        $this->required($e, ['entry_key', 'number', 'title', 'area_number', 'area_title']);
+        $this->required($e, ['entry_key', 'title', 'area_number', 'area_title']);
         $this->key($e['entry_key'] ?? '');
         if (! isset(Format::ACT_TYPES[$e['act_type'] ?? 'municipal_act'])) {
             $this->error("Art «{$e['act_type']}» gibt es nicht");
@@ -173,10 +173,16 @@ final class Pruefung
         if (! in_array($e['document_class'] ?? 'A', Format::DOCUMENT_CLASSES, true)) {
             $this->error("Dokumenttyp «{$e['document_class']}», erlaubt sind A, A/B, B und C");
         }
-        if (isset($e['document_key']) && DB::table('mandatory_documents')->where('document_key', $e['document_key'])->doesntExist()) {
+        // Neue Einträge des Musters können dem Pflichtkatalog vorausgehen; ihr eigener Schlüssel bleibt beim Bearbeiten gültig
+        if (isset($e['document_key']) && DB::table('mandatory_documents')->where('document_key', $e['document_key'])->doesntExist()
+            && DB::table('template_entries')->where('entry_key', $e['entry_key'] ?? '')->where('document_key', $e['document_key'])->doesntExist()) {
             $this->error("Eintrag «{$e['document_key']}» gibt es im Pflichtkatalog nicht");
         }
-        if (DB::table('template_entries')->where('number', $e['number'] ?? '')->where('entry_key', '<>', $e['entry_key'] ?? '')->whereNull('deleted_at')->exists()) {
+        // Ohne Nummer: Führungsdokumente, die nicht in die Rechtssammlung gehören (CX21)
+        if (isset($e['number']) && preg_match('/^\d{1,3}(\.\d{1,3}){1,3}$/', $e['number']) !== 1) {
+            $this->error("Nummer «{$e['number']}»: erwartet wird z. B. 120.1 oder 120.1.1");
+        }
+        if (isset($e['number']) && DB::table('template_entries')->where('number', $e['number'])->where('entry_key', '<>', $e['entry_key'] ?? '')->whereNull('deleted_at')->exists()) {
             $this->error("Die Nummer {$e['number']} ist schon vergeben");
         }
         $this->pattern($e);

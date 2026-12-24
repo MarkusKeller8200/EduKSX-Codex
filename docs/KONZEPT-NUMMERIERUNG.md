@@ -5,13 +5,15 @@ Stand: 24.12.2026 · Verantwortlich: Markus Keller · Status: Schema **BESCHLOSS
 
 Für die Gemeinden bleibt das Muster freiwillig (CX5 bis CX7): Eigene Nummern und Bezeichnungen dürfen bleiben.
 
-**Folgen für den heutigen Stand** (`database/data/mustersystematik.json`, Nummern wie 1.09), Issue [#66](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/66):
+**Folgen für den heutigen Stand** (`database/data/mustersystematik-dreistellig.json`, früher Nummern wie 1.09), Issue [#66](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/66):
 
 | Punkt | Status |
 | --- | --- |
-| Nummern auf das neue Schema umstellen; der Schlüssel `entry_key` und die Zuordnungen der Gemeinden bleiben | Offen |
-| Führungsdokumente (Typ B) sind heute nummeriert, erhalten nach diesem Konzept aber keine Nummer. Vorschlag: Der Eintrag bleibt ohne Nummer in der Liste | Offen |
-| 14 Dokumente aus «Ergänzung» in Pflichtkatalog und Muster aufnehmen | Offen |
+| Nummern auf das neue Schema umstellen; der Schlüssel `entry_key` und die Zuordnungen der Gemeinden bleiben | Im Test |
+| Führungsdokumente (Typ B) sind heute nummeriert, erhalten nach diesem Konzept aber keine Nummer. Vorschlag: Der Eintrag bleibt ohne Nummer in der Liste | Im Test |
+| 14 Dokumente aus «Ergänzung» ins Muster aufnehmen | Im Test |
+| Dieselben 14 Dokumente in den Pflichtkatalog aufnehmen: `database/data/pflichtkatalog-ergaenzung.json` in der Redaktion unter Importe einlesen und freigeben | Offen |
+| Fünf Nummern des Plans (110.1.1, 120.1.1, 150.1, 300.1.1, 510.1) stehen für Dokumente, die weder im Muster noch in der Ergänzung vorkommen; sie bleiben reserviert | Offen |
 
 ## Kurzfassung
 
@@ -205,5 +207,6 @@ In der erfassten Sammlung nicht gefunden: **100.2 Organisationsstatut** (Pflicht
 | Schritt | Status |
 | --- | --- |
 | Nummernplan mit Gemeindeamt bzw. Schulpflege abstimmen | Offen |
-| Nummer als Feld in Pflichtkatalog und Muster führen | Offen |
+| Nummer als Feld im Muster führen | Im Test |
+| Nummer als Feld im Pflichtkatalog führen | Offen |
 | In der Beta-Prüfung den Verwaltungen zur Bestätigung vorlegen | Offen |

@@ -36,11 +36,12 @@ RUN composer dump-autoload --no-dev --optimize --classmap-authoritative \
 # ---------- Laufzeit ----------
 FROM php:8.5-apache@sha256:5a8f5ee1cf2a7d60ea67723cc8447ac7932e894d3c36457e4df77feae9d5a579 AS app
 
-# zip: Excel-Dateien für Austausch; pdo_pgsql: PostgreSQL; poppler-utils: Text aus PDF (#35).
+# zip: Excel-Dateien für Austausch; pdo_pgsql: PostgreSQL; poppler-utils: Text aus PDF (#35);
+# tesseract-ocr: Texterkennung für Scans (#90).
 # Die Kopfzeilen zur Sicherheit setzt eduksx/core für jede
 # Antwort der Anwendung; Apache ergänzt sie nur dort, wo sie fehlen (statische Dateien, Fehler), und HSTS über HTTPS.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libzip-dev libpq-dev poppler-utils \
+    && apt-get install -y --no-install-recommends libzip-dev libpq-dev poppler-utils tesseract-ocr tesseract-ocr-deu \
     && rm -rf /var/lib/apt/lists/* \
     && docker-php-ext-install zip pdo_pgsql \
     && a2enmod rewrite headers \

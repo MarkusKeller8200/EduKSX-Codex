@@ -163,4 +163,18 @@ final class AnmeldungTest extends BestandTestCase
         $this->actingAs($other)->withSession([StepUp::SESSION => now()->getTimestamp()])->get("/admin/konten/{$user->id}/daten")->assertOk()->assertJsonPath('sections.account.rows.0.email', $user->email);
         $this->assertSame(2, DB::table('security_events')->where('action', 'account.data_exported')->count());
     }
+
+    /** Im Container geht das Protokoll nach stderr; zwischen Meldung und Link darf es nicht erscheinen (#82) */
+    public function test_konto_auf_der_konsole_zeigt_nur_meldung_und_link(): void
+    {
+        $file = (string) tempnam(sys_get_temp_dir(), 'codex-log');
+        config()->set(['logging.default' => 'stderr', 'logging.channels.stderr.handler_with.stream' => $file]);
+        try {
+            $this->artisan('codex:konto', ['email' => 'erste@codex.example', 'name' => 'Erstes Konto', '--rolle' => 'admin'])->expectsOutputToContain('Konto angelegt')->assertSuccessful();
+            $this->assertSame('', (string) file_get_contents($file));
+        } finally {
+            unlink($file);
+        }
+        $this->assertSame(1, DB::table('security_events')->where('action', 'account.created')->count());
+    }
 }

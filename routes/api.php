@@ -35,7 +35,7 @@ Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
         Route::get('by-key/{key}', 'show');
         Route::get('by-key/{key}/versions', 'versions');
         Route::get('by-key/{key}/versions/{number}', 'version');
-        Route::get('{id}/suggestions', 'suggestions');
+        Route::get('{id}/suggestions', 'suggestions')->middleware('eduksx.service-token:codex:content_imports.read');
         Route::get('{id}/publishers/{publisher_key}', 'publisher');
     });
     Route::get('content-exports', [InhaltsController::class, 'export'])->name('api.export');

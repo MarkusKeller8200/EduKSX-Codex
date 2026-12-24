@@ -7,7 +7,7 @@ import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
 
 type Eintrag = {
     id: string;
-    nummer: string;
+    nummer: string | null;
     titel: string;
     bereich: string;
     stufe: string | null;
@@ -117,7 +117,7 @@ function Zeile({
     const [uebernehmen, setUebernehmen] = useState(false);
     const [weiterer, setWeiterer] = useState(false);
     const [cls, sym, text] = STAND[e.stand];
-    const name = `${e.nummer} ${e.titel}`;
+    const name = [e.nummer, e.titel].filter(Boolean).join(' ');
     const optionen = { preserveScroll: true };
     const waehlen = e.stand === 'offen' || weiterer;
     return (
@@ -175,7 +175,9 @@ function Zeile({
                             checked={uebernehmen}
                             onChange={(x) => setUebernehmen(x.target.checked)}
                         />
-                        Nummer und Titel übernehmen
+                        {e.nummer
+                            ? 'Nummer und Titel übernehmen'
+                            : 'Titel übernehmen'}
                     </label>
                     <Button
                         size="sm"

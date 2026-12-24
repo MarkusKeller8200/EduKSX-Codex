@@ -26,9 +26,10 @@ class ParitaetTest extends BestandTestCase
     public static function slices(): array
     {
         return array_combine($n = [
-            'gemeinden', 'schulgemeinden', 'organisationen', 'matrix', 'rechtsgrundlagen', 'pflichtkatalog', 'elternwegweiser', 'praxisthemen', 'texte', 'hierarchien', 'monitoring',
+            'gemeinden', 'schulgemeinden', 'organisationen', 'matrix', 'rechtsgrundlagen', 'pflichtkatalog', 'elternwegweiser', 'praxisthemen', 'texte', 'monitoring',
             'leitfaden', 'arten', 'gemeindearten', 'schulstufen', 'gemeindeamt_eckwerte', 'bezirke',
         ], array_map(fn (string $s): array => [$s, $s], $n)) + [
+            'hierarchien' => ['hierarchien_redaktion', 'hierarchien'],   // samt Vorschlägen, die nur die Redaktion sieht
             'verwaltungen' => ['verwaltungen', 'standorte.verwaltungen'], 'anlagen' => ['anlagen', 'standorte.anlagen'], 'schultraegerkarte' => ['schultraegerkarte', 'standorte.schultraegerkarte'],
         ];
     }

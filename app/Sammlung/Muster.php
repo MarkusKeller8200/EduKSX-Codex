@@ -19,6 +19,15 @@ use stdClass;
  */
 final class Muster
 {
+    /** Gruppen des Nummernplans (CX21, docs/KONZEPT-NUMMERIERUNG.md) */
+    private const GROUPS = [
+        '100' => 'Allgemeines', '110' => 'Entschädigung von Behörden', '120' => 'Personalrecht', '130' => 'Informationsverwaltung, Datenschutz, ICT', '140' => 'Kommissionen', '150' => 'Zusammenarbeit',
+        '200' => 'Schulordnung', '210' => 'Mitwirkung', '220' => 'Lager, Exkursionen, Schulreisen', '230' => 'Dispensation, Jokertage, Sonderpädagogik',
+        '300' => 'Tagesstrukturen', '310' => 'Musikschule, Freifächer, Bibliothek', '320' => 'Schülertransport, Schulweg',
+        '400' => 'Benutzung der Schulanlagen', '410' => 'Sportanlagen', '420' => 'Freiwillige Lager, Freizeitangebote',
+        '500' => 'Gebühren (themenübergreifend)', '510' => 'Haushaltführung',
+    ];
+
     /** @var Collection<int, stdClass>|null */
     private static ?Collection $entries = null;
 
@@ -35,6 +44,24 @@ final class Muster
                 coalesce(t.match_pattern, d.match_pattern) as pattern, coalesce(t.exclusion_pattern, d.exclusion_pattern) as exclusion')->get();
     }
 
+    /** Nummer und Titel; Führungsdokumente haben keine Nummer. */
+    public static function label(stdClass|Mustereintrag|null $entry): string
+    {
+        return trim($entry?->number.' '.$entry?->title);
+    }
+
+    /** Überschrift der Gruppe, z. B. «120 Personalrecht» */
+    public static function group(?string $number): string
+    {
+        $group = strtok((string) $number, '.');
+
+        return match (true) {
+            $group === false => 'Ohne Nummer: Führungsdokumente ausserhalb der Rechtssammlung',
+            isset(self::GROUPS[$group]) => "{$group} ".self::GROUPS[$group],
+            default => $group,
+        };
+    }
+
     public static function forget(): void
     {
         self::$entries = null;
@@ -45,7 +72,7 @@ final class Muster
     {
         $wanted = self::plain($name);
 
-        return $wanted === '' ? null : self::entries()->first(fn (stdClass $e): bool => in_array($wanted, [self::plain($e->title), self::plain("{$e->number} {$e->title}")], true));
+        return $wanted === '' ? null : self::entries()->first(fn (stdClass $e): bool => in_array($wanted, [self::plain($e->title), self::plain(self::label($e))], true));
     }
 
     /** Eintrag, der über das Suchmuster zum Titel passt: nur ein Vorschlag. */
@@ -59,6 +86,8 @@ final class Muster
     /** Kleinschreibung ohne Satzzeichen; «1.01_Gemeindeordnung (Stand 2024).pdf» entspricht «1.01 Gemeindeordnung». */
     public static function plain(string $name): string
     {
+        // Dateiname nach Konzept: «120.1_2022-08-01_Personalverordnung.pdf»
+        $name = (string) preg_replace('/^(\d{1,3}(?:\.\d{1,3})+)[\s_-]+(?:19|20)\d\d[-_.]?\d\d[-_.]?\d\d(?=[\s_-])/u', '$1', trim($name));
         $name = (string) preg_replace(['/\.(pdf|md)$/i', '/\(?\b(?:vom|stand|fassung|version)\b.*$/iu', '/[\s_-]*(?:(?:19|20)\d\d[-_.]?\d\d[-_.]?\d\d|\d{1,2}\.\d{1,2}\.(?:19|20)\d\d)\s*$/u'], '', trim($name));
 
         return trim((string) preg_replace('/[^a-z0-9.]+/', ' ', Titelsuche::normalize($name)), ' .');
@@ -94,8 +123,8 @@ final class Muster
             $values = ['template_entry_id' => $entry->id, 'updated_by_id' => $userId];
             if ($adopt) {
                 // Angaben aus der Übernahme gelten vor den Spalten
-                $extra = array_diff_key(Felder::json($act->getAttribute('extra')), ['titel' => 1, 'nummer' => 1, 'original_titel' => 1]);
-                $values += ['title' => $entry->title, 'order_number' => $entry->number, 'original_title' => $act->getAttribute('original_title') ?? $act->title, 'extra' => json_encode((object) $extra, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)];
+                $extra = array_diff_key(Felder::json($act->getAttribute('extra')), ['titel' => 1, 'original_titel' => 1, ...($entry->number === null ? [] : ['nummer' => 1])]);
+                $values += ['title' => $entry->title, 'order_number' => $entry->number ?? $act->getAttribute('order_number'), 'original_title' => $act->getAttribute('original_title') ?? $act->title, 'extra' => json_encode((object) $extra, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)];
             }
             $act->update($values);
             DB::table('template_exclusions')->where('publisher_id', $publisher->id)->where('template_entry_id', $entry->id)->delete();
@@ -141,7 +170,7 @@ final class Muster
         return [
             'bereiche' => array_values($published->groupBy('area_number')->map(fn (Collection $group): array => [
                 'titel' => "{$group->first()?->area_number} {$group->first()?->area_title}",
-                'eintraege' => array_values($group->map(fn (stdClass $e): array => ['id' => $e->entry_key, 'nummer' => $e->number, 'titel' => $e->title, 'stufe' => $e->obligation, 'typ' => $e->document_class, 'bemerkung' => $e->remark, 'zellen' => (object) ($cells[$e->id] ?? [])])->all()),
+                'eintraege' => array_values($group->map(fn (stdClass $e): array => ['id' => $e->entry_key, 'nummer' => $e->number, 'gruppe' => self::group($e->number), 'titel' => $e->title, 'stufe' => $e->obligation, 'typ' => $e->document_class, 'bemerkung' => $e->remark, 'zellen' => (object) ($cells[$e->id] ?? [])])->all()),
             ])->all()),
             'organisationen' => array_values(DB::table('publishers')->whereIn('publisher_key', array_map(strval(...), array_keys($decided)))->orderBy('position')->orderBy('name')->get()
                 ->map(fn (stdClass $p): array => ['id' => $p->publisher_key, 'kurz' => $p->short_name ?? $p->name, 'entschieden' => $decided[$p->publisher_key]])->all()),

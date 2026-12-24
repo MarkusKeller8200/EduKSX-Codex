@@ -16,11 +16,11 @@ final class Versand
     /** So viele je Aufruf: Der Hash eines PIN braucht absichtlich Rechenzeit */
     public const BATCH = 25;
 
-    /** Einladung für jeden Schulträger, dessen Verwaltung bekannt ist; ohne Funktionsadresse per Brief */
+    /** Einladung für jeden Schulträger der Auswahl, dessen Verwaltung bekannt ist; ohne Funktionsadresse per Brief */
     public static function prepare(Kampagne $campaign): int
     {
         return DB::transaction(function () use ($campaign): int {
-            $owners = Traeger::all();
+            $owners = Traeger::selected($campaign->selection);
             foreach ($owners as $owner) {
                 $email = $owner->email();
                 $campaign->invitations()->create([
