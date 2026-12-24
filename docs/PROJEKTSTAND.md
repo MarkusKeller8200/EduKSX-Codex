@@ -1,6 +1,6 @@
 # EduKSX-Codex – Projektstand
 
-> Stand 2026-12-23 (22:00): Der Prototyp «Rechtssammlung» ist als Anwendung umgesetzt (Meilensteine 0.1.0 bis 0.4.0), dazu
+> Stand 2026-12-24: Der Prototyp «Rechtssammlung» ist als Anwendung umgesetzt (Meilensteine 0.1.0 bis 0.4.0), dazu
 > Aufnahme, Muster und Betrieb (0.5.0). Alles ist seit dem 23.12.2026 auf `main` (#33). Als Nächstes folgen Beta-Test und das erste Release.
 
 ## Umgesetzt
@@ -32,10 +32,11 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 | Schreibende API für einzelne Datensätze (#48) | Offen, Bedarf zu klären |
 | Kampagne «Angaben prüfen» für eine Auswahl von Schulträgern, z. B. die 25 Kreissekundarschulen (#70) | Offen, wartet auf Freigabe |
 | Funktionsadressen von fünf Kreissekundarschulen prüfen (#71) | Offen, wartet auf Freigabe |
-| Texterkennung für gescannte PDF | Offen, Scans werden erkannt und gemeldet |
-| Anbindung an EduKSX-Ident, Entra ID und Google (CX2) | Offen |
-| Hosting, Registry für das Image, Sicherung und Wiederherstellung | Offen |
-| Von aussen zu prüfen: Fedlex und ZH-Lex, PDF der Gemeinden, Kartenkacheln, Versand von E-Mail | Offen |
+| Texterkennung für gescannte PDF (#90) | Offen, Scans werden erkannt und gemeldet |
+| Anbindung an EduKSX-Ident, Entra ID und Google (CX2, #89) | Offen |
+| Hosting, Registry für das Image, Sicherung und Wiederherstellung (#91) | Offen |
+| Von aussen zu prüfen: Fedlex, ZH-Lex, swisstopo und PDF der Gemeinden | Erledigt 🟢 (23.12.2026, #55) |
+| Von aussen zu prüfen: Versand von E-Mail (#78), KI-Anbieter (#76) | Offen |
 
 ## Technik
 
@@ -47,4 +48,4 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 - **Datenbank:** PostgreSQL in allen Umgebungen, Schema `codex`, SQL in `database/schema`, Bestand in `database/bestand`.
 - **Neue Spalte:** immer auch in `app/Support/Datenklassen.php` eintragen, sonst scheitert der Konformitätstest.
 - **Rechte:** [ROLLEN-RECHTE.md](ROLLEN-RECHTE.md), erzeugt mit `php artisan eduksx:rollen-rechte`.
-- **Prüfen:** `composer ci:check` (184 Tests, rund eine Minute)
+- **Prüfen:** `composer ci:check` (215 Tests, davon 2 übersprungen, rund eine Minute)

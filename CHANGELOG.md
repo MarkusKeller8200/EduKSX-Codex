@@ -31,6 +31,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   Projektstand, Datenschutz, Lizenzübersicht); Start-Checkliste in `.github/blueprint.toml` nachgetragen;
   Beispielwerte fürs Deployment auskommentiert; alte Kopien der Einrichtungswerkzeuge entfernt.
 
+### Behoben
+
+- **Schulgemeinden ohne erfasste Rechtssammlung (#86):** Ihre Seiten zeigten «Fehler 500», jetzt erscheint der Steckbrief.
+- **Schrift (#87):** Die mitgelieferte Schrift Inter wird verwendet, auch wenn sie auf dem Gerät nicht installiert ist.
+
 ### Hinzugefügt
 
 - **Aktualisieren unter Windows (#62):** `codex-aktualisieren.cmd` holt den neuesten Stand, baut Codex neu und ersetzt den

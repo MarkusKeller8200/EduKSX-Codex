@@ -119,7 +119,10 @@ class SeitenController extends Controller
         $community = array_find(Bereiche::get('schulgemeinden'), fn (array $s): bool => $s['name'] === $name);
         abort_if($community === null, 404);
 
-        return $community['org'] !== null ? redirect("/org/{$community['org']}") : $this->page('schulgemeinde', ['schulstandorte'], ['name' => $name]);
+        // Ohne erfasste Sammlung fehlt der Schlüssel «org» (leere Werte liefert der Bereich nicht mit)
+        $org = $community['org'] ?? null;
+
+        return $org !== null ? redirect("/org/{$org}") : $this->page('schulgemeinde', ['schulstandorte'], ['name' => $name]);
     }
 
     public function organisation(string $org, ?string $pfad = null): Response
