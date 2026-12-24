@@ -1,3 +1,4 @@
+import { Button } from '@eduksx/ui';
 import { Link, useForm } from '@inertiajs/react';
 import { Badge, Kennzahl } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
@@ -27,7 +28,7 @@ export default function Start({
 }) {
     const form = useForm({ traeger: '', website: '' });
     return (
-        <RedaktionSeite titel="Redaktion" zurueck={null}>
+        <RedaktionSeite titel="Redaktion">
             {gemeinsam ? (
                 <>
                     <div className="grid gap-4 md:grid-cols-3">
@@ -149,13 +150,13 @@ export default function Start({
                                 )}
                             </Feld>
                             <div>
-                                <button
+                                <Button
                                     type="submit"
-                                    className="btn primaer"
+
                                     disabled={form.processing}
                                 >
                                     Sammlung anlegen
-                                </button>
+                                </Button>
                             </div>
                         </form>
                     </details>

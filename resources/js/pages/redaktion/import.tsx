@@ -1,3 +1,4 @@
+import { Alert, Button } from '@eduksx/ui';
 import { router } from '@inertiajs/react';
 import { useState } from 'react';
 import { Badge, type Ton } from '@/components/bausteine';
@@ -73,34 +74,32 @@ export default function ImportSeite({
                     ? `${unveraendert} Einträge sind unverändert und hier nicht aufgeführt.`
                     : ''}
             </p>
-            {i.notiz ? <p className="meldung info">{i.notiz}</p> : null}
+            {i.notiz ? <Alert className="mb-4">{i.notiz}</Alert> : null}
             <Fehlermeldung felder={['item', 'import', 'eintraege']} />
             {i.modus === 'dry_run' && i.status === 'validated' ? (
                 eintraege.some((e) => e.aktion !== 'unchanged') ? (
                     <p>
-                        <button
-                            type="button"
-                            className="btn primaer"
+                        <Button
                             disabled={laeuft}
                             onClick={() =>
                                 senden(`/redaktion/importe/${i.id}/uebernehmen`)
                             }
                         >
                             Als Entwurf übernehmen
-                        </button>
+                        </Button>
                     </p>
                 ) : (
-                    <p className="meldung erfolg">
+                    <Alert variant="success" className="mb-4">
                         Die Datei entspricht dem heutigen Stand.
-                    </p>
+                    </Alert>
                 )
             ) : null}
             {i.status === 'failed' ? (
-                <p className="meldung fehler">
+                <Alert variant="destructive" className="mb-4">
                     Mindestens ein Eintrag ist fehlerhaft. Bitte die Datei
                     korrigieren und nochmals einlesen. Es wurde nichts
                     übernommen.
-                </p>
+                </Alert>
             ) : null}
             {offen.length ? (
                 <section className="karte">
@@ -119,22 +118,19 @@ export default function ImportSeite({
                         />
                     </label>
                     <p className="mt-3">
-                        <button
-                            type="button"
-                            className="btn primaer"
+                        <Button
                             disabled={laeuft || !auswahl.length}
                             onClick={() => entscheiden('veroeffentlichen')}
                         >
                             {`${auswahl.length} veröffentlichen`}
-                        </button>{' '}
-                        <button
-                            type="button"
-                            className="btn"
+                        </Button>{' '}
+                        <Button
+                            variant="outline"
                             disabled={laeuft || !auswahl.length}
                             onClick={() => entscheiden('ablehnen')}
                         >
                             {`${auswahl.length} ablehnen`}
-                        </button>
+                        </Button>
                     </p>
                 </section>
             ) : null}
@@ -176,13 +172,20 @@ export default function ImportSeite({
                               : ''}
                     </p>
                     {e.meldungen.length ? (
-                        <ul
-                            className={`meldung ${e.ergebnis === 'error' ? 'fehler' : 'warnung'}`}
+                        <Alert
+                            variant={
+                                e.ergebnis === 'error'
+                                    ? 'destructive'
+                                    : 'warning'
+                            }
+                            className="mb-4"
                         >
-                            {e.meldungen.map((m) => (
-                                <li key={m}>{m}</li>
-                            ))}
-                        </ul>
+                            <ul>
+                                {e.meldungen.map((m) => (
+                                    <li key={m}>{m}</li>
+                                ))}
+                            </ul>
+                        </Alert>
                     ) : null}
                     {e.aenderungen ? <Unterschiede u={e.aenderungen} /> : null}
                 </section>

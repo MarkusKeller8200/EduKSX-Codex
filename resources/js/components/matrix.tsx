@@ -209,9 +209,7 @@ function Zelle({ z, o }: { z: Matrixzeile; o: Organisation }) {
                 className="mz mz-nr"
                 title={`Keine Relevanz – ${NR_GRUENDE[ohne.grund]}`}
             >
-                <span className="badge neutral" aria-hidden="true">
-                    ∅
-                </span>
+                <Badge cls="neutral" sym="∅" text={null} />
                 <div className="small muted">keine Relevanz</div>
             </td>
         );
@@ -226,10 +224,11 @@ function Zelle({ z, o }: { z: Matrixzeile; o: Organisation }) {
                 wort + (c?.hinweise.length ? ` – ${c.hinweise.join('; ')}` : '')
             }
         >
-            <span className={`badge ${ton}`}>
-                <span aria-hidden="true">{zeichen}</span>
-                <span className="sr-only">{wort}</span>
-            </span>
+            <Badge
+                cls={ton}
+                sym={zeichen}
+                text={<span className="sr-only">{wort}</span>}
+            />
             {c ? (
                 <ul className="mz-docs">
                     {c.docs.slice(0, hoechstens).map((d, i) => (

@@ -12,7 +12,7 @@ Stand: **2026-12-24** – noch kein Release; die ganze Umsetzung ist mit #33 auf
 
 - Die Umsetzung ist seit dem 23.12.2026 mit Pull Request #33 auf `main`.
 - «Einstellungen anwenden» läuft seit dem 23.12.2026 mit einem neuen `BLUEPRINT_ADMIN_TOKEN`, `ci` startet. Lokal prüfen:
-  `composer ci:check` (215 Tests, davon 2 übersprungen), immer auch einmal in einem Lauf: Teilläufe zeigen nicht, wenn ein Test die
+  `composer ci:check` (216 Tests, davon 2 übersprungen), immer auch einmal in einem Lauf: Teilläufe zeigen nicht, wenn ein Test die
   Datenbank für die folgenden leert. Tests mit Datenbank erben darum von `BestandTestCase`.
 - Lokaler Betrieb unter Windows: `codex.cmd` (#60) und `codex-aktualisieren.cmd` (#62), siehe README. Immer nur aus einem
   Verzeichnis starten. Compose-Projekt und Container heissen `eduksx-codex`; der erste Start kopiert die Daten der früheren
@@ -46,7 +46,7 @@ Stand: **2026-12-24** – noch kein Release; die ganze Umsetzung ist mit #33 auf
 | #83, #84 | 0.5.0 | `triage` | Repository aufräumen (`__pycache__`, Renovate, #15 und #18); lokale Umstellung abschliessen, Sicherungen entfernen |
 | #59 | 0.1.0 | `triage` | Meldung von CodeQL, als Fehlalarm beurteilt |
 | #56 | – | ohne Status-Label | Fremdkomponenten: Änderungen prüfen (automatisch angelegt) |
-| #86 bis #88 | 0.5.0 | `_2 in Arbeit`, nach dem Merge `_3 Beta-Test` | Schulgemeinden mit Fehler 500, Schrift Inter, Abgleich der Dokumente |
+| #93, #94 | 0.5.0 | `_2 in Arbeit`, nach dem Merge `_3 Beta-Test` | Oberfläche nach den Vorgaben der Plattform: Rahmen, Bausteine |
 | #89 bis #91 | 0.5.0 | `triage` | Ident, Entra ID und Google; Texterkennung für Scans; Hosting, Registry und Sicherung |
 
 Schliessen erst mit abgehakter Testliste.
@@ -93,12 +93,21 @@ Schliessen erst mit abgehakter Testliste.
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
+### Sitzung 2026-12-24 – Oberfläche nach den Vorgaben
+
+- Auftrag: «UI muss noch an Vorgaben angepasst werden». Gelesen als: Regeln der Plattform (KONZEPT-DESIGN in EduKSX-Architektur,
+  GUIDELINE von EduKSX-UI), Inhalte und Menüpunkte bleiben wie im Prototyp. Umgesetzt: #93 (Rahmen), #94 (Bausteine).
+- Abweichungen, zu bestätigen: Der Baum mit Bezirken und Gemeinden ist ein eigener Baustein unter `SideNav`, weil er mehr als drei
+  Ebenen, Zähler und eine Suche hat (DS31). Auf Bildschirmen unter 480 px Höhe steht die Fusszeile am Ende der Seite statt fest unten.
+- Mit axe geprüft (hell, dunkel, Kontrast, Handy, Tablet), auch Redaktion und Administration. Offen: Kartenbilder.
+- Beobachtung für EduKSX-UI: Das Blau der Wortmarke hat auf Weiss 4,46:1 statt 4,5:1 (Logo, von WCAG ausgenommen).
+
 ### Sitzung 2026-12-24 – Prüfung der Umsetzung
 
 - Auftrag: Oberfläche, Zugang zum ersten Konto, Konzept, Meilensteine und Issues sowie die Integration von Core prüfen.
 - Oberfläche gegen den Prototyp verglichen: 55 von 60 Schulgemeinden zeigten Fehler 500 (#86), die mitgelieferte Schrift
   wurde nicht verwendet (#87). Beides behoben; ein Test ruft jetzt alle Schulgemeinden ab.
-- Übergabe und Projektstand mit GitHub abgeglichen (#88), fehlende Issues #89 bis #91 angelegt.
+- Übergabe und Projektstand mit GitHub abgeglichen (#88), fehlende Issues #89 bis #91 angelegt. #86 bis #88 sind mit #92 gemergt und geschlossen.
 - Entscheid 24.12.2026 (Kachel): Das erste Konto erhält weiterhin einen Einmal-Link über `codex.cmd konto`, keine Datei.
 - Nicht geprüft: Bereiche hinter der Anmeldung, Handy-Ansicht, Kartenbilder.
 

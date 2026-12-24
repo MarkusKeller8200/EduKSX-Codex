@@ -1,3 +1,4 @@
+import { Button } from '@eduksx/ui';
 import { Link, router, useForm } from '@inertiajs/react';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Kopf } from '@/components/bausteine';
@@ -70,9 +71,9 @@ export default function Ki({
                                 {zugang.ort}), Modell {zugang.modell}, Schlüssel
                                 endet auf <code>{zugang.ende}</code>
                             </span>
-                            <button
-                                type="button"
-                                className="btn klein"
+                            <Button
+                                variant="outline"
+                                size="sm"
                                 onClick={() =>
                                     router.delete('/ki/schluessel', {
                                         preserveScroll: true,
@@ -80,7 +81,7 @@ export default function Ki({
                                 }
                             >
                                 Schlüssel entfernen
-                            </button>
+                            </Button>
                         </section>
                         <Gespraech />
                     </>
@@ -249,9 +250,9 @@ function Hinterlegen({
                         : ''}
                 </p>
                 <div>
-                    <button
+                    <Button
                         type="submit"
-                        className="btn primaer"
+
                         disabled={form.processing || !form.data.schluessel}
                     >
                         {form.processing
@@ -259,7 +260,7 @@ function Hinterlegen({
                             : liste
                               ? 'Speichern'
                               : 'Schlüssel prüfen'}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </section>
@@ -356,30 +357,28 @@ function Gespraech() {
                     />
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                    <button
+                    <Button
                         type="submit"
-                        className="btn primaer"
+
                         disabled={schritt !== null || frage.trim().length < 8}
                     >
                         Fragen
-                    </button>
+                    </Button>
                     {schritt === null ? null : (
-                        <button
-                            type="button"
-                            className="btn"
+                        <Button
+                            variant="outline"
                             onClick={() => abbruch.current?.abort()}
                         >
                             Abbrechen
-                        </button>
+                        </Button>
                     )}
                     {verlauf.length && schritt === null ? (
-                        <button
-                            type="button"
-                            className="btn"
+                        <Button
+                            variant="outline"
                             onClick={() => setVerlauf([])}
                         >
                             Neues Gespräch
-                        </button>
+                        </Button>
                     ) : null}
                     <span role="status" className="small">
                         {schritt}

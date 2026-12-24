@@ -1,6 +1,8 @@
+import { Button } from '@eduksx/ui';
 import { router, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { Feld } from '@/components/formular';
+import { KnopfMitRueckfrage } from '@/components/knopf';
 import {
     BestaetigungNoetig,
     passkeyAnlegen,
@@ -52,14 +54,13 @@ export function MitPasskeyAnmelden() {
     return (
         <div className="mt-6 grid gap-2">
             <p className="muted">oder ohne Passwort</p>
-            <button
-                type="button"
-                className="btn"
+            <Button
+                variant="outline"
                 disabled={laeuft}
                 onClick={() => void anmelden()}
             >
                 Mit Passkey anmelden
-            </button>
+            </Button>
             {text ? (
                 <p className="fehlertext" role="alert">
                     {text}
@@ -123,25 +124,19 @@ export function PasskeyVerwaltung({ passkeys }: { passkeys: Passkey[] }) {
                                         : 'noch nicht verwendet'}
                                 </span>
                             </span>
-                            <button
-                                type="button"
-                                className="btn"
+                            <KnopfMitRueckfrage
+                                variant="outline"
                                 aria-label={`Passkey ${p.label} entfernen`}
-                                onClick={() => {
-                                    if (
-                                        window.confirm(
-                                            `Passkey «${p.label}» entfernen?`,
-                                        )
-                                    ) {
-                                        router.delete(
-                                            `/konto/passkeys/${p.id}`,
-                                            { preserveScroll: true },
-                                        );
-                                    }
-                                }}
+                                frage={`Passkey «${p.label}» entfernen?`}
+                                ja="Entfernen"
+                                onJa={() =>
+                                    router.delete(`/konto/passkeys/${p.id}`, {
+                                        preserveScroll: true,
+                                    })
+                                }
                             >
                                 Entfernen
-                            </button>
+                            </KnopfMitRueckfrage>
                         </li>
                     ))}
                 </ul>
@@ -173,13 +168,13 @@ export function PasskeyVerwaltung({ passkeys }: { passkeys: Passkey[] }) {
                         )}
                     </Feld>
                     <div>
-                        <button
+                        <Button
                             type="submit"
-                            className="btn"
+                            variant="outline"
                             disabled={laeuft || name.trim() === ''}
                         >
                             Passkey einrichten
-                        </button>
+                        </Button>
                     </div>
                 </form>
             ) : (

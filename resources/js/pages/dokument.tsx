@@ -1,6 +1,8 @@
+import { Alert, Button } from '@eduksx/ui';
 import { Link, router } from '@inertiajs/react';
 import { useState } from 'react';
 import { Badge, Extern, Kopf } from '@/components/bausteine';
+import { knopf } from '@/components/knopf';
 import PdfVorschau from '@/components/pdf-vorschau';
 import Textkoerper from '@/components/textkoerper';
 import Titel from '@/components/titel';
@@ -75,18 +77,17 @@ export default function Dokument({
                         {f.url ? (
                             <>
                                 <Extern url={f.url} text="PDF öffnen ↗" />{' '}
-                                <button
-                                    type="button"
-                                    className="btn"
+                                <Button
+                                    variant="outline"
                                     onClick={() => setVorschau(true)}
                                 >
                                     Vorschau
-                                </button>{' '}
+                                </Button>{' '}
                             </>
                         ) : null}
                         {text ? (
                             <a
-                                className="btn"
+                                className={knopf()}
                                 href={`${link('dokument', dokument.vid, f.id)}.md`}
                                 download
                             >
@@ -97,7 +98,7 @@ export default function Dokument({
                 }
             />
             {text && hinweis ? (
-                <p className="meldung info">
+                <Alert className="mb-4">
                     Massgebend ist die publizierte Originalfassung
                     {f.url ? (
                         <>
@@ -109,7 +110,7 @@ export default function Dokument({
                     {erstellt
                         ? ' Dieser Text wurde aus dem PDF ausgelesen und von der Redaktion geprüft.'
                         : ''}
-                </p>
+                </Alert>
             ) : null}
             <div className="filterzeile">
                 {fassungen.length > 1 ? (
@@ -175,9 +176,9 @@ export default function Dokument({
                     nur={nur && delta !== null}
                 />
             ) : (
-                <p className="meldung info">
+                <Alert className="mb-4">
                     Zu dieser Fassung gibt es nur das PDF.
-                </p>
+                </Alert>
             )}
             {vorschau && f.url ? (
                 <PdfVorschau

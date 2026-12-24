@@ -1,3 +1,4 @@
+import { Button } from '@eduksx/ui';
 import { Head, useForm } from '@inertiajs/react';
 import NeuesPasswort from '@/components/neues-passwort';
 
@@ -43,13 +44,13 @@ export default function PasswortSetzen({
                         {form.errors.email}
                     </p>
                 ) : null}
-                <button
+                <Button
                     type="submit"
-                    className="btn primaer"
+
                     disabled={form.processing}
                 >
                     Speichern
-                </button>
+                </Button>
             </form>
         </div>
     );

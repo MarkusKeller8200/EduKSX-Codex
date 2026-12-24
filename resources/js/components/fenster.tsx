@@ -1,11 +1,12 @@
-import { type ReactNode, useEffect, useRef } from 'react';
+import { cn, Dialog } from '@eduksx/ui';
+import type { ReactNode } from 'react';
 
-/** Dialogfenster über der Seite. Esc und «Schliessen» schliessen es, der Fokus kehrt danach zum Auslöser zurück. */
+/** Breites Dialogfenster für Vorschau, Historik und Zuordnung. Esc, «Schliessen» und ein Klick daneben schliessen es. */
 export default function Fenster({
     titel,
     unter,
     aktionen,
-    className = '',
+    className,
     onSchliessen,
     children,
 }: {
@@ -16,41 +17,24 @@ export default function Fenster({
     onSchliessen: () => void;
     children: ReactNode;
 }) {
-    const dialog = useRef<HTMLDialogElement>(null);
-
-    useEffect(() => {
-        const element = dialog.current;
-        element?.showModal();
-        return () => element?.close();
-    }, []);
-
     return (
-        <dialog
-            ref={dialog}
-            className={`vorschau-dialog ${className}`}
-            aria-label={titel}
-            onCancel={(e) => {
-                e.preventDefault();
-                onSchliessen();
+        <Dialog
+            open
+            onOpenChange={(offen) => {
+                if (!offen) {
+                    onSchliessen();
+                }
             }}
+            title={titel}
+            description={unter}
+            className={cn('sm:max-w-5xl!', className)}
         >
-            <div className="seitenkopf">
-                <div>
-                    <strong>{titel}</strong>
-                    {unter ? <div className="small muted">{unter}</div> : null}
-                </div>
-                <div className="aktionen">
+            {aktionen ? (
+                <div className="flex flex-wrap items-center gap-2">
                     {aktionen}
-                    <button
-                        type="button"
-                        className="btn"
-                        onClick={onSchliessen}
-                    >
-                        Schliessen
-                    </button>
                 </div>
-            </div>
-            {children}
-        </dialog>
+            ) : null}
+            <div className="min-w-0">{children}</div>
+        </Dialog>
     );
 }

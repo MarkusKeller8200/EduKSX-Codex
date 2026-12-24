@@ -6,13 +6,16 @@ EduKSX-Codex zeigt, wie Gemeinden und Schulgemeinden im Kanton Zürich ihr Recht
 
 ## Etwas finden
 
-- **Gemeinde oder Schule:** im Menü links «Gemeinde suchen» oder den Bezirk aufklappen. Ein Häkchen heisst: Die Rechtssammlung ist erfasst.
+- **Schnellsuche:** die Lupe in der Kopfzeile, Ctrl K (Mac: ⌘ K) oder `/` öffnet Seiten, Gemeinden und Schulen direkt.
+- **Gemeinde oder Schule:** im Menü links (auf dem Handy über das Symbol neben dem Pfad) «Gemeinde suchen» oder den Bezirk aufklappen. Ein Häkchen heisst: Die Rechtssammlung ist erfasst.
 - **Erlass von Bund oder Kanton:** [Rechtsgrundlagen Volksschule](/rechtsgrundlagen) mit Suche nach Titel, Paragraf und Thema.
 - **Gesetzestext lesen und vergleichen:** [Textfassungen & Änderungen](/texte). Zu jedem Erlass gibt es die erfassten Fassungen und die Unterschiede dazwischen.
 - **Zusammenhang verstehen:** [Normenhierarchien](/hierarchie) zeigen je Thema den Weg vom Bundesrecht bis zum Erlass der Gemeinde, mit Belegstelle.
 - **Frage aus dem Schulalltag:** [Praxisthemen Schulleitung](/praxis) und [Elternwegweiser](/wegweiser).
 
 ## Eine Rechtssammlung ansehen
+
+Breite, Farbschema, Kontrast und Erscheinungsbild stellen Sie in der Kopfzeile ein, Farbschema und Kontrast auf dem Handy unten im Menü. Die Wahl gilt auf diesem Gerät.
 
 Die Seite einer Organisation hat fünf Ansichten: Steckbrief mit Befunden und Leitfaden-Prüfung, Nachbau der Website, dieselbe Seite mit eingebettetem Codex, Original neben Nachbau und die Spalte in der Struktur-Matrix. «Vorschau» öffnet ein PDF direkt im Codex. Lässt eine Website das nicht zu, führt ein Link zum Original.
 

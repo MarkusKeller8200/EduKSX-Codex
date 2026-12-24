@@ -1,5 +1,7 @@
-import { Link, usePage } from '@inertiajs/react';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { SearchField, useSidebar } from '@eduksx/ui';
+import { ChevronRight } from '@eduksx/ui/lucide';
+import { Link } from '@inertiajs/react';
+import { type ReactNode, useState } from 'react';
 import { D, ORG } from '@/lib/bestand';
 import {
     artTitel,
@@ -17,155 +19,32 @@ import type { Organisation } from '@/types/bestand';
 
 type Ort = { art: string; a: string; b: string };
 
-/** Menü: oben die Gesetzestexte und Übersichten, darunter jeder Bezirk mit Gemeinden, Schulgemeinden und Rubriken. */
-export default function Navigation({ pfad }: { pfad: string }) {
+/** Bezirke mit Gemeinden, Schulgemeinden und Rubriken; steht in der Seitenleiste unter dem Hauptmenü. */
+export default function Gemeindebaum({ pfad }: { pfad: string }) {
     const [art = '', a = '', b = ''] = pfad
         .split('/')
         .slice(1)
         .map(decodeURIComponent);
     const ort = { art, a, b };
-    const kiAktiv = usePage().props.ki;
-    const nav = useRef<HTMLElement>(null);
     const [suche, setSuche] = useState('');
     const f = suche.trim().toLowerCase();
-    const z = D.zahlen;
-
-    useEffect(() => {
-        nav.current
-            ?.querySelector('[aria-current="page"]')
-            ?.scrollIntoView({ block: 'nearest' });
-    }, [pfad]);
-
-    const haupt = (
-        ziel: string,
-        text: string,
-        zahl?: number,
-        titel?: string,
-        auch?: string,
-    ) => (
-        <li>
-            <Eintrag
-                href={link(ziel)}
-                aktiv={art === ziel || (auch !== undefined && art === auch)}
-                titel={titel}
-                extra={
-                    zahl === undefined ? null : (
-                        <span className="anz">{zahl}</span>
-                    )
-                }
-            >
-                {text}
-            </Eintrag>
-        </li>
-    );
+    const leiste = useSidebar();
+    // Eingeklappt zeigt die Leiste nur Symbole
+    if (leiste?.collapsed && !leiste.sheet) {
+        return null;
+    }
 
     return (
-        <nav className="navi" aria-label="Rechtssammlung" ref={nav}>
-            <ul>
-                <li className="gruppe" aria-hidden="true">
-                    Gesetzestexte &amp; Verordnungen
-                </li>
-                {haupt(
-                    'suche',
-                    'Suche',
-                    undefined,
-                    'In Titeln und Texten aller Erlasse, auch nach Fundstelle und Stichtag',
-                )}
-                {kiAktiv
-                    ? haupt(
-                          'ki',
-                          'Fragen (KI)',
-                          undefined,
-                          'Fragen zum Schulrecht, beantwortet aus den Texten im Codex, mit eigenem Schlüssel bei einem KI-Anbieter',
-                      )
-                    : null}
-                {haupt(
-                    'herkunft',
-                    'Publikationsquellen',
-                    undefined,
-                    'Woher die Erlasse stammen – Bund, Kanton, Bildungsrat, Volksschulamt, Gemeindeamt, Gemeinde',
-                )}
-                {haupt(
-                    'rechtsgrundlagen',
-                    'Rechtsgrundlagen Volksschule',
-                    z.rechtsgrundlagen,
-                )}
-                {haupt(
-                    'hierarchie',
-                    'Normenhierarchien',
-                    z.hierarchien,
-                    'Je Thema vom Bundesrecht bis zum Erlass der Gemeinde',
-                )}
-                {haupt(
-                    'texte',
-                    'Textfassungen & Änderungen',
-                    z.texte,
-                    undefined,
-                    'text',
-                )}
-                {haupt(
-                    'aenderungen',
-                    'Rechtsänderungen & Prüfliste',
-                    z.aenderungen,
-                    'Was sich in den Erlassen geändert hat und welche kommunalen Dokumente zu prüfen sind',
-                )}
-                {haupt(
-                    'praxis',
-                    'Praxisthemen Schulleitung',
-                    z.praxisthemen,
-                    'KI, Prävention, Notfall, Kommunikation, Partizipation – Rechtsstellen und Hinweise kantonaler Stellen',
-                )}
-                {haupt('wegweiser', 'Elternwegweiser', z.elternwegweiser)}
-                <li className="gruppe" aria-hidden="true">
-                    Gemeinde-Sammlungen
-                </li>
-                {haupt('abgleich', 'Versionen & Abgleich')}
-                {haupt('', 'Übersicht')}
-                {haupt('vergleich', 'Vergleich')}
-                {haupt('gemeinden', `Alle ${D.gemeinden.length} Gemeinden`)}
-                {haupt(
-                    'schulgemeinden',
-                    `Alle ${D.schulgemeinden.length} Schulgemeinden`,
-                )}
-                {haupt(
-                    'standorte',
-                    'Schulstandorte (Karte)',
-                    z.verwaltungen,
-                    'Schulträger, Verwaltungen und Schulanlagen mit Lage',
-                )}
-                {haupt(
-                    'schultraeger',
-                    'Schulträgerkarte',
-                    undefined,
-                    'Primar- und Sekundarschulträger als Flächenkarte',
-                )}
-                {haupt(
-                    'angaben-pruefen',
-                    'Angaben prüfen (Beta, PIN)',
-                    undefined,
-                    'Verwaltungen bestätigen oder korrigieren ihre Angaben mit einmaligem PIN',
-                )}
-                {haupt('matrix', 'Struktur-Matrix')}
-                {haupt('pflicht', 'Pflichtkatalog Schulgemeinde', z.pflicht)}
-                {haupt(
-                    'muster',
-                    'Mustersystematik',
-                    undefined,
-                    'Vorschlag für Nummer und Name der Dokumente, mit Gegenüberstellung',
-                )}
-                {haupt('grundlagen', 'Leitfaden Rechtssammlung (Gemeindeamt)')}
-                {haupt('entwickler', 'Schnittstelle & Einbindung')}
-                <li className="gruppe" aria-hidden="true">
-                    Bezirke und Gemeinden
-                </li>
-            </ul>
-            <div className="suche">
-                <input
-                    type="search"
+        <nav className="navi" aria-label="Bezirke und Gemeinden">
+            <p className="gruppe" aria-hidden="true">
+                Bezirke und Gemeinden
+            </p>
+            <div className="px-1 pb-2">
+                <SearchField
                     placeholder="Gemeinde suchen"
                     aria-label="Gemeinde im Menü suchen"
                     value={suche}
-                    onChange={(e) => setSuche(e.target.value)}
+                    onValueChange={setSuche}
                 />
             </div>
             <ul className="baum">
@@ -190,9 +69,11 @@ function Eintrag({
     extra?: ReactNode;
     children: ReactNode;
 }) {
+    const leiste = useSidebar();
     return (
         <Link
             href={href}
+            onClick={() => leiste?.setOpenSheet(false)}
             title={titel || undefined}
             aria-current={aktiv ? 'page' : undefined}
         >
@@ -253,6 +134,7 @@ function Bezirk({ b, ort, f }: { b: string; ort: Ort; f: string }) {
                         setWahl({ offen: !wahl.offen, aktiv });
                     }}
                 >
+                    <ChevronRight className="pfeil" aria-hidden />
                     <span className="nl">Bezirk {b}</span>
                     <span
                         className="anz"

@@ -19,6 +19,7 @@
 | Überwachter Ordner, Texte einer ganzen Sammlung | bereit zum Test | 0.5.0 | #52, #51 |
 | Fragen mit KI und eigenem Schlüssel | bereit zum Test, Anbieter nur nachgestellt geprüft | 0.5.0 | #54 |
 | Eigene Fehlerseiten | bereit zum Test | 0.5.0 | #53 |
+| Oberfläche nach KONZEPT-DESIGN der Plattform: Rahmen und Bausteine aus `@eduksx/ui` | bereit zum Test | 0.5.0 | #93, #94 |
 
 Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature/ParitaetTest.php`.
 
@@ -45,7 +46,9 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
   in `app/Pflege`, eigene Sammlung, Eingangskorb und Text aus PDF in `app/Sammlung`, Bundes- und Kantonsrecht in `app/Nachfuehrung`,
   MCP-Werkzeuge in `app/Mcp`, PIN und Kampagnen in `app/Angaben`.
 - **Oberfläche:** Inertia, React 19, TypeScript und Tailwind 4 in `resources/js`, Einbettung in `resources/embed`.
+  Rahmen in `layouts/app-layout.tsx`, Menü, Pfad und Schnellsuche aus `lib/menu.tsx` und `lib/befehle.tsx`; Bausteine aus
+  `@eduksx/ui`, `resources/css/codex.css` enthält nur, was es dort nicht gibt.
 - **Datenbank:** PostgreSQL in allen Umgebungen, Schema `codex`, SQL in `database/schema`, Bestand in `database/bestand`.
 - **Neue Spalte:** immer auch in `app/Support/Datenklassen.php` eintragen, sonst scheitert der Konformitätstest.
 - **Rechte:** [ROLLEN-RECHTE.md](ROLLEN-RECHTE.md), erzeugt mit `php artisan eduksx:rollen-rechte`.
-- **Prüfen:** `composer ci:check` (215 Tests, davon 2 übersprungen, rund eine Minute)
+- **Prüfen:** `composer ci:check` (216 Tests, davon 2 übersprungen, rund eine Minute)

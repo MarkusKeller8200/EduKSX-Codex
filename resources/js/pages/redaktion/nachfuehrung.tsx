@@ -1,3 +1,4 @@
+import { Alert } from '@eduksx/ui';
 import { Link } from '@inertiajs/react';
 import { RedaktionSeite } from '@/components/redaktion';
 import { anzahl } from '@/lib/hilfen';
@@ -52,22 +53,24 @@ export default function Nachfuehrung({
                     : 'Noch nie geprüft. Der Abgleich mit Fedlex und ZH-Lex läuft montags früh.'}
             </p>
             {lauf?.fehler.length ? (
-                <details className="meldung warnung">
-                    <summary>
-                        {anzahl(
-                            lauf.fehler.length,
-                            'Abruf gescheitert',
-                            'Abrufe gescheitert',
-                        )}
-                    </summary>
-                    <ul>
-                        {lauf.fehler.map((f) => (
-                            <li key={f} className="small wrap-anywhere">
-                                {f}
-                            </li>
-                        ))}
-                    </ul>
-                </details>
+                <Alert variant="warning" className="mb-4">
+                    <details>
+                        <summary>
+                            {anzahl(
+                                lauf.fehler.length,
+                                'Abruf gescheitert',
+                                'Abrufe gescheitert',
+                            )}
+                        </summary>
+                        <ul>
+                            {lauf.fehler.map((f) => (
+                                <li key={f} className="small wrap-anywhere">
+                                    {f}
+                                </li>
+                            ))}
+                        </ul>
+                    </details>
+                </Alert>
             ) : null}
             <ul className="mt-4 grid list-none gap-3 pl-0">
                 {fassungen.map((f) => (

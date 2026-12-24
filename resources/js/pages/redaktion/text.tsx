@@ -1,7 +1,9 @@
+import { Alert, Button } from '@eduksx/ui';
 import { router, useForm } from '@inertiajs/react';
 import { useDeferredValue, useState } from 'react';
 import { Badge } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
+import { KnopfMitRueckfrage } from '@/components/knopf';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
 import Textkoerper from '@/components/textkoerper';
 
@@ -43,63 +45,61 @@ export default function TextPruefen(p: {
             zurueck={{ href: zurueck, text: 'Sammlung' }}
             aktionen={
                 <>
-                    <button
-                        type="button"
-                        className="btn"
-                        onClick={() => {
-                            if (
-                                p.stand !== 'entwurf' ||
-                                window.confirm(
-                                    'Neu auslesen? Ihre Korrekturen am Entwurf gehen verloren.',
-                                )
-                            ) {
-                                router.post(
-                                    adresse,
-                                    {},
-                                    {
-                                        onSuccess: (seite) =>
-                                            form.setData(
-                                                'text',
-                                                String(seite.props.text),
-                                            ),
-                                    },
-                                );
-                            }
-                        }}
+                    <KnopfMitRueckfrage
+                        frage={p.stand === 'entwurf' ? 'Neu auslesen?' : null}
+                        erklaerung="Ihre Korrekturen am Entwurf gehen verloren."
+                        ja="Neu auslesen"
+                        onJa={() =>
+                            router.post(
+                                adresse,
+                                {},
+                                {
+                                    onSuccess: (seite) =>
+                                        form.setData(
+                                            'text',
+                                            String(seite.props.text),
+                                        ),
+                                },
+                            )
+                        }
                     >
                         Neu aus PDF auslesen
-                    </button>{' '}
+                    </KnopfMitRueckfrage>{' '}
                     {p.stand === 'ohne' ? null : (
-                        <button
-                            type="button"
-                            className="btn gefahr"
-                            onClick={() => {
-                                if (
-                                    window.confirm(
-                                        p.stand === 'entwurf'
-                                            ? 'Diesen Entwurf verwerfen?'
-                                            : 'Den Text zurückziehen? Das PDF bleibt öffentlich.',
-                                    )
-                                ) {
-                                    router.delete(adresse);
-                                }
-                            }}
+                        <KnopfMitRueckfrage
+                            variant="destructive"
+                            frage={
+                                p.stand === 'entwurf'
+                                    ? 'Diesen Entwurf verwerfen?'
+                                    : 'Den Text zurückziehen?'
+                            }
+                            erklaerung={
+                                p.stand === 'entwurf'
+                                    ? undefined
+                                    : 'Das PDF bleibt öffentlich.'
+                            }
+                            ja={
+                                p.stand === 'entwurf'
+                                    ? 'Verwerfen'
+                                    : 'Zurückziehen'
+                            }
+                            onJa={() => router.delete(adresse)}
                         >
                             {p.stand === 'entwurf'
                                 ? 'Entwurf verwerfen'
                                 : 'Text zurückziehen'}
-                        </button>
+                        </KnopfMitRueckfrage>
                     )}
                 </>
             }
         >
             <Fehlermeldung felder={['text']} />
-            <p className="meldung info">
+            <Alert className="mb-4">
                 Massgebend bleibt das PDF. Bitte Titel, Nummern der Artikel und
                 Absätze sowie Tabellen vergleichen. Titel beginnen mit «##»,
                 Artikel mit «###», Aufzählungen mit «-». Zwischen zwei Absätzen
                 steht eine Leerzeile.
-            </p>
+            </Alert>
             <div className="mt-4 grid gap-4 lg:grid-cols-2">
                 <iframe
                     src={p.rahmen}
@@ -115,15 +115,15 @@ export default function TextPruefen(p: {
                 >
                     <div className="flex gap-2">
                         {(['text', 'vorschau'] as const).map((a) => (
-                            <button
+                            <Button
                                 key={a}
-                                type="button"
-                                className={`btn klein ${ansicht === a ? 'primaer' : ''}`}
+                                variant="outline"
+                                size="sm"
                                 aria-pressed={ansicht === a}
                                 onClick={() => setAnsicht(a)}
                             >
                                 {a === 'text' ? 'Bearbeiten' : 'Vorschau'}
-                            </button>
+                            </Button>
                         ))}
                     </div>
                     {ansicht === 'text' ? (
@@ -149,21 +149,19 @@ export default function TextPruefen(p: {
                         </div>
                     )}
                     <div className="flex flex-wrap gap-2">
-                        <button
+                        <Button
                             type="submit"
-                            className="btn"
+                            variant="outline"
                             disabled={form.processing || !form.data.text.trim()}
                         >
                             Als Entwurf speichern
-                        </button>
-                        <button
-                            type="button"
-                            className="btn primaer"
+                        </Button>
+                        <Button
                             disabled={form.processing || !form.data.text.trim()}
                             onClick={() => senden(true)}
                         >
                             Geprüft, freigeben
-                        </button>
+                        </Button>
                     </div>
                 </form>
             </div>

@@ -8,6 +8,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Oberfläche nach den Vorgaben der Plattform (#93, #94):** Kopfzeile mit Schnellsuche (Ctrl K oder `/`), Breite, Ausrichtung,
+  Vollbild, Farbschema, Kontrast, Erscheinungsbild und Menü der angemeldeten Person. Menü mit Symbolen in einer Seitenleiste, die sich einklappen
+  lässt und auf dem Handy als Fenster aufgeht; Bezirke und Gemeinden stehen darunter. Pfad über jeder Seite, Fusszeile immer
+  sichtbar, Hinweis bei einer neuen Version. Knöpfe, Hinweise, Kennzeichen, Dialoge und Rückfragen kommen aus `@eduksx/ui`.
 - **Konzept zusammengeführt (#68):** `docs/KONZEPT-CODEX.md` enthält jetzt auch Entscheide, Anforderungen und Prüfpunkte aus dem
   Prototyp; neu `docs/KONZEPT-NUMMERIERUNG.md` für die Nummern der Mustersystematik.
 - **Nachführung nach dem ersten echten Lauf verbessert (#55):** Die heute gültige Fassung wird auch erkannt, wenn schon eine

@@ -173,8 +173,13 @@ Route::prefix('admin')->middleware(['auth', 'zweiter-faktor', 'can:administratio
     });
 });
 
+$ohneSitzung = [StartSession::class, ShareErrorsFromSession::class, AddQueuedCookiesToResponse::class, EncryptCookies::class, PreventRequestForgery::class, SessionTimeout::class, EnsureAccountActive::class, HandleInertiaRequests::class, NoStoreWhenAuthenticated::class];
+
+// Laufende Version: Die Abfrage offener Seiten verlängert keine Sitzung
+Route::get('/version.json', [InfoController::class, 'version'])->withoutMiddleware($ohneSitzung)->name('version');
+
 // Einbettung auf fremden Websites (CX3): ohne Sitzung und Cookies
-Route::controller(EinbettungController::class)->prefix('embed')->withoutMiddleware([StartSession::class, ShareErrorsFromSession::class, AddQueuedCookiesToResponse::class, EncryptCookies::class, PreventRequestForgery::class, SessionTimeout::class, EnsureAccountActive::class, HandleInertiaRequests::class, NoStoreWhenAuthenticated::class])->group(function (): void {
+Route::controller(EinbettungController::class)->prefix('embed')->withoutMiddleware($ohneSitzung)->group(function (): void {
     Route::get('/v1/codex.js', 'component')->name('einbettung.baustein');
     Route::get('/v1/rahmen.js', 'frameScript')->name('einbettung.rahmen');
     Route::get('/{org}', 'show')->name('einbettung');

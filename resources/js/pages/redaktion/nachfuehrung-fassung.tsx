@@ -1,5 +1,7 @@
+import { Alert, Button } from '@eduksx/ui';
 import { router } from '@inertiajs/react';
 import { useState } from 'react';
+import { KnopfMitRueckfrage } from '@/components/knopf';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
 import Textkoerper from '@/components/textkoerper';
 import type { Textdaten } from '@/lib/textfassung';
@@ -56,15 +58,13 @@ export default function Fassung({
                     </label>
                 ) : null}
                 {text ? null : (
-                    <p className="meldung info">
+                    <Alert className="mb-4">
                         Zu dieser Fassung liegt kein Text vor. Freigegeben wird
                         nur der Eintrag mit dem Link zum Original.
-                    </p>
+                    </Alert>
                 )}
                 <div className="flex flex-wrap gap-2">
-                    <button
-                        type="button"
-                        className="btn primaer"
+                    <Button
                         disabled={laeuft}
                         onClick={() =>
                             router.put(adresse, { text: mitText }, optionen)
@@ -73,23 +73,17 @@ export default function Fassung({
                         {ausgelesen && !mitText
                             ? 'Ohne Text freigeben'
                             : 'Freigeben'}
-                    </button>
-                    <button
-                        type="button"
-                        className="btn gefahr"
+                    </Button>
+                    <KnopfMitRueckfrage
+                        variant="destructive"
                         disabled={laeuft}
-                        onClick={() => {
-                            if (
-                                window.confirm(
-                                    'Diese Fassung ablehnen? Sie wird nicht mehr vorgeschlagen.',
-                                )
-                            ) {
-                                router.delete(adresse, optionen);
-                            }
-                        }}
+                        frage="Diese Fassung ablehnen?"
+                        erklaerung="Sie wird nicht mehr vorgeschlagen."
+                        ja="Ablehnen"
+                        onJa={() => router.delete(adresse, optionen)}
                     >
                         Ablehnen
-                    </button>
+                    </KnopfMitRueckfrage>
                 </div>
             </section>
             {text ? (

@@ -1,5 +1,7 @@
+import { Alert, Badge as Kennzeichen, type BadgeVariant, cn } from '@eduksx/ui';
 import { Link } from '@inertiajs/react';
 import { Fragment, type ReactNode } from 'react';
+import { knopf } from '@/components/knopf';
 import { D } from '@/lib/bestand';
 import {
     artTitel,
@@ -20,20 +22,41 @@ export type Ton =
     | 'warnung'
     | 'fehler';
 
+const BADGE: Record<Ton, BadgeVariant> = {
+    neutral: 'outline',
+    info: 'info',
+    violett: 'outline',
+    erfolg: 'success',
+    warnung: 'warning',
+    fehler: 'destructive',
+};
+
+const VIOLETT =
+    'border-value-violet-border bg-value-violet-soft text-value-violet-foreground';
+
 export function Badge({
     cls,
     sym,
     text,
+    title,
 }: {
     cls: Ton;
     sym: string;
     text: ReactNode;
+    title?: string;
 }) {
     return (
-        <span className={`badge ${cls}`}>
+        <Kennzeichen
+            variant={BADGE[cls]}
+            title={title}
+            className={cn(
+                'max-w-full max-sm:whitespace-normal',
+                cls === 'violett' && VIOLETT,
+            )}
+        >
             <span aria-hidden="true">{sym}</span>
             {text}
-        </span>
+        </Kennzeichen>
     );
 }
 
@@ -71,9 +94,9 @@ export function Extern({
 
 export function ArtBadge({ k }: { k: string | null | undefined }) {
     return k ? (
-        <span className="badge neutral" title={artTitel(k)}>
+        <Kennzeichen variant="outline" title={artTitel(k)}>
             {k}
-        </span>
+        </Kennzeichen>
     ) : null;
 }
 
@@ -232,10 +255,11 @@ export function LfZusammenfassung({ o }: { o: Organisation }) {
 export function TypBadge({ t }: { t: string }) {
     const T = D.pflichtkatalog.doktypen[t] ?? ['', ''];
     return (
-        <span
-            className={`badge doktyp doktyp-${t === 'A/B' ? 'AB' : t === '–' ? 'x' : t === '?' ? 'q' : t}`}
+        <Kennzeichen
+            variant="outline"
+            className={`doktyp-${t === 'A/B' ? 'AB' : t === '–' ? 'x' : t === '?' ? 'q' : t}`}
             title={`Typ ${t}: ${T[0]} – ${T[1]} (Vorschlag, ${D.pflichtkatalog.doktyp_status})`}
-        >{`Typ ${t}`}</span>
+        >{`Typ ${t}`}</Kennzeichen>
     );
 }
 
@@ -244,12 +268,12 @@ export function TypLegende() {
     return (
         <section className="karte">
             <h2>Dokumenttyp A/B/C</h2>
-            <p className="meldung warnung">
+            <Alert variant="warning" className="mb-4">
                 <strong>{`Vorschlag – ${PK.doktyp_status}. `}</strong>Die
                 Einstufung ist aus Stufe, Aufnahmeregel und Titel abgeleitet und
                 noch nicht fachlich abgenommen. Massgebend ist, ob ein Dokument
                 rechtsetzend ist (generell-abstrakt, allgemein verbindlich).
-            </p>
+            </Alert>
             <ul className="small">
                 {Object.keys(PK.doktypen).map((t, i) => (
                     <li key={i}>
@@ -262,14 +286,21 @@ export function TypLegende() {
     );
 }
 
+const STUFE: Record<string, BadgeVariant> = {
+    P: 'destructive',
+    B: 'warning',
+    O: 'outline',
+};
+
 export function StufeBadge({ st }: { st: string }) {
     return (
-        <span
-            className={`badge stufe stufe-${st}`}
+        <Kennzeichen
+            variant={STUFE[st]}
+            className="min-w-6 justify-center font-semibold"
             title={D.pflichtkatalog.stufen[st]}
         >
             {st}
-        </span>
+        </Kennzeichen>
     );
 }
 
@@ -335,7 +366,7 @@ export function KopfOrg({ o, aktiv }: { o: Organisation; aktiv: string }) {
                 aktionen={
                     <>
                         <a
-                            className="btn"
+                            className={knopf()}
                             href={`/demo/${o.id}`}
                             target="_blank"
                             rel="noopener"
@@ -347,7 +378,7 @@ export function KopfOrg({ o, aktiv }: { o: Organisation; aktiv: string }) {
                             <>
                                 {' '}
                                 <Link
-                                    className="btn"
+                                    className={knopf()}
                                     href={link('standorte', orgTraeger(o))}
                                 >
                                     Standorte

@@ -1,3 +1,4 @@
+import { Button } from '@eduksx/ui';
 import { useState } from 'react';
 import { Extern, KopfOrg } from '@/components/bausteine';
 import MatrixTabelle from '@/components/matrix';
@@ -128,13 +129,9 @@ function Vergleich({ o }: { o: Organisation }) {
                             Alternative: beide Seiten als Fenster nebeneinander
                             öffnen.
                         </p>
-                        <button
-                            type="button"
-                            className="btn primaer"
-                            onClick={() => nebeneinander(o)}
-                        >
+                        <Button onClick={() => nebeneinander(o)}>
                             Original und Nachbau nebeneinander öffnen
-                        </button>
+                        </Button>
                         <p className="small muted">
                             Der Browser kann Fenster blockieren – dann Pop-ups
                             für diese Seite erlauben.
@@ -145,15 +142,15 @@ function Vergleich({ o }: { o: Organisation }) {
             <div className="split-teil">
                 <div className="split-kopf">
                     <strong>{iframe ? 'iFrame-Variante' : 'Nachbau'}</strong>{' '}
-                    <button
-                        type="button"
-                        className="btn klein"
+                    <Button
+                        variant="outline"
+                        size="sm"
                         onClick={() => setIframe(!iframe)}
                     >
                         {iframe
                             ? '→ Nachbau zeigen'
                             : '→ iFrame-Variante zeigen'}
-                    </button>
+                    </Button>
                 </div>
                 <Rahmen
                     src={`/demo/${o.id}${iframe ? '/iframe' : ''}`}

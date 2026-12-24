@@ -1,3 +1,4 @@
+import { Alert } from '@eduksx/ui';
 import { Kopf } from '@/components/bausteine';
 import Themenliste from '@/components/themenliste';
 import Titel from '@/components/titel';
@@ -13,11 +14,11 @@ export default function Wegweiser({ org: id }: { org: string | null }) {
                 titel={`Elternwegweiser${org ? ` · ${org.kurz}` : ''}`}
                 unter="Häufige Fragen von Eltern – mit den einschlägigen Bestimmungen aus Bund und Kanton und den Regelungen der gewählten Gemeinde."
             />
-            <p className="meldung info">
+            <Alert className="mb-4">
                 Übersicht, keine Rechtsauskunft. Massgebend sind die amtlichen
                 Erlasse; im Einzelfall gibt die Schule bzw. die Schulpflege
                 Auskunft.
-            </p>
+            </Alert>
             <Themenliste
                 seite="wegweiser"
                 org={org}

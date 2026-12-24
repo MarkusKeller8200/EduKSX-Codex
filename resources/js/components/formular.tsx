@@ -1,3 +1,4 @@
+import { Alert, Button } from '@eduksx/ui';
 import { type ReactNode, useId } from 'react';
 
 type Eigenschaften = {
@@ -58,19 +59,19 @@ export function Einmalig({
     children: ReactNode;
 }) {
     return (
-        <div className="meldung warnung" role="status">
+        <Alert variant="warning" className="mb-4" role="status">
             <strong>{titel}</strong>
             <p>{children}</p>
             <p>
                 <code className="break-all">{text}</code>{' '}
-                <button
-                    type="button"
-                    className="btn klein"
+                <Button
+                    variant="outline"
+                    size="sm"
                     onClick={() => void navigator.clipboard?.writeText(text)}
                 >
                     Kopieren
-                </button>
+                </Button>
             </p>
-        </div>
+        </Alert>
     );
 }

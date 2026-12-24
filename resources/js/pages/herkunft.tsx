@@ -1,3 +1,4 @@
+import { knopf } from '@/components/knopf';
 import Titel from '@/components/titel';
 import { Link } from '@inertiajs/react';
 import { Fragment } from 'react';
@@ -138,7 +139,7 @@ export default function Herkunft() {
                 unter="Woher die Rechtsgrundlagen und Daten in EduKSX-Codex stammen. Massgebend ist immer die amtliche Publikation; herausgebende Behörde, massgebende Publikationsstelle und Downloadort werden getrennt geführt."
                 aktionen={
                     <>
-                        <Link className="btn" href={link('abgleich')}>
+                        <Link className={knopf()} href={link('abgleich')}>
                             {'Versionen & Abgleich'}
                         </Link>
                     </>

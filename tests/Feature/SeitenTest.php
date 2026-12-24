@@ -34,6 +34,15 @@ final class SeitenTest extends BestandTestCase
         $this->get($url)->assertOk()->assertInertia(fn (AssertableInertia $p) => $p->component($component));
     }
 
+    /** Offene Seiten fragen die laufende Version ab; das darf keine Sitzung anlegen oder verlängern (#93) */
+    public function test_laufende_version_ohne_sitzung(): void
+    {
+        config(['codex.version' => '1.2.3', 'codex.stufe' => 'beta', 'codex.build' => 'abc1234']);
+        $response = $this->get('/version.json')->assertOk()->assertExactJson(['version' => '1.2.3', 'stage' => 'beta', 'build' => 'abc1234']);
+        $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
+        $this->assertSame([], $response->headers->getCookies());
+    }
+
     /** Jede Schulgemeinde lässt sich öffnen; mit erfasster Sammlung führt die Adresse zur Organisation (#86) */
     public function test_alle_schulgemeinden(): void
     {

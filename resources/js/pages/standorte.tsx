@@ -1,6 +1,7 @@
 import { Link } from '@inertiajs/react';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Extern, Kopf } from '@/components/bausteine';
+import { knopf } from '@/components/knopf';
 import { AbweichungenKarte, VwTraegerLink } from '@/components/schultraeger';
 import Titel from '@/components/titel';
 import { D, GEM_BEZ } from '@/lib/bestand';
@@ -81,7 +82,7 @@ export default function Standorte({ filter }: { filter: string | null }) {
                 unter={`Schulträger mit Verwaltungsstandort, Kontakt und Lage sowie die Schulanlagen – Kanton Zürich. Stand ${D.standorte.meta.stand}.`}
                 aktionen={
                     filter ? (
-                        <Link className="btn" href={link('standorte')}>
+                        <Link className={knopf()} href={link('standorte')}>
                             Alle Standorte
                         </Link>
                     ) : null

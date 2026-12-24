@@ -1,6 +1,8 @@
+import { Alert, Button } from '@eduksx/ui';
 import { router } from '@inertiajs/react';
 import { useState } from 'react';
 import { Badge, type Ton } from '@/components/bausteine';
+import { knopf } from '@/components/knopf';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
 
 type Eintrag = {
@@ -45,13 +47,11 @@ export default function MusterZuordnen({
             zurueck={{ href: zurueck, text: sammlung.name }}
             aktionen={
                 <>
-                    <a className="btn" href="/muster">
+                    <a className={knopf()} href="/muster">
                         Gegenüberstellung
                     </a>{' '}
                     {eindeutig ? (
-                        <button
-                            type="button"
-                            className="btn primaer"
+                        <Button
                             onClick={() =>
                                 router.post(`${adresse}/vorschlaege`)
                             }
@@ -59,18 +59,18 @@ export default function MusterZuordnen({
                             {eindeutig === 1
                                 ? 'Den eindeutigen Vorschlag übernehmen'
                                 : `${eindeutig} eindeutige Vorschläge übernehmen`}
-                        </button>
+                        </Button>
                     ) : null}
                 </>
             }
         >
             <Fehlermeldung felder={['erlass']} />
-            <p className="meldung info">
+            <Alert className="mb-4">
                 Die Nutzung ist freiwillig. Ihre eigenen Nummern und
                 Bezeichnungen bleiben, ausser Sie wählen «Nummer und Titel
                 übernehmen». Was Sie nicht haben, erscheint in der
                 Gegenüberstellung als «kein Erlass».
-            </p>
+            </Alert>
             <label className="haken mt-3">
                 <input
                     type="checkbox"
@@ -177,9 +177,8 @@ function Zeile({
                         />
                         Nummer und Titel übernehmen
                     </label>
-                    <button
-                        type="button"
-                        className="btn klein primaer"
+                    <Button
+                        size="sm"
                         disabled={!wahl}
                         aria-label={`${name}: zuordnen`}
                         onClick={() =>
@@ -191,11 +190,11 @@ function Zeile({
                         }
                     >
                         Zuordnen
-                    </button>
+                    </Button>
                     {e.stand === 'offen' ? (
-                        <button
-                            type="button"
-                            className="btn klein"
+                        <Button
+                            variant="outline"
+                            size="sm"
                             aria-label={`${name}: haben wir nicht`}
                             onClick={() =>
                                 router.put(
@@ -206,31 +205,31 @@ function Zeile({
                             }
                         >
                             Haben wir nicht
-                        </button>
+                        </Button>
                     ) : null}
                 </div>
             ) : (
                 <div className="flex gap-2">
                     {e.stand === 'zugeordnet' ? (
-                        <button
-                            type="button"
-                            className="btn klein"
+                        <Button
+                            variant="outline"
+                            size="sm"
                             aria-label={`${name}: weiteren Erlass zuordnen`}
                             onClick={() => setWeiterer(true)}
                         >
                             Weiteren Erlass zuordnen
-                        </button>
+                        </Button>
                     ) : null}
-                    <button
-                        type="button"
-                        className="btn klein"
+                    <Button
+                        variant="outline"
+                        size="sm"
                         aria-label={`${name}: Entscheid zurücknehmen`}
                         onClick={() =>
                             router.delete(`${adresse}/${e.id}`, optionen)
                         }
                     >
                         Entscheid zurücknehmen
-                    </button>
+                    </Button>
                 </div>
             )}
         </li>

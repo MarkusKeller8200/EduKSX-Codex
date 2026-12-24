@@ -1,7 +1,9 @@
+import { Alert, Button } from '@eduksx/ui';
 import { Link, router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { Badge, type Ton } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
+import { knopf } from '@/components/knopf';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
 import Tabellenrahmen from '@/components/tabellenrahmen';
 
@@ -81,7 +83,14 @@ export default function Angaben({
                     {kampagnen.map((x) => (
                         <Link
                             key={x.id}
-                            className={`btn klein mr-2 ${x.id === gewaehlt ? 'primaer' : ''}`}
+                            className={knopf(
+                                x.id === gewaehlt ? 'default' : 'outline',
+                                'sm',
+                                'mr-2',
+                            )}
+                            aria-current={
+                                x.id === gewaehlt ? 'page' : undefined
+                            }
                             href={`/redaktion/angaben?kampagne=${x.id}`}
                         >
                             {x.name}
@@ -98,16 +107,14 @@ export default function Angaben({
                             {`${datum(k.starts_on)} bis ${datum(k.ends_on)}, ${k.statustext}. ${einladungen.length} Schulträger, ${anzahl('confirmed')} bestätigt, ${anzahl('corrected')} mit Korrekturen, ${anzahl('sent', 'redeemed')} ausstehend, ${vorbereitet.length} noch nicht eingeladen.`}
                         </p>
                         {versand ? null : (
-                            <p className="meldung info">
+                            <Alert className="mb-4">
                                 Der E-Mail-Versand ist nicht eingerichtet. Alle
                                 Einladungen gehen darum als Brief.
-                            </p>
+                            </Alert>
                         )}
                         <div className="flex flex-wrap gap-2">
                             {laeuft && mails ? (
-                                <button
-                                    type="button"
-                                    className="btn primaer"
+                                <Button
                                     onClick={() =>
                                         router.post(
                                             `/redaktion/angaben/${k.id}/versand`,
@@ -117,7 +124,7 @@ export default function Angaben({
                                     }
                                 >
                                     {`${Math.min(schub, mails)} E-Mails verschicken`}
-                                </button>
+                                </Button>
                             ) : null}
                             {laeuft && briefe ? (
                                 <Drucken
@@ -127,15 +134,14 @@ export default function Angaben({
                                 />
                             ) : null}
                             <a
-                                className="btn"
+                                className={knopf()}
                                 href={`/redaktion/angaben/${k.id}/versandliste.csv`}
                             >
                                 Versandliste als CSV (ohne PIN)
                             </a>
                             {laeuft ? (
-                                <button
-                                    type="button"
-                                    className="btn gefahr"
+                                <Button
+                                    variant="destructive"
                                     onClick={() =>
                                         router.put(
                                             `/redaktion/angaben/${k.id}/abschluss`,
@@ -145,7 +151,7 @@ export default function Angaben({
                                     }
                                 >
                                     Kampagne abschliessen
-                                </button>
+                                </Button>
                             ) : null}
                         </div>
                     </section>
@@ -251,13 +257,14 @@ function Drucken({
     return (
         <form method="post" action={adresse} target="_blank">
             <input type="hidden" name="_token" value={csrf} />
-            <button
+            <Button
                 type="submit"
                 aria-label={name}
-                className={`btn ${primaer ? 'primaer' : ''} ${klein ? 'klein' : ''}`}
+                variant={primaer ? 'default' : 'outline'}
+                size={klein ? 'sm' : 'default'}
             >
                 {text}
-            </button>
+            </Button>
         </form>
     );
 }
@@ -328,13 +335,13 @@ function NeueKampagne() {
                     </Feld>
                 </div>
                 <div>
-                    <button
+                    <Button
                         type="submit"
-                        className="btn primaer"
+
                         disabled={form.processing}
                     >
                         Kampagne anlegen
-                    </button>
+                    </Button>
                 </div>
             </form>
         </section>
@@ -372,26 +379,25 @@ function Korrekturen({ korrekturen }: { korrekturen: Korrektur[] }) {
                             <td>
                                 {c.status === 'proposed' ? (
                                     <div className="flex gap-1">
-                                        <button
-                                            type="button"
-                                            className="btn klein primaer"
+                                        <Button
+                                            size="sm"
                                             aria-label={`${c.traeger}, ${c.feld}: übernehmen`}
                                             onClick={() =>
                                                 entscheiden(c.id, true)
                                             }
                                         >
                                             Übernehmen
-                                        </button>
-                                        <button
-                                            type="button"
-                                            className="btn klein"
+                                        </Button>
+                                        <Button
+                                            variant="outline"
+                                            size="sm"
                                             aria-label={`${c.traeger}, ${c.feld}: ablehnen`}
                                             onClick={() =>
                                                 entscheiden(c.id, false)
                                             }
                                         >
                                             Ablehnen
-                                        </button>
+                                        </Button>
                                     </div>
                                 ) : (
                                     <Badge

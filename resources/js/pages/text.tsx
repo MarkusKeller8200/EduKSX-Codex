@@ -1,6 +1,8 @@
+import { Alert } from '@eduksx/ui';
 import { Link, router } from '@inertiajs/react';
 import { Suspense, use, useState } from 'react';
 import { Badge, Extern, Kopf, ThemenLinks } from '@/components/bausteine';
+import { knopf } from '@/components/knopf';
 import Textkoerper from '@/components/textkoerper';
 import Titel from '@/components/titel';
 import { D } from '@/lib/bestand';
@@ -64,7 +66,7 @@ export default function Text({
                             }
                         />{' '}
                         <a
-                            className="btn"
+                            className={knopf()}
                             href={`${link('texte', ls, akt.nachtrag)}.md`}
                             download
                         >
@@ -183,9 +185,9 @@ function Textfassung({
 
     if (!daten) {
         return (
-            <p className="meldung fehler" role="alert">
+            <Alert variant="destructive" className="mb-4" role="alert">
                 Textfassung konnte nicht geladen werden.
-            </p>
+            </Alert>
         );
     }
     return <Textkoerper daten={daten} markieren={markieren} nur={nur} />;

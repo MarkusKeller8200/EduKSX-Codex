@@ -1,3 +1,4 @@
+import { Alert } from '@eduksx/ui';
 import { Head } from '@inertiajs/react';
 import { Kennzahl, Kopf } from '@/components/bausteine';
 
@@ -13,15 +14,15 @@ export default function Administration({
     mail: boolean;
 }) {
     return (
-        <div className="mx-auto max-w-6xl p-6">
+        <div className="stapel">
             <Head title="Administration" />
             <Kopf titel="Administration" />
             {mail ? null : (
-                <p className="meldung info">
+                <Alert className="mb-4">
                     Der E-Mail-Versand ist nicht eingerichtet. Links für neue
                     Konten und neue Passwörter erscheinen darum hier, zum
                     persönlichen Weitergeben.
-                </p>
+                </Alert>
             )}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <Kennzahl

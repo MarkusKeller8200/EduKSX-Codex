@@ -1,3 +1,4 @@
+import { knopf } from '@/components/knopf';
 import Titel from '@/components/titel';
 import { Link } from '@inertiajs/react';
 import { Fragment } from 'react';
@@ -76,10 +77,13 @@ export default function Uebersicht() {
                 unter="Gemeinden und Schulgemeinden veröffentlichen ihr geltendes Recht in einer systematisch aufgebauten Rechtssammlung (§ 7 Abs. 2 GG). EduKSX-Codex erfasst, wie diese heute aufgebaut sind, prüft sie gegen den kantonalen Leitfaden und bereitet eine einheitliche Rechtssammlung vor."
                 aktionen={
                     <>
-                        <Link className="btn" href={link('grundlagen')}>
+                        <Link className={knopf()} href={link('grundlagen')}>
                             Leitfaden
                         </Link>
-                        <Link className="btn primaer" href={link('matrix')}>
+                        <Link
+                            className={knopf('default')}
+                            href={link('matrix')}
+                        >
                             Struktur-Matrix
                         </Link>
                     </>

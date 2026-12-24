@@ -1,3 +1,4 @@
+import { Alert } from '@eduksx/ui';
 import { Link } from '@inertiajs/react';
 import { Badge, Kopf, StufeBadge } from '@/components/bausteine';
 import Titel from '@/components/titel';
@@ -31,22 +32,22 @@ export default function MusterSeite({ muster }: { muster: Muster }) {
                 titel="Mustersystematik"
                 unter={`Vorschlag für Nummer und Name von ${anzahl} Dokumenten einer Schulgemeinde. Die Nutzung ist freiwillig, eigene Nummern und Bezeichnungen bleiben möglich.`}
             />
-            <p className="meldung warnung">
+            <Alert variant="warning" className="mb-4">
                 <strong>Vorschlag, zu prüfen. </strong>
                 Sachgebiete nach dem Leitfaden zum Aufbau einer systematischen
                 Rechtssammlung (Anhang 2), Dokumente nach dem{' '}
                 <Link href={link('pflicht')}>Pflichtkatalog</Link>.
-            </p>
+            </Alert>
             {orgs.length ? (
                 <p className="small">
                     «Kein Erlass» heisst: Die Gemeinde hat dieses Dokument
                     nicht. «–» heisst: noch nicht entschieden.
                 </p>
             ) : (
-                <p className="meldung info">
+                <Alert className="mb-4">
                     Noch arbeitet keine Sammlung mit dem Muster. Sobald eine
                     Gemeinde ihre Erlasse zuordnet, steht sie hier daneben.
-                </p>
+                </Alert>
             )}
             {muster.bereiche.map((b) => (
                 <section key={b.titel} className="karte">

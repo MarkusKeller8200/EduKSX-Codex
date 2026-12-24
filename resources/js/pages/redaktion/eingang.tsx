@@ -1,7 +1,9 @@
+import { Alert, Button } from '@eduksx/ui';
 import { router, useForm } from '@inertiajs/react';
 import { type DragEvent, useRef, useState } from 'react';
 import { Badge, type Ton } from '@/components/bausteine';
 import { Feld } from '@/components/formular';
+import { KnopfMitRueckfrage } from '@/components/knopf';
 import { Fehlermeldung, RedaktionSeite } from '@/components/redaktion';
 import { anzahl } from '@/lib/hilfen';
 import { xsrf } from '@/lib/xsrf';
@@ -107,9 +109,7 @@ export default function Eingangskorb(p: Seite) {
                     <div className="flex flex-wrap items-center gap-2">
                         <h2 className="mr-auto">In den letzten 30 Tagen</h2>
                         {entwuerfe ? (
-                            <button
-                                type="button"
-                                className="btn primaer"
+                            <Button
                                 onClick={() =>
                                     router.put(
                                         `${adresse}/freigeben`,
@@ -121,7 +121,7 @@ export default function Eingangskorb(p: Seite) {
                                 {entwuerfe === 1
                                     ? 'Den Entwurf publizieren'
                                     : `Alle ${entwuerfe} Entwürfe publizieren`}
-                            </button>
+                            </Button>
                         ) : null}
                     </div>
                     <ul className="mt-3 grid list-none grid-cols-[minmax(0,1fr)] gap-3 pl-0">
@@ -207,14 +207,12 @@ function Ablegen({ adresse }: { adresse: string }) {
                         übernommen.
                     </span>
                 </p>
-                <button
-                    type="button"
-                    className="btn primaer"
+                <Button
                     disabled={stand !== null}
                     onClick={() => eingabe.current?.click()}
                 >
                     Dateien wählen
-                </button>
+                </Button>
                 <input
                     ref={eingabe}
                     type="file"
@@ -468,7 +466,7 @@ function Vorschlag({ e, ...p }: Seite & { e: Offen; adresse: string }) {
                 )}
             </Feld>
             {fehler.aehnlich ? (
-                <div className="meldung warnung" role="alert">
+                <Alert variant="warning" className="mb-4" role="alert">
                     <p>{fehler.aehnlich}</p>
                     <label className="haken">
                         <input
@@ -480,7 +478,7 @@ function Vorschlag({ e, ...p }: Seite & { e: Offen; adresse: string }) {
                         />
                         Es ist ein anderer Erlass, bitte trotzdem anlegen
                     </label>
-                </div>
+                </Alert>
             ) : null}
             {fehler.datei ? (
                 <p className="fehlertext" role="alert">
@@ -488,38 +486,35 @@ function Vorschlag({ e, ...p }: Seite & { e: Offen; adresse: string }) {
                 </p>
             ) : null}
             <div className="flex flex-wrap gap-2">
-                <button
+                <Button
                     type="submit"
-                    className="btn"
+                    variant="outline"
                     disabled={form.processing}
                     aria-label={`${e.file_name}: als Entwurf einordnen`}
                 >
                     Als Entwurf einordnen
-                </button>
-                <button
-                    type="button"
-                    className="btn primaer"
+                </Button>
+                <Button
                     disabled={form.processing}
                     aria-label={`${e.file_name}: einordnen und publizieren`}
                     onClick={() => senden(true)}
                 >
                     Einordnen und publizieren
-                </button>
-                <button
-                    type="button"
-                    className="btn gefahr"
+                </Button>
+                <KnopfMitRueckfrage
+                    variant="destructive"
                     disabled={form.processing}
                     aria-label={`${e.file_name}: verwerfen`}
-                    onClick={() => {
-                        if (window.confirm(`«${e.file_name}» verwerfen?`)) {
-                            router.delete(`${p.adresse}/${e.id}`, {
-                                preserveScroll: true,
-                            });
-                        }
-                    }}
+                    frage={`«${e.file_name}» verwerfen?`}
+                    ja="Verwerfen"
+                    onJa={() =>
+                        router.delete(`${p.adresse}/${e.id}`, {
+                            preserveScroll: true,
+                        })
+                    }
                 >
                     Verwerfen
-                </button>
+                </KnopfMitRueckfrage>
             </div>
         </form>
     );
@@ -578,9 +573,8 @@ function Eingeordnetes({ e, adresse }: { e: Eingeordnet; adresse: string }) {
                 </span>
             </span>
             {entwurf ? (
-                <button
-                    type="button"
-                    className="btn klein primaer"
+                <Button
+                    size="sm"
                     aria-label={`${e.title}: publizieren`}
                     onClick={() =>
                         router.put(
@@ -591,30 +585,26 @@ function Eingeordnetes({ e, adresse }: { e: Eingeordnet; adresse: string }) {
                     }
                 >
                     Publizieren
-                </button>
+                </Button>
             ) : null}
             {['draft', 'current'].includes(e.status) ? (
-                <button
-                    type="button"
-                    className="btn klein"
+                <KnopfMitRueckfrage
+                    variant="outline"
+                    size="sm"
                     aria-label={`${e.title}: Einordnung zurücknehmen`}
-                    onClick={() => {
-                        if (
-                            entwurf ||
-                            window.confirm(
-                                `«${e.title}» ist publiziert. Trotzdem zurücknehmen? Die Fassung davor gilt dann wieder.`,
-                            )
-                        ) {
-                            router.put(
-                                `${adresse}/${e.id}/zuruecknehmen`,
-                                {},
-                                optionen,
-                            );
-                        }
-                    }}
+                    frage={entwurf ? null : `«${e.title}» zurücknehmen?`}
+                    erklaerung="Der Eintrag ist publiziert. Die Fassung davor gilt dann wieder."
+                    ja="Zurücknehmen"
+                    onJa={() =>
+                        router.put(
+                            `${adresse}/${e.id}/zuruecknehmen`,
+                            {},
+                            optionen,
+                        )
+                    }
                 >
                     Zurücknehmen
-                </button>
+                </KnopfMitRueckfrage>
             ) : null}
         </li>
     );
@@ -670,13 +660,13 @@ function Einstellung({ sammlung, adresse }: Seite & { adresse: string }) {
                     hinweisen
                 </label>
                 <div>
-                    <button
+                    <Button
                         type="submit"
-                        className="btn"
+                        variant="outline"
                         disabled={form.processing}
                     >
                         Speichern
-                    </button>
+                    </Button>
                 </div>
             </form>
         </details>

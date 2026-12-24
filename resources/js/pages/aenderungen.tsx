@@ -1,3 +1,4 @@
+import { Alert } from '@eduksx/ui';
 import { Link, router } from '@inertiajs/react';
 import { useState } from 'react';
 import { Extern, Kopf } from '@/components/bausteine';
@@ -5,6 +6,7 @@ import EmpfaengerKarte, {
     ROLLEN,
     type Empfaenger,
 } from '@/components/empfaenger';
+import { knopf } from '@/components/knopf';
 import OrgWahl from '@/components/org-wahl';
 import Titel from '@/components/titel';
 import { D, ORG } from '@/lib/bestand';
@@ -112,16 +114,16 @@ export default function Aenderungen({
                 titel={`Rechtsänderungen & Prüfliste${org ? ` · ${org.kurz}` : ''}`}
                 unter="Was sich in Bundes- und Kantonserlassen zuletzt geändert hat – und welche kommunalen Reglemente deshalb zu prüfen sind."
             />
-            <p className="meldung info">
+            <Alert className="mb-4">
                 {D.monitoring.hinweis}
                 {pruefung
                     ? ''
                     : ' Den Stand je Dokument setzt die Redaktion der Organisation nach der Anmeldung.'}
-            </p>
+            </Alert>
             {fehler ? (
-                <p className="meldung fehler" role="alert">
+                <Alert variant="destructive" className="mb-4" role="alert">
                     {fehler}
-                </p>
+                </Alert>
             ) : null}
             <div className="filterzeile">
                 <span className="small">Organisation </span>
@@ -297,7 +299,7 @@ function Uebersicht({
                                 ) : null}
                                 <td>
                                     <Link
-                                        className="btn klein"
+                                        className={knopf('outline', 'sm')}
                                         href={link(
                                             'aenderungen',
                                             o.id,

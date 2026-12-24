@@ -1,3 +1,5 @@
+import { Alert } from '@eduksx/ui';
+import { knopf } from '@/components/knopf';
 import Titel from '@/components/titel';
 import { Link } from '@inertiajs/react';
 import { Status, Extern, Kopf, Fakten } from '@/components/bausteine';
@@ -25,16 +27,16 @@ export default function Gemeinde({
                 unter={`Politische Gemeinde · Bezirk ${b}`}
                 aktionen={
                     <Link
-                        className="btn"
+                        className={knopf()}
                         href={link('bezirk', b)}
                     >{`← Bezirk ${b}`}</Link>
                 }
             />
-            <p className="meldung info">
+            <Alert className="mb-4">
                 Die Rechtssammlung von {name} ist noch nicht erfasst. Nächster
                 Schritt: Website und CMS ermitteln, dann Menüpfad, Rubriken und
                 Dateien aufnehmen.
-            </p>
+            </Alert>
             <Fakten
                 paare={[
                     ['Status', <Status erfasst={false} />],
@@ -90,7 +92,7 @@ export default function Gemeinde({
                 ]}
             />
             <p>
-                <Link className="btn" href={link('standorte', name)}>
+                <Link className={knopf()} href={link('standorte', name)}>
                     Schulstandorte auf der Karte
                 </Link>
             </p>

@@ -1,3 +1,4 @@
+import { knopf } from '@/components/knopf';
 import Titel from '@/components/titel';
 import type { ReactNode } from 'react';
 import type { Organisation } from '@/types/bestand';
@@ -30,11 +31,11 @@ export default function Vergleich() {
                 ]}
             />
             <div className="formzeile">
-                <Link className="btn primaer" href={link('org', o.id)}>
+                <Link className={knopf('default')} href={link('org', o.id)}>
                     Struktur ansehen
                 </Link>
                 <Link
-                    className="btn"
+                    className={knopf()}
                     href={link('org', o.id, 'ansicht-vergleich')}
                 >
                     Original ⟷ Nachbau

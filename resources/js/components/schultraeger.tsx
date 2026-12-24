@@ -1,3 +1,4 @@
+import { Button } from '@eduksx/ui';
 import { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { Extern, ArtBadge } from '@/components/bausteine';
@@ -125,9 +126,9 @@ export function LinksKarte({
 export function Kopieren({ text }: { text: string }) {
     const [stand, setStand] = useState('Kopieren');
     return (
-        <button
-            type="button"
-            className="btn klein"
+        <Button
+            variant="outline"
+            size="sm"
             onClick={() => {
                 navigator.clipboard
                     .writeText(text)
@@ -136,7 +137,7 @@ export function Kopieren({ text }: { text: string }) {
             }}
         >
             <span aria-live="polite">{stand}</span>
-        </button>
+        </Button>
     );
 }
 

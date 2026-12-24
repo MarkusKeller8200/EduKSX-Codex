@@ -1,5 +1,7 @@
+import { Alert, Button } from '@eduksx/ui';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { Feld } from '@/components/formular';
+import { knopf } from '@/components/knopf';
 import QrCode from '@/components/qr-code';
 
 export default function ZweiFaktor({
@@ -19,11 +21,11 @@ export default function ZweiFaktor({
 }) {
     const form = useForm({ code: '' });
     return (
-        <div className="mx-auto max-w-3xl p-6">
+        <div className="stapel">
             <Head title="Zweiter Faktor" />
             <h1>Zweiter Faktor</h1>
             {codes ? (
-                <section className="meldung warnung">
+                <Alert variant="warning" className="mb-4">
                     <h2>Wiederherstellungscodes</h2>
                     <p>
                         Jetzt ausdrucken oder im Passwort-Manager ablegen. Jeder
@@ -38,11 +40,11 @@ export default function ZweiFaktor({
                         ))}
                     </ul>
                     <p className="mt-3">
-                        <Link className="btn primaer" href="/redaktion">
+                        <Link className={knopf('default')} href="/redaktion">
                             Weiter zur Redaktion
                         </Link>
                     </p>
-                </section>
+                </Alert>
             ) : null}
             {eingerichtet ? (
                 <p>{`Der zweite Faktor ist eingerichtet. Noch ${verbleibend} Wiederherstellungscodes sind gültig.`}</p>
@@ -103,13 +105,13 @@ export default function ZweiFaktor({
                     )}
                 </Feld>
                 <div>
-                    <button
+                    <Button
                         type="submit"
-                        className={eingerichtet ? 'btn' : 'btn primaer'}
+                        variant={eingerichtet ? 'outline' : 'default'}
                         disabled={form.processing}
                     >
                         {eingerichtet ? 'Neue Codes erzeugen' : 'Einrichten'}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </div>

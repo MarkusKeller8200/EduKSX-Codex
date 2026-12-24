@@ -1,3 +1,4 @@
+import { Alert } from '@eduksx/ui';
 import Titel from '@/components/titel';
 import { Link } from '@inertiajs/react';
 import { Badge, Kopf } from '@/components/bausteine';
@@ -19,14 +20,14 @@ export default function Texte() {
                 titel="Textfassungen & Änderungen"
                 unter="Rechtstexte als Markdown (KI-lesbar), maschinell aus den amtlichen PDF erzeugt. Für vollständig aufbereitete Erlasse sind die Änderungen zwischen aufeinanderfolgenden Fassungen farbig markiert."
             />
-            <p className="meldung info">
+            <Alert className="mb-4">
                 Aufbereitung vorab mit <code>tools/texte.py</code> (ZH-Lex-PDF,
                 pdfplumber und Regeln) und <code>tools/fedlex.py</code>{' '}
                 (Bundesrecht, amtliche HTML-Fassung aus Fedlex); keine KI zur
                 Laufzeit. Massgebend ist die amtliche Fassung. Grenzen: Tabellen
                 (z. B. Lohnskalen im Anhang der LPVO) werden noch nicht als
                 Tabelle erkannt.
-            </p>
+            </Alert>
             <Tabellenrahmen>
                 <table className="kompakt">
                     <thead>

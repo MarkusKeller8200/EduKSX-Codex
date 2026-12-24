@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { Kopf } from '@/components/bausteine';
+import { knopf } from '@/components/knopf';
 import Tabellenrahmen from '@/components/tabellenrahmen';
 
 const ZEIT = new Intl.DateTimeFormat('de-CH', {
@@ -26,7 +27,7 @@ export default function Protokoll({
     }[];
 }) {
     return (
-        <div className="mx-auto max-w-6xl p-6">
+        <div className="stapel">
             <Head title="Protokoll" />
             <Kopf titel="Protokoll" />
             <nav className="reiter" aria-label="Art des Protokolls">
@@ -93,7 +94,7 @@ export default function Protokoll({
             <p className="aktionen mt-3">
                 {seite > 1 ? (
                     <Link
-                        className="btn"
+                        className={knopf()}
                         href={`/admin/protokoll?art=${art}&seite=${seite - 1}`}
                     >
                         Neuere
@@ -101,7 +102,7 @@ export default function Protokoll({
                 ) : null}{' '}
                 {mehr ? (
                     <Link
-                        className="btn"
+                        className={knopf()}
                         href={`/admin/protokoll?art=${art}&seite=${seite + 1}`}
                     >
                         Ältere
