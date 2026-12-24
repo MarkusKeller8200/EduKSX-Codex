@@ -37,7 +37,7 @@ class TexteCommand extends Command
                 Sleep::for(1)->second();   // die Website der Gemeinde nicht belasten
             }
             $pdf = Original::read($version->storage_reference, $version->file_url);
-            $result = $pdf === null ? null : PdfText::extract($pdf);
+            $result = $pdf === null ? null : PdfText::extractOrRecognize($pdf, 1800);
             $problem = match (true) {
                 $pdf === null => 'kein PDF oder nicht erreichbar', $result === null => 'nicht lesbar', $result['scan'] || $result['markdown'] === '' => 'vermutlich ein Scan', default => null,
             };
@@ -45,7 +45,7 @@ class TexteCommand extends Command
                 $version->update(['text_draft' => $result['markdown'], 'page_count' => $result['seiten']]);
                 $read++;
             }
-            $this->line(($version->act->title ?? '').': '.($problem ?? 'Entwurf erstellt'));
+            $this->line(($version->act->title ?? '').': '.($problem ?? ($result['erkannt'] ? 'Entwurf erstellt (Scan, mit Texterkennung)' : 'Entwurf erstellt')));
         }
         $this->info("{$read} von {$versions->count()} Texten ausgelesen. Sie sind Entwürfe und warten in der Redaktion auf die Freigabe.");
 

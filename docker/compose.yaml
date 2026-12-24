@@ -35,6 +35,9 @@ services:
         container_name: ${CODEX_CONTAINER:-eduksx-codex}-zeitplan
         image: ${CODEX_IMAGE:-eduksx-codex:lokal}
         restart: unless-stopped
+        # Das Image ist für Apache gebaut und stoppt mit SIGWINCH; der Zeitplan versteht nur SIGTERM, weitergereicht von init
+        init: true
+        stop_signal: SIGTERM
         depends_on:
             app:
                 condition: service_healthy

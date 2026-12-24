@@ -6,8 +6,19 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Neu
+
+- **Texterkennung für gescannte PDF (#90):** «Text aus PDF» und `codex:texte` lesen auch Scans, mit Tesseract auf dem eigenen
+  Server. Das Ergebnis bleibt ein Entwurf bis zur Freigabe und trägt den Hinweis, es Wort für Wort zu vergleichen.
+- **«Angaben prüfen» für eine Auswahl (#70):** Eine Kampagne lässt sich auf Gemeindearten und Bezirke einschränken, z. B. auf die
+  25 Kreissekundarschulen; die Redaktion sieht vor dem Anlegen, wie viele Schulträger es sind.
+
 ### Geändert
 
+- **Mustersystematik mit dreistelligen Nummern (#66):** «120.1 Personalverordnung» statt «1.09», gegliedert nach Gruppen.
+  Führungsdokumente stehen ohne Nummer am Schluss, 14 Dokumente aus der Ergänzung sind neu. Zuordnungen der Gemeinden bleiben.
+- **Vorschläge der Normenhierarchie nur noch für die Redaktion (#67):** Öffentliche Seiten, Daten und Schnittstellen zeigen eine
+  maschinell gefundene Verbindung erst, wenn die Redaktion sie bestätigt hat. Die Schnittstelle dafür verlangt ein Dienstkonto.
 - **Oberfläche nach den Vorgaben der Plattform (#93, #94):** Kopfzeile mit Schnellsuche (Ctrl K oder `/`), Breite, Ausrichtung,
   Vollbild, Farbschema, Kontrast, Erscheinungsbild und Menü der angemeldeten Person. Menü mit Symbolen in einer Seitenleiste, die sich einklappen
   lässt und auf dem Handy als Fenster aufgeht; Bezirke und Gemeinden stehen darunter. Pfad über jeder Seite, Fusszeile immer
@@ -37,6 +48,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Behoben
 
+- **Lokaler Betrieb (#82):** Der Zeitplan stoppt sofort statt nach zehn Sekunden, und `codex:konto` zeigt nur noch Meldung und Link.
 - **Karte der Schulstandorte (#93):** Die Karte liegt beim Scrollen nicht mehr über der Fusszeile und der Kopfzeile.
 - **Schulgemeinden ohne erfasste Rechtssammlung (#86):** Ihre Seiten zeigten «Fehler 500», jetzt erscheint der Steckbrief.
 - **Schrift (#87):** Die mitgelieferte Schrift Inter wird verwendet, auch wenn sie auf dem Gerät nicht installiert ist.

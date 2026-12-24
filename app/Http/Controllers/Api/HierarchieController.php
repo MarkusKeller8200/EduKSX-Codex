@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Anzeige\Hierarchien;
 use App\Models\Hierarchiefassung;
 use App\Models\Normenhierarchie;
 use App\Pflege\Paket;
@@ -60,14 +61,15 @@ final class HierarchieController
         return ETag::publicJson($request, ['data' => $snapshot]);
     }
 
-    public function suggestions(Request $request, string $id): JsonResponse|Response
+    /** Nur mit Dienstkonto: Vorschläge sind bis zur Bestätigung nicht öffentlich (CX22). */
+    public function suggestions(string $id): JsonResponse
     {
         $data = array_map(fn (array $s): array => [
-            'from_node_key' => $s['von'], 'to_node_key' => $s['nach'], 'relation' => $s['art'] ?? 'verweist auf', 'location' => $s['stelle'] ?? null,
-            'reference_count' => (int) ($s['verweise'] ?? 0), 'excerpt' => $s['text'] ?? null,
-        ], $this->shown($id)['vorschlaege']);
+            'from_node_key' => $s['von'], 'to_node_key' => $s['nach'], 'relation' => $s['art'], 'location' => $s['stelle'],
+            'reference_count' => $s['verweise'], 'excerpt' => $s['text'],
+        ], Hierarchien::suggestions($this->shown($id)['id']));
 
-        return ETag::publicJson($request, ['data' => $data, 'meta' => ['limit' => count($data), 'next_cursor' => null, 'has_more' => false], 'links' => ['next' => null]]);
+        return response()->json(['data' => $data, 'meta' => ['limit' => count($data), 'next_cursor' => null, 'has_more' => false], 'links' => ['next' => null]], 200, ['Cache-Control' => 'no-store, private']);
     }
 
     public function publisher(Request $request, string $id, string $publisherKey): JsonResponse|Response

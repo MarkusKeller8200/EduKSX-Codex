@@ -36,7 +36,7 @@ final class MusterController extends Controller
         $target = $this->entry($entry);
         Muster::assign($publisher, $target, $this->findAct($publisher, $data['erlass']), $request->boolean('uebernehmen'), $request->user()?->id);
 
-        return back()->with('status', "Zugeordnet zu «{$target->number} {$target->title}».");
+        return back()->with('status', 'Zugeordnet zu «'.Muster::label($target).'».');
     }
 
     /** Alle Vorschläge, bei denen genau ein Erlass passt */

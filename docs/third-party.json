@@ -636,11 +636,20 @@
     {
       "id": "poppler",
       "group": "laufzeit",
-      "name": "Poppler (pdftotext)",
-      "use": "Liest Text aus PDF, läuft auf dem eigenen Server als eigenes Programm",
+      "name": "Poppler (pdftotext, pdftoppm)",
+      "use": "Liest Text aus PDF und zeichnet Seiten für die Texterkennung, läuft auf dem eigenen Server als eigenes Programm",
       "license": "GPL-2.0-or-later",
       "vermarkten": "ja",
       "url": "https://poppler.freedesktop.org/"
+    },
+    {
+      "id": "tesseract",
+      "group": "laufzeit",
+      "name": "Tesseract mit Sprachdaten Deutsch",
+      "use": "Texterkennung für gescannte PDF, läuft auf dem eigenen Server als eigenes Programm",
+      "license": "Apache-2.0",
+      "vermarkten": "ja",
+      "url": "https://github.com/tesseract-ocr/tesseract"
     },
     {
       "id": "packagist:fakerphp/faker",

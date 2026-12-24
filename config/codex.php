@@ -4,6 +4,9 @@
  * EduKSX-Codex: Version, Build und Einstellungen.
  */
 return [
+    // Texterkennung für gescannte PDF (#90): tesseract (auf dem eigenen Server) oder aus
+    'texterkennung' => env('CODEX_TEXTERKENNUNG', 'tesseract'),
+
     'version' => trim((string) @file_get_contents(base_path('VERSION'))) ?: '0.0.0',
     'build' => env('CODEX_BUILD'),
     'build_date' => env('CODEX_BUILD_DATE'),

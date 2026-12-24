@@ -75,6 +75,7 @@ composer ci:check                       # Stil, Typen und Tests
 | Schalter | Administration › Betrieb: MCP, Fragen mit KI (`CODEX_KI`) und Nachführung sind ein-, Mitteilungen und Löschfristen ausgeschaltet; dort steht auch eine Vorschau |
 | Fragen mit KI | kein Schlüssel auf dem Server; höchstens `CODEX_KI_PLAETZE` (4) Fragen gleichzeitig, eine Antwort dauert bis 3 Minuten |
 | Text aus PDF | braucht `pdftotext` (poppler), im Image enthalten |
+| Texterkennung | gescannte PDF liest Tesseract auf dem eigenen Server, im Image enthalten; ausschalten mit `CODEX_TEXTERKENNUNG=aus`. In der Redaktion bis 90 s je Dokument, grössere mit `codex:texte` |
 | Ausgehend | `fedlex.data.admin.ch`, `www.zh.ch`, `www.notes.zh.ch` (Nachführung), `api.infomaniak.com`, `api.mistral.ai`, `api.anthropic.com`, `api.openai.com` (Fragen mit KI), Websites der Gemeinden (PDF-Vorschau) |
 | Zustand | `/health`, `/up` und `/.well-known/eduksx-module.json` |
 

@@ -45,7 +45,7 @@ Ein Zweckverband ist keine Gemeinde und erscheint nicht als Schulgemeinde.
 
 **Anschreiben (Status: Offen):** Für das Anschreiben aller 25 Kreissekundarschulen liegt eine Kontaktliste aus dem
 Schulverzeichnis der Bildungsdirektion vor (Funktionsadressen, keine Personendaten). Eine Kampagne «Angaben prüfen»
-nur für eine Auswahl von Schulträgern ist als #70 vorgeschlagen, auffällige Adressen stehen in #71.
+für eine Auswahl von Schulträgern gibt es (Im Test, #70); Zweck und Text des Anschreibens sind offen, auffällige Adressen stehen in #71.
 
 **Nichtziele:** keine Unterschriften (→ `sign`), keine allgemeine Dokumentablage (→ `intranet`), keine
 Vernehmlassungs- oder Genehmigungsabläufe (→ `flow`).
@@ -116,7 +116,7 @@ Einbettung.
 - **Deaktiviert im Vergleich (CX8):** In der eigenen Rechtssammlung ist ein deaktivierter Eintrag unsichtbar. In der
   Gegenüberstellung erscheint die Gemeinde mit **«kein Erlass»** – das ist selbst eine Aussage.
 - **Nummern (CX21):** dreistellig nach Sachgebiet und Gruppe, z. B. «120.1 Personalverordnung»
-  ([KONZEPT-NUMMERIERUNG.md](KONZEPT-NUMMERIERUNG.md)). Umgesetzt ist heute noch «1.09 Personalverordnung».
+  ([KONZEPT-NUMMERIERUNG.md](KONZEPT-NUMMERIERUNG.md)). Im Test ([#66](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/66)).
 - Ändert sich die Mustersystematik, bleibt jede Zuordnung erhalten; neue Einträge erscheinen der Gemeinde als
   «noch nicht entschieden».
 
@@ -131,7 +131,8 @@ Einbettung.
   finden, zitieren, vergleichen)
   sowie für Volltextsuche, Artikelvergleich zwischen Gemeinden und den Unterschied zwischen Fassungen.
 - Liefert die Gemeinde kein MD, **bietet Codex an, es zu erstellen** (Auslesen des PDF, bei Scans mit Texterkennung,
-  KI-gestützt). Ein von uns erstelltes MD wird erst nach **Freigabe durch einen Menschen** verwendet (CX11).
+  KI-gestützt). Scans liest Tesseract auf dem eigenen Server, kein Dokument geht nach aussen (Im Test, [#90](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/90)).
+  Ein von uns erstelltes MD wird erst nach **Freigabe durch einen Menschen** verwendet (CX11).
 - **Massgebend ist die publizierte Originalfassung (PDF)** (CX10). Bei von uns erstellten MD-Dateien zeigt Codex immer
   den Hinweis «Massgebend ist die publizierte Originalfassung» mit Link auf das PDF; bei MD der Gemeinde entscheidet sie.
 
@@ -199,8 +200,8 @@ und Publikation wird protokolliert und lässt sich zurücknehmen.
 | CX18 | Quellenklassen | Bildungsratsbeschlüsse Klasse B (verbindlich); Merkblätter von Volksschulamt und anderen Behörden Klasse C, nur als Hinweis mit Quelle und Link, auch in den Praxisthemen | BESCHLOSSEN 22.11.2026, bestätigt 24.11.2026 (Flow E23) |
 | CX19 | Normenhierarchien | jede Freigabe speichert eine unveränderliche Fassung; neun Gruppen vorerst bestätigt | BESCHLOSSEN 22.11.2026 |
 | CX20 | KI-Recherche | monatlich und auf Anlass, auch auf Wunsch einer Gemeinde; die KI reicht Probeläufe ein und übernimmt sie als Entwurf, veröffentlichen darf nur die Redaktion | BESCHLOSSEN 22.11.2026 |
-| CX21 | Nummern der Mustersystematik | dreistellig mit Laufnummer (120.1) statt kurz (1.09) | BESCHLOSSEN 24.12.2026 (Kachel); Umbau Offen ([#66](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/66)) |
-| CX22 | Maschinelle Vorschläge der Normenhierarchie | öffentlich erst nach Bestätigung; vorher sieht sie nur die Redaktion | BESCHLOSSEN 24.12.2026 (Kachel); Anpassung Offen ([#67](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/67)) |
+| CX21 | Nummern der Mustersystematik | dreistellig mit Laufnummer (120.1) statt kurz (1.09) | BESCHLOSSEN 24.12.2026 (Kachel); Umbau Im Test ([#66](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/66)) |
+| CX22 | Maschinelle Vorschläge der Normenhierarchie | öffentlich erst nach Bestätigung; vorher sieht sie nur die Redaktion | BESCHLOSSEN 24.12.2026 (Kachel); Anpassung Im Test ([#67](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/67)) |
 | CX23 | Dokumenttyp A/B/C | bleibt Vorschlag «zu prüfen» bis zur fachlichen Abnahme | BESCHLOSSEN 22.11.2026 |
 | CX24 | Rechtsänderungen | geänderte Belegstelle ergibt einen Prüfauftrag, andere Änderungen gehen zur Kenntnis; Empfänger je Organisation einstellbar | BESCHLOSSEN 22.11.2026 |
 | CX25 | Gemeindearten | PG, EG, EG-P, EG-S, SG und KSG mit Stufe; Sekundarschule Bülach ist eine Kreissekundarschule (KSG-S); Liste in §1.1 | BESCHLOSSEN 22.11.2026 |
@@ -253,7 +254,7 @@ Aus dem Pflichtenheft des Prototyps, mit dem Stand im Repo vom 23.12.2026. «Im 
 | CDX-F-07 | Volltextsuche über Titel und Texte, Filter nach Organisation, Ebene, Thema, Stichtag; Auflösen von Fundstellen («LS 412.100 § 12»). | MUSS | Suche | Im Test ([#28](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/28), [#49](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/49)) |
 | CDX-F-08 | Rechtsgrundlagen für Schulen: Erlass + Stelle + Relevanz je Sachbereich; Quellenkatalog mit Klassen, Priorität, Versionierung, Verbindlichkeit. | MUSS | Rechtsgrundlagen | Im Test ([#23](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/23)) |
 | CDX-F-09 | Normenhierarchien je Thema (Volksschule, Sonderpädagogik, Personal, Datenschutz & ICT, Finanzen …) mit Ebenen, Knoten, Kanten mit Beleg; Ansicht je Organisation mit kommunalen Erlassen. | SOLL | Normenhierarchie | Im Test ([#24](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/24)) |
-| CDX-F-10 | Maschinelle Verbindungsvorschläge aus Verweisen; Redaktion bestätigt oder lehnt ab; fehlende Erlasse werden gemeldet. | SOLL | Vorschläge | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31), [#42](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/42)); Sichtbarkeit nach CX22 Offen ([#67](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/67)) |
+| CDX-F-10 | Maschinelle Verbindungsvorschläge aus Verweisen; Redaktion bestätigt oder lehnt ab; fehlende Erlasse werden gemeldet. | SOLL | Vorschläge | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31), [#42](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/42)); Sichtbarkeit nach CX22 Im Test ([#67](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/67)) |
 | CDX-F-11 | Pflichtkatalog Schulgemeinde (Kategorien, P/B/O, Aufnahme, Quelle, Suchmuster) mit Prüfstatus. | MUSS | Pflichtkatalog | Im Test ([#27](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/27)) |
 | CDX-F-12 | Vergleichsmatrix Pflichtdokumente × Organisationen mit automatischer Zuordnung über Suchmuster und Handkorrektur. | SOLL | Matrix | Im Test ([#25](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/25), [#43](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/43)) |
 | CDX-F-13 | Leitfaden-Prüfung je Organisation (Gliederung, max. 9 Sachgebiete, Nummern, nur Erlasse/Verträge, Kennzeichnung nicht rechtsetzend, Systematik Anhang 1/2) als Anhaltspunkt mit Status ja/nein/unsicher/info. | SOLL | Grundlagen, Leitfaden | Im Test ([#25](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/25)) |
@@ -367,3 +368,4 @@ Festgelegt bei der Einrichtung am 10./11.12.2026 ([#6](https://github.com/Markus
 - 24.12.2026: Mit Pflichtenheft, Konzept «Versionen» und Entscheiden des Prototyps zusammengeführt (CX17–CX30, §9 bis §12); CX21 und
   CX22 per Kachel entschieden.
 - 24.12.2026: §13 Rahmen der Anwendung aus der Einrichtung vom 10./11.12.2026 nachgetragen ([#74](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/74)).
+- 24.12.2026: CX21, CX22, Auswahl der Kampagne und Texterkennung umgesetzt, Im Test ([#66](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/66), [#67](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/67), [#70](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/70), [#90](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/90)).

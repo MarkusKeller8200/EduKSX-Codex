@@ -52,7 +52,7 @@ final class Datenklassen
             'personal' => 'old_value new_value comment',
         ],
         'data_review_campaigns' => [
-            'internal' => 'id name starts_on ends_on status created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id',
+            'internal' => 'id name starts_on ends_on status selection created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id',
         ],
         'data_review_invitations' => [
             'internal' => 'id campaign_id school_community_id municipality_id channel pin_prefix pin_expires_at failed_attempts sent_at redeemed_at status created_at created_by_id updated_at updated_by_id lock_version deleted_at deleted_by_id',

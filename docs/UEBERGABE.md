@@ -12,7 +12,7 @@ Stand: **2026-12-24** – noch kein Release; die ganze Umsetzung ist mit #33 auf
 
 - Die Umsetzung ist seit dem 23.12.2026 mit Pull Request #33 auf `main`.
 - «Einstellungen anwenden» läuft seit dem 23.12.2026 mit einem neuen `BLUEPRINT_ADMIN_TOKEN`, `ci` startet. Lokal prüfen:
-  `composer ci:check` (216 Tests, davon 2 übersprungen), immer auch einmal in einem Lauf: Teilläufe zeigen nicht, wenn ein Test die
+  `composer ci:check` (227 Tests, davon 2 übersprungen, ohne Tesseract 3), immer auch einmal in einem Lauf: Teilläufe zeigen nicht, wenn ein Test die
   Datenbank für die folgenden leert. Tests mit Datenbank erben darum von `BestandTestCase`.
 - Lokaler Betrieb unter Windows: `codex.cmd` (#60) und `codex-aktualisieren.cmd` (#62), siehe README. Immer nur aus einem
   Verzeichnis starten. Compose-Projekt und Container heissen `eduksx-codex`; der erste Start kopiert die Daten der früheren
@@ -35,19 +35,22 @@ Stand: **2026-12-24** – noch kein Release; die ganze Umsetzung ist mit #33 auf
 | #60 | 0.5.0 | `_3 Beta-Test` | Start unter Windows mit einem Aufruf |
 | #62 | 0.5.0 | `_3 Beta-Test` | Aktualisieren unter Windows, Container `eduksx-codex` |
 | #45 bis #48 | 0.5.0 | `triage` | E-Mail und OneDrive, Ereignisse, Muster für politische Gemeinden, schreibende API |
-| #66, #67 | Funktionen, Verbesserungen | `triage` | dreistellige Nummern der Mustersystematik, Vorschläge erst nach Bestätigung |
+| #66, #67 | Funktionen, Verbesserungen | nach dem Merge `_3 Beta-Test` | dreistellige Nummern der Mustersystematik, Vorschläge erst nach Bestätigung |
 | #68 | Verbesserungen | `_3 Beta-Test` | Konzept mit den Unterlagen des Prototyps zusammengeführt |
 | #69 | 0.5.0 | `_3 Beta-Test` | Konzept: Gemeindearten und Kreissekundarschulen |
 | #74 | – | `_3 Beta-Test` | Konzept: Rahmen der Anwendung nachgetragen |
-| #70, #71 | 0.5.0 | `triage` | Kampagne für eine Auswahl von Schulträgern, Funktionsadressen der Kreissekundarschulen prüfen |
+| #70 | 0.5.0 | nach dem Merge `_3 Beta-Test` | Kampagne für eine Auswahl von Schulträgern |
+| #71 | 0.5.0 | `triage` | Funktionsadressen der Kreissekundarschulen prüfen |
 | #76, #77 | 0.5.0 | `triage` | Fragen mit KI: mit echten Anbietern prüfen; Anbieter festlegen und ins Konzept aufnehmen |
 | #78 bis #80 | 0.5.0 | `triage` | E-Mail echt prüfen und Mitteilungen einschalten, Löschfristen, Nutzungsbedingungen von Fedlex und ZH-Lex |
-| #81, #82 | 0.5.0 | `triage` | Rest beim Text aus PDF; `zeitplan` sauber beenden, Protokollzeile bei `konto` |
+| #81 | 0.5.0 | `triage` | Rest beim Text aus PDF |
+| #82 | 0.5.0 | nach dem Merge `_3 Beta-Test` | `zeitplan` sauber beenden, Protokollzeile bei `konto` |
 | #83, #84 | 0.5.0 | `triage` | Repository aufräumen (`__pycache__`, Renovate, #15 und #18); lokale Umstellung abschliessen, Sicherungen entfernen |
 | #59 | 0.1.0 | `triage` | Meldung von CodeQL, als Fehlalarm beurteilt |
 | #56 | – | ohne Status-Label | Fremdkomponenten: Änderungen prüfen (automatisch angelegt) |
-| #93, #94 | 0.5.0 | `_2 in Arbeit`, nach dem Merge `_3 Beta-Test` | Oberfläche nach den Vorgaben der Plattform: Rahmen, Bausteine |
-| #89 bis #91 | 0.5.0 | `triage` | Ident, Entra ID und Google; Texterkennung für Scans; Hosting, Registry und Sicherung |
+| #93, #94 | 0.5.0 | `_3 Beta-Test` | Oberfläche nach den Vorgaben der Plattform: Rahmen, Bausteine |
+| #89, #91 | 0.5.0 | `triage` | Ident, Entra ID und Google; Hosting, Registry und Sicherung |
+| #90 | 0.5.0 | nach dem Merge `_3 Beta-Test` | Texterkennung für Scans |
 
 Schliessen erst mit abgehakter Testliste.
 
@@ -57,7 +60,11 @@ Schliessen erst mit abgehakter Testliste.
 | --- | --- | --- |
 | Löschfristen (`docs/DATENSCHUTZ.md` §2, #79) | 12 und 24 Monate, ausgeschaltet | Offen |
 | Mitteilungen einschalten (#78) | erst nach Prüfung der Adressen in der Vorschau, ausgeschaltet | Offen |
-| Maschinelle Vorschläge der Normenhierarchie öffentlich zeigen | **Entschieden 24.12.2026:** erst nach Bestätigung; heute noch sichtbar, Anpassung in #67 | Erledigt 🟢 |
+| Maschinelle Vorschläge der Normenhierarchie öffentlich zeigen | **Entschieden 24.12.2026:** erst nach Bestätigung; umgesetzt mit #67 | Erledigt 🟢 |
+| Texterkennung (#90) | Tesseract auf dem eigenen Server; ohne Rückfrage gewählt, änderbar | Offen |
+| Pflichtkatalog um 14 Dokumente ergänzen (#66) | Paket `database/data/pflichtkatalog-ergaenzung.json` einlesen und freigeben | Offen |
+| Fünf reservierte Nummern ohne Dokument (#66): 110.1.1, 120.1.1, 150.1, 300.1.1, 510.1 | reserviert lassen | Offen |
+| Anschreiben der Kreissekundarschulen (#70) | Zweck und Text festlegen | Offen |
 | Nutzungsbedingungen von Fedlex und ZH-Lex (CDX-P-01, #80) | vor dem ersten Lauf prüfen, sonst Nachführung ausschalten | Offen |
 | Fragen mit KI (#54, #77): Anbieter in den USA zulassen? | Infomaniak (Schweiz) steht zuoberst, Mistral, Anthropic und OpenAI sind wählbar; einschränken in `config/ki.php` | Offen |
 | Fragen mit KI (#54, #77) im Konzept der Architektur nachtragen | eigener Schlüssel je Person statt eines Zugangs der Plattform | Offen |
@@ -92,6 +99,16 @@ Schliessen erst mit abgehakter Testliste.
 
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-24, Abend – Offene Punkte aus dem Konzept
+
+- Auftrag: «Gibt es noch etwas aus dem Konzept zum erledigen. Wenn ja mit dem weiter machen». Gelesen als Freigabe für die im Konzept
+  entschiedenen bzw. klar beschriebenen Punkte. Umgesetzt: #66, #67, #70, #82, #90.
+- Ohne Rückfrage gewählt, zu bestätigen: Tesseract statt eines Dienstes; Führungsdokumente ohne Nummer am Schluss des Sachgebiets;
+  die 14 Dokumente stehen im Muster, in den Pflichtkatalog kommen sie erst mit einer Freigabe.
+- Texterkennung mit nachgestellten Scans geprüft (rund 1,6 s je Seite). Römische Ziffern und hochgestellte Zahlen werden
+  manchmal falsch gelesen, darum der Hinweis zum Vergleichen. Ein echter Scan einer Gemeinde ist noch nicht geprüft.
+- Nicht geprüft: Das Image mit Tesseract und das Stoppen des Zeitplans laufen erst auf einem Rechner mit Docker.
 
 ### Sitzung 2026-12-24 – Oberfläche nach den Vorgaben
 

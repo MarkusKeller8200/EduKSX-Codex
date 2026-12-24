@@ -58,7 +58,9 @@ final class Bereiche
             'dokumente' => Dokumente::flat(),
             'rechtsgrundlagen' => Recht::bases(),
             'texte' => Recht::texts(),
-            'hierarchien' => Hierarchien::all(),
+            // Maschinelle Vorschläge sieht nur die Redaktion (CX22): 'hierarchien' geht an alle, 'hierarchien_redaktion' nie ohne Prüfung des Rechts
+            'hierarchien' => array_map(fn (array $h): array => array_diff_key($h, ['vorschlaege' => true]), self::get('hierarchien_redaktion')),
+            'hierarchien_redaktion' => Hierarchien::all(),
             'querbezuege' => Hierarchien::topics(),
             'pflichtkatalog' => Matrix::catalogue(),
             'matrix' => Matrix::all(),

@@ -89,7 +89,9 @@ final class SchnittstelleTest extends BestandTestCase
     public function test_hierarchie_mit_fassungen_vorschlaegen_und_auszug(): void
     {
         $id = $this->getJson('/api/v1/norm-hierarchies?limit=1')->json('data.0.id');
-        $this->getJson("/api/v1/norm-hierarchies/{$id}/suggestions")->assertOk();
+        // Vorschläge nur mit Dienstkonto (CX22)
+        $this->getJson("/api/v1/norm-hierarchies/{$id}/suggestions")->assertUnauthorized();
+        $this->withToken($this->token(['codex:content_imports.read']))->getJson("/api/v1/norm-hierarchies/{$id}/suggestions")->assertOk()->assertHeader('Cache-Control', 'no-store, private');
         $this->getJson("/api/v1/norm-hierarchies/{$id}/publishers/ps-truellikon")->assertOk()->assertJsonPath('data.hierarchy_key', 'volksschule');
         $this->getJson('/api/v1/norm-hierarchies/by-key/volksschule')->assertOk()->assertJsonPath('data.hierarchy_key', 'volksschule');
         $this->getJson('/api/v1/norm-hierarchies/by-key/volksschule/versions/1')->assertOk();

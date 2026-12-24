@@ -5,7 +5,12 @@ import {
     type Kasten,
     type Verbindung,
 } from '@/lib/hierarchie-linien';
-import type { Hierarchie, Knoten, Organisation } from '@/types/bestand';
+import type {
+    Hierarchie,
+    Kantenvorschlag,
+    Knoten,
+    Organisation,
+} from '@/types/bestand';
 
 /** Beispiele des Knotens, bei gewählter Organisation nur ihre; null = der Knoten führt keine. */
 export function beispiele(
@@ -38,13 +43,13 @@ function linienArt({ art, vorschlag }: Verbindung): string {
 export default function HierarchieGrafik({
     H,
     org,
-    mitVorschlaegen,
+    vorschlaege,
     gewaehlt,
     onWahl,
 }: {
     H: Hierarchie;
     org: Organisation | null;
-    mitVorschlaegen: boolean;
+    vorschlaege: Kantenvorschlag[];
     gewaehlt: string | null;
     onWahl: (id: string) => void;
 }) {
@@ -90,7 +95,7 @@ export default function HierarchieGrafik({
                 art,
                 vorschlag: false,
             })),
-            ...(mitVorschlaegen ? H.vorschlaege : []).map((v) => ({
+            ...vorschlaege.map((v) => ({
                 von: v.von,
                 nach: v.nach,
                 art: `Vorschlag: ${v.art}`,
@@ -103,7 +108,7 @@ export default function HierarchieGrafik({
             (id) => ebenen[id],
             gewaehlt,
         );
-    }, [H, masse, mitVorschlaegen, gewaehlt]);
+    }, [H, masse, vorschlaege, gewaehlt]);
 
     const nachbarn = new Set(
         H.kanten

@@ -43,6 +43,27 @@ final class AngabenTest extends BestandTestCase
         $this->assertNull(Pin::redeem($pin[0]));
     }
 
+    public function test_kampagne_fuer_eine_auswahl(): void
+    {
+        $this->actingAs(User::factory()->editor()->create());
+        $data = ['name' => 'Kreissekundarschulen', 'starts_on' => now()->toDateString(), 'ends_on' => now()->addMonth()->toDateString()];
+        $this->post('/redaktion/angaben', [...$data, 'arten' => ['XY']])->assertSessionHasErrors('arten.0');
+        $this->post('/redaktion/angaben', [...$data, 'arten' => ['KSG-S'], 'bezirke' => ['Zürich']])->assertSessionHasErrors('arten');
+        $this->post('/redaktion/angaben', [...$data, 'arten' => ['KSG-S']])->assertSessionHasNoErrors();
+        $campaign = Kampagne::query()->sole();
+        $this->assertSame(25, $campaign->invitations()->count());
+        $csv = $this->get("/redaktion/angaben/{$campaign->id}/versandliste.csv")->assertOk()->streamedContent();
+        $this->assertSame(25, substr_count($csv, ';KSG-S;'));
+        $this->assertSame(27, count(explode("\n", $csv)));
+        $this->get('/redaktion/angaben')->assertInertia(fn (AssertableInertia $p) => $p->where('kampagnen.0.auswahl', 'KSG-S')->has('traeger', 174));
+        $page = (string) $this->withSession([StepUp::SESSION => now()->getTimestamp()])->post("/redaktion/angaben/{$campaign->id}/briefe")->assertOk()->getContent();
+        $this->assertSame(25, preg_match_all('/[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}/', $page));
+
+        $campaign->update(['status' => 'closed']);
+        $this->post('/redaktion/angaben', [...$data, 'name' => 'Bezirk', 'bezirke' => ['Bülach']])->assertSessionHasNoErrors();
+        $this->assertSame('Bezirk Bülach', Kampagne::query()->where('name', 'Bezirk')->sole()->selectionText());
+    }
+
     public function test_mail_trennt_adresse_und_pin(): void
     {
         config(['mail.default' => 'smtp', 'mail.mailers.smtp.host' => 'mail.codex.example']);

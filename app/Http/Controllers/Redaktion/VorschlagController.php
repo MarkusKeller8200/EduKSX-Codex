@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Redaktion;
 
+use App\Anzeige\Hierarchien;
 use App\Http\Controllers\Controller;
 use App\Models\Normenhierarchie;
 use App\Pflege\Format;
@@ -40,7 +41,7 @@ final class VorschlagController extends Controller
             return back()->with('status', 'Die Vorschläge sind wieder da.');
         }
 
-        $open = collect(Bereiche::get('hierarchien'))->firstWhere('id', $thema)['vorschlaege'] ?? [];
+        $open = Hierarchien::suggestions($thema);
         $chosen = array_values(array_filter($open, fn (array $s): bool => in_array("{$s['von']}>{$s['nach']}", $pairs, true)));
         if (count($chosen) !== count($pairs)) {
             throw ValidationException::withMessages(['paare' => 'Die Vorschläge haben sich geändert. Bitte die Seite neu laden.']);

@@ -103,6 +103,30 @@ final class PdfText
     }
 
     /**
+     * Wie extract(), bei einem Scan mit Texterkennung (#90). Das dauert einige Sekunden je Seite, darum nur auf Verlangen.
+     *
+     * @param  int  $seconds  so lange darf die Texterkennung dauern
+     * @return array{markdown: string, seiten: int, scan: bool, erkannt: bool}|null null = nicht lesbar
+     */
+    public static function extractOrRecognize(string $pdf, int $seconds): ?array
+    {
+        $read = self::extract($pdf);
+        if ($read === null || ! $read['scan']) {
+            return $read === null ? null : [...$read, 'erkannt' => false];
+        }
+        $pages = Texterkennung::read($pdf, $read['seiten'], $seconds);
+        if ($pages === null) {
+            return [...$read, 'erkannt' => false];
+        }
+        $known = ['heights' => [], 'width' => 0.0];
+        $markdown = self::markdown(array_map(function (string $page) use (&$known): array {
+            return self::page($page, false, $known);
+        }, $pages), null);
+
+        return ['markdown' => $markdown, 'seiten' => $read['seiten'], 'scan' => $markdown === '', 'erkannt' => $markdown !== ''];
+    }
+
+    /**
      * Zeilen einer Seite in Lesereihenfolge mit Lage und Schrifthöhe.
      *
      * @param  array{heights: array<array-key, int>, width: float}  $known  Schrifthöhen und Breite der Textspalte aus den Seiten davor

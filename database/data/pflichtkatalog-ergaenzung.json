@@ -1,0 +1,161 @@
+{
+    "format_version": "1.0",
+    "research_note": "14 Dokumente aus dem Konzept Nummerierung, die im Pflichtkatalog fehlen (#66). Pflichtstufen und Typen sind Vorschläge und fachlich zu prüfen.",
+    "mandatory_documents": [
+        {
+            "document_key": "p41",
+            "category_number": 2,
+            "document": "Reglement unbesoldete Urlaube",
+            "obligation": "O",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "urlaub",
+            "remark": "Personalrecht. Belege: Meilen. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p42",
+            "category_number": 5,
+            "document": "Reglement Foto- und Videoaufnahmen",
+            "obligation": "O",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "(foto|video|bild) ?(und (foto|video) ?)?aufnahme|bildrecht",
+            "remark": "Datenschutz. Belege: Schule Trüllikon. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p43",
+            "category_number": 1,
+            "document": "Vertrag Schulpsychologischer Dienst",
+            "obligation": "B",
+            "intake": "Ja",
+            "document_class": "A",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "schulpsycholog",
+            "remark": "Leitfaden Anhang 2; interkommunale Verträge gehören in die Sammlung. Belege: Sek Dübendorf-Schwerzenbach, Fehraltorf, SKM. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p44",
+            "category_number": 1,
+            "document": "Verträge Schulgeld und auswärtige Schülerinnen und Schüler",
+            "obligation": "B",
+            "intake": "Ja",
+            "document_class": "A",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "(vertrag|vertraege|vereinbarung).*(schulgeld|auswaertig)|(schulgeld|auswaertig).*(vertrag|vertraege|vereinbarung)",
+            "remark": "§ 11 VSG. Belege: Meilen. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p45",
+            "category_number": 3,
+            "document": "Reglement Absenzen, Dispensationen und Jokertage",
+            "obligation": "B",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "absenz|dispens|jokertag",
+            "remark": "Leitfaden Anhang 2. Belege: Sek Dübendorf-Schwerzenbach, Fehraltorf. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p46",
+            "category_number": 3,
+            "document": "Reglement Schulgelder und Beiträge an externe Schulen",
+            "obligation": "O",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "schulgeld|extern\\w* schul|auswaertige\\w* schul",
+            "remark": "§ 11 VSG. Belege: Meilen, Fehraltorf. Einstufung zu prüfen",
+            "exclusion_pattern": "vertrag|vertraege|vereinbarung"
+        },
+        {
+            "document_key": "p47",
+            "category_number": 3,
+            "document": "Reglement Schulzahnpflege",
+            "obligation": "B",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "schulzahn|zahnpflege|zahnaerzt",
+            "remark": "Verordnung über die Schul- und Volkszahnpflege (LS 818.22). Belege: Schule Trüllikon, SKM, Meilen, Fehraltorf. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p48",
+            "category_number": 3,
+            "document": "Reglement Musikschule",
+            "obligation": "B",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "musikschul|musikunterricht",
+            "remark": "Leitfaden Anhang 2. Belege: Meilen, Dübendorf. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p49",
+            "category_number": 3,
+            "document": "Benutzungsordnung Bibliothek",
+            "obligation": "O",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "bibliothek|mediothek",
+            "remark": "Leitfaden Anhang 2. Belege: Winkel, Meilen, Fehraltorf. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p50",
+            "category_number": 3,
+            "document": "Reglement Aufgabenhilfe",
+            "obligation": "O",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "aufgabenhilfe|aufgabenstunde|ufzgi",
+            "remark": "Leitfaden Anhang 2. Belege: Sek Dübendorf-Schwerzenbach. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p51",
+            "category_number": 3,
+            "document": "Reglement Schulweg und Schülertransport",
+            "obligation": "B",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "schulweg|schuelertransport|schulbus",
+            "remark": "§ 8 Abs. 3 VSV. Belege: Schule Trüllikon, Meilen. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p52",
+            "category_number": 3,
+            "document": "Elternbeitragsreglement",
+            "obligation": "B",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "elternbeitr",
+            "remark": "Elternbeiträge für Hort, Betreuung und Lager. Belege: Schule Bachenbülach, Fehraltorf, Gemeinde Trüllikon. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p53",
+            "category_number": 3,
+            "document": "Reglement freiwilliger Schulsport, Ski- und Sportlager",
+            "obligation": "O",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "schulsport|skilager|sportlager|schneesport|ski und",
+            "remark": "Leitfaden Anhang 2. Belege: Meilen. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p54",
+            "category_number": 2,
+            "document": "Reglement Rechnungsvisum",
+            "obligation": "O",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
+            "match_pattern": "rechnungsvisum|visum|visier",
+            "remark": "Finanzkompetenzen. Belege: SKM. Einstufung zu prüfen"
+        }
+    ]
+}

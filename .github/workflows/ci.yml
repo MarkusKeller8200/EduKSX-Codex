@@ -61,7 +61,7 @@ jobs:
             deps-${{ runner.os }}-
 
       - name: Text aus PDF
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-deu
 
       - name: Datenbank für die Tests
         env:

@@ -17,6 +17,9 @@ final class TextController extends Controller
 {
     use GehoertZurSammlung;
 
+    /** So lange wartet die Redaktion höchstens auf die Texterkennung; grosse Scans liest `codex:texte` */
+    private const SECONDS = 90;
+
     public function __construct(private readonly Erlasse $acts) {}
 
     public function show(string $org, string $id, string $version): Response
@@ -49,15 +52,17 @@ final class TextController extends Controller
         if ($pdf === null) {
             throw ValidationException::withMessages(['text' => 'Das PDF ist gerade nicht erreichbar. Bitte später nochmals versuchen oder das PDF als neue Fassung hochladen.']);
         }
-        $result = PdfText::extract($pdf);
+        $result = PdfText::extractOrRecognize($pdf, self::SECONDS);
         if ($result === null || $result['markdown'] === '' || $result['scan']) {
             throw ValidationException::withMessages(['text' => $result === null
                 ? 'Der Text liess sich nicht auslesen, vermutlich ist das PDF geschützt oder beschädigt.'
-                : 'Das PDF enthält kaum Text, vermutlich ist es ein Scan. Bitte das ursprüngliche PDF aus der Textverarbeitung hochladen oder den Text von Hand erfassen.']);
+                : 'Das PDF ist vermutlich ein Scan, und die Texterkennung hat nichts Brauchbares gefunden oder zu lange gebraucht. Bitte das ursprüngliche PDF aus der Textverarbeitung hochladen oder den Text von Hand erfassen.']);
         }
         $row->update(['text_draft' => $result['markdown'], 'page_count' => $result['seiten']]);
 
-        return redirect()->route('redaktion.text', [$org, $id, $version])->with('status', 'Der Text ist ausgelesen. Bitte mit dem PDF vergleichen und dann freigeben.');
+        return redirect()->route('redaktion.text', [$org, $id, $version])->with('status', $result['erkannt']
+            ? 'Das PDF ist ein Scan, der Text stammt aus der Texterkennung. Bitte Wort für Wort mit dem PDF vergleichen, vor allem Zahlen, Daten und Paragrafen.'
+            : 'Der Text ist ausgelesen. Bitte mit dem PDF vergleichen und dann freigeben.');
     }
 
     public function save(Request $request, string $org, string $id, string $version): RedirectResponse
