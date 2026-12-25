@@ -34,7 +34,7 @@ RUN composer dump-autoload --no-dev --optimize --classmap-authoritative \
     && rm -rf node_modules tests
 
 # ---------- Laufzeit ----------
-FROM php:8.5-apache@sha256:5a8f5ee1cf2a7d60ea67723cc8447ac7932e894d3c36457e4df77feae9d5a579 AS app
+FROM php:8.6-apache@sha256:2d32fba858407e43fb6693f2c90054dede2f4277c74380910c4482f4091491ac AS app
 
 # zip: Excel-Dateien für Austausch; pdo_pgsql: PostgreSQL; poppler-utils: Text aus PDF (#35);
 # tesseract-ocr: Texterkennung für Scans (#90).
