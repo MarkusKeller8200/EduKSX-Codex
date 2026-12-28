@@ -6,6 +6,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Geändert
+
+- **Weiterleitung alter Prototyp-Adressen (#59):** Sie läuft über den Verlauf des Browsers und kann damit nur auf Codex selbst
+  führen. Die Links funktionieren wie bisher.
+
 ## [0.1.0] – 2026-12-28
 
 ### In Kürze
