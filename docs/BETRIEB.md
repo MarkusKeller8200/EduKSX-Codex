@@ -12,8 +12,8 @@ Hier steht nur, was Codex dafür liefert und verlangt.
 | Punkt | Festlegung | Status |
 | --- | --- | --- |
 | Server | bestehender Produktionsserver der Plattform in der Schweiz | Erledigt 🟢 |
-| TEST | bestehender Testserver der Plattform, nur mit erfundenen Daten; Vorschlag: zuerst dort einrichten | Offen |
-| Image | fertig und signiert in der Registry von GitHub (`ghcr.io`), wie bei Glossary und Registry ([#114](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/114)) | Offen |
+| TEST | bestehender Testserver der Plattform, nur mit erfundenen Daten; Codex wird zuerst dort eingerichtet (Entscheid 28.12.2026) | In Arbeit |
+| Image | fertig und signiert in der Registry von GitHub (`ghcr.io`), wie bei Glossary und Registry ([#114](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/114)) | In Arbeit |
 | Echtbetrieb | erst nach Klärung der Vorabkontrolle ([#8](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/8)) | Offen |
 
 ## Was Codex braucht
@@ -27,6 +27,28 @@ Hier steht nur, was Codex dafür liefert und verlangt.
 | Suchmaschinen | `CODEX_SUCHMASCHINEN=true` nur in der Produktion |
 | Zustand | `/up` und `/health`; Verbindungen nach aussen siehe README |
 
+## Image
+
+`ghcr.io/markuskeller8200/eduksx-codex`, nur für amd64. Der Dienst `zeitplan` verwendet dasselbe Image wie `app`.
+
+| Tag | Zeigt auf | Setzt |
+| --- | --- | --- |
+| `main`, `main-<sha>` | jeden Stand auf `main` mit grüner CI | Workflow `image` |
+| `test` | den Stand für den Testserver | Actions › `test-freigeben` (Standard `main`), dazu jede Version |
+| `X.Y.Z`, `stable` | die Version, `stable` nur ohne Zusatz wie `-beta.1` | Workflow `image` beim Merge des Versions-PR |
+
+- Die Stufe setzt jede Umgebung selbst mit `APP_STUFE` (`beta` auf Test, `stabil` in der Produktion).
+- Nach dem ersten Lauf muss Projektverantwortliche:r das Paket möglicherweise auf öffentlich stellen (Package settings › Change visibility).
+  Sonst brauchen die Server eine Anmeldung.
+- Signatur prüfen:
+
+```sh
+cosign verify ghcr.io/markuskeller8200/eduksx-codex:test \
+  --certificate-identity https://github.com/MarkusKeller8200/EduKSX-Codex/.github/workflows/image.yml@refs/heads/main \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+gh attestation verify oci://ghcr.io/markuskeller8200/eduksx-codex:test --repo MarkusKeller8200/EduKSX-Codex
+```
+
 ## Was zu sichern ist
 
 - **Datenbank:** mit Wiederherstellung auf einen Zeitpunkt (DB-Standard C2).
@@ -38,8 +60,8 @@ Hier steht nur, was Codex dafür liefert und verlangt.
 
 | Schritt | Status |
 | --- | --- |
-| Image veröffentlichen und signieren (#114) | Offen |
-| Auf dem Testserver einrichten und prüfen | Offen |
+| Image veröffentlichen und signieren (#114) | In Arbeit |
+| Auf dem Testserver einrichten und prüfen | In Arbeit |
 | Wiederherstellung einmal proben | Offen |
 | Vorabkontrolle klären (#8) | Offen |
 | In der Produktion einrichten, mit Freigabe durch Projektverantwortliche:r | Offen |

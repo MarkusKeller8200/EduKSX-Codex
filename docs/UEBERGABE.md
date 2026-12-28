@@ -18,6 +18,7 @@ Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem 
   Verzeichnis starten. Compose-Projekt und Container heissen `eduksx-codex`; der erste Start kopiert die Daten der früheren
   Gruppe `codex`. Proben nur mit eigenem `COMPOSE_PROJECT_NAME`, `CODEX_CONTAINER`, `CODEX_IMAGE` und `CODEX_PORT`.
 - 0.1.0 ist die erste Version; Tag und Release legt `release.yml` nach dem Merge des Versions-PR an. Weitere nur auf ausdrückliche Freigabe.
+  `release.yml` wartet auf `ci` und `image`, damit es zu jeder Version ein Image gibt (#114).
 
 **Offene Issues und ihr Status**
 
@@ -27,10 +28,10 @@ Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem 
 | #71 | 0.5.0 | `triage` | Funktionsadressen der Kreissekundarschulen prüfen |
 | #76, #77 | 0.5.0 | `triage` | Fragen mit KI: mit echten Anbietern prüfen; Anbieter festlegen und ins Konzept aufnehmen |
 | #78 bis #80 | 0.5.0 | `triage` | E-Mail echt prüfen und Mitteilungen einschalten, Löschfristen, Nutzungsbedingungen von Fedlex und ZH-Lex |
-| #98 | 0.5.0 | `_2 in Arbeit` | Pflichtkatalog und Muster mit denselben 59 Dokumenten |
-| #48 | 0.5.0 | `_2 in Arbeit` | API: Prüfaufträge lesen und ihren Stand setzen, Relevanz der Pflichtdokumente setzen |
+| #98 | 0.5.0 | `_3 Beta-Test` | Pflichtkatalog und Muster mit denselben 59 Dokumenten |
+| #48 | 0.5.0 | `_3 Beta-Test` | API: Prüfaufträge lesen und ihren Stand setzen, Relevanz der Pflichtdokumente setzen |
 | #108 bis #112 | 0.2.0 | `triage` | Lücken aus #3: Archivangebot, Endtest, Testabdeckung, Nachweis ISMS, Pflichtseiten |
-| #114 | 0.2.0 | `triage` | Image veröffentlichen und signieren, Voraussetzung für #91 |
+| #114 | 0.2.0 | `_2 in Arbeit` | Image veröffentlichen und signieren, Voraussetzung für #91; freigegeben 28.12.2026 |
 | #113 | 0.5.0 | `triage` | Unterschriften über EduKSX-Sign |
 | #99 | 0.5.0 | `triage` | Anschreiben an die Kreissekundarschulen, stellt vorerst EduKSX-Registry vor |
 | #83, #84 | 0.5.0 | `triage` | #83 vorerst nicht, Entscheid 24.12.2026: Repository aufräumen (`__pycache__`, Renovate, #15 und #18); lokale Umstellung abschliessen, Sicherungen entfernen |
@@ -51,16 +52,16 @@ Schliessen erst mit abgehakter Testliste.
 | Mitteilungen einschalten (#78) | erst nach Prüfung der Adressen in der Vorschau, ausgeschaltet | Offen |
 | Maschinelle Vorschläge der Normenhierarchie öffentlich zeigen | **Entschieden 24.12.2026:** erst nach Bestätigung; umgesetzt mit #67 | Erledigt 🟢 |
 | Texterkennung (#90) | **Entschieden 28.12.2026:** Tesseract auf dem eigenen Server bleibt | Erledigt 🟢 |
-| Pflichtkatalog um 14 Dokumente ergänzen (#98) | **Entschieden 28.12.2026:** alle 14 aufnehmen, Stufen als Vorschlag | In Arbeit |
-| Fünf reservierte Nummern ohne Dokument (#98): 110.1.1, 120.1.1, 150.1, 300.1.1, 510.1 | **Entschieden 28.12.2026:** ins Muster und in den Pflichtkatalog | In Arbeit |
+| Pflichtkatalog um 14 Dokumente ergänzen (#98) | **Entschieden 28.12.2026:** alle 14 aufnehmen, Stufen als Vorschlag | Im Test |
+| Fünf reservierte Nummern ohne Dokument (#98): 110.1.1, 120.1.1, 150.1, 300.1.1, 510.1 | **Entschieden 28.12.2026:** ins Muster und in den Pflichtkatalog | Im Test |
 | Anschreiben der Kreissekundarschulen (#99) | **Entschieden 28.12.2026:** vorerst EduKSX-Registry vorstellen; Text entworfen, Versand durch Projektverantwortliche:r | In Arbeit |
 | Aufnahme per E-Mail (#45), Ereignisse (#46), Muster für politische Gemeinden (#47), Ident, Entra ID und Google (#89) | **Entschieden 28.12.2026:** zurückgestellt | Erledigt 🟢 |
-| Schreibende API (#48) | **Entschieden 28.12.2026:** nur Prüfaufträge und Relevanz der Pflichtdokumente | In Arbeit |
+| Schreibende API (#48) | **Entschieden 28.12.2026:** nur Prüfaufträge und Relevanz der Pflichtdokumente | Im Test |
 | Nutzungsbedingungen von Fedlex und ZH-Lex (CDX-P-01, #80) | **Entschieden 28.12.2026:** läuft weiter; Anfrage an zhweb@zh.ch entworfen, Projektverantwortliche:r verschickt sie. Die [Nutzungshinweise](https://www.zh.ch/de/nutzungshinweise.html) nehmen Gesetzestexte vom Schutz aus, sagen aber nichts zum automatischen Abruf; Lizenz von Fedlex noch zu klären | In Arbeit |
 | Fragen mit KI (#54, #77): Anbieter in den USA zulassen? | **Entschieden 28.12.2026:** alle vier Anbieter bleiben zugelassen | Erledigt 🟢 |
 | Fragen mit KI (#54, #77) im Konzept der Architektur nachtragen | eigener Schlüssel je Person statt eines Zugangs der Plattform | Offen |
 | Meldung von CodeQL (Stufe mittel, #59) | **Entschieden 28.12.2026:** Code umschreiben statt schliessen, siehe #106 | Im Test |
-| Hosting (#91) | **Entschieden 28.12.2026:** bestehender Produktionsserver der Plattform, kein eigener Server; Image (#114) und Einrichtung offen | In Arbeit |
+| Hosting (#91) | **Entschieden 28.12.2026:** bestehender Produktionsserver der Plattform, kein eigener Server; zuerst auf dem Testserver, Produktion mit eigener Freigabe. Image: #114, Einrichtung im Repository für den Betrieb | In Arbeit |
 
 **Hinweise für die Arbeit**
 
