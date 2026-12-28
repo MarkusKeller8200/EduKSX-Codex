@@ -31,14 +31,14 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 
 | Punkt | Status |
 | --- | --- |
-| Aufnahme über E-Mail sowie direkte Anbindung an OneDrive und Dropbox (#45); über einen abgeglichenen Ordner geht es schon | Offen, wartet auf Freigabe |
-| Ereignisse an andere Module (#46) | Offen, zuerst in `eduksx/core` |
-| Mustersystematik für politische Gemeinden (#47) | Offen, fachlicher Vorschlag fehlt |
+| Aufnahme über E-Mail sowie direkte Anbindung an OneDrive und Dropbox (#45); über einen abgeglichenen Ordner geht es schon | Zurückgestellt, Entscheid 28.12.2026 |
+| Ereignisse an andere Module (#46) | Zurückgestellt, Entscheid 28.12.2026: Die Module fragen Änderungen ab |
+| Mustersystematik für politische Gemeinden (#47) | Zurückgestellt, Entscheid 28.12.2026: vorerst nur Schulgemeinden |
 | Schreibende API für einzelne Datensätze (#48) | Offen, Bedarf zu klären |
-| Anschreiben der 25 Kreissekundarschulen: Zweck und Text (#99); die Auswahl in der Kampagne ist umgesetzt | Offen, zu entscheiden |
+| Anschreiben der 25 Kreissekundarschulen (#99): stellt vorerst EduKSX-Registry vor, Text entworfen | In Arbeit |
 | Funktionsadressen von fünf Kreissekundarschulen prüfen (#71) | Offen, wartet auf Freigabe |
-| Die 14 ergänzten Dokumente in den Pflichtkatalog übernehmen (#66): `database/data/pflichtkatalog-ergaenzung.json` unter Redaktion › Import und Export einlesen und freigeben (#98) | Offen |
-| Anbindung an EduKSX-Ident, Entra ID und Google (CX2, #89) | Offen |
+| Pflichtkatalog und Mustersystematik mit denselben 59 Dokumenten (#98) | In Arbeit |
+| Anbindung an EduKSX-Ident, Entra ID und Google (CX2, #89) | Zurückgestellt bis zum Echtbetrieb, Entscheid 28.12.2026 |
 | Hosting, Registry für das Image, Sicherung und Wiederherstellung (#91): Infomaniak VPS Lite entschieden 28.12.2026, Rest offen | Offen |
 | Von aussen zu prüfen: Fedlex, ZH-Lex, swisstopo und PDF der Gemeinden | Erledigt 🟢 (23.12.2026, #55) |
 | Von aussen zu prüfen: Versand von E-Mail (#78), KI-Anbieter (#76) | Offen |

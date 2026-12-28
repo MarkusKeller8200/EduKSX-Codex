@@ -23,17 +23,18 @@ Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem 
 
 | Issue | Meilenstein | Status | Inhalt |
 | --- | --- | --- | --- |
-| #45 bis #48 | 0.5.0 | `triage` | E-Mail und OneDrive, Ereignisse, Muster für politische Gemeinden, schreibende API |
+| #45 bis #47 | 0.5.0 | `triage` | E-Mail und OneDrive, Ereignisse, Muster für politische Gemeinden; alle zurückgestellt, Entscheid 28.12.2026 |
 | #71 | 0.5.0 | `triage` | Funktionsadressen der Kreissekundarschulen prüfen |
 | #76, #77 | 0.5.0 | `triage` | Fragen mit KI: mit echten Anbietern prüfen; Anbieter festlegen und ins Konzept aufnehmen |
 | #78 bis #80 | 0.5.0 | `triage` | E-Mail echt prüfen und Mitteilungen einschalten, Löschfristen, Nutzungsbedingungen von Fedlex und ZH-Lex |
-| #98, #99 | 0.5.0 | `triage` | Pflichtkatalog um 14 Dokumente ergänzen und reservierte Nummern klären; Anschreiben an die Kreissekundarschulen |
+| #98 | 0.5.0 | `_2 in Arbeit` | Pflichtkatalog und Muster mit denselben 59 Dokumenten |
+| #99 | 0.5.0 | `triage` | Anschreiben an die Kreissekundarschulen, stellt vorerst EduKSX-Registry vor |
 | #83, #84 | 0.5.0 | `triage` | #83 vorerst nicht, Entscheid 24.12.2026: Repository aufräumen (`__pycache__`, Renovate, #15 und #18); lokale Umstellung abschliessen, Sicherungen entfernen |
 | #89, #91 | 0.5.0 | `triage` | Ident, Entra ID und Google; Hosting, Registry und Sicherung |
-| #3 | 0.2.0 | `triage` | Abgleich mit EduKSX-Architektur 0.4.0; beschreibt den Stand vor dem Laravel-Gerüst, neu zu beurteilen |
+| #3 | 0.2.0 | `triage` | Abgleich mit EduKSX-Architektur 0.4.0; Entscheid 28.12.2026: Punkt für Punkt nachprüfen, Lücken als Issues |
 | #8, #9 | 0.2.0 | `triage` | Datenschutz-Folgenabschätzung bzw. Vorabkontrolle, Konformität mit dem Blueprint |
 | #56 | 0.2.0 | ohne Status-Label | Fremdkomponenten: Änderungen prüfen (automatisch angelegt) |
-| #59 | 0.2.0 | `_2 in Arbeit` | Meldung von CodeQL, Weiterleitung umgeschrieben (#106) |
+| #59 | 0.2.0 | `_3 Beta-Test` | Meldung von CodeQL, Weiterleitung umgeschrieben (#106) |
 | #104 | 0.2.0 | `triage` | Nachprüfung zu 0.1.0: echter Scan, Zürcher Erlasse, Stoppen des Zeitplans |
 
 Schliessen erst mit abgehakter Testliste.
@@ -45,14 +46,16 @@ Schliessen erst mit abgehakter Testliste.
 | Löschfristen (`docs/DATENSCHUTZ.md` §2, #79) | **Entschieden 28.12.2026:** 12 und 24 Monate gelten; einschalten erst, wenn Projektverantwortliche:r die Vorschau geprüft hat | In Arbeit |
 | Mitteilungen einschalten (#78) | erst nach Prüfung der Adressen in der Vorschau, ausgeschaltet | Offen |
 | Maschinelle Vorschläge der Normenhierarchie öffentlich zeigen | **Entschieden 24.12.2026:** erst nach Bestätigung; umgesetzt mit #67 | Erledigt 🟢 |
-| Texterkennung (#90) | Tesseract auf dem eigenen Server; ohne Rückfrage gewählt, änderbar | Offen |
-| Pflichtkatalog um 14 Dokumente ergänzen (#98) | Paket `database/data/pflichtkatalog-ergaenzung.json` einlesen und freigeben | Offen |
-| Fünf reservierte Nummern ohne Dokument (#98): 110.1.1, 120.1.1, 150.1, 300.1.1, 510.1 | reserviert lassen | Offen |
-| Anschreiben der Kreissekundarschulen (#99) | Zweck und Text festlegen | Offen |
+| Texterkennung (#90) | **Entschieden 28.12.2026:** Tesseract auf dem eigenen Server bleibt | Erledigt 🟢 |
+| Pflichtkatalog um 14 Dokumente ergänzen (#98) | **Entschieden 28.12.2026:** alle 14 aufnehmen, Stufen als Vorschlag | In Arbeit |
+| Fünf reservierte Nummern ohne Dokument (#98): 110.1.1, 120.1.1, 150.1, 300.1.1, 510.1 | **Entschieden 28.12.2026:** ins Muster und in den Pflichtkatalog | In Arbeit |
+| Anschreiben der Kreissekundarschulen (#99) | **Entschieden 28.12.2026:** vorerst EduKSX-Registry vorstellen; Text entworfen, Versand durch Projektverantwortliche:r | In Arbeit |
+| Aufnahme per E-Mail (#45), Ereignisse (#46), Muster für politische Gemeinden (#47), Ident, Entra ID und Google (#89) | **Entschieden 28.12.2026:** zurückgestellt | Erledigt 🟢 |
+| Schreibende API (#48) | **Entschieden 28.12.2026:** nur Prüfaufträge und Relevanz der Pflichtdokumente | In Arbeit |
 | Nutzungsbedingungen von Fedlex und ZH-Lex (CDX-P-01, #80) | **Entschieden 28.12.2026:** läuft weiter; Anfrage an zhweb@zh.ch entworfen, Projektverantwortliche:r verschickt sie. Die [Nutzungshinweise](https://www.zh.ch/de/nutzungshinweise.html) nehmen Gesetzestexte vom Schutz aus, sagen aber nichts zum automatischen Abruf; Lizenz von Fedlex noch zu klären | In Arbeit |
 | Fragen mit KI (#54, #77): Anbieter in den USA zulassen? | **Entschieden 28.12.2026:** alle vier Anbieter bleiben zugelassen | Erledigt 🟢 |
 | Fragen mit KI (#54, #77) im Konzept der Architektur nachtragen | eigener Schlüssel je Person statt eines Zugangs der Plattform | Offen |
-| Meldung von CodeQL (Stufe mittel, #59) | **Entschieden 28.12.2026:** Code umschreiben statt schliessen, siehe #106 | In Arbeit |
+| Meldung von CodeQL (Stufe mittel, #59) | **Entschieden 28.12.2026:** Code umschreiben statt schliessen, siehe #106 | Im Test |
 | Hosting (#91) | **Entschieden 28.12.2026:** Infomaniak VPS Lite; Ablage des Images, Sicherung und Bestellung offen | In Arbeit |
 
 **Hinweise für die Arbeit**
@@ -88,7 +91,8 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
 ### Sitzung 2026-12-28 – Offene Entscheide
 
-- Auftrag: offene Fragen und Entscheide mit Karten abfragen. Entschieden: #59, #77, #79, #80, #91 (Tabelle oben).
+- Auftrag: offene Fragen und Entscheide mit Karten abfragen. Entschieden: #3, #45 bis #48, #59, #77, #79, #80, #89, #90, #91, #98, #99
+  (Tabellen oben).
 - Im Hosting-Vergleich standen cloudscale.ch und Exoscale; Preise von Infomaniak stammen von einer Vergleichsseite und sind vor der
   Bestellung zu prüfen.
 

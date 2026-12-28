@@ -45,7 +45,7 @@ Ein Zweckverband ist keine Gemeinde und erscheint nicht als Schulgemeinde.
 
 **Anschreiben (Status: Offen):** Für das Anschreiben aller 25 Kreissekundarschulen liegt eine Kontaktliste aus dem
 Schulverzeichnis der Bildungsdirektion vor (Funktionsadressen, keine Personendaten). Eine Kampagne «Angaben prüfen»
-für eine Auswahl von Schulträgern gibt es (Im Test, #70); Zweck und Text des Anschreibens sind offen (#99), auffällige Adressen stehen in #71.
+für eine Auswahl von Schulträgern gibt es (Im Test, #70); das Anschreiben stellt vorerst EduKSX-Registry vor (Entscheid 28.12.2026, #99), «Angaben prüfen» folgt später. Auffällige Adressen stehen in #71.
 
 **Nichtziele:** keine Unterschriften (→ `sign`), keine allgemeine Dokumentablage (→ `intranet`), keine
 Vernehmlassungs- oder Genehmigungsabläufe (→ `flow`).
@@ -222,7 +222,7 @@ Umgesetzt ist der Prototyp «Rechtssammlung» 0.41.4; alles steht im Beta-Test (
 | Bundes- und Kantonsrecht | Fassungen aus Fedlex und ZH-Lex mit Text und farbigen Unterschieden je Paragraf | Im Test |
 | Normenhierarchien | Themen in neun Gruppen (Schule, Kinder, Eltern, Personal, Unterricht, Behörden & Organisation, Finanzen & Beschaffung, Information & ICT, Infrastruktur & Sicherheit), jede Verbindung mit Belegstelle | Im Test |
 | Elternwegweiser, Praxisthemen | 13 Elternfragen und fünf Themen für Schulleitungen mit Rechtsstellen und Hinweisen | Im Test |
-| Pflichtkatalog | 40 Dokumente einer Schulgemeinde mit Pflichtstufe P/B/O und Typ A/B/C, «keine Relevanz» je Organisation | Im Test; fachlich ZU PRÜFEN |
+| Pflichtkatalog | 59 Dokumente einer Schulgemeinde (40 aus dem Prototyp, 19 ergänzt mit #98) mit Pflichtstufe P/B/O und Typ A/B/C, «keine Relevanz» je Organisation | Im Test; fachlich ZU PRÜFEN |
 | Rechtsänderungen | Prüfaufträge bei neuer Fassung mit fünf Zuständen, Mitteilungen | Im Test |
 | Angaben prüfen | PIN je Schulträger, Korrekturen, Entscheid der Redaktion | Im Test |
 

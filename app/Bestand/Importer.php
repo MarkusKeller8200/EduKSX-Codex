@@ -480,6 +480,9 @@ final class Importer
                 $this->add('mandatory_documents', ['id' => self::id('mandatory_documents', $entry['id']), 'category_id' => $categoryId, 'position' => $i, 'content_status' => 'published', 'published_at' => now(), ...$row]);
             }
         }
+        foreach (Ergaenzung::rows(collect($this->rows['mandatory_document_categories'])->pluck('id', 'number')) as $row) {
+            $this->add('mandatory_documents', $row);
+        }
     }
 
     /**
