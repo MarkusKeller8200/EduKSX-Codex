@@ -34,7 +34,6 @@ Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem 
 | #8, #9 | 0.2.0 | `triage` | Datenschutz-Folgenabschätzung bzw. Vorabkontrolle, Konformität mit dem Blueprint |
 | #56 | 0.2.0 | ohne Status-Label | Fremdkomponenten: Änderungen prüfen (automatisch angelegt) |
 | #59 | 0.2.0 | `triage` | Meldung von CodeQL, als Fehlalarm beurteilt |
-| #102 | 0.2.0 | `_3 Beta-Test` | Blueprint 0.17.0 und EduKSX-UI 0.18.0; in 0.1.0 enthalten, Testliste offen |
 | #104 | 0.2.0 | `triage` | Nachprüfung zu 0.1.0: echter Scan, Zürcher Erlasse, Stoppen des Zeitplans |
 
 Schliessen erst mit abgehakter Testliste.
@@ -89,7 +88,7 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 ### Sitzung 2026-12-28 – Version 0.1.0
 
 - Auftrag: erste Version 0.1.0 erstellen, Issues im Test abhaken und schliessen, geschlossene der Version zuordnen, offene weiterschieben.
-- Alle Issues auf `_3 Beta-Test` abgehakt und geschlossen; alle geschlossenen Issues stehen in 0.1.0. #59 und die Issues ohne Version
+- Alle Issues auf `_3 Beta-Test` (auch #102) abgehakt und geschlossen; alle geschlossenen Issues stehen in 0.1.0. #59 und die Issues ohne Version
   (#3, #8, #9, #56) stehen in 0.2.0, ebenso die offenen Pull Requests #15, #18, #57, #58 und #101. Issues in 0.5.0 bleiben dort.
 - Abgehakt auf Anweisung, nicht nach einem eigenen Test. Nie am echten System geprüft: E-Mail (#78), KI-Anbieter (#76), Scan, Zürcher
   Erlasse und Stoppen des Zeitplans (#104).
