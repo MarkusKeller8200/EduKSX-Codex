@@ -6,6 +6,15 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+## [0.1.0] – 2026-12-28
+
+### In Kürze
+
+- Codex zeigt die Rechtssammlungen der Zürcher Gemeinden und Schulgemeinden an einem Ort.
+- Alle können Erlasse suchen, lesen und vergleichen. Dafür braucht es kein Konto.
+- Gemeinden und Schulen pflegen ihre Sammlung nach der Anmeldung selbst.
+- E-Mails an Gemeinden und das automatische Löschen sind noch ausgeschaltet.
+
 ### Neu
 
 - **Texterkennung für gescannte PDF (#90):** «Text aus PDF» und `codex:texte` lesen auch Scans, mit Tesseract auf dem eigenen

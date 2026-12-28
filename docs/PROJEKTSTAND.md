@@ -1,29 +1,29 @@
 # EduKSX-Codex – Projektstand
 
-> Stand 2026-12-24: Der Prototyp «Rechtssammlung» ist als Anwendung umgesetzt (Meilensteine 0.1.0 bis 0.4.0), dazu
-> Aufnahme, Muster und Betrieb (0.5.0). Alles ist seit dem 23.12.2026 auf `main` (#33). Als Nächstes folgen Beta-Test und das erste Release.
+> Stand 2026-12-28: Version 0.1.0 ist die erste Version. Sie enthält die ganze Umsetzung nach dem Prototyp «Rechtssammlung» samt
+> Aufnahme, Muster und Betrieb, also auch alles, was unter 0.2.0 bis 0.5.0 geplant war. Offenes steht in 0.2.0 und 0.5.0.
 
 ## Umgesetzt
 
 | Bereich | Stand | Meilenstein | Issues |
 | --- | --- | --- | --- |
-| Grundgerüst, Datenmodell, Bestand | bereit zum Test | 0.1.0 | #19, #20, #21 |
-| Öffentliche Ansichten, Karte, Nachbau | bereit zum Test | 0.2.0 | #22 bis #27 |
-| API, Austausch, Einbindung, Entwicklerseiten | bereit zum Test | 0.3.0 | #28, #29 |
-| Anmeldung, Administration, Redaktion, Angaben prüfen | bereit zum Test | 0.4.0 | #30, #31, #32 |
-| Eingangskorb, Text aus PDF, Mustersystematik | bereit zum Test | 0.5.0 | #34, #35, #36 |
-| Nachführung Bund und Kanton, Mitteilungen | bereit zum Test; Abruf gegen Fedlex, ZH-Lex und Gemeinden am 23.12. geprüft; Versand von E-Mail nie echt geprüft | 0.5.0 | #41, #37, #55 |
-| Passkeys, Löschfristen, «Meine Daten», MCP-Server | bereit zum Test | 0.5.0 | #38, #39, #44, #40 |
-| Vorschläge der Normenhierarchien, Zuordnung von Hand | bereit zum Test | 0.5.0 | #42, #43 |
-| Suche, Stand je Prüfauftrag | bereit zum Test | 0.5.0 | #49, #50 |
-| Überwachter Ordner, Texte einer ganzen Sammlung | bereit zum Test | 0.5.0 | #52, #51 |
-| Fragen mit KI und eigenem Schlüssel | bereit zum Test, Anbieter nur nachgestellt geprüft | 0.5.0 | #54 |
-| Eigene Fehlerseiten | bereit zum Test | 0.5.0 | #53 |
-| Texterkennung für Scans, Auswahl der Schulträger in «Angaben prüfen», dreistellige Mustersystematik, Vorschläge nur für die Redaktion | bereit zum Test | 0.5.0 | #90, #70, #66, #67 |
-| Text aus PDF: Begriffslisten, Tabellen, lose Verweiszahlen, Texterkennung auf Verlangen | bereit zum Test, am Volksschulgesetz noch zu prüfen | 0.5.0 | #81 |
-| Lokaler Betrieb: Zeitplan stoppt sauber, `codex:konto` ohne Protokollzeile | bereit zum Test, Stoppen am laufenden Container noch zu prüfen | 0.5.0 | #82 |
-| Oberfläche nach KONZEPT-DESIGN der Plattform: Rahmen und Bausteine aus `@eduksx/ui` | bereit zum Test | 0.5.0 | #93, #94 |
-| EduKSX-UI 0.18.0 mit wählbaren Stilen, Blueprint 0.17.0 | bereit zum Test | 0.5.0 | #102 |
+| Grundgerüst, Datenmodell, Bestand | in 0.1.0 | 0.1.0 | #19, #20, #21 |
+| Öffentliche Ansichten, Karte, Nachbau | in 0.1.0 | 0.1.0 | #22 bis #27 |
+| API, Austausch, Einbindung, Entwicklerseiten | in 0.1.0 | 0.1.0 | #28, #29 |
+| Anmeldung, Administration, Redaktion, Angaben prüfen | in 0.1.0 | 0.1.0 | #30, #31, #32 |
+| Eingangskorb, Text aus PDF, Mustersystematik | in 0.1.0 | 0.1.0 | #34, #35, #36 |
+| Nachführung Bund und Kanton, Mitteilungen | in 0.1.0; Abruf gegen Fedlex, ZH-Lex und Gemeinden am 23.12. geprüft; Versand von E-Mail nie echt geprüft | 0.1.0 | #41, #37, #55 |
+| Passkeys, Löschfristen, «Meine Daten», MCP-Server | in 0.1.0 | 0.1.0 | #38, #39, #44, #40 |
+| Vorschläge der Normenhierarchien, Zuordnung von Hand | in 0.1.0 | 0.1.0 | #42, #43 |
+| Suche, Stand je Prüfauftrag | in 0.1.0 | 0.1.0 | #49, #50 |
+| Überwachter Ordner, Texte einer ganzen Sammlung | in 0.1.0 | 0.1.0 | #52, #51 |
+| Fragen mit KI und eigenem Schlüssel | in 0.1.0, Anbieter nur nachgestellt geprüft | 0.1.0 | #54 |
+| Eigene Fehlerseiten | in 0.1.0 | 0.1.0 | #53 |
+| Texterkennung für Scans, Auswahl der Schulträger in «Angaben prüfen», dreistellige Mustersystematik, Vorschläge nur für die Redaktion | in 0.1.0 | 0.1.0 | #90, #70, #66, #67 |
+| Text aus PDF: Begriffslisten, Tabellen, lose Verweiszahlen, Texterkennung auf Verlangen | in 0.1.0, am Volksschulgesetz noch zu prüfen | 0.1.0 | #81 |
+| Lokaler Betrieb: Zeitplan stoppt sauber, `codex:konto` ohne Protokollzeile | in 0.1.0, Stoppen am laufenden Container noch zu prüfen | 0.1.0 | #82 |
+| Oberfläche nach KONZEPT-DESIGN der Plattform: Rahmen und Bausteine aus `@eduksx/ui` | in 0.1.0 | 0.1.0 | #93, #94 |
+| EduKSX-UI 0.18.0 mit wählbaren Stilen, Blueprint 0.17.0 | in 0.1.0 | 0.1.0 | #102 |
 
 Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature/ParitaetTest.php`.
 
