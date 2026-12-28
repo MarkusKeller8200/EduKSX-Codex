@@ -23,6 +23,7 @@
 | Text aus PDF: Begriffslisten, Tabellen, lose Verweiszahlen, Texterkennung auf Verlangen | bereit zum Test, am Volksschulgesetz noch zu prüfen | 0.5.0 | #81 |
 | Lokaler Betrieb: Zeitplan stoppt sauber, `codex:konto` ohne Protokollzeile | bereit zum Test, Stoppen am laufenden Container noch zu prüfen | 0.5.0 | #82 |
 | Oberfläche nach KONZEPT-DESIGN der Plattform: Rahmen und Bausteine aus `@eduksx/ui` | bereit zum Test | 0.5.0 | #93, #94 |
+| EduKSX-UI 0.18.0 mit wählbaren Stilen, Blueprint 0.17.0 | bereit zum Test | 0.5.0 | #102 |
 
 Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature/ParitaetTest.php`.
 

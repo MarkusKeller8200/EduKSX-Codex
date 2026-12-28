@@ -33,9 +33,9 @@
         "package": "@eduksx/ui"
       },
       "checked": {
-        "version": "v0.13.0",
+        "version": "v0.18.0",
         "license": "MIT",
-        "date": "2026-12-17"
+        "date": "2026-12-28"
       }
     },
     {
@@ -54,6 +54,24 @@
         "version": "5.3.2",
         "license": "OFL-1.1",
         "date": "2026-12-23"
+      }
+    },
+    {
+      "id": "npm:@fontsource-variable/space-grotesk",
+      "group": "laufzeit",
+      "name": "@fontsource-variable/space-grotesk",
+      "use": "Titelschrift Space Grotesk der Stile Campus und Bühne, selbst ausgeliefert",
+      "license": "OFL-1.1",
+      "vermarkten": "ja",
+      "url": "https://github.com/floriankarsten/space-grotesk",
+      "check": {
+        "type": "npm",
+        "package": "@fontsource-variable/space-grotesk"
+      },
+      "checked": {
+        "version": "5.3.1",
+        "license": "OFL-1.1",
+        "date": "2026-12-28"
       }
     },
     {

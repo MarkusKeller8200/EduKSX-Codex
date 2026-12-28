@@ -173,28 +173,15 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 legalHref="/rechtliches"
                 sourceUrl={links.quellcode}
                 issuesUrl={`${links.repository}/issues/new/choose`}
-                links={[
-                    { label: 'API', href: '/api/docs' },
-                    { label: 'Entwickler', href: '/entwickler' },
-                    { label: 'KI-Hinweise', href: '/ki-hinweise' },
-                    { label: 'Impressum', href: '/impressum' },
-                    {
-                        label: `Daten ${links.datenlizenz.name}`,
-                        href: links.datenlizenz.url,
-                        external: true,
-                    },
-                    {
-                        label: 'Projektseite',
-                        href: links.pages,
-                        external: true,
-                    },
-                    {
-                        label: 'Unterstützen',
-                        href: links.support,
-                        external: true,
-                    },
-                    { label: 'Sitemap', href: '/sitemap' },
-                ].filter((l) => l.href)}
+                imprintHref="/impressum"
+                apiHref="/api/docs"
+                developerHref="/entwickler"
+                aiHref="/ki-hinweise"
+                dataLicense={`Daten ${links.datenlizenz.name}`}
+                dataLicenseUrl={links.datenlizenz.url}
+                pagesUrl={links.pages}
+                sponsorUrl={links.support}
+                links={[{ label: 'Sitemap', href: '/sitemap' }]}
                 widthClassName={breite}
                 alignClassName={rand}
             />

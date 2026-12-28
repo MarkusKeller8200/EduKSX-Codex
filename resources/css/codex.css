@@ -8,6 +8,15 @@
     /* Höhe der Kopfzeile; das Layout trägt den gemessenen Wert ein */
     --kopf-hoehe: 3.5rem;
 }
+/* Titelschrift je Stil, ebenfalls mitgeliefert: Space Grotesk nur in Campus und Bühne, sonst Inter (KONZEPT-DESIGN DS20) */
+:root,
+[data-stil] {
+    --font-title: var(--font-sans);
+}
+[data-stil='campus'],
+[data-stil='buehne'] {
+    --font-title: 'Space Grotesk Variable', var(--font-sans);
+}
 
 @layer components {
     * {
@@ -303,7 +312,13 @@
         border: 1px solid var(--border);
         border-radius: var(--radius);
         padding: 1rem;
-        box-shadow: var(--shadow-xs);
+        box-shadow: var(--shadow-card);
+    }
+    /* Clay zeigt den Rand als Schatten, ausser im Kontrastmodus und im Druck */
+    @media screen {
+        :root[data-stil='clay']:not([data-kontrast='an']) .karte {
+            border-color: transparent;
+        }
     }
     .karte .zahl {
         font-size: 1.6rem;
