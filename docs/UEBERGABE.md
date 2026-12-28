@@ -24,7 +24,7 @@ Stand: **2026-12-24** – noch kein Release; die ganze Umsetzung ist mit #33 auf
 | Issue | Meilenstein | Status | Inhalt |
 | --- | --- | --- | --- |
 | #3 | Verbesserungen | `triage` | Abgleich mit EduKSX-Architektur 0.4.0; beschreibt den Stand vor dem Laravel-Gerüst, neu zu beurteilen |
-| #6, #11 | Verbesserungen | `_3 Beta-Test` | Blueprint 0.11.0-beta.1 und 0.11.0; auf `main` ist inzwischen 0.16.0 |
+| #6, #11 | Verbesserungen | `_3 Beta-Test` | Blueprint 0.11.0-beta.1 und 0.11.0; inzwischen gilt 0.17.0 (#102) |
 | #8, #9 | – | `triage` | Datenschutz-Folgenabschätzung bzw. Vorabkontrolle, Konformität mit dem Blueprint |
 | #19 bis #21 | 0.1.0 | `_3 Beta-Test` | Grundgerüst, Datenmodell, Bestand |
 | #22 bis #27 | 0.2.0 | `_3 Beta-Test` | öffentliche Ansichten |
@@ -50,6 +50,7 @@ Stand: **2026-12-24** – noch kein Release; die ganze Umsetzung ist mit #33 auf
 | #59 | 0.1.0 | `triage` | Meldung von CodeQL, als Fehlalarm beurteilt |
 | #56 | – | ohne Status-Label | Fremdkomponenten: Änderungen prüfen (automatisch angelegt) |
 | #93, #94 | 0.5.0 | `_3 Beta-Test` | Oberfläche nach den Vorgaben der Plattform: Rahmen, Bausteine |
+| #102 | 0.5.0 | nach dem Merge `_3 Beta-Test` | Blueprint 0.17.0 und EduKSX-UI 0.18.0 |
 | #89, #91 | 0.5.0 | `triage` | Ident, Entra ID und Google; Hosting, Registry und Sicherung |
 | #90 | 0.5.0 | `_3 Beta-Test` | Texterkennung für Scans |
 
@@ -101,6 +102,16 @@ Schliessen erst mit abgehakter Testliste.
 
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-28 – Blueprint 0.17.0 und EduKSX-UI 0.18.0
+
+- Auftrag: auf Blueprint 0.17.0 und UI 0.18.0 aktualisieren (#102). Neue Abhängigkeit: Schrift Space Grotesk (OFL-1.1) für die Titel
+  in Campus und Bühne, verlangt von EduKSX-UI und KONZEPT-DESIGN DS20.
+- Bei jedem Update von `@eduksx/ui` den festen Text von `colorSchemeInitScript()` in `resources/views/app.blade.php` vergleichen.
+- Mit axe geprüft: alle Seiten im Menü hell, dunkel und am Handy, fünf Seiten je Stil und im Kontrastmodus, auch Redaktion und
+  Administration. Nicht geprüft: Kartenbilder (im Container gesperrt).
+- Nicht übernommen: `docker/lokal.sh` (Hinweis der Konformität, lokal gilt weiterhin `codex.cmd`). `renovate.json` und `[renovate]`
+  bleiben nach dem Entscheid vom 24.12.2026 zu #83; der Blueprint meldet sie weiterhin.
 
 ### Sitzung 2026-12-24, Abend – Offene Punkte aus dem Konzept
 

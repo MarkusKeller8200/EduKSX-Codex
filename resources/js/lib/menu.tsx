@@ -50,6 +50,8 @@ export type Menuepunkt = {
 export type Menuegruppe = {
     id: string;
     titel: string;
+    /** Kurzwort in der eingeklappten Seitenleiste, höchstens etwa 11 Zeichen */
+    kurz: string;
     icon: LucideIcon;
     /** Token der Farbe */
     farbe: string;
@@ -216,6 +218,7 @@ export function menue(can: Auth['can'], ki: boolean): Menuegruppe[] {
         {
             id: 'recht',
             titel: 'Gesetzestexte & Verordnungen',
+            kurz: 'Recht',
             icon: Scale,
             farbe: 'var(--chart-2)',
             punkte: RECHT.filter((p) => ki || p.href !== '/ki'),
@@ -223,6 +226,7 @@ export function menue(can: Auth['can'], ki: boolean): Menuegruppe[] {
         {
             id: 'sammlungen',
             titel: 'Gemeinde-Sammlungen',
+            kurz: 'Sammlungen',
             icon: Building2,
             farbe: 'var(--chart-1)',
             punkte: SAMMLUNGEN,
@@ -232,6 +236,7 @@ export function menue(can: Auth['can'], ki: boolean): Menuegruppe[] {
                   {
                       id: 'redaktion',
                       titel: 'Redaktion',
+                      kurz: 'Redaktion',
                       icon: Pencil,
                       farbe: 'var(--chart-3)',
                       punkte: can.editShared
@@ -245,6 +250,7 @@ export function menue(can: Auth['can'], ki: boolean): Menuegruppe[] {
                   {
                       id: 'administration',
                       titel: 'Administration',
+                      kurz: 'Admin',
                       icon: Settings,
                       farbe: 'var(--muted-foreground)',
                       punkte: ADMINISTRATION,
@@ -276,6 +282,7 @@ export function seitenleiste(
     return gruppen.map((g) => ({
         id: g.id,
         label: g.titel,
+        short: g.kurz,
         color: g.farbe,
         icon: <g.icon />,
         items: g.punkte.map((p) => ({
