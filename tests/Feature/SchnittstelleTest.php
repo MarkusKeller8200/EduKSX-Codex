@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Fachlogik\Rechtsaenderung;
 use App\Fachlogik\Textstelle;
 use App\Models\Inhaltsaenderung;
 use App\Models\User;
@@ -182,5 +183,44 @@ final class SchnittstelleTest extends BestandTestCase
         $this->withToken($token)->putJson($url, ['recipients' => [['recipient_role' => 'school_board', 'email' => 'schulpflege@gemeinde.example', 'notify_on' => 'all', 'is_active' => true]]])
             ->assertOk()->assertJsonPath('data.0.is_active', false)->assertJsonPath('data.1.email', 'schulpflege@gemeinde.example');
         $this->withToken($this->token(['codex:change_review_items.read']))->putJson($url, ['recipients' => []])->assertForbidden();
+    }
+
+    public function test_pruefauftraege_lesen_und_stand_setzen(): void
+    {
+        app(Rechtsaenderung::class)->createReviews();
+        $this->getJson('/api/v1/change-review-items')->assertUnauthorized();
+        $token = $this->token(['codex:change_review_items.read', 'codex:change_review_items.write']);
+        $item = $this->withToken($token)->getJson('/api/v1/change-review-items?limit=1&status=open')->assertOk()->assertJsonStructure(['data' => [['id', 'publisher_id', 'legal_act_id', 'changed_locations', 'status_label']], 'meta', 'links'])->json('data.0');
+        $this->assertArrayNotHasKey('checked_by_id', $item);
+        $this->withToken($token)->getJson("/api/v1/change-review-items?difference_id={$item['difference_id']}")->assertOk()->assertJsonPath('data.0.difference_id', $item['difference_id']);
+        $this->withToken($token)->getJson('/api/v1/change-review-items?status=erledigt')->assertUnprocessable();
+        $url = "/api/v1/change-review-items/{$item['id']}";
+        $etag = (string) $this->withToken($token)->getJson($url)->assertOk()->headers->get('ETag');
+
+        $this->withToken($token)->patchJson($url, ['status' => 'adapted'])->assertStatus(428);
+        $this->withToken($token)->patchJson($url, ['status' => 'adapted', 'publisher_id' => $item['publisher_id']], ['If-Match' => $etag])->assertUnprocessable();
+        $this->withToken($token)->patchJson($url, ['status' => 'erledigt'], ['If-Match' => $etag])->assertUnprocessable();
+        $new = $this->withToken($token)->patchJson($url, ['status' => 'adapted', 'note' => 'Beschluss 12'], ['If-Match' => $etag, 'Content-Type' => 'application/merge-patch+json'])
+            ->assertOk()->assertJsonPath('data.status', 'adapted')->assertJsonPath('data.note', 'Beschluss 12')->headers->get('ETag');
+        $this->assertNotSame($etag, $new);
+        $this->withToken($token)->patchJson($url, ['status' => 'open'], ['If-Match' => $etag])->assertStatus(412);
+        $this->withToken($token)->patchJson($url, ['status' => 'not_relevant'], ['If-Match' => $new])->assertOk()->assertJsonPath('data.note', 'Beschluss 12');
+        $this->withToken($token)->patchJson($url, ['status' => 'open'], ['If-Match' => '*'])->assertOk()->assertJsonPath('data.note', null)->assertJsonPath('data.checked_at', null);
+        $this->withToken($token)->getJson('/api/v1/change-review-items/gibt-es-nicht')->assertNotFound();
+        $this->withToken($this->token(['codex:change_review_items.read']))->patchJson($url, ['status' => 'adapted'], ['If-Match' => '*'])->assertForbidden();
+    }
+
+    public function test_relevanz_eines_pflichtdokuments_setzen(): void
+    {
+        $key = (string) DB::table('mandatory_documents')->where('content_status', 'published')->orderBy('position')->value('document_key');
+        $url = "/api/v1/publishers/ps-truellikon/mandatory-documents/{$key}/relevance";
+        $this->putJson($url, ['is_relevant' => true])->assertUnauthorized();
+        $this->withToken($this->token(['codex:content_imports.write']))->putJson($url, ['is_relevant' => true])->assertForbidden();
+        $token = $this->token(['codex:mandatory_document_assessments.write']);
+        $this->withToken($token)->putJson($url, ['is_relevant' => false])->assertUnprocessable();
+        $this->withToken($token)->putJson($url, ['is_relevant' => false, 'reason' => 'regulated_elsewhere', 'note' => 'Organisationsstatut'])
+            ->assertOk()->assertJsonPath('data.is_relevant', false)->assertJsonPath('data.reason', 'regulated_elsewhere')->assertJsonPath('data.reason_label', 'anderswo geregelt')->assertJsonMissingPath('data.decided_by_id');
+        $this->withToken($token)->putJson($url, ['is_relevant' => true])->assertOk()->assertJsonPath('data.is_relevant', true)->assertJsonPath('data.reason', null);
+        $this->withToken($token)->putJson(str_replace($key, 'gibt-es-nicht', $url), ['is_relevant' => true])->assertNotFound();
     }
 }

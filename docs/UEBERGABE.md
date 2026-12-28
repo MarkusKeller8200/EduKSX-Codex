@@ -12,7 +12,7 @@ Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem 
 
 - Die Umsetzung ist seit dem 23.12.2026 mit Pull Request #33 auf `main`.
 - «Einstellungen anwenden» läuft seit dem 23.12.2026 mit einem neuen `BLUEPRINT_ADMIN_TOKEN`, `ci` startet. Lokal prüfen:
-  `composer ci:check` (228 Tests, davon 2 übersprungen, ohne Tesseract 3), immer auch einmal in einem Lauf: Teilläufe zeigen nicht, wenn ein Test die
+  `composer ci:check` (243 Tests, davon 2 übersprungen, ohne Tesseract 3), immer auch einmal in einem Lauf: Teilläufe zeigen nicht, wenn ein Test die
   Datenbank für die folgenden leert. Tests mit Datenbank erben darum von `BestandTestCase`.
 - Lokaler Betrieb unter Windows: `codex.cmd` (#60) und `codex-aktualisieren.cmd` (#62), siehe README. Immer nur aus einem
   Verzeichnis starten. Compose-Projekt und Container heissen `eduksx-codex`; der erste Start kopiert die Daten der früheren
@@ -28,6 +28,7 @@ Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem 
 | #76, #77 | 0.5.0 | `triage` | Fragen mit KI: mit echten Anbietern prüfen; Anbieter festlegen und ins Konzept aufnehmen |
 | #78 bis #80 | 0.5.0 | `triage` | E-Mail echt prüfen und Mitteilungen einschalten, Löschfristen, Nutzungsbedingungen von Fedlex und ZH-Lex |
 | #98 | 0.5.0 | `_2 in Arbeit` | Pflichtkatalog und Muster mit denselben 59 Dokumenten |
+| #48 | 0.5.0 | `_2 in Arbeit` | API: Prüfaufträge lesen und ihren Stand setzen, Relevanz der Pflichtdokumente setzen |
 | #99 | 0.5.0 | `triage` | Anschreiben an die Kreissekundarschulen, stellt vorerst EduKSX-Registry vor |
 | #83, #84 | 0.5.0 | `triage` | #83 vorerst nicht, Entscheid 24.12.2026: Repository aufräumen (`__pycache__`, Renovate, #15 und #18); lokale Umstellung abschliessen, Sicherungen entfernen |
 | #89, #91 | 0.5.0 | `triage` | Ident, Entra ID und Google; Hosting, Registry und Sicherung |

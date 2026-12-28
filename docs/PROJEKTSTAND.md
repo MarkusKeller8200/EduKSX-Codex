@@ -34,7 +34,7 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 | Aufnahme über E-Mail sowie direkte Anbindung an OneDrive und Dropbox (#45); über einen abgeglichenen Ordner geht es schon | Zurückgestellt, Entscheid 28.12.2026 |
 | Ereignisse an andere Module (#46) | Zurückgestellt, Entscheid 28.12.2026: Die Module fragen Änderungen ab |
 | Mustersystematik für politische Gemeinden (#47) | Zurückgestellt, Entscheid 28.12.2026: vorerst nur Schulgemeinden |
-| Schreibende API für einzelne Datensätze (#48) | Offen, Bedarf zu klären |
+| Schreibende API (#48): Prüfaufträge und Relevanz der Pflichtdokumente; mehr ist zurückgestellt | In Arbeit |
 | Anschreiben der 25 Kreissekundarschulen (#99): stellt vorerst EduKSX-Registry vor, Text entworfen | In Arbeit |
 | Funktionsadressen von fünf Kreissekundarschulen prüfen (#71) | Offen, wartet auf Freigabe |
 | Pflichtkatalog und Mustersystematik mit denselben 59 Dokumenten (#98) | In Arbeit |
@@ -55,4 +55,4 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 - **Datenbank:** PostgreSQL in allen Umgebungen, Schema `codex`, SQL in `database/schema`, Bestand in `database/bestand`.
 - **Neue Spalte:** immer auch in `app/Support/Datenklassen.php` eintragen, sonst scheitert der Konformitätstest.
 - **Rechte:** [ROLLEN-RECHTE.md](ROLLEN-RECHTE.md), erzeugt mit `php artisan eduksx:rollen-rechte`.
-- **Prüfen:** `composer ci:check` (228 Tests, davon 2 übersprungen, rund eine Minute)
+- **Prüfen:** `composer ci:check` (243 Tests, davon 2 übersprungen, rund eine Minute)
