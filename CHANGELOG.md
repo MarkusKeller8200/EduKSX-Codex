@@ -15,6 +15,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   «keine Relevanz» mit Grund festhalten. Neu ist das Recht `codex:mandatory_document_assessments.write`; `codex:change_review_items.read` und
   `codex:change_review_items.write` gelten jetzt auch für Prüfaufträge.
 
+- **Fertiges Image auf ghcr.io (#114):** Jeder Stand auf `main` mit grüner CI kommt als signiertes Image mit Herkunftsnachweis in die
+  Registry von GitHub. Eine Version setzt die Tags für Test und Produktion, `test-freigeben` nur den Tag für Test. Tag und Release
+  entstehen erst, wenn das Image veröffentlicht ist.
+
 ### Geändert
 
 - **Weiterleitung alter Prototyp-Adressen (#59):** Sie läuft über den Verlauf des Browsers und kann damit nur auf Codex selbst

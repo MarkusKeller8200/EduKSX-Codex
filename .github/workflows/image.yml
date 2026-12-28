@@ -1,6 +1,10 @@
 name: image
 
-# Image bauen und mit PostgreSQL starten, aber nicht veröffentlichen: Betrieb und Registry sind noch nicht entschieden.
+# Image bauen und mit PostgreSQL starten. Auf main danach veröffentlichen und signieren (#114, docs/BETRIEB.md):
+#   jeder geprüfte Stand  → ghcr.io/markuskeller8200/eduksx-codex:main und :main-<sha>
+#   Vorabversion X.Y.Z-…  → zusätzlich :X.Y.Z-… und :test
+#   Version X.Y.Z         → zusätzlich :X.Y.Z, :stable (Produktion) und :test; so liegt test nie hinter der Produktion
+# Ausgerollt wird hier nichts. Ein Pull Request baut und prüft nur, mit reinen Leserechten.
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
@@ -27,14 +31,167 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      # Nur main füllt den Zwischenspeicher; «veroeffentlichen» baut daraus dieselben Schichten, die hier geprüft werden
       - name: Image bauen
-        run: docker compose -f docker/compose.yaml build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          load: true
+          tags: eduksx-codex:lokal
+          cache-from: type=gha
+          cache-to: ${{ github.ref == 'refs/heads/main' && 'type=gha,mode=max' || '' }}
 
       - name: Image starten und prüfen
         run: |
-          docker compose -f docker/compose.yaml up -d --wait --wait-timeout 240 || { docker compose -f docker/compose.yaml logs; exit 1; }
+          docker compose -f docker/compose.yaml up -d --no-build --wait --wait-timeout 240 || { docker compose -f docker/compose.yaml logs; exit 1; }
           curl -sSf http://127.0.0.1:8080/health
           curl -sSf -o /dev/null http://127.0.0.1:8080/
           docker compose -f docker/compose.yaml exec -T app php -r 'require "vendor/autoload.php"; exit(str_contains(App\Sammlung\PdfText::extract(file_get_contents("public/quellen/leitfaden_systematische_rechtssammlung.pdf"))["markdown"] ?? "", "## 9. Vorgeschlagene Systematik") ? 0 : 1);'
           docker compose -f docker/compose.yaml exec -T zeitplan runuser -u www-data -- php artisan codex:loeschfristen | grep Probelauf
           docker compose -f docker/compose.yaml ps zeitplan --format '{{.State}}' | grep running
+
+  veroeffentlichen:
+    needs: image
+    if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read # Ergebnis von «ci» für denselben Commit
+      issues: read # Meilensteine für die DEV-Version (release.py build-info)
+      packages: write
+      id-token: write # cosign ohne Schlüssel (GitHub OIDC)
+      attestations: write
+    steps:
+      - name: Grüne CI für diesen Commit abwarten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 1 180); do
+            lauf=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&branch=main&per_page=1" \
+              --jq '.workflow_runs[0] | select(.) | "\(.status) \(.conclusion) \(.html_url)"')
+            read -r status ergebnis adresse <<< "$lauf"
+            if [ "$status" = "completed" ]; then
+              echo "ci: $ergebnis ($adresse)"
+              [ "$ergebnis" = "success" ] && exit 0
+              echo "::error title=ci nicht grün::$adresse – das Image wird nicht veröffentlicht"
+              exit 1
+            fi
+            sleep 10
+          done
+          echo "::error title=ci::nach 30 Minuten kein Ergebnis – das Image wird nicht veröffentlicht"
+          exit 1
+
+      - name: Quellcode
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # Versions-Tags
+
+      - name: Tags und Version bestimmen
+        id: meta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/eduksx-codex"
+          sha="${GITHUB_SHA::7}"
+          version="$(tr -d '[:space:]' < VERSION)"
+          tags="$image:main,$image:main-$sha"
+          stufe=dev
+          # Eine Version ist neu, solange es ihren Tag nicht gibt; release.yml legt ihn erst nach diesem Workflow an.
+          # Steht er schon auf diesem Commit (Lauf wiederholt), gilt dasselbe.
+          tag_commit="$(git rev-parse -q --verify "refs/tags/v$version^{commit}" || true)"
+          if [ -z "$tag_commit" ] || [ "$tag_commit" = "$GITHUB_SHA" ]; then
+            tags="$tags,$image:$version,$image:test"
+            case "$version" in
+              *-rc*) stufe=rc ;;
+              *-*) stufe=beta ;;
+              *)
+                stufe=stabil
+                tags="$tags,$image:stable"
+                # Kein :stable ohne erfüllte Release-Regel, sonst wäre die Produktion weiter als das Release
+                [ -n "$tag_commit" ] || python3 .github/blueprint/release.py regel-pruefen "$version"
+                ;;
+            esac
+          fi
+          {
+            echo "image=$image"
+            echo "tags=$tags"
+            echo "version=$version"
+            echo "date=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "describe=$(git describe --tags --always)"
+            # Die Stufe setzt jede Umgebung selbst (APP_STUFE), weil test dasselbe Image bekommt
+            python3 .github/blueprint/release.py build-info --stufe "$stufe" | grep -E '^APP_(VERSION|COMMIT)='
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Anmelden bei ghcr.io
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Bauen und hochladen
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64
+          tags: ${{ steps.meta.outputs.tags }}
+          build-args: |
+            CODEX_BUILD=${{ github.sha }}
+            CODEX_BUILD_DATE=${{ steps.meta.outputs.date }}
+            CODEX_BUILD_DESCRIBE=${{ steps.meta.outputs.describe }}
+            APP_VERSION=${{ steps.meta.outputs.APP_VERSION }}
+            APP_COMMIT=${{ steps.meta.outputs.APP_COMMIT }}
+          labels: |
+            org.opencontainers.image.title=EduKSX-Codex
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.meta.outputs.version }}
+            org.opencontainers.image.licenses=AGPL-3.0-or-later
+          sbom: true
+          provenance: mode=max
+          cache-from: type=gha
+
+      # Signatur und Herkunftsnachweis hängen am Digest und gelten damit für jeden Tag, der darauf zeigt
+      - name: cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Signieren
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          IMAGE: ${{ steps.meta.outputs.image }}
+        run: cosign sign --yes "$IMAGE@$DIGEST"
+
+      - name: Herkunftsnachweis
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-name: ${{ steps.meta.outputs.image }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+
+      - name: Signatur prüfen und zusammenfassen
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          IMAGE: ${{ steps.meta.outputs.image }}
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          identitaet="https://github.com/$GITHUB_WORKFLOW_REF"
+          cosign verify "$IMAGE@$DIGEST" --certificate-identity "$identitaet" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com > /dev/null
+          {
+            echo "### Image"
+            echo
+            echo "- Digest: \`$IMAGE@$DIGEST\`"
+            echo "- Tags: \`${TAGS//,/\`, \`}\`"
+            echo "- Signatur geprüft: \`$identitaet\`"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -34,12 +34,12 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 | Aufnahme über E-Mail sowie direkte Anbindung an OneDrive und Dropbox (#45); über einen abgeglichenen Ordner geht es schon | Zurückgestellt, Entscheid 28.12.2026 |
 | Ereignisse an andere Module (#46) | Zurückgestellt, Entscheid 28.12.2026: Die Module fragen Änderungen ab |
 | Mustersystematik für politische Gemeinden (#47) | Zurückgestellt, Entscheid 28.12.2026: vorerst nur Schulgemeinden |
-| Schreibende API (#48): Prüfaufträge und Relevanz der Pflichtdokumente; mehr ist zurückgestellt | In Arbeit |
+| Schreibende API (#48): Prüfaufträge und Relevanz der Pflichtdokumente; mehr ist zurückgestellt | Im Test |
 | Anschreiben der 25 Kreissekundarschulen (#99): stellt vorerst EduKSX-Registry vor, Text entworfen | In Arbeit |
 | Funktionsadressen von fünf Kreissekundarschulen prüfen (#71) | Offen, wartet auf Freigabe |
-| Pflichtkatalog und Mustersystematik mit denselben 59 Dokumenten (#98) | In Arbeit |
+| Pflichtkatalog und Mustersystematik mit denselben 59 Dokumenten (#98) | Im Test |
 | Anbindung an EduKSX-Ident, Entra ID und Google (CX2, #89) | Zurückgestellt bis zum Echtbetrieb, Entscheid 28.12.2026 |
-| Hosting, Registry für das Image, Sicherung und Wiederherstellung (#91): bestehender Produktionsserver der Plattform, entschieden 28.12.2026, siehe [BETRIEB.md](BETRIEB.md); Image #114 | In Arbeit |
+| Hosting, Registry für das Image, Sicherung und Wiederherstellung (#91): bestehender Produktionsserver der Plattform, entschieden 28.12.2026, siehe [BETRIEB.md](BETRIEB.md); signiertes Image auf ghcr.io (#114), zuerst auf dem Testserver | In Arbeit |
 | Lücken aus dem Abgleich mit der Architektur (#3): Archivangebot #108, Endtest #109, Testabdeckung #110, Nachweis ISMS #111, Pflichtseiten #112, Unterschriften #113 | Offen |
 | Von aussen zu prüfen: Fedlex, ZH-Lex, swisstopo und PDF der Gemeinden | Erledigt 🟢 (23.12.2026, #55) |
 | Von aussen zu prüfen: Versand von E-Mail (#78), KI-Anbieter (#76) | Offen |
