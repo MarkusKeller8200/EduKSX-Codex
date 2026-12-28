@@ -33,7 +33,7 @@ Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem 
 | #3 | 0.2.0 | `triage` | Abgleich mit EduKSX-Architektur 0.4.0; beschreibt den Stand vor dem Laravel-Gerüst, neu zu beurteilen |
 | #8, #9 | 0.2.0 | `triage` | Datenschutz-Folgenabschätzung bzw. Vorabkontrolle, Konformität mit dem Blueprint |
 | #56 | 0.2.0 | ohne Status-Label | Fremdkomponenten: Änderungen prüfen (automatisch angelegt) |
-| #59 | 0.2.0 | `triage` | Meldung von CodeQL, als Fehlalarm beurteilt |
+| #59 | 0.2.0 | `_2 in Arbeit` | Meldung von CodeQL, Weiterleitung umgeschrieben (#106) |
 | #104 | 0.2.0 | `triage` | Nachprüfung zu 0.1.0: echter Scan, Zürcher Erlasse, Stoppen des Zeitplans |
 
 Schliessen erst mit abgehakter Testliste.
@@ -42,17 +42,18 @@ Schliessen erst mit abgehakter Testliste.
 
 | Punkt | Vorschlag, so umgesetzt | Status |
 | --- | --- | --- |
-| Löschfristen (`docs/DATENSCHUTZ.md` §2, #79) | 12 und 24 Monate, ausgeschaltet | Offen |
+| Löschfristen (`docs/DATENSCHUTZ.md` §2, #79) | **Entschieden 28.12.2026:** 12 und 24 Monate gelten; einschalten erst, wenn Projektverantwortliche:r die Vorschau geprüft hat | In Arbeit |
 | Mitteilungen einschalten (#78) | erst nach Prüfung der Adressen in der Vorschau, ausgeschaltet | Offen |
 | Maschinelle Vorschläge der Normenhierarchie öffentlich zeigen | **Entschieden 24.12.2026:** erst nach Bestätigung; umgesetzt mit #67 | Erledigt 🟢 |
 | Texterkennung (#90) | Tesseract auf dem eigenen Server; ohne Rückfrage gewählt, änderbar | Offen |
 | Pflichtkatalog um 14 Dokumente ergänzen (#98) | Paket `database/data/pflichtkatalog-ergaenzung.json` einlesen und freigeben | Offen |
 | Fünf reservierte Nummern ohne Dokument (#98): 110.1.1, 120.1.1, 150.1, 300.1.1, 510.1 | reserviert lassen | Offen |
 | Anschreiben der Kreissekundarschulen (#99) | Zweck und Text festlegen | Offen |
-| Nutzungsbedingungen von Fedlex und ZH-Lex (CDX-P-01, #80) | vor dem ersten Lauf prüfen, sonst Nachführung ausschalten | Offen |
-| Fragen mit KI (#54, #77): Anbieter in den USA zulassen? | Infomaniak (Schweiz) steht zuoberst, Mistral, Anthropic und OpenAI sind wählbar; einschränken in `config/ki.php` | Offen |
+| Nutzungsbedingungen von Fedlex und ZH-Lex (CDX-P-01, #80) | **Entschieden 28.12.2026:** läuft weiter; Anfrage an zhweb@zh.ch entworfen, Projektverantwortliche:r verschickt sie. Die [Nutzungshinweise](https://www.zh.ch/de/nutzungshinweise.html) nehmen Gesetzestexte vom Schutz aus, sagen aber nichts zum automatischen Abruf; Lizenz von Fedlex noch zu klären | In Arbeit |
+| Fragen mit KI (#54, #77): Anbieter in den USA zulassen? | **Entschieden 28.12.2026:** alle vier Anbieter bleiben zugelassen | Erledigt 🟢 |
 | Fragen mit KI (#54, #77) im Konzept der Architektur nachtragen | eigener Schlüssel je Person statt eines Zugangs der Plattform | Offen |
-| Meldung von CodeQL (Stufe mittel, #59) | als Fehlalarm beurteilt, nicht geschlossen | Offen |
+| Meldung von CodeQL (Stufe mittel, #59) | **Entschieden 28.12.2026:** Code umschreiben statt schliessen, siehe #106 | In Arbeit |
+| Hosting (#91) | **Entschieden 28.12.2026:** Infomaniak VPS Lite; Ablage des Images, Sicherung und Bestellung offen | In Arbeit |
 
 **Hinweise für die Arbeit**
 
@@ -84,6 +85,12 @@ Schliessen erst mit abgehakter Testliste.
 
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-28 – Offene Entscheide
+
+- Auftrag: offene Fragen und Entscheide mit Karten abfragen. Entschieden: #59, #77, #79, #80, #91 (Tabelle oben).
+- Im Hosting-Vergleich standen cloudscale.ch und Exoscale; Preise von Infomaniak stammen von einer Vergleichsseite und sind vor der
+  Bestellung zu prüfen.
 
 ### Sitzung 2026-12-28 – Version 0.1.0
 

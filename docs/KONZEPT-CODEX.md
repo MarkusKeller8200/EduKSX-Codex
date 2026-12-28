@@ -207,7 +207,7 @@ und Publikation wird protokolliert und lässt sich zurücknehmen.
 | CX25 | Gemeindearten | PG, EG, EG-P, EG-S, SG und KSG mit Stufe; Sekundarschule Bülach ist eine Kreissekundarschule (KSG-S); Liste in §1.1 | BESCHLOSSEN 22.11.2026 |
 | CX26 | Beta mit den Verwaltungen | jede Verwaltung erhält beim offiziellen Beta-Release einmalig einen PIN und kann ihre Angaben richtigstellen | BESCHLOSSEN 22.11.2026 |
 | CX27 | Privatschulen | ausgeblendet, werden voraussichtlich später entfernt | BESCHLOSSEN 22.11.2026 |
-| CX28 | Fragen mit KI | nur mit dem eigenen Schlüssel der Person, kein Schlüssel der Plattform; Fragen werden nicht gespeichert | BESCHLOSSEN 23.12.2026; Anbieter in den USA OFFEN |
+| CX28 | Fragen mit KI | nur mit dem eigenen Schlüssel der Person, kein Schlüssel der Plattform; Fragen werden nicht gespeichert | BESCHLOSSEN 23.12.2026; alle vier Anbieter zugelassen, auch USA, BESCHLOSSEN 28.12.2026 (#77) |
 | CX29 | Gemeindeeigene Erlasse und Merkblätter für andere Module | Codex führt Erlasse und Fassungen, EduKSX-Flow verweist nur mit Stelle und geprüfter Fassung | BESCHLOSSEN 10.12.2026 (Flow E20, E24) |
 | CX30 | Fassungen und Datum | alte Fassungen bleiben, Spalten «Veröffentlicht» und «Version»; fehlt ein Datum, gilt das der Datei mit Vermerk «aus Datei» | BESCHLOSSEN 20.11.2026 |
 

@@ -39,7 +39,7 @@ Die Ansichten zeigen dieselben Daten wie der Prototyp; das prüft `tests/Feature
 | Funktionsadressen von fünf Kreissekundarschulen prüfen (#71) | Offen, wartet auf Freigabe |
 | Die 14 ergänzten Dokumente in den Pflichtkatalog übernehmen (#66): `database/data/pflichtkatalog-ergaenzung.json` unter Redaktion › Import und Export einlesen und freigeben (#98) | Offen |
 | Anbindung an EduKSX-Ident, Entra ID und Google (CX2, #89) | Offen |
-| Hosting, Registry für das Image, Sicherung und Wiederherstellung (#91) | Offen |
+| Hosting, Registry für das Image, Sicherung und Wiederherstellung (#91): Infomaniak VPS Lite entschieden 28.12.2026, Rest offen | Offen |
 | Von aussen zu prüfen: Fedlex, ZH-Lex, swisstopo und PDF der Gemeinden | Erledigt 🟢 (23.12.2026, #55) |
 | Von aussen zu prüfen: Versand von E-Mail (#78), KI-Anbieter (#76) | Offen |
 

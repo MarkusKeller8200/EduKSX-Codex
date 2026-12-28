@@ -29,22 +29,22 @@ selbst ist öffentlich. Alles liegt in PostgreSQL und im Dateispeicher der Insta
 
 ## 2. Aufbewahrung und Löschung
 
-**Status: OFFEN** (umgesetzt und ausgeschaltet; die Fristen sind ein Vorschlag und fachlich zu bestätigen)
+**Status: BESCHLOSSEN** 28.12.2026 (Fristen gelten, #79). Noch ausgeschaltet: Projektverantwortliche:r prüft zuerst die Vorschau.
 
 Der tägliche Lauf `codex:loeschfristen` löscht erst, wenn die Administration ihn unter «Betrieb» einschaltet. Bis dahin
 zeigt er nur, was er löschen würde. Die Fristen mit * sind dort einstellbar.
 
-| Daten | Frist (Vorschlag) | Was geschieht | Status |
+| Daten | Frist | Was geschieht | Status |
 | --- | --- | --- | --- |
-| Gesperrte Konten | 12 Monate nach der Sperre * | Konto, Passkeys, Sitzungen und Zuteilungen gelöscht; im Verlauf «gelöschtes Konto» | Offen |
-| Einladungen zu Konten, Links für Passwörter | 30 Tage, 1 Tag | gelöscht | Offen |
-| Korrekturen aus «Angaben prüfen» | 12 Monate nach dem Ende der Kampagne * | entschiedene gelöscht, unerledigte bleiben | Offen |
-| Adressen in Einladungen «Angaben prüfen» | 12 Monate nach dem Ende der Kampagne * | Adresse entfernt, Status bleibt für die Auswertung | Offen |
-| Inhalt alter Lieferungen | 24 Monate * | Inhalt entfernt, Protokoll und Herkunft bleiben (CDX-F-24) | Offen |
-| Erledigtes im Eingangskorb | 30 Tage | Eintrag gelöscht; Erlass, Fassung und Datei bleiben | Offen |
-| Verlauf zu Konten, Korrekturen, Empfängern | 12 Monate * | gelöscht | Offen |
-| Verlauf der Inhalte | 12 Monate * | Name entfernt, die Änderung selbst bleibt nachvollziehbar | Offen |
-| Verlauf der Dienstkonten | 12 Monate * | gelöscht | Offen |
+| Gesperrte Konten | 12 Monate nach der Sperre * | Konto, Passkeys, Sitzungen und Zuteilungen gelöscht; im Verlauf «gelöschtes Konto» | Beschlossen, ausgeschaltet |
+| Einladungen zu Konten, Links für Passwörter | 30 Tage, 1 Tag | gelöscht | Beschlossen, ausgeschaltet |
+| Korrekturen aus «Angaben prüfen» | 12 Monate nach dem Ende der Kampagne * | entschiedene gelöscht, unerledigte bleiben | Beschlossen, ausgeschaltet |
+| Adressen in Einladungen «Angaben prüfen» | 12 Monate nach dem Ende der Kampagne * | Adresse entfernt, Status bleibt für die Auswertung | Beschlossen, ausgeschaltet |
+| Inhalt alter Lieferungen | 24 Monate * | Inhalt entfernt, Protokoll und Herkunft bleiben (CDX-F-24) | Beschlossen, ausgeschaltet |
+| Erledigtes im Eingangskorb | 30 Tage | Eintrag gelöscht; Erlass, Fassung und Datei bleiben | Beschlossen, ausgeschaltet |
+| Verlauf zu Konten, Korrekturen, Empfängern | 12 Monate * | gelöscht | Beschlossen, ausgeschaltet |
+| Verlauf der Inhalte | 12 Monate * | Name entfernt, die Änderung selbst bleibt nachvollziehbar | Beschlossen, ausgeschaltet |
+| Verlauf der Dienstkonten | 12 Monate * | gelöscht | Beschlossen, ausgeschaltet |
 | Sicherheitsprotokoll, Mail-Protokoll | nach Vorgabe von `eduksx/core` | räumt der Core selbst auf, unabhängig vom Schalter | Erledigt |
 
 Ein PIN verfällt mit dem Ende der Kampagne. Alle Läufe brauchen den Dienst «zeitplan» (`docker/compose.yaml`).
@@ -72,7 +72,7 @@ Fehlversuchen, Sicherheitsprotokoll. Notfallzugriff und regelmässige Kontrolle 
 Stand der Umsetzung: Karten laden Kacheln direkt von `wmts.geo.admin.ch` (swisstopo erhält die IP-Adresse der
 Besucher:innen). Die PDF-Vorschau ruft die Website der Gemeinde vom Server ab, ohne Angaben zur Person. «Original und
 Nachbau» zeigt die Website der Gemeinde im Rahmen. Schriften liegen auf der eigenen Instanz. Über den MCP-Server (`/mcp`, abschaltbar) fragen KI-Assistenten der Nutzer:innen öffentliche Daten ab;
-für deren Anbieter ist die Person verantwortlich, die den Assistenten verwendet. Eingaben werden nicht protokolliert. Hosting und E-Mail-Dienst sind noch zu bestimmen.
+für deren Anbieter ist die Person verantwortlich, die den Assistenten verwendet. Eingaben werden nicht protokolliert. Hosting: Infomaniak (Schweiz), Entscheid 28.12.2026 (#91), noch nicht bestellt. Der E-Mail-Dienst ist noch zu bestimmen.
 
 - Welche externen Dienste (Hosting, E-Mail, Analyse, Bibliotheken mit Netzwerkzugriff) erhalten Daten?
 - KI-Dienste: Werden Personendaten an KI-Dienste übermittelt? Wenn ja, mit welcher Rechtsgrundlage und welchem Vertrag
@@ -93,8 +93,8 @@ neuen Fassungen. Übertragen werden nur Fundstellen von Bundes- und Kantonsrecht
 - Prompt, Antwort und Schlüssel werden weder gespeichert noch protokolliert; im Protokoll stehen Anbieter und Statuscode.
 - Der Schlüssel liegt verschlüsselt (`APP_KEY`) im Konto oder in der Sitzung und lässt sich auch bei
   ausgeschalteter Funktion entfernen (Konto). Abschalten: Administration › Betrieb.
-- **OFFEN:** Ob eine Stelle Anbieter in den USA zulässt, entscheidet sie selbst; die Auswahl liesse sich in `config/ki.php`
-  einschränken.
+- **BESCHLOSSEN 28.12.2026 (#77):** Alle vier Anbieter bleiben zugelassen, auch die in den USA. Eine Stelle kann die Auswahl
+  in `config/ki.php` einschränken. Die Vorabkontrolle (#8) ist weiterhin offen.
 
 ## 5. Backups und Wiederherstellung
 
@@ -119,4 +119,7 @@ Stand der Umsetzung: Hinweise unter `/datenschutz`. Auskunft: «Meine Daten» im
 
 | Datum | Punkt | Entscheid | Quelle |
 | ----- | ----- | --------- | ------ |
-|       |       |           |        |
+| 28.12.2026 | Löschfristen (§2) | 12 und 24 Monate gelten; einschalten erst nach Prüfung der Vorschau | #79 |
+| 28.12.2026 | KI-Anbieter (§4) | Infomaniak, Mistral, Anthropic und OpenAI bleiben zugelassen | #77 |
+| 28.12.2026 | Nachführung (§4) | läuft weiter; Anfrage an den Kanton zum automatischen Abruf | #80 |
+| 28.12.2026 | Hosting (§4) | Server bei Infomaniak (VPS Lite), eigene Sicherung nötig | #91 |
