@@ -1,6 +1,6 @@
 {
     "format_version": "1.0",
-    "research_note": "14 Dokumente aus dem Konzept Nummerierung, die im Pflichtkatalog fehlen (#66). Pflichtstufen und Typen sind Vorschläge und fachlich zu prüfen.",
+    "research_note": "19 Dokumente aus dem Konzept Nummerierung, die im übernommenen Pflichtkatalog fehlen (#66, #98): 14 aus dem Abschnitt «Ergänzung», 5 aus dem Nummernplan. Pflichtstufen und Typen sind Vorschläge und fachlich zu prüfen.",
     "mandatory_documents": [
         {
             "document_key": "p41",
@@ -11,7 +11,8 @@
             "document_class": "A/B",
             "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
             "match_pattern": "urlaub",
-            "remark": "Personalrecht. Belege: Meilen. Einstufung zu prüfen"
+            "remark": "Personalrecht. Belege: Meilen. Einstufung zu prüfen",
+            "exclusion_pattern": "schueler|absenz|jokertag"
         },
         {
             "document_key": "p42",
@@ -100,7 +101,8 @@
             "document_class": "A/B",
             "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
             "match_pattern": "bibliothek|mediothek",
-            "remark": "Leitfaden Anhang 2. Belege: Winkel, Meilen, Fehraltorf. Einstufung zu prüfen"
+            "remark": "Leitfaden Anhang 2. Belege: Winkel, Meilen, Fehraltorf. Einstufung zu prüfen",
+            "exclusion_pattern": "kredit"
         },
         {
             "document_key": "p50",
@@ -156,6 +158,64 @@
             "source": "Konzept Nummerierung, Abschnitt «Ergänzung» (Abgleich vom 04.12.2026)",
             "match_pattern": "rechnungsvisum|visum|visier",
             "remark": "Finanzkompetenzen. Belege: SKM. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p55",
+            "category_number": 1,
+            "document": "Entschädigungsreglement (Ansätze, Ausführung)",
+            "obligation": "B",
+            "intake": "Ja",
+            "document_class": "A",
+            "source": "Konzept Nummerierung, Nummernplan (Entscheid vom 28.12.2026)",
+            "match_pattern": "entschaedigungsreglement|(vollzieh|vollzug|ausfuehrung|ansaetze|anpassung).*entschaedigung|entschaedigung.*(vollzieh|vollzug|ausfuehrung|ansaetze|anpassung)",
+            "remark": "Ausführung zur Entschädigungsverordnung. Einstufung zu prüfen",
+            "exclusion_pattern": "feuerwehr|naturschutz|zweckverband|zivilschutz|seerettung|kata stab|spesen"
+        },
+        {
+            "document_key": "p56",
+            "category_number": 2,
+            "document": "Vollziehungsbestimmungen zur Personalverordnung",
+            "obligation": "O",
+            "intake": "Ja",
+            "document_class": "A",
+            "source": "Konzept Nummerierung, Nummernplan (Entscheid vom 28.12.2026)",
+            "match_pattern": "(vollzieh|vollzug|ausfuehrung).*(personalverordnung|personalreglement|anstellung)|(personalverordnung|personalreglement|anstellung).*(vollzieh|vollzug|ausfuehrung)",
+            "remark": "Ausführung zur Personalverordnung. Einstufung zu prüfen"
+        },
+        {
+            "document_key": "p57",
+            "category_number": 1,
+            "document": "Anschluss- und Zusammenarbeitsverträge, Zweckverbandsstatuten",
+            "obligation": "B",
+            "intake": "Ja",
+            "document_class": "A",
+            "source": "Konzept Nummerierung, Nummernplan (Entscheid vom 28.12.2026)",
+            "match_pattern": "anschluss und zusammenarbeitsvertr|(anschluss|zusammenarbeit|zweckverb).*(schul|sonderpaedagog|logopaed|psychomotor|tagesstruktur)|(schul|sonderpaedagog|logopaed|psychomotor|tagesstruktur).*(anschluss|zusammenarbeit|zweckverb)",
+            "remark": "Leitfaden Rz. 6; je Vertrag eine Nummer. Nur Verträge mit Bezug zur Schule. Einstufung zu prüfen",
+            "exclusion_pattern": "schulpsycholog|schulgeld|auswaertig|feuerwehr|gebuehr"
+        },
+        {
+            "document_key": "p58",
+            "category_number": 3,
+            "document": "Betreuungstarif",
+            "obligation": "B",
+            "intake": "Ja, soweit rechtsetzend",
+            "document_class": "A/B",
+            "source": "Konzept Nummerierung, Nummernplan (Entscheid vom 28.12.2026)",
+            "match_pattern": "(betreuung|tagesstruktur|hort|mittagstisch).*(tarif|taxe)|(tarif|taxe).*(betreuung|tagesstruktur|hort|mittagstisch)",
+            "remark": "Tarif zum Tagesstrukturreglement. Einstufung zu prüfen",
+            "exclusion_pattern": "alters|spitex|pflege"
+        },
+        {
+            "document_key": "p59",
+            "category_number": 2,
+            "document": "Erlass über die Haushaltführung",
+            "obligation": "B",
+            "intake": "Ja",
+            "document_class": "A",
+            "source": "Konzept Nummerierung, Nummernplan (Entscheid vom 28.12.2026)",
+            "match_pattern": "haushaltf|haushaltsf|globalbudget",
+            "remark": "Generell-abstrakter Erlass, z. B. Globalbudget; Leitfaden Rz. 8. Einstufung zu prüfen"
         }
     ]
 }

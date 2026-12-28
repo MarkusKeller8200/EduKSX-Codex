@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Bestand\Ergaenzung;
 use App\Bestand\Quelle;
 use App\Support\Bereiche;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\BestandTestCase;
 
@@ -20,6 +22,9 @@ class ParitaetTest extends BestandTestCase
     {
         parent::setUp();
         $this->travelTo('2026-11-22 12:00:00');
+        // Der Prototyp kannte die Dokumente aus #98 noch nicht
+        DB::table('mandatory_documents')->whereIn('document_key', Ergaenzung::keys())->delete();
+        Bereiche::flush();
     }
 
     /** @return array<string, array{string, string}> */

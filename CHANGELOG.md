@@ -6,6 +6,15 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ## [Unveröffentlicht]
 
+### Neu
+
+- **Pflichtkatalog und Mustersystematik mit denselben 59 Dokumenten (#98):** Im Pflichtkatalog stehen 19 weitere Dokumente, zum Beispiel
+  Schulzahnpflege, Musikschule und Schulweg. Das Muster hat fünf neue Einträge: 110.1.1, 120.1.1, 150.1, 300.1.1 und 510.1. Pflichtstufen und
+  Typen sind Vorschläge und fachlich zu prüfen. Was die Redaktion schon erfasst hat, bleibt. **Vor dem Update:** eine Migration.
+- **API: Prüfaufträge und Relevanz der Pflichtdokumente (#48):** Ein Dienstkonto kann Prüfaufträge lesen, ihren Stand setzen und je Organisation
+  «keine Relevanz» mit Grund festhalten. Neu ist das Recht `codex:mandatory_document_assessments.write`; `codex:change_review_items.read` und
+  `codex:change_review_items.write` gelten jetzt auch für Prüfaufträge.
+
 ### Geändert
 
 - **Weiterleitung alter Prototyp-Adressen (#59):** Sie läuft über den Verlauf des Browsers und kann damit nur auf Codex selbst

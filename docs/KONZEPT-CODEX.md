@@ -45,7 +45,7 @@ Ein Zweckverband ist keine Gemeinde und erscheint nicht als Schulgemeinde.
 
 **Anschreiben (Status: Offen):** Für das Anschreiben aller 25 Kreissekundarschulen liegt eine Kontaktliste aus dem
 Schulverzeichnis der Bildungsdirektion vor (Funktionsadressen, keine Personendaten). Eine Kampagne «Angaben prüfen»
-für eine Auswahl von Schulträgern gibt es (Im Test, #70); Zweck und Text des Anschreibens sind offen (#99), auffällige Adressen stehen in #71.
+für eine Auswahl von Schulträgern gibt es (Im Test, #70); das Anschreiben stellt vorerst EduKSX-Registry vor (Entscheid 28.12.2026, #99), «Angaben prüfen» folgt später. Auffällige Adressen stehen in #71.
 
 **Nichtziele:** keine Unterschriften (→ `sign`), keine allgemeine Dokumentablage (→ `intranet`), keine
 Vernehmlassungs- oder Genehmigungsabläufe (→ `flow`).
@@ -222,7 +222,7 @@ Umgesetzt ist der Prototyp «Rechtssammlung» 0.41.4; alles steht im Beta-Test (
 | Bundes- und Kantonsrecht | Fassungen aus Fedlex und ZH-Lex mit Text und farbigen Unterschieden je Paragraf | Im Test |
 | Normenhierarchien | Themen in neun Gruppen (Schule, Kinder, Eltern, Personal, Unterricht, Behörden & Organisation, Finanzen & Beschaffung, Information & ICT, Infrastruktur & Sicherheit), jede Verbindung mit Belegstelle | Im Test |
 | Elternwegweiser, Praxisthemen | 13 Elternfragen und fünf Themen für Schulleitungen mit Rechtsstellen und Hinweisen | Im Test |
-| Pflichtkatalog | 40 Dokumente einer Schulgemeinde mit Pflichtstufe P/B/O und Typ A/B/C, «keine Relevanz» je Organisation | Im Test; fachlich ZU PRÜFEN |
+| Pflichtkatalog | 59 Dokumente einer Schulgemeinde (40 aus dem Prototyp, 19 ergänzt mit #98) mit Pflichtstufe P/B/O und Typ A/B/C, «keine Relevanz» je Organisation | Im Test; fachlich ZU PRÜFEN |
 | Rechtsänderungen | Prüfaufträge bei neuer Fassung mit fünf Zuständen, Mitteilungen | Im Test |
 | Angaben prüfen | PIN je Schulträger, Korrekturen, Entscheid der Redaktion | Im Test |
 
@@ -271,7 +271,7 @@ Aus dem Pflichtenheft des Prototyps, mit dem Stand im Repo vom 23.12.2026. «Im 
 | CDX-F-24 | Nachvollziehbarkeit: jeder Importlauf mit Herkunft (API, CSV, Excel, KI-Recherche), Recherchevermerk, Quellen, Prüfsumme der Datei und Protokoll je Datensatz; Datensätze verweisen auf den letzten Importlauf. | MUSS | – | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31)) |
 | CDX-F-25 | KI-gestützte Aktualisierung nach der Anweisung [`KI-RECHERCHE.md`](https://github.com/MarkusKeller8200/EduKSX-Prototyp/blob/68d93d22215ca56be4c53d2a5ce634650fb8dbab/docs/umsetzung/codex/KI-RECHERCHE.md): Abgleich mit ZH-Lex/Fedlex, Lieferung als Inhaltspaket, nie direkte Veröffentlichung. | SOLL | Recherchen im Chat | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31)) |
 | CDX-F-26 | Dokumenttyp A/B/C je Pflichtdokument und je kommunalem Dokument: A Rechtserlass (gehört in die Rechtssammlung, § 7 Abs. 2 GG), B verbindliches Führungsdokument, C ergänzendes Dokument; A/B je nach Ausgestaltung. Vorschlag bis zur fachlichen Abnahme sichtbar als «zu prüfen». | SOLL | Pflichtkatalog, Struktur-Matrix, Dokumentlisten | Im Test ([#27](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/27)) |
-| CDX-F-27 | Je Organisation und Pflichtdokument «keine Relevanz» setzen, mit Grund (gibt es nicht, muss nicht geregelt werden, anderswo geregelt, anderer Grund) und Bemerkung; nicht relevante Einträge zählen nicht zur Vollständigkeit und erscheinen in der Struktur-Matrix als «keine Relevanz». Recht: Redaktion der Organisation. | MUSS | Pflichtkatalog «Für Organisation erfassen» (im Prototyp nur im Browser gespeichert) | Im Test ([#27](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/27), [#32](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/32)) |
+| CDX-F-27 | Je Organisation und Pflichtdokument «keine Relevanz» setzen, mit Grund (gibt es nicht, muss nicht geregelt werden, anderswo geregelt, anderer Grund) und Bemerkung; nicht relevante Einträge zählen nicht zur Vollständigkeit und erscheinen in der Struktur-Matrix als «keine Relevanz». Recht: Redaktion der Organisation. | MUSS | Pflichtkatalog «Für Organisation erfassen» (im Prototyp nur im Browser gespeichert); auch über die API setzbar (#48) | Im Test ([#27](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/27), [#32](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/32)) |
 | CDX-F-28 | Rechtsänderungs-Monitoring: bei neuer Fassung die geänderten Stellen bestimmen (reine Umbrüche der Umwandlung ausgenommen), Verbindungen mit geänderter Belegstelle und Rechtsstellen im Elternwegweiser kennzeichnen und für die kommunalen Dokumente der betroffenen Knoten Prüfaufträge anlegen (zu prüfen bzw. zur Kenntnis); Status je Prüfauftrag (offen, keine Anpassung, Anpassung nötig, angepasst, nicht relevant); Mitteilung an die Organisation. | MUSS | Seite «Rechtsänderungen & Prüfliste» (Prüfstatus im Prototyp nur im Browser) | Im Test ([#27](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/27), [#32](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/32), [#37](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/37), [#50](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/50)) |
 | CDX-F-29 | Praxisthemen für Schulleitungen (KI, Prävention, Notfall, Kommunikation, Partizipation): Fragen, Rechtsstellen, Normenhierarchien, Regelungen der Gemeinde und Hinweise kantonaler Stellen mit Quelle, als ergänzende Quelle (Klasse C) getrennt von den Rechtsstellen. | SOLL | Seite «Praxisthemen Schulleitung» | Im Test ([#24](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/24)) |
 | CDX-F-30 | Versionierung der Normenhierarchien: jede Freigabe speichert eine unveränderliche Fassung mit Gültigkeit (ab/bis), vollständigem Stand und Änderungsübersicht; Abruf der geltenden Fassung, einer bestimmten Fassung und der Fassung an einem Stichtag. | MUSS | – (Datenmodell, API) | Im Test ([#31](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/31)) |
@@ -302,7 +302,7 @@ Nicht fachliche Anforderungen:
 | CDX-NF-08 | Importgrösse bis 5 MB bzw. 10 000 Zeilen in unter 30 s geprüft; grössere Lieferungen als Warteschlangen-Job. | SOLL | Offen (im Beta-Test prüfen) |
 
 Anpassung gegenüber dem Pflichtenheft: Import und Textaufbereitung laufen in PHP, nicht als eigener Python-Dienst. Das Anlegen
-einzelner Erlasse über die API (schreibende API, [#48](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/48)) ist zurückgestellt; Pakete und fachliche Schlüssel decken CDX-F-20 ab.
+einzelner Erlasse über die API ist zurückgestellt; über die API setzbar sind der Stand der Prüfaufträge und die Relevanz der Pflichtdokumente (Entscheid 28.12.2026, [#48](https://github.com/MarkusKeller8200/EduKSX-Codex/issues/48)); Pakete und fachliche Schlüssel decken CDX-F-20 ab.
 
 ## 11. Prüfpunkte vor dem Echtbetrieb
 

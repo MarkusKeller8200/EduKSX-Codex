@@ -1,0 +1,87 @@
+{
+    "neu": [
+        {
+            "entry_key": "m55",
+            "number": "110.1.1",
+            "title": "Entschädigungsreglement",
+            "after": "m5",
+            "area_number": 1,
+            "area_title": "Gemeinde – Behörden – Verwaltung",
+            "act_type": "authority_act",
+            "document_class": "A",
+            "document_key": "p55",
+            "remark": "Zur Entschädigungsverordnung"
+        },
+        {
+            "entry_key": "m56",
+            "number": "120.1.1",
+            "title": "Vollziehungsbestimmungen zur Personalverordnung",
+            "after": "m9",
+            "area_number": 1,
+            "area_title": "Gemeinde – Behörden – Verwaltung",
+            "act_type": "authority_act",
+            "document_class": "A",
+            "document_key": "p56",
+            "remark": "Zur Personalverordnung"
+        },
+        {
+            "entry_key": "m57",
+            "number": "150.1",
+            "title": "Anschluss- und Zusammenarbeitsverträge",
+            "after": "m8",
+            "area_number": 1,
+            "area_title": "Gemeinde – Behörden – Verwaltung",
+            "act_type": "contract",
+            "document_class": "A",
+            "document_key": "p57",
+            "remark": "Leitfaden Rz. 6; je Vertrag eine Nummer"
+        },
+        {
+            "entry_key": "m58",
+            "number": "300.1.1",
+            "title": "Betreuungstarif",
+            "after": "m25",
+            "area_number": 3,
+            "area_title": "Schulergänzende Angebote",
+            "act_type": "authority_act",
+            "document_class": "A/B",
+            "document_key": "p58",
+            "remark": "Zum Tagesstrukturreglement"
+        },
+        {
+            "entry_key": "m59",
+            "number": "510.1",
+            "title": "Erlass über die Haushaltführung",
+            "after": "m12",
+            "area_number": 5,
+            "area_title": "Finanzen – Gebühren",
+            "act_type": "authority_act",
+            "document_class": "A",
+            "document_key": "p59",
+            "remark": "Zum Beispiel Globalbudget; Leitfaden Rz. 8"
+        }
+    ],
+    "geaendert": [
+        {
+            "entry_key": "m5",
+            "title": "Entschädigungsverordnung Behörden",
+            "exclusion_pattern": "entschaedigungsreglement|vollzieh|vollzug|ausfuehrung|ansaetze|anpassung"
+        },
+        {
+            "entry_key": "m9",
+            "title": "Personalverordnung",
+            "exclusion_pattern": "vollzieh|vollzug|ausfuehrung"
+        },
+        {
+            "entry_key": "m41",
+            "title": "Reglement unbesoldete Urlaube",
+            "exclusion_pattern": "schueler|absenz|jokertag"
+        },
+        {
+            "entry_key": "m25",
+            "title": "Tagesstrukturreglement mit Betreuungstarif",
+            "new_title": "Tagesstrukturreglement",
+            "exclusion_pattern": "zweckverband.*pfleg|alters|spitex|pflegezentr|tarifreglement|tarifordnung|^(?!.*(reglement|ordnung)).*(tarif|taxe)"
+        }
+    ]
+}

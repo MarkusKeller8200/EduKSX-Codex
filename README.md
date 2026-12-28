@@ -61,6 +61,8 @@ composer ci:check                       # Stil, Typen und Tests
 
 ## Betrieb
 
+Anforderungen für den Betrieb auf den Servern der Plattform: [docs/BETRIEB.md](docs/BETRIEB.md).
+
 | Thema | Umsetzung |
 | --- | --- |
 | Datenbank | PostgreSQL, alle Tabellen im Schema `codex`; Migrationen laufen beim Start des Containers |

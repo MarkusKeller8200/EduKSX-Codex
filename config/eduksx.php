@@ -27,7 +27,7 @@ return [
         'name' => 'EduKSX-Codex',
         'operation_mode' => 'central',
         'api_versions' => ['v1'],
-        'scopes_offered' => ['codex:content_imports.read', 'codex:content_imports.write', 'codex:change_review_items.read', 'codex:change_review_items.write'],
+        'scopes_offered' => ['codex:content_imports.read', 'codex:content_imports.write', 'codex:change_review_items.read', 'codex:change_review_items.write', 'codex:mandatory_document_assessments.write'],
         'scopes_required' => [],
         'roles' => [],
         'events_emitted' => [],
@@ -96,19 +96,21 @@ return [
     // E-Mail nur über die Umgebung (MAIL_*); ohne Versand zeigt die Administration Links zum Weitergeben
     'mail' => ['environment' => true, 'routes' => false],
 
-    // Dienstkonten: nur Import als Entwurf; veröffentlicht wird immer durch einen Menschen (CDX-F-23)
+    // Dienstkonten: Inhalte nur als Entwurf, veröffentlicht wird immer durch einen Menschen (CDX-F-23); dazu interne Angaben der Prüfliste (#48)
     'service_accounts' => [
         'scopes' => [
             'codex:content_imports.read' => 'Lieferungen und Prüfberichte lesen',
             'codex:content_imports.write' => 'Inhalte prüfen und als Entwurf liefern',
-            'codex:change_review_items.read' => 'Empfänger der Mitteilungen lesen',
-            'codex:change_review_items.write' => 'Empfänger der Mitteilungen festlegen',
+            'codex:change_review_items.read' => 'Prüfaufträge und Empfänger der Mitteilungen lesen',
+            'codex:change_review_items.write' => 'Stand der Prüfaufträge setzen, Empfänger der Mitteilungen festlegen',
+            'codex:mandatory_document_assessments.write' => 'Relevanz der Pflichtdokumente je Organisation setzen',
         ],
         'scope_abilities' => [
             'codex:content_imports.read' => 'administration.access',
             'codex:content_imports.write' => 'administration.access',
             'codex:change_review_items.read' => 'administration.access',
             'codex:change_review_items.write' => 'administration.access',
+            'codex:mandatory_document_assessments.write' => 'administration.access',
         ],
         'ability' => 'administration.access',
         'manage_all_ability' => 'administration.access',

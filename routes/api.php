@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\ErlassController;
 use App\Http\Controllers\Api\HierarchieController;
 use App\Http\Controllers\Api\InhaltsController;
 use App\Http\Controllers\Api\OpenApiController;
+use App\Http\Controllers\Api\PruefauftragController;
 use App\Http\Controllers\Api\RessourcenController;
 use App\Http\Controllers\Api\SammlungController;
 use App\Schnittstelle\Ressourcen;
@@ -41,6 +42,14 @@ Route::prefix('v1')->middleware('throttle:api')->group(function (): void {
     Route::get('content-exports', [InhaltsController::class, 'export'])->name('api.export');
     Route::get('publishers/{key}/notification-recipients', [EmpfaengerController::class, 'index'])->middleware('eduksx.service-token:codex:change_review_items.read');
     Route::put('publishers/{key}/notification-recipients', [EmpfaengerController::class, 'replace'])->middleware('eduksx.service-token:codex:change_review_items.write');
+    Route::controller(PruefauftragController::class)->group(function (): void {
+        Route::middleware('eduksx.service-token:codex:change_review_items.read')->group(function (): void {
+            Route::get('change-review-items', 'index');
+            Route::get('change-review-items/{id}', 'show');
+        });
+        Route::patch('change-review-items/{id}', 'update')->middleware('eduksx.service-token:codex:change_review_items.write');
+        Route::put('publishers/{publisher_key}/mandatory-documents/{document_key}/relevance', 'relevance')->middleware('eduksx.service-token:codex:mandatory_document_assessments.write');
+    });
     foreach (array_keys(Ressourcen::ALL) as $resource) {
         Route::get($resource, [RessourcenController::class, 'index']);
         Route::get("{$resource}/{id}", [RessourcenController::class, 'show']);

@@ -17,9 +17,6 @@ use Illuminate\Validation\Rule;
 /** Angaben der Redaktion direkt in den Ansichten: «keine Relevanz», Prüfliste und Empfänger je Organisation. */
 class PruefstandController extends Controller
 {
-    /** @var list<string> */
-    private const REASONS = ['does_not_exist', 'not_to_regulate', 'regulated_elsewhere', 'other'];
-
     public function relevance(Request $request, string $org, string $eintrag): Response
     {
         $publisher = $this->publisher($org);
@@ -27,14 +24,10 @@ class PruefstandController extends Controller
         abort_if($document === null, 404);
         $values = $request->validate([
             'keine_relevanz' => ['required', 'boolean'],
-            'grund' => ['required_if:keine_relevanz,true', Rule::in(self::REASONS)],
+            'grund' => ['required_if:keine_relevanz,true', Rule::in(Pflichtbeurteilung::REASONS)],
             'notiz' => ['nullable', 'string', 'max:500'],
         ]);
-        $irrelevant = (bool) $values['keine_relevanz'];
-        Pflichtbeurteilung::updateOrCreate(['publisher_id' => $publisher->id, 'mandatory_document_id' => $document], [
-            'is_relevant' => ! $irrelevant, 'reason' => $irrelevant ? $values['grund'] : null, 'note' => $irrelevant ? ($values['notiz'] ?? null) : null,
-            'decided_by_id' => $request->user()?->getAuthIdentifier(), 'decided_at' => now(),
-        ]);
+        Pflichtbeurteilung::decide($publisher->id, (string) $document, ! $values['keine_relevanz'], $values['grund'] ?? null, $values['notiz'] ?? null, $request->user()?->getAuthIdentifier());
 
         return response()->noContent();
     }
@@ -56,8 +49,7 @@ class PruefstandController extends Controller
             $item = $find();
         }
         abort_if($item === null, 404);
-        $checked = $values['status'] !== 'open';
-        $item->update(['status' => $values['status'], 'note' => $checked ? ($values['notiz'] ?? null) : null, 'checked_by_id' => $checked ? $request->user()?->getAuthIdentifier() : null, 'checked_at' => $checked ? now() : null]);
+        $item->decide($values['status'], $values['notiz'] ?? null, $request->user()?->getAuthIdentifier());
 
         return response()->noContent();
     }

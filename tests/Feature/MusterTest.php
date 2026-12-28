@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Pflege\Pruefung;
 use App\Sammlung\Muster;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Inertia\Testing\AssertableInertia;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\BestandTestCase;
@@ -46,7 +47,7 @@ final class MusterTest extends BestandTestCase
         $this->put(self::URL."/{$entry}/fehlt")->assertRedirect();
         $this->put(self::URL."/{$entry}/fehlt")->assertRedirect();
         $this->get('/muster')->assertInertia(fn (AssertableInertia $p) => $p->where('muster.organisationen.0.entschieden', 1)->where('muster.bereiche.0.eintraege.1.zellen.ps-truellikon', [])->missing('muster.bereiche.0.eintraege.2.zellen.ps-truellikon'));
-        $this->get(self::URL)->assertInertia(fn (AssertableInertia $p) => $p->component('redaktion/muster')->has('eintraege', 54)->where('eintraege.1.stand', 'fehlt')->where('eintraege.2.stand', 'offen'));
+        $this->get(self::URL)->assertInertia(fn (AssertableInertia $p) => $p->component('redaktion/muster')->has('eintraege', 59)->where('eintraege.1.stand', 'fehlt')->where('eintraege.2.stand', 'offen'));
     }
 
     public function test_eindeutige_vorschlaege_uebernehmen(): void
@@ -68,7 +69,7 @@ final class MusterTest extends BestandTestCase
             $this->post("/redaktion/importe/{$item->content_import_id}/entscheid", ['entscheid' => 'veroeffentlichen', 'eintraege' => [$item->id]])->assertSessionHasNoErrors();
         }
         $this->assertNotNull($act->refresh()->getAttribute('template_entry_id'));
-        $this->get(self::URL)->assertInertia(fn (AssertableInertia $p) => $p->has('eintraege', 55)->where('eintraege.0.nummer', '100.0')->where('eintraege.0.stand', 'zugeordnet'));
+        $this->get(self::URL)->assertInertia(fn (AssertableInertia $p) => $p->has('eintraege', 60)->where('eintraege.0.nummer', '100.0')->where('eintraege.0.stand', 'zugeordnet'));
         $this->post('/redaktion/inhalte/template_entries/eintrag', ['eintrag' => [...$base, 'entry_key' => 'doppelt', 'number' => '100.99']])->assertSessionHasErrors('eintrag');
     }
 
@@ -90,6 +91,7 @@ final class MusterTest extends BestandTestCase
     public function test_umstellung_laesst_zuordnung_und_geaenderte_eintraege_stehen(): void
     {
         $migration = require database_path('migrations/2026_12_24_220000_three_digit_template_numbers.php');
+        (require database_path('migrations/2026_12_28_030000_complete_catalogue_and_template.php'))->down();
         $act = $this->act();
         $this->put(self::URL.'/'.$this->entry('m9'), ['erlass' => $act->id])->assertSessionHasNoErrors();
         $migration->down();
@@ -97,6 +99,58 @@ final class MusterTest extends BestandTestCase
         DB::table('template_entries')->where('entry_key', 'm10')->update(['number' => '1.77', 'lock_version' => 2]);
         $migration->up();
         $this->assertSame(['120.1', '1.77', 54], [DB::table('template_entries')->where('id', $act->refresh()->getAttribute('template_entry_id'))->value('number'), DB::table('template_entries')->where('entry_key', 'm10')->value('number'), DB::table('template_entries')->count()]);
+    }
+
+    public function test_pflichtkatalog_und_muster_fuehren_dieselben_dokumente(): void
+    {
+        $catalogue = DB::table('mandatory_documents')->whereNull('deleted_at')->orderBy('document_key')->pluck('document_key')->all();
+        $this->assertCount(59, $catalogue);
+        $this->assertSame($catalogue, DB::table('template_entries')->orderBy('document_key')->pluck('document_key')->all());
+        $this->assertSame([], Muster::entries()->whereNull('obligation')->pluck('entry_key')->all());
+
+        // die ergänzten Nummern stehen beim übergeordneten Erlass
+        $numbers = Muster::entries()->pluck('number')->filter()->values();
+        foreach (['110.1' => '110.1.1', '120.1' => '120.1.1', '140.2' => '150.1', '150.1' => '150.2', '300.1' => '300.1.1', '500.2' => '510.1', '510.1' => '510.2'] as $before => $after) {
+            $this->assertSame($after, $numbers[$numbers->search((string) $before, true) + 1], (string) $before);
+        }
+    }
+
+    public function test_nachtrag_laesst_eintraege_der_redaktion_stehen(): void
+    {
+        $migration = require database_path('migrations/2026_12_28_030000_complete_catalogue_and_template.php');
+        $order = Muster::entries()->pluck('entry_key')->all();
+        $migration->down();
+        $this->assertSame([40, 54], [DB::table('mandatory_documents')->count(), DB::table('template_entries')->count()]);
+        DB::table('template_entries')->where('entry_key', 'm25')->update(['title' => 'Eigener Titel']);
+        $row = (array) DB::table('mandatory_documents')->where('document_key', 'p1')->first();
+        DB::table('mandatory_documents')->insert([...$row, 'id' => (string) Str::uuid7(), 'document_key' => 'p47', 'document' => 'Von der Redaktion']);
+        $migration->up();
+        $migration->up();
+        $this->assertSame([59, 59, 'Von der Redaktion', 'Eigener Titel'], [DB::table('mandatory_documents')->count(), DB::table('template_entries')->count(),
+            DB::table('mandatory_documents')->where('document_key', 'p47')->value('document'), DB::table('template_entries')->where('entry_key', 'm25')->value('title')]);
+        $this->assertSame($order, Muster::entries()->pluck('entry_key')->all());
+    }
+
+    #[DataProvider('titles')]
+    public function test_vorschlag_nach_titel(string $title, string $key): void
+    {
+        $this->assertSame($key, Muster::similar($title)->entry_key ?? null);
+    }
+
+    /** @return iterable<string, array{string, string}> Titel aus erfassten Sammlungen */
+    public static function titles(): iterable
+    {
+        yield 'Verordnung' => ['Entschädigungsverordnung (EVO)', 'm5'];
+        yield 'Reglement dazu' => ['Entschädigungsreglement (ESR)', 'm55'];
+        yield 'Ausführung zur Entschädigung' => ['Ausführungsbestimmungen zur Entschädigungsverordnung', 'm55'];
+        yield 'Personalverordnung' => ['Personalverordnung', 'm9'];
+        yield 'Vollziehung' => ['2022.08.01 Personalverordnung Vollziehungsbestimmungen', 'm56'];
+        yield 'Vertrag der Schule' => ['Anschlussvertrag Musikschule', 'm57'];
+        yield 'Schulpsychologischer Dienst' => ['2.9 Anschlussvertrag Schulpsychologischer Dienst', 'm43'];
+        yield 'Tarif' => ['Tarife Schul- & Ferienhort', 'm58'];
+        yield 'Reglement mit Tarif' => ['Tagesstrukturreglement mit Betreuungstarif', 'm25'];
+        yield 'Urlaub der Lernenden' => ['Absenzen und Urlaube von Schülerinnen und Schülern', 'm45'];
+        yield 'Haushaltführung' => ['2023.08.01 Erlass ueber die Haushaltfuehrung mit Globalbudget', 'm59'];
     }
 
     public function test_ergaenzung_des_pflichtkatalogs_ist_eine_gueltige_lieferung(): void
