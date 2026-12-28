@@ -24,6 +24,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **Oberfläche mit EduKSX-UI 0.18.0 (#102):** Unter «Erscheinungsbild» gibt es vier Stile (Klassisch, Campus, Bühne, Clay) und
+  passende Modul-Symbole; Klassisch bleibt die Vorgabe. Oben links steht das Symbol des Codex. Die eingeklappte Seitenleiste zeigt
+  je Hauptmenü ein Symbol mit Kurzwort. In der Fusszeile stehen die Links in der Reihenfolge der Plattform.
+- **Blueprint 0.17.0 übernommen (#102):** Skripte und Workflows aktualisiert, fünf gemeinsame Skills für KI-Agenten aus
+  EduKSX-Registry.
 - **Text aus PDF (#81):** Begriffslisten in zwei Spalten werden zur Aufzählung «Begriff: Erklärung», einfache Tabellen bleiben
   Tabellen, lose Verweiszahlen werden Fussnoten. Fehlen im Text eines PDF Ziffern, kann die Redaktion es mit Texterkennung lesen.
 - **Mustersystematik mit dreistelligen Nummern (#66):** «120.1 Personalverordnung» statt «1.09», gegliedert nach Gruppen.

@@ -34,6 +34,7 @@ Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem 
 | #8, #9 | 0.2.0 | `triage` | Datenschutz-Folgenabschätzung bzw. Vorabkontrolle, Konformität mit dem Blueprint |
 | #56 | 0.2.0 | ohne Status-Label | Fremdkomponenten: Änderungen prüfen (automatisch angelegt) |
 | #59 | 0.2.0 | `triage` | Meldung von CodeQL, als Fehlalarm beurteilt |
+| #102 | 0.2.0 | `_3 Beta-Test` | Blueprint 0.17.0 und EduKSX-UI 0.18.0; in 0.1.0 enthalten, Testliste offen |
 | #104 | 0.2.0 | `triage` | Nachprüfung zu 0.1.0: echter Scan, Zürcher Erlasse, Stoppen des Zeitplans |
 
 Schliessen erst mit abgehakter Testliste.
@@ -93,6 +94,16 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 - Abgehakt auf Anweisung, nicht nach einem eigenen Test. Nie am echten System geprüft: E-Mail (#78), KI-Anbieter (#76), Scan, Zürcher
   Erlasse und Stoppen des Zeitplans (#104).
 - Meilenstein 0.2.0 heisst neu «Pflege, Datenschutz und Sicherheit», weil sein bisheriger Inhalt in 0.1.0 steckt. 0.3.0 und 0.4.0 sind leer.
+
+### Sitzung 2026-12-28 – Blueprint 0.17.0 und EduKSX-UI 0.18.0
+
+- Auftrag: auf Blueprint 0.17.0 und UI 0.18.0 aktualisieren (#102). Neue Abhängigkeit: Schrift Space Grotesk (OFL-1.1) für die Titel
+  in Campus und Bühne, verlangt von EduKSX-UI und KONZEPT-DESIGN DS20.
+- Bei jedem Update von `@eduksx/ui` den festen Text von `colorSchemeInitScript()` in `resources/views/app.blade.php` vergleichen.
+- Mit axe geprüft: alle Seiten im Menü hell, dunkel und am Handy, fünf Seiten je Stil und im Kontrastmodus, auch Redaktion und
+  Administration. Nicht geprüft: Kartenbilder (im Container gesperrt).
+- Nicht übernommen: `docker/lokal.sh` (Hinweis der Konformität, lokal gilt weiterhin `codex.cmd`). `renovate.json` und `[renovate]`
+  bleiben nach dem Entscheid vom 24.12.2026 zu #83; der Blueprint meldet sie weiterhin.
 
 ### Sitzung 2026-12-24, Abend – Offene Punkte aus dem Konzept
 
