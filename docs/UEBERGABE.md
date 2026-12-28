@@ -30,6 +30,7 @@ Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem 
 | #98 | 0.5.0 | `_2 in Arbeit` | Pflichtkatalog und Muster mit denselben 59 Dokumenten |
 | #48 | 0.5.0 | `_2 in Arbeit` | API: Prüfaufträge lesen und ihren Stand setzen, Relevanz der Pflichtdokumente setzen |
 | #108 bis #112 | 0.2.0 | `triage` | Lücken aus #3: Archivangebot, Endtest, Testabdeckung, Nachweis ISMS, Pflichtseiten |
+| #114 | 0.2.0 | `triage` | Image veröffentlichen und signieren, Voraussetzung für #91 |
 | #113 | 0.5.0 | `triage` | Unterschriften über EduKSX-Sign |
 | #99 | 0.5.0 | `triage` | Anschreiben an die Kreissekundarschulen, stellt vorerst EduKSX-Registry vor |
 | #83, #84 | 0.5.0 | `triage` | #83 vorerst nicht, Entscheid 24.12.2026: Repository aufräumen (`__pycache__`, Renovate, #15 und #18); lokale Umstellung abschliessen, Sicherungen entfernen |
@@ -59,7 +60,7 @@ Schliessen erst mit abgehakter Testliste.
 | Fragen mit KI (#54, #77): Anbieter in den USA zulassen? | **Entschieden 28.12.2026:** alle vier Anbieter bleiben zugelassen | Erledigt 🟢 |
 | Fragen mit KI (#54, #77) im Konzept der Architektur nachtragen | eigener Schlüssel je Person statt eines Zugangs der Plattform | Offen |
 | Meldung von CodeQL (Stufe mittel, #59) | **Entschieden 28.12.2026:** Code umschreiben statt schliessen, siehe #106 | Im Test |
-| Hosting (#91) | **Entschieden 28.12.2026:** Infomaniak VPS Lite; Ablage des Images, Sicherung und Bestellung offen | In Arbeit |
+| Hosting (#91) | **Entschieden 28.12.2026:** bestehender Produktionsserver der Plattform, kein eigener Server; Image (#114) und Einrichtung offen | In Arbeit |
 
 **Hinweise für die Arbeit**
 
@@ -98,9 +99,8 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
   (Tabellen oben).
 - Abgleich zu #3: Modulvorlage, Stack und Rollen sind erfüllt, ausser den Lücken #108 bis #113. Antwortzeiten im Container ohne Last,
   21 Abrufe je Adresse: p95 höchstens 159 ms (Suche), übrige unter 35 ms; Ziel 300 ms. Unter Last nicht gemessen (#109).
-- Betrieb beschrieben in [BETRIEB.md](BETRIEB.md), nie ausgeführt. CHF 7.20 im Monat gilt nur bei 36 Monaten im Voraus.
-- Im Hosting-Vergleich standen cloudscale.ch und Exoscale; Preise von Infomaniak stammen von einer Vergleichsseite und sind vor der
-  Bestellung zu prüfen.
+- Hosting: zuerst Infomaniak VPS Lite gewählt, danach der bestehende Produktionsserver der Plattform. Es wird nichts bestellt.
+  Anforderungen in [BETRIEB.md](BETRIEB.md); die Einrichtung steht als Issue in MarKusSX-Operation.
 
 ### Sitzung 2026-12-28 – Version 0.1.0
 

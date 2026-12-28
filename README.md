@@ -61,7 +61,7 @@ composer ci:check                       # Stil, Typen und Tests
 
 ## Betrieb
 
-Ablauf für einen Server mit Sicherung und Wiederherstellung: [docs/BETRIEB.md](docs/BETRIEB.md) (Vorschlag, #91).
+Anforderungen für den Betrieb auf den Servern der Plattform: [docs/BETRIEB.md](docs/BETRIEB.md).
 
 | Thema | Umsetzung |
 | --- | --- |

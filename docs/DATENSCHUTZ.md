@@ -72,7 +72,7 @@ Fehlversuchen, Sicherheitsprotokoll. Notfallzugriff und regelmässige Kontrolle 
 Stand der Umsetzung: Karten laden Kacheln direkt von `wmts.geo.admin.ch` (swisstopo erhält die IP-Adresse der
 Besucher:innen). Die PDF-Vorschau ruft die Website der Gemeinde vom Server ab, ohne Angaben zur Person. «Original und
 Nachbau» zeigt die Website der Gemeinde im Rahmen. Schriften liegen auf der eigenen Instanz. Über den MCP-Server (`/mcp`, abschaltbar) fragen KI-Assistenten der Nutzer:innen öffentliche Daten ab;
-für deren Anbieter ist die Person verantwortlich, die den Assistenten verwendet. Eingaben werden nicht protokolliert. Hosting: Infomaniak (Schweiz), Entscheid 28.12.2026 (#91), noch nicht bestellt. Der E-Mail-Dienst ist noch zu bestimmen.
+für deren Anbieter ist die Person verantwortlich, die den Assistenten verwendet. Eingaben werden nicht protokolliert. Hosting: Infomaniak (Schweiz), bestehender Server der Plattform, Entscheid 28.12.2026 (#91), noch nicht eingerichtet. Der E-Mail-Dienst ist noch zu bestimmen.
 
 - Welche externen Dienste (Hosting, E-Mail, Analyse, Bibliotheken mit Netzwerkzugriff) erhalten Daten?
 - KI-Dienste: Werden Personendaten an KI-Dienste übermittelt? Wenn ja, mit welcher Rechtsgrundlage und welchem Vertrag
@@ -122,4 +122,4 @@ Stand der Umsetzung: Hinweise unter `/datenschutz`. Auskunft: «Meine Daten» im
 | 28.12.2026 | Löschfristen (§2) | 12 und 24 Monate gelten; einschalten erst nach Prüfung der Vorschau | #79 |
 | 28.12.2026 | KI-Anbieter (§4) | Infomaniak, Mistral, Anthropic und OpenAI bleiben zugelassen | #77 |
 | 28.12.2026 | Nachführung (§4) | läuft weiter; Anfrage an den Kanton zum automatischen Abruf | #80 |
-| 28.12.2026 | Hosting (§4) | Server bei Infomaniak (VPS Lite), eigene Sicherung nötig | #91 |
+| 28.12.2026 | Hosting (§4) | bestehender Server der Plattform bei Infomaniak, Sicherung durch den Betrieb der Plattform | #91 |
