@@ -1,10 +1,10 @@
 # Übergabe an einen neuen Chat – EduKSX-Codex
 
-Stand: **2026-12-24** – noch kein Release; die ganze Umsetzung ist mit #33 auf `main`.
+Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem Prototyp.
 [PROJEKTSTAND.md](PROJEKTSTAND.md) (aktuell), [PROJEKTSTAND-ARCHIV.md](PROJEKTSTAND-ARCHIV.md) (Verlauf), Konzepte in
 `docs/KONZEPT-*.md`. Bei jeder Übergabe nachführen.
 
-## Start nächster Chat (Übergabe 2026-12-24)
+## Start nächster Chat (Übergabe 2026-12-28)
 
 **Zuerst lesen:** CLAUDE.md → AGENTS.md → dieser Abschnitt → PROJEKTSTAND.md → passende KONZEPT-*.md.
 
@@ -17,41 +17,24 @@ Stand: **2026-12-24** – noch kein Release; die ganze Umsetzung ist mit #33 auf
 - Lokaler Betrieb unter Windows: `codex.cmd` (#60) und `codex-aktualisieren.cmd` (#62), siehe README. Immer nur aus einem
   Verzeichnis starten. Compose-Projekt und Container heissen `eduksx-codex`; der erste Start kopiert die Daten der früheren
   Gruppe `codex`. Proben nur mit eigenem `COMPOSE_PROJECT_NAME`, `CODEX_CONTAINER`, `CODEX_IMAGE` und `CODEX_PORT`.
-- `VERSION` steht auf 0.1.0, ein Release gibt es noch nicht. Nur auf ausdrückliche Freigabe.
+- 0.1.0 ist die erste Version; Tag und Release legt `release.yml` nach dem Merge des Versions-PR an. Weitere nur auf ausdrückliche Freigabe.
 
 **Offene Issues und ihr Status**
 
 | Issue | Meilenstein | Status | Inhalt |
 | --- | --- | --- | --- |
-| #3 | Verbesserungen | `triage` | Abgleich mit EduKSX-Architektur 0.4.0; beschreibt den Stand vor dem Laravel-Gerüst, neu zu beurteilen |
-| #6, #11 | Verbesserungen | `_3 Beta-Test` | Blueprint 0.11.0-beta.1 und 0.11.0; auf `main` ist inzwischen 0.16.0 |
-| #8, #9 | – | `triage` | Datenschutz-Folgenabschätzung bzw. Vorabkontrolle, Konformität mit dem Blueprint |
-| #19 bis #21 | 0.1.0 | `_3 Beta-Test` | Grundgerüst, Datenmodell, Bestand |
-| #22 bis #27 | 0.2.0 | `_3 Beta-Test` | öffentliche Ansichten |
-| #28, #29 | 0.3.0 | `_3 Beta-Test` | API, Einbindung |
-| #30 bis #32 | 0.4.0 | `_3 Beta-Test` | Anmeldung, Redaktion, Angaben prüfen |
-| #34 bis #44 | 0.5.0 | `_3 Beta-Test` | Eingangskorb, Text aus PDF, Muster, Mitteilungen, Passkeys, Löschfristen, MCP, Nachführung, Vorschläge, Zuordnung, Meine Daten |
-| #49 bis #55 | 0.5.0 | `_3 Beta-Test` | Suche, Stand je Prüfauftrag, ganze Sammlung auslesen, überwachter Ordner, Fehlerseiten, Fragen mit KI, Befunde aus dem echten Lauf |
-| #60 | 0.5.0 | `_3 Beta-Test` | Start unter Windows mit einem Aufruf |
-| #62 | 0.5.0 | `_3 Beta-Test` | Aktualisieren unter Windows, Container `eduksx-codex` |
 | #45 bis #48 | 0.5.0 | `triage` | E-Mail und OneDrive, Ereignisse, Muster für politische Gemeinden, schreibende API |
-| #66, #67 | Funktionen, Verbesserungen | `_3 Beta-Test` | dreistellige Nummern der Mustersystematik, Vorschläge erst nach Bestätigung |
-| #68 | Verbesserungen | `_3 Beta-Test` | Konzept mit den Unterlagen des Prototyps zusammengeführt |
-| #69 | 0.5.0 | `_3 Beta-Test` | Konzept: Gemeindearten und Kreissekundarschulen |
-| #74 | – | `_3 Beta-Test` | Konzept: Rahmen der Anwendung nachgetragen |
-| #70 | 0.5.0 | `_3 Beta-Test` | Kampagne für eine Auswahl von Schulträgern |
 | #71 | 0.5.0 | `triage` | Funktionsadressen der Kreissekundarschulen prüfen |
 | #76, #77 | 0.5.0 | `triage` | Fragen mit KI: mit echten Anbietern prüfen; Anbieter festlegen und ins Konzept aufnehmen |
 | #78 bis #80 | 0.5.0 | `triage` | E-Mail echt prüfen und Mitteilungen einschalten, Löschfristen, Nutzungsbedingungen von Fedlex und ZH-Lex |
-| #81 | 0.5.0 | nach dem Merge `_3 Beta-Test` | Rest beim Text aus PDF: Begriffslisten, Tabellen, Verweiszahlen |
-| #82 | 0.5.0 | `_3 Beta-Test` | `zeitplan` sauber beenden, Protokollzeile bei `konto` |
 | #98, #99 | 0.5.0 | `triage` | Pflichtkatalog um 14 Dokumente ergänzen und reservierte Nummern klären; Anschreiben an die Kreissekundarschulen |
 | #83, #84 | 0.5.0 | `triage` | #83 vorerst nicht, Entscheid 24.12.2026: Repository aufräumen (`__pycache__`, Renovate, #15 und #18); lokale Umstellung abschliessen, Sicherungen entfernen |
-| #59 | 0.1.0 | `triage` | Meldung von CodeQL, als Fehlalarm beurteilt |
-| #56 | – | ohne Status-Label | Fremdkomponenten: Änderungen prüfen (automatisch angelegt) |
-| #93, #94 | 0.5.0 | `_3 Beta-Test` | Oberfläche nach den Vorgaben der Plattform: Rahmen, Bausteine |
 | #89, #91 | 0.5.0 | `triage` | Ident, Entra ID und Google; Hosting, Registry und Sicherung |
-| #90 | 0.5.0 | `_3 Beta-Test` | Texterkennung für Scans |
+| #3 | 0.2.0 | `triage` | Abgleich mit EduKSX-Architektur 0.4.0; beschreibt den Stand vor dem Laravel-Gerüst, neu zu beurteilen |
+| #8, #9 | 0.2.0 | `triage` | Datenschutz-Folgenabschätzung bzw. Vorabkontrolle, Konformität mit dem Blueprint |
+| #56 | 0.2.0 | ohne Status-Label | Fremdkomponenten: Änderungen prüfen (automatisch angelegt) |
+| #59 | 0.2.0 | `triage` | Meldung von CodeQL, als Fehlalarm beurteilt |
+| #104 | 0.2.0 | `triage` | Nachprüfung zu 0.1.0: echter Scan, Zürcher Erlasse, Stoppen des Zeitplans |
 
 Schliessen erst mit abgehakter Testliste.
 
@@ -101,6 +84,15 @@ Schliessen erst mit abgehakter Testliste.
 
 Neueste oben. Je Sitzung: Datum und Zeit, Thema, umgesetzte Issues, Entscheide (mit Datum), Offenes. Ältere Sitzungen
 gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
+
+### Sitzung 2026-12-28 – Version 0.1.0
+
+- Auftrag: erste Version 0.1.0 erstellen, Issues im Test abhaken und schliessen, geschlossene der Version zuordnen, offene weiterschieben.
+- Alle Issues auf `_3 Beta-Test` abgehakt und geschlossen; alle geschlossenen Issues stehen in 0.1.0. #59 und die Issues ohne Version
+  (#3, #8, #9, #56) stehen in 0.2.0, ebenso die offenen Pull Requests #15, #18, #57, #58 und #101. Issues in 0.5.0 bleiben dort.
+- Abgehakt auf Anweisung, nicht nach einem eigenen Test. Nie am echten System geprüft: E-Mail (#78), KI-Anbieter (#76), Scan, Zürcher
+  Erlasse und Stoppen des Zeitplans (#104).
+- Meilenstein 0.2.0 heisst neu «Pflege, Datenschutz und Sicherheit», weil sein bisheriger Inhalt in 0.1.0 steckt. 0.3.0 und 0.4.0 sind leer.
 
 ### Sitzung 2026-12-24, Abend – Offene Punkte aus dem Konzept
 
