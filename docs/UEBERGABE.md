@@ -29,6 +29,8 @@ Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem 
 | #78 bis #80 | 0.5.0 | `triage` | E-Mail echt prüfen und Mitteilungen einschalten, Löschfristen, Nutzungsbedingungen von Fedlex und ZH-Lex |
 | #98 | 0.5.0 | `_2 in Arbeit` | Pflichtkatalog und Muster mit denselben 59 Dokumenten |
 | #48 | 0.5.0 | `_2 in Arbeit` | API: Prüfaufträge lesen und ihren Stand setzen, Relevanz der Pflichtdokumente setzen |
+| #108 bis #112 | 0.2.0 | `triage` | Lücken aus #3: Archivangebot, Endtest, Testabdeckung, Nachweis ISMS, Pflichtseiten |
+| #113 | 0.5.0 | `triage` | Unterschriften über EduKSX-Sign |
 | #99 | 0.5.0 | `triage` | Anschreiben an die Kreissekundarschulen, stellt vorerst EduKSX-Registry vor |
 | #83, #84 | 0.5.0 | `triage` | #83 vorerst nicht, Entscheid 24.12.2026: Repository aufräumen (`__pycache__`, Renovate, #15 und #18); lokale Umstellung abschliessen, Sicherungen entfernen |
 | #89, #91 | 0.5.0 | `triage` | Ident, Entra ID und Google; Hosting, Registry und Sicherung |
@@ -94,6 +96,9 @@ gelegentlich gekürzt nach `PROJEKTSTAND-ARCHIV.md` verschieben.
 
 - Auftrag: offene Fragen und Entscheide mit Karten abfragen. Entschieden: #3, #45 bis #48, #59, #77, #79, #80, #89, #90, #91, #98, #99
   (Tabellen oben).
+- Abgleich zu #3: Modulvorlage, Stack und Rollen sind erfüllt, ausser den Lücken #108 bis #113. Antwortzeiten im Container ohne Last,
+  21 Abrufe je Adresse: p95 höchstens 159 ms (Suche), übrige unter 35 ms; Ziel 300 ms. Unter Last nicht gemessen (#109).
+- Betrieb beschrieben in [BETRIEB.md](BETRIEB.md), nie ausgeführt. CHF 7.20 im Monat gilt nur bei 36 Monaten im Voraus.
 - Im Hosting-Vergleich standen cloudscale.ch und Exoscale; Preise von Infomaniak stammen von einer Vergleichsseite und sind vor der
   Bestellung zu prüfen.
 

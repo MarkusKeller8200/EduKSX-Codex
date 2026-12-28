@@ -61,6 +61,8 @@ composer ci:check                       # Stil, Typen und Tests
 
 ## Betrieb
 
+Ablauf für einen Server mit Sicherung und Wiederherstellung: [docs/BETRIEB.md](docs/BETRIEB.md) (Vorschlag, #91).
+
 | Thema | Umsetzung |
 | --- | --- |
 | Datenbank | PostgreSQL, alle Tabellen im Schema `codex`; Migrationen laufen beim Start des Containers |
