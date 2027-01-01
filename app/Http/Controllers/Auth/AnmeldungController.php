@@ -42,7 +42,7 @@ final class AnmeldungController extends Controller
         // Ohne Konto gleich lange rechnen: Die Antwortzeit verrät nicht, ob es das Konto gibt
         $valid = Hash::check($data['password'], $user->password ?? self::dummyHash());
         if ($user === null || ! $valid || ! $user->is_active) {
-            LoginThrottle::hit($email, $request->ip());
+            LoginThrottle::hit($email, $request->ip(), $user?->id);
             LocalLogin::log('login.failed', details: $user === null ? [] : ['account' => $user->id]);
 
             throw ValidationException::withMessages(['email' => 'E-Mail oder Passwort stimmt nicht.']);
@@ -120,7 +120,7 @@ final class AnmeldungController extends Controller
         if ($seconds > 0) {
             LocalLogin::log('login.locked');
 
-            throw ValidationException::withMessages([$field => "Zu viele Versuche. Bitte in {$seconds} Sekunden nochmals."]);
+            throw ValidationException::withMessages([$field => Sitzung::zuVieleVersuche($seconds)]);
         }
     }
 

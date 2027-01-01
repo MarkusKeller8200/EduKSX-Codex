@@ -13,7 +13,8 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Löschfristen (#39, docs/DATENSCHUTZ.md Abschnitt 2). Gelöscht wird erst, wenn die Administration es einschaltet; bis
- * dahin zeigt derselbe Lauf nur, was er löschen würde. Sicherheits- und Mail-Protokoll räumt der Core selbst auf.
+ * dahin zeigt derselbe Lauf nur, was er löschen würde. Sicherheits- und Mail-Protokoll und der
+ * Verlauf der Dienstkonten haben eigene Fristen, die räumt der Core selbst auf.
  */
 final class Loeschfristen
 {
@@ -54,7 +55,6 @@ final class Loeschfristen
             $delete('Verlauf zu Konten, Korrekturen und Empfängern', "{$history} Monate", DB::table('data_changes')->where('occurred_at', '<', now()->subMonths($history))->whereIn('subject_type', self::PERSONAL)),
             $clear('Namen im Verlauf der Inhalte (die Änderung bleibt)', "{$history} Monate", DB::table('data_changes')->where('occurred_at', '<', now()->subMonths($history))->whereNotIn('subject_type', self::PERSONAL)
                 ->where(fn (Builder $q) => $q->whereNotNull('actor_id')->orWhereNotNull('actor_label')), ['actor_id' => null, 'actor_label' => null]),
-            $delete('Verlauf der Dienstkonten', "{$history} Monate", DB::table('service_account_audit')->where('created_at', '<', now()->subMonths($history))),
             $delete('Fehlgeschlagene Aufträge', '30 Tage', DB::table('failed_jobs')->where('failed_at', '<', now()->subDays(30))),
         ];
     }
