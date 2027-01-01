@@ -21,6 +21,11 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
 
 ### Geändert
 
+- **`eduksx/core` auf 0.20.0 (bisher 0.12.0-beta.11):** Nach 10 falschen Passwörtern in 15 Minuten nimmt die Anmeldung für dieses Konto 15
+  Minuten lang kein Passwort an, egal von welcher Adresse. Eine frische Bestätigung gilt nur noch für das Konto, das sie abgegeben hat.
+  **Vor dem Update:** fünf Migrationen.
+- **Verlauf der Dienstkonten:** Das Löschen übernimmt der Core mit eigenen Fristen: Zugriffe nach 12 Monaten, Einträge zur Verwaltung 5 Jahre
+  nach dem Ende des Schlüssels oder Dienstkontos (KONZEPT-ROLLEN §8i DT7). `codex:loeschfristen` lässt diesen Verlauf darum aus.
 - **Weiterleitung alter Prototyp-Adressen (#59):** Sie läuft über den Verlauf des Browsers und kann damit nur auf Codex selbst
   führen. Die Links funktionieren wie bisher.
 

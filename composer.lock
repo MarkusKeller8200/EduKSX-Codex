@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "623fd5fa44b34322d6f815146311f986",
+    "content-hash": "4d119b5741041518c731704fd2cd7f8d",
     "packages": [
         {
             "name": "anthropic-ai/sdk",
@@ -559,16 +559,16 @@
         },
         {
             "name": "eduksx/core",
-            "version": "v0.12.0-beta.11",
+            "version": "v0.20.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/MarkusKeller8200/EduKSX-Core.git",
-                "reference": "dfc20bb8eec2987e2ce1b1249c510a4adb8c87c0"
+                "reference": "7c599d9bcbaa6cace57387d986bedefb4bce9394"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/MarkusKeller8200/EduKSX-Core/zipball/dfc20bb8eec2987e2ce1b1249c510a4adb8c87c0",
-                "reference": "dfc20bb8eec2987e2ce1b1249c510a4adb8c87c0",
+                "url": "https://api.github.com/repos/MarkusKeller8200/EduKSX-Core/zipball/7c599d9bcbaa6cace57387d986bedefb4bce9394",
+                "reference": "7c599d9bcbaa6cace57387d986bedefb4bce9394",
                 "shasum": ""
             },
             "require": {
@@ -578,9 +578,12 @@
                 "php": "^8.5"
             },
             "conflict": {
+                "anthropic-ai/sdk": "<1.25",
+                "php-http/discovery": "<1.19",
                 "web-auth/webauthn-lib": "<5.3.18"
             },
             "require-dev": {
+                "anthropic-ai/sdk": "^1.25",
                 "larastan/larastan": "^3.0",
                 "laravel/pint": "^1.20",
                 "orchestra/testbench": "^11.0",
@@ -590,6 +593,7 @@
                 "web-auth/webauthn-lib": "^5.3.18"
             },
             "suggest": {
+                "anthropic-ai/sdk": "KI-Aufrufe mit Claude, ab 1.25 (Ai\\ModelCall, #576)",
                 "ext-sodium": "Löschregister, Protokollpaket und verschlüsselte Sicherungen (#276, #278)",
                 "ext-zip": "Excel-Dateien (.xlsx) lesen und schreiben (Spreadsheet, #96)",
                 "web-auth/webauthn-lib": "Passkeys (WebAuthn) zur Anmeldung und als zweiter Faktor, ab 5.3.18 (Auth\\Passkeys, #351)"
@@ -630,7 +634,7 @@
             "description": "Gemeinsame Bausteine der EduKSX-Plattform für Laravel-Module (Fehler, Sicherheit, Datenbank, Listen, Prüfungen, Steckbrief, Ereignisse, Historie).",
             "support": {
                 "issues": "https://github.com/MarkusKeller8200/EduKSX-Core/issues",
-                "source": "https://github.com/MarkusKeller8200/EduKSX-Core/tree/v0.12.0-beta.11"
+                "source": "https://github.com/MarkusKeller8200/EduKSX-Core/tree/v0.20.0"
             },
             "funding": [
                 {
@@ -642,7 +646,8 @@
                     "type": "ko_fi"
                 }
             ],
-            "time": "2026-12-23T14:50:01+00:00"
+            "time": "2027-01-01T11:34:27+00:00",
+            "published-time": "2027-01-01T11:50:46+00:00"
         },
         {
             "name": "egulias/email-validator",
@@ -783,7 +788,8 @@
                 "issues": "https://github.com/googleapis/php-jwt/issues",
                 "source": "https://github.com/googleapis/php-jwt/tree/v7.3.1"
             },
-            "time": "2026-12-16T02:48:32+00:00"
+            "time": "2026-12-16T02:48:32+00:00",
+            "published-time": "2026-12-16T02:57:56+00:00"
         },
         {
             "name": "fruitcake/php-cors",
@@ -3264,7 +3270,8 @@
                 "issues": "https://github.com/opis/json-schema/issues",
                 "source": "https://github.com/opis/json-schema/tree/2.6.3"
             },
-            "time": "2026-11-24T20:14:32+00:00"
+            "time": "2026-11-24T20:14:32+00:00",
+            "published-time": "2026-11-24T20:18:28+00:00"
         },
         {
             "name": "opis/string",
@@ -3326,7 +3333,8 @@
                 "issues": "https://github.com/opis/string/issues",
                 "source": "https://github.com/opis/string/tree/2.2.0"
             },
-            "time": "2026-11-24T21:41:01+00:00"
+            "time": "2026-11-24T21:41:01+00:00",
+            "published-time": "2026-11-24T21:46:44+00:00"
         },
         {
             "name": "opis/uri",
@@ -3389,7 +3397,8 @@
                 "issues": "https://github.com/opis/uri/issues",
                 "source": "https://github.com/opis/uri/tree/1.2.0"
             },
-            "time": "2026-11-24T20:01:02+00:00"
+            "time": "2026-11-24T20:01:02+00:00",
+            "published-time": "2026-11-24T20:08:31+00:00"
         },
         {
             "name": "paragonie/constant_time_encoding",
@@ -11121,14 +11130,12 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "eduksx/core": 10
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
         "php": "^8.5"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }

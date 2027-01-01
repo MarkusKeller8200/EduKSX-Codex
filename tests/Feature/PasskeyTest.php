@@ -45,6 +45,7 @@ final class PasskeyTest extends BestandTestCase
         $this->delete("/konto/passkeys/{$own}")->assertSessionHasNoErrors();
         $this->assertSame([0, 1], [Passkeys::count($user->id), Passkeys::count($other->id)]);
 
+        $this->flushSession();   // eine Bestätigung gilt nur für das Konto, das sie abgegeben hat
         $this->actingAs($this->account('admin'))->withSession($this->fresh())->delete("/admin/konten/{$other->id}/zwei-faktor")->assertSessionHasNoErrors();
         $this->assertSame(0, Passkeys::count($other->id));
     }

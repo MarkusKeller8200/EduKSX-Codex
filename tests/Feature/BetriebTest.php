@@ -76,6 +76,7 @@ final class BetriebTest extends BestandTestCase
             DB::table('data_changes')->insert(['event_id' => (string) Str::uuid7(), 'subject_type' => $type, 'subject_id' => (string) Str::uuid7(), 'action' => 'updated', 'changes' => '{}',
                 'actor_type' => 'user', 'source' => 'web', 'transaction_id' => (string) Str::uuid7(), 'schema_version' => 1, 'actor_id' => $active->id, 'actor_label' => 'Beispiel Person', 'occurred_at' => now()->subMonths($months)]);
         }
+        DB::table('service_account_audit')->insert(['event_id' => (string) Str::uuid7(), 'action' => 'service.created', 'result' => 'ok', 'actor_id' => $active->id, 'created_at' => now()->subMonths(13)]);
         $this->artisan('codex:loeschfristen')->expectsOutputToContain('Probelauf')->assertSuccessful();
         $this->assertNotNull($old->fresh());
 
@@ -85,6 +86,7 @@ final class BetriebTest extends BestandTestCase
         $this->artisan('codex:loeschfristen')->assertSuccessful();
         $this->assertSame([null, false, false], [$old->fresh(), $recent->fresh() === null, $active->fresh() === null]);
         $this->assertSame(0, DB::table('invitation_tokens')->count());
+        $this->assertSame(1, DB::table('service_account_audit')->where('action', 'service.created')->count(), 'Den Verlauf der Dienstkonten räumt nur der Core auf');
         $this->assertSame([[null, null], [$active->id, 'Beispiel Person']], DB::table('data_changes')->where('subject_type', 'legal_acts')->orderBy('occurred_at')->get()->map(fn ($r): array => [$r->actor_id, $r->actor_label])->all());
         $this->assertFalse(DB::table('data_changes')->where('subject_type', 'users')->where('occurred_at', '<', now()->subMonths(12))->exists());
         $this->assertSame(0, array_sum(array_column(app(Loeschfristen::class)->run(true), 'anzahl')));
@@ -93,7 +95,7 @@ final class BetriebTest extends BestandTestCase
     public function test_seite_betrieb_nur_fuer_administration_und_mit_frischer_bestaetigung(): void
     {
         $this->actingAs(User::factory()->editor()->create())->get('/admin/betrieb')->assertForbidden();
-        $this->actingAs(User::factory()->admin()->create())->get('/admin/betrieb')->assertInertia(fn (AssertableInertia $p) => $p->component('admin/betrieb')->has('einstellungen', 9)->where('einstellungen.2.wert', false)->has('loeschen', 11));
+        $this->actingAs(User::factory()->admin()->create())->get('/admin/betrieb')->assertInertia(fn (AssertableInertia $p) => $p->component('admin/betrieb')->has('einstellungen', 9)->where('einstellungen.2.wert', false)->has('loeschen', 10));
         $this->put('/admin/betrieb', ['werte' => ['loeschfristen.aktiv' => true]])->assertRedirectContains('/bestaetigen');
         $this->assertFalse(app(Loeschfristen::class)->active());
         $this->withSession([StepUp::SESSION => now()->getTimestamp()]);

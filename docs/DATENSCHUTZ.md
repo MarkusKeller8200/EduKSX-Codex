@@ -44,7 +44,7 @@ zeigt er nur, was er löschen würde. Die Fristen mit * sind dort einstellbar.
 | Erledigtes im Eingangskorb | 30 Tage | Eintrag gelöscht; Erlass, Fassung und Datei bleiben | Beschlossen, ausgeschaltet |
 | Verlauf zu Konten, Korrekturen, Empfängern | 12 Monate * | gelöscht | Beschlossen, ausgeschaltet |
 | Verlauf der Inhalte | 12 Monate * | Name entfernt, die Änderung selbst bleibt nachvollziehbar | Beschlossen, ausgeschaltet |
-| Verlauf der Dienstkonten | 12 Monate * | gelöscht | Beschlossen, ausgeschaltet |
+| Verlauf der Dienstkonten | Zugriffe 12 Monate; Verwaltung 5 Jahre nach dem Ende des Schlüssels oder Dienstkontos, Vorgabe von `eduksx/core` (KONZEPT-ROLLEN §8i DT7) | räumt der Core selbst auf, unabhängig vom Schalter; bis 0.1.0 waren 12 Monate vorgesehen | Im Test |
 | Sicherheitsprotokoll, Mail-Protokoll | nach Vorgabe von `eduksx/core` | räumt der Core selbst auf, unabhängig vom Schalter | Erledigt |
 
 Ein PIN verfällt mit dem Ende der Kampagne. Alle Läufe brauchen den Dienst «zeitplan» (`docker/compose.yaml`).

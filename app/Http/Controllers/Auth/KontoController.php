@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Ki\Zugang;
 use App\Konten\Einladung;
 use App\Konten\MeineDaten;
+use App\Konten\Sitzung;
 use App\Konten\ZweiterFaktor;
 use App\Models\User;
 use EduKSX\Core\Auth\LocalLogin;
@@ -102,7 +103,7 @@ final class KontoController extends Controller
         $key = "code:{$user->id}";
         $seconds = LoginThrottle::blockedFor($key, $request->ip());
         if ($seconds > 0) {
-            throw ValidationException::withMessages(['code' => "Zu viele Versuche. Bitte in {$seconds} Sekunden nochmals."]);
+            throw ValidationException::withMessages(['code' => Sitzung::zuVieleVersuche($seconds)]);
         }
         $codes = $try($data['code']);
         if ($codes === null) {

@@ -21,6 +21,8 @@ Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem 
   `release.yml` wartet auf `ci` und `image`, damit es zu jeder Version ein Image gibt (#114).
 - Neue Versionen von `eduksx/core` schlägt Dependabot als eigenen Pull Request ohne Wartezeit vor (#122). Vor dem Merge Brüche und
   Migrationen in den Versionshinweisen prüfen. Status: Im Test.
+- `eduksx/core` ist seit dem 01.01.2027 auf 0.20.0. Bei jedem Update alle neuen Migrationen der genutzten Bereiche (`security`,
+  `service-accounts`, `settings`, `mail`, `history`, `passkeys`) übernehmen, nicht nur die in den Versionshinweisen genannten. Status: Im Test.
 
 **Offene Issues und ihr Status**
 

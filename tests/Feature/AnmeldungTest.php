@@ -54,6 +54,23 @@ final class AnmeldungTest extends BestandTestCase
         $this->assertGuest();
     }
 
+    public function test_zehn_fehlversuche_sperren_das_passwort_15_minuten(): void
+    {
+        $user = $this->account('editor');
+        foreach (range(1, 10) as $i) {
+            $this->post('/anmelden', ['email' => $user->email, 'password' => 'falsch'])->assertSessionHasErrors('email');
+            $this->travel($i % 4 === 0 ? 61 : 1)->seconds();
+        }
+        $this->travel(2)->minutes();
+        $this->withServerVariables(['REMOTE_ADDR' => '203.0.113.9'])->post('/anmelden', ['email' => $user->email, 'password' => self::PASSWORD])
+            ->assertSessionHasErrors(['email' => 'Zu viele Versuche. Bitte in 13 Minuten nochmals.']);
+        $this->assertGuest();
+        $this->assertTrue(DB::table('security_events')->where('action', 'login.locked')->where('target_id', $user->id)->exists());
+
+        $this->travel(14)->minutes();
+        $this->post('/anmelden', ['email' => $user->email, 'password' => self::PASSWORD])->assertRedirect('/anmelden/code');
+    }
+
     public function test_gesperrtes_konto_kommt_nicht_hinein(): void
     {
         $user = $this->account('editor', ['is_active' => false]);
