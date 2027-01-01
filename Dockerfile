@@ -1,11 +1,11 @@
 # EduKSX-Codex – Image für den Betrieb (Aufbau wie EduKSX-Glossary)
 # Composer und Node bauen Abhängigkeiten und Oberfläche; Laufzeit ist PHP 8.5 mit Apache.
 # Basis-Images fest per Digest: Dependabot («docker») schlägt neue Stände als Pull Request vor.
-FROM composer:2@sha256:d301f89c4b4af25be5c735b80cac42e3caaa06c638006b10fa81ab39c4d92646 AS composer
+FROM composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS composer
 FROM node:26-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS node
 
 # ---------- Build ----------
-FROM php:8.5-cli@sha256:50449b46baf90d8009a86cfd34d166d89c9a1b04cb44450f9e736dd9bde541bb AS build
+FROM php:8.6-cli@sha256:a0db6ef9e38b73a8f87ea30c1797bbb7425f4213488c98d43a25d989916b0a50 AS build
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git unzip \
@@ -34,7 +34,7 @@ RUN composer dump-autoload --no-dev --optimize --classmap-authoritative \
     && rm -rf node_modules tests
 
 # ---------- Laufzeit ----------
-FROM php:8.5-apache@sha256:5a8f5ee1cf2a7d60ea67723cc8447ac7932e894d3c36457e4df77feae9d5a579 AS app
+FROM php:8.6-apache@sha256:e3165d36189834070b41574d388dbd831cc5ecfefe0e925e2bcc49dfdf42fca5 AS app
 
 # zip: Excel-Dateien für Austausch; pdo_pgsql: PostgreSQL; poppler-utils: Text aus PDF (#35);
 # tesseract-ocr: Texterkennung für Scans (#90).
