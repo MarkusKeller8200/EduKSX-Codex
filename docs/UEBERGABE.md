@@ -19,6 +19,8 @@ Stand: **2026-12-28** – erste Version 0.1.0 mit der ganzen Umsetzung nach dem 
   Gruppe `codex`. Proben nur mit eigenem `COMPOSE_PROJECT_NAME`, `CODEX_CONTAINER`, `CODEX_IMAGE` und `CODEX_PORT`.
 - 0.1.0 ist die erste Version; Tag und Release legt `release.yml` nach dem Merge des Versions-PR an. Weitere nur auf ausdrückliche Freigabe.
   `release.yml` wartet auf `ci` und `image`, damit es zu jeder Version ein Image gibt (#114).
+- Neue Versionen von `eduksx/core` schlägt Dependabot als eigenen Pull Request ohne Wartezeit vor (#122). Vor dem Merge Brüche und
+  Migrationen in den Versionshinweisen prüfen. Status: Im Test.
 
 **Offene Issues und ihr Status**
 
