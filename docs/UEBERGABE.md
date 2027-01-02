@@ -65,6 +65,7 @@ Schliessen erst mit abgehakter Testliste.
 | Fragen mit KI (#54, #77): Anbieter in den USA zulassen? | **Entschieden 28.12.2026:** alle vier Anbieter bleiben zugelassen | Erledigt 🟢 |
 | Fragen mit KI (#54, #77) im Konzept der Architektur nachtragen | eigener Schlüssel je Person statt eines Zugangs der Plattform | Offen |
 | Meldung von CodeQL (Stufe mittel, #59) | **Entschieden 28.12.2026:** Code umschreiben statt schliessen, siehe #106 | Im Test |
+| Vorabkontrolle (#8) | **Entschieden 02.01.2027:** Produktion startet ohne «Fragen (KI)» und ohne Gemeindekonten, ohne Vorabkontrolle. Vorher die Bedingungen V2 bis V11 in [VORABKONTROLLE.md](VORABKONTROLLE.md) §5; Code und Texte: #132 (`triage`) | In Arbeit |
 | Hosting (#91) | **Entschieden 28.12.2026:** bestehender Produktionsserver der Plattform, kein eigener Server; zuerst auf dem Testserver, Produktion mit eigener Freigabe. Image: #114, Einrichtung im Repository für den Betrieb | In Arbeit |
 
 **Hinweise für die Arbeit**

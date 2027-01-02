@@ -15,12 +15,13 @@ Geprüft hat jeweils der `privacy-reviewer` in eigenem Kontext, nicht die Stelle
 
 | Prüfung | Datum | Gegenstand (Plan, Issue, PR) | Urteil | Auflagen |
 | ------- | ----- | ---------------------------- | ------ | -------- |
-|         |       |                              |        |          |
+| P1 | 02.01.2027 | Entwürfe Folgenabschätzung, Vorabkontrolle, Verzeichnis (#8) | unbedenklich mit Auflagen | V1 bis V11 in [VORABKONTROLLE.md](VORABKONTROLLE.md) §5 |
 
 Urteile: «unbedenklich», «unbedenklich mit Auflagen» oder «nicht freigeben». Ein Urteil über einen Plan gilt nicht für
 die Umsetzung.
 
-**Nicht geprüft:** (was die Prüfung ausdrücklich nicht abdeckt, z. B. Verträge, Hosting, Rechtsgrundlagen)
+**Nicht geprüft:** P1: `eduksx/core`, laufende Container, Verträge, Merkblätter der Datenschutzbeauftragten, IDG-Totalrevision. Geprüft hat ein KI-Agent in
+eigenem Kontext, weil der `privacy-reviewer` in diesem Repository fehlt; das ersetzt die Fachperson nicht.
 
 ## Auflagen
 
