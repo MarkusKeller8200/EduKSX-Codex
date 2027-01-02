@@ -1,6 +1,6 @@
 # Vorabkontrolle – EduKSX-Codex (#8)
 
-Stand: 2027-01-02 · Modulversion: 0.1.0 · Status: **Entwurf**, Entscheid durch Projektverantwortliche:r offen. Arbeitshilfe, keine
+Stand: 2027-01-02 · Modulversion: 0.1.0 · Status: **Start mit Stufe 1 entschieden** am 02.01.2027; Stufen 2 und 3 offen. Arbeitshilfe, keine
 Rechtsberatung; durch eine Fachperson noch nicht geprüft
 ([Prüfauftrag](https://github.com/MarkusKeller8200/EduKSX-Architektur/blob/main/docs/PRUEFAUFTRAG-DATENSCHUTZ.md) Frage 12).
 
@@ -8,11 +8,14 @@ Das Dokument beantwortet, ob Codex vor dem Start in der Produktion der Datenschu
 ist der Entwurf der Mitteilung, falls ja. Die Risiken stehen in der
 [Folgenabschätzung](DATENSCHUTZ-FOLGENABSCHAETZUNG.md), die Daten im [Verzeichnis](DATENSCHUTZ-VERZEICHNIS.md).
 
-## 1. Ergebnis (Vorschlag)
+## 1. Ergebnis
+
+**Entscheid 02.01.2027 (Projektverantwortliche:r, Kachel):** Codex startet in der Produktion ohne KI und ohne Gemeindekonten (Stufe 1). Vor dem Start gibt
+es keine Vorabkontrolle. Die Bedingungen in Teil 5 und die Freigabe zum Ausrollen bleiben nötig.
 
 | Stufe | Umfang | Vorabkontrolle | Status |
 | --- | --- | --- | --- |
-| 1 | Codex öffentlich in der Produktion, Konten nur für die zentrale Redaktion, «Fragen (KI)» aus, keine Gemeinde nutzt Codex im Auftrag | **nach dieser Einschätzung nicht nötig** | Offen, Entscheid |
+| 1 | Codex öffentlich in der Produktion, Konten nur für die zentrale Redaktion, «Fragen (KI)» aus, keine Gemeinde nutzt Codex im Auftrag | **nach dieser Einschätzung nicht nötig** | 🟢 Erledigt, entschieden 02.01.2027 |
 | 2 | Eine Gemeinde oder Schule pflegt ihre Sammlung selbst in Codex, KI aus | **voraussichtlich nicht nötig**; die Gemeinde macht ihre eigene Folgenabschätzung und entscheidet | Offen, je Gemeinde |
 | 3 | «Fragen (KI)» eingeschaltet, sobald ein öffentliches Organ Codex einsetzt | **voraussichtlich nötig** (neue Technologie, § 24 Abs. 1 lit. c IDV) | Offen |
 
@@ -88,16 +91,16 @@ Nur einreichen, wenn der Entscheid es verlangt. Einreichen muss das **öffentlic
 
 | Nr. | Bedingung | Wer | Status |
 | --- | --- | --- | --- |
-| V1 | Entscheid zu Teil 1 in [DATENSCHUTZ.md](DATENSCHUTZ.md) festhalten | Projektverantwortliche:r | Offen |
+| V1 | Entscheid zu Teil 1 in [DATENSCHUTZ.md](DATENSCHUTZ.md) festhalten | Projektverantwortliche:r | 🟢 Erledigt (02.01.2027) |
 | V2 | Betreiberin und Adresse für Datenschutz im Impressum (`CODEX_IMPRESSUM_*`) | Projektverantwortliche:r | Offen |
 | V3 | Vertrag zur Auftragsbearbeitung mit Infomaniak, auch für Sicherung und E-Mail (MarKusSX-Operation, KONZEPT-COMPLIANCE D5) | Projektverantwortliche:r | Offen |
 | V4 | `CODEX_KI=false` im Stack der Produktion; danach in der Administration prüfen, dass «Fragen» aus ist | Betrieb | Offen |
-| V5 | Datenschutzerklärung: Verantwortliche, Zwecke, Empfänger und anwendbares Recht je Stufe (Art. 19 DSG); Speicherung von IP-Adresse und Browser in der Sitzung, Protokolle, Angriffserkennung, Hoster und Fristen; Abschnitt zur KI anpassen | Codex | Offen |
+| V5 | Datenschutzerklärung: Verantwortliche, Zwecke, Empfänger und anwendbares Recht je Stufe (Art. 19 DSG); Speicherung von IP-Adresse und Browser in der Sitzung, Protokolle, Angriffserkennung, Hoster und Fristen; Abschnitt zur KI anpassen (#132) | Codex | Offen |
 | V6 | Vorschau der Löschfristen prüfen, dann einschalten (#79) | Projektverantwortliche:r | Offen |
 | V7 | Datenbank und Volume `storage` in der Produktion sichern, Wiederherstellung dort proben (BETRIEB.md) | Betrieb | Offen |
 | V8 | Kein Cloudflare-Proxy vor Codex, weil es eine Anmeldung hat (Operation E31); nur DNS | Betrieb | Offen |
 | V9 | Mitteilungen und «Angaben prüfen» bleiben aus bzw. ohne Kampagne, bis der E-Mail-Dienst geprüft ist (#78) | Betrieb | Offen |
 | V10 | Ablauf bei Datenschutzverletzungen festlegen, mit Meldestelle | Projektverantwortliche:r | Offen |
-| V11 | Ablauf, um ein publiziertes Dokument mit Personendaten sofort zu entfernen: Die Oberfläche löscht nur Entwürfe | Codex | Offen |
+| V11 | Ablauf, um ein publiziertes Dokument mit Personendaten sofort zu entfernen: Die Oberfläche löscht nur Entwürfe (#132) | Codex | Offen |
 
 Ab Stufe 2 zusätzlich: Rechtsgrundlage je Zweck im Verzeichnis (§ 8 IDG, heute «offen»), Vertrag je Gemeinde, deren Folgenabschätzung, Nachweis ISMS (#111), Archivangebot (#108), Prüfung durch die Fachperson.

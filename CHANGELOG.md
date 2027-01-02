@@ -16,7 +16,7 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/), Versione
   `codex:change_review_items.write` gelten jetzt auch für Prüfaufträge.
 
 - **Unterlagen zur Vorabkontrolle (#8):** Folgenabschätzung als Entwurf ausgefüllt, neu `docs/VORABKONTROLLE.md` mit Einschätzung, Entwurf der
-  Mitteilung und Bedingungen vor dem Start in der Produktion. Entscheid und Prüfung durch eine Fachperson sind offen.
+  Mitteilung und Bedingungen vor dem Start in der Produktion. Entschieden: Start ohne KI und ohne Gemeindekonten. Prüfung durch eine Fachperson offen.
 
 - **Fertiges Image auf ghcr.io (#114):** Jeder Stand auf `main` mit grüner CI kommt als signiertes Image mit Herkunftsnachweis in die
   Registry von GitHub. Eine Version setzt die Tags für Test und Produktion, `test-freigeben` nur den Tag für Test. Tag und Release

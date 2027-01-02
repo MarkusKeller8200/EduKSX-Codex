@@ -16,7 +16,7 @@ Stand: 2027-01-02 · Modulversion: 0.1.0 · Verantwortlich (Modul): offen · Gep
 | Auftragsbearbeitungsvertrag | offen |
 | Anwendbares Recht | IDG ZH / DSG / DSGVO (strengstes gilt, DB B7) |
 | Höchste Datenklasse | vertraulich (Konten, PIN); die Rechtssammlung ist öffentlich |
-| Folgenabschätzung nötig? | ja für jedes öffentliche Organ, das Codex einsetzt (§ 10 Abs. 1 IDG); [Entwurf](DATENSCHUTZ-FOLGENABSCHAETZUNG.md) liegt vor, Vorabkontrolle: [Einschätzung](VORABKONTROLLE.md), Entscheid offen |
+| Folgenabschätzung nötig? | ja für jedes öffentliche Organ, das Codex einsetzt (§ 10 Abs. 1 IDG); [Entwurf](DATENSCHUTZ-FOLGENABSCHAETZUNG.md) liegt vor, Vorabkontrolle: für den Start ohne KI und Gemeindekonten nicht nötig ([Entscheid 02.01.2027](VORABKONTROLLE.md)) |
 | Datenort | Schweiz, Server der Plattform bei Infomaniak (Entscheid 28.12.2026, #91); Vertrag offen |
 
 ## 2. Bearbeitungen

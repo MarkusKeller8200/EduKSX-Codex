@@ -14,7 +14,7 @@ Quelle bzw. Entscheid).
 Werte ändern: `[datenschutz]` in `.github/blueprint.toml`.
 
 > **DSFA bzw. Vorabkontrolle:** Wegen der Bearbeitung durch ein öffentliches Organ ist zu klären, ob eine Datenschutz-Folgenabschätzung bzw. Vorabkontrolle nötig ist – dazu gibt es das Issue «Datenschutz: DSFA bzw. Vorabkontrolle klären».
-> Stand 02.01.2027: Entwürfe der [Folgenabschätzung](DATENSCHUTZ-FOLGENABSCHAETZUNG.md) und der [Einschätzung zur Vorabkontrolle](VORABKONTROLLE.md) liegen vor; Entscheid durch Projektverantwortliche:r offen.
+> Stand 02.01.2027: Entwürfe der [Folgenabschätzung](DATENSCHUTZ-FOLGENABSCHAETZUNG.md) und der [Einschätzung zur Vorabkontrolle](VORABKONTROLLE.md) liegen vor. Entschieden ist der Start ohne KI und ohne Gemeindekonten, ohne Vorabkontrolle; Prüfung durch eine Fachperson offen.
 
 ## 1. Datenfluss
 
@@ -125,3 +125,4 @@ Stand der Umsetzung: Hinweise unter `/datenschutz`. Auskunft: «Meine Daten» im
 | 28.12.2026 | KI-Anbieter (§4) | Infomaniak, Mistral, Anthropic und OpenAI bleiben zugelassen | #77 |
 | 28.12.2026 | Nachführung (§4) | läuft weiter; Anfrage an den Kanton zum automatischen Abruf | #80 |
 | 28.12.2026 | Hosting (§4) | bestehender Server der Plattform bei Infomaniak, Sicherung durch den Betrieb der Plattform | #91 |
+| 02.01.2027 | DSFA und Vorabkontrolle | Start in der Produktion ohne «Fragen (KI)» und ohne Gemeindekonten, dafür keine Vorabkontrolle; neu zu beurteilen vor der ersten Gemeinde, vor dem Einschalten der KI und mit dem revidierten IDG | #8, § 10 IDG, § 24 IDV, [VORABKONTROLLE.md](VORABKONTROLLE.md) |

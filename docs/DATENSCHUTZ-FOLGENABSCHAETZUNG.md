@@ -48,12 +48,12 @@ Eintrittswahrscheinlichkeit und Schwere je Risiko: tief / mittel / hoch.
 
 | Nr. | Massnahme | Vor dem Start nötig | Status |
 |---|---|---|---|
-| M1 | «Fragen (KI)» in der Produktion ausschalten (`CODEX_KI=false`), bis die Vorabkontrolle dafür geklärt ist | ja | Offen, Entscheid |
+| M1 | «Fragen (KI)» in der Produktion ausschalten (`CODEX_KI=false`), bis die Vorabkontrolle dafür geklärt ist | ja | Entschieden 02.01.2027, Umsetzung Offen |
 | M2 | Vertrag zur Auftragsbearbeitung mit Infomaniak | ja | Offen |
 | M3 | Löschfristen nach Prüfung der Vorschau einschalten (#79) | ja | Offen |
 | M4 | In der Produktion Datenbank und Volume `storage` zum selben Zeitpunkt sichern und die Wiederherstellung proben | ja | Offen |
-| M5 | IP-Adresse und Browser für Lesende ohne Konto nicht speichern, Suchbegriffe nicht protokollieren; sonst in der Datenschutzerklärung nennen | ja, mindestens die Erklärung | Offen |
-| M6 | Hinweis beim Hochladen «keine Personendaten ausser zum Rechtstext» und beschriebener Ablauf für das sofortige Entfernen, auch aus Sicherungen und Suchmaschinen | Ablauf ja, Hinweis vor der ersten Gemeinde | Offen |
+| M5 | IP-Adresse und Browser für Lesende ohne Konto nicht speichern, Suchbegriffe nicht protokollieren; sonst in der Datenschutzerklärung nennen (#132) | ja, mindestens die Erklärung | Offen |
+| M6 | Hinweis beim Hochladen «keine Personendaten ausser zum Rechtstext» und beschriebener Ablauf für das sofortige Entfernen, auch aus Sicherungen und Suchmaschinen (#132) | Ablauf ja, Hinweis vor der ersten Gemeinde | Offen |
 | M7 | Sicherheitsnachweis: ASVS Level 2, Scan, Penetrationstest (API C10) | vor der ersten Gemeinde | Offen |
 | M8 | Ablauf bei Datenschutzverletzungen (DB B13); Anleitung für Administrator:innen | Ablauf ja, Anleitung vor der ersten Gemeinde | Offen |
 
@@ -62,7 +62,7 @@ Ein Protokoll der Lesezugriffe (DB B11) entfällt: Codex hat keine Felder der Kl
 ## 5. Ergebnis
 
 - Restrisiko, Vorschlag: **tragbar**, wenn M1 bis M5 und die Abläufe aus M6 und M8 vor dem Start erledigt sind. Mit eingeschalteter KI bleibt R6 «mittel».
-- Vorabkontrolle nötig: Vorschlag **nein** für den Start ohne KI und ohne Gemeinde; Begründung in [VORABKONTROLLE.md](VORABKONTROLLE.md).
+- Vorabkontrolle nötig: **nein** für den Start ohne KI und ohne Gemeinde (Entscheid 02.01.2027); Begründung in [VORABKONTROLLE.md](VORABKONTROLLE.md).
 - Freigabe durch die verantwortliche Stelle: offen
 
 ## 6. Verlauf
